@@ -3,7 +3,14 @@
   "repository": "offstep/open-assistant-skills",
   "policy": {
     "defaultStatus": "proposed",
-    "statuses": ["proposed", "reviewed", "tested", "accepted", "rejected", "deprecated"],
+    "statuses": [
+      "proposed",
+      "reviewed",
+      "tested",
+      "accepted",
+      "rejected",
+      "deprecated"
+    ],
     "requiresHumanApprovalForExternalActions": true,
     "skillsCannotGrantAuthority": true,
     "requiresProvenance": true
@@ -41,6 +48,20 @@
       "risk": "low",
       "origin": "original",
       "tests": []
+    },
+    {
+      "id": "frontend-slides",
+      "name": "Frontend Slides",
+      "version": "1.0.0",
+      "path": "skills/frontend-slides/SKILL.md",
+      "status": "reviewed",
+      "category": "creative-production",
+      "risk": "medium",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/zarazhangrui/frontend-slides",
+      "license": "MIT",
+      "tests": [],
+      "notes": "Portable adaptation; optional bold-template-pack omitted. Behavioral tests pending."
     }
   ]
 }

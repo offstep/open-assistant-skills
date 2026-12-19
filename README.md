@@ -28,9 +28,15 @@ This repository is a **skills source library**. Adding a skill here does not mod
   - `application-security/` — threat modeling and web/agent security hardening.
   - `api-contract-design/` — stable API contracts, validation, compatibility, and idempotency.
   - `ci-cd-quality-gates/` — secure CI pipelines, quality gates, and release safeguards.
+  - `product-opportunity-research/` — evidence-led product and market validation.
+  - `commerce-unit-economics/` — contribution margin, break-even, and pricing stress tests.
+  - `supplier-discovery/` — supplier comparison, verification status, and landed-cost checks.
+  - `inventory-replenishment-planning/` — stock cover and reorder recommendations.
+  - `product-page-conversion/` — evidence-based product-page and accessibility review.
+  - `commerce-retention-messaging/` — consent-aware lifecycle messaging drafts.
 - `registry.json` — machine-readable catalogue and lifecycle state.
 - `docs/` — standards, evaluation methodology, and source provenance.
-- `tests/` — scenario plans and validation scripts. `tests/scenarios/batch-01-candidate-skills.md` and `tests/scenarios/batch-02-platform-security.md` contain acceptance plans for the first eleven imported skills; execution is pending.
+- `tests/` — scenario plans and validation scripts. `tests/scenarios/` contains acceptance plans for the engineering and commerce collections; model-backed behavioral execution is tracked separately.
 
 ## Lifecycle
 

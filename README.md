@@ -16,6 +16,7 @@ This repository is a **skills source library**. Adding a skill here does not mod
 ## Structure
 
 - `skills/` — skill definitions, each in its own directory with a `SKILL.md`.
+  - `frontend-slides/` — portable HTML presentation workflow adapted from Zara Zhang's MIT-licensed project.
 - `registry.json` — machine-readable catalogue and lifecycle state.
 - `docs/` — standards, evaluation methodology, and source provenance.
 - `tests/` — scenarios and validation scripts (to be expanded).

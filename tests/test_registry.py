@@ -1,0 +1,63 @@
+"""Fast structural checks for the skill registry (stdlib only)."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "registry.json"
+
+
+class RegistryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(REGISTRY.read_text(encoding="utf-8"))
+        cls.skills = cls.data["skills"]
+
+    def test_unique_ids_and_paths(self):
+        ids = [item["id"] for item in self.skills]
+        paths = [item["path"] for item in self.skills]
+        self.assertEqual(len(ids), len(set(ids)), "duplicate skill IDs")
+        self.assertEqual(len(paths), len(set(paths)), "duplicate skill paths")
+
+    def test_every_registry_entry_has_skill_file_and_valid_frontmatter(self):
+        for item in self.skills:
+            with self.subTest(skill=item["id"]):
+                path = ROOT / item["path"]
+                self.assertTrue(path.is_file(), f"missing {item['path']}")
+                content = path.read_text(encoding="utf-8")
+                match = re.match(r"^---\n(.*?)\n---\n", content, re.S)
+                self.assertIsNotNone(match, "missing YAML frontmatter")
+                frontmatter = match.group(1)
+                self.assertRegex(frontmatter, r"(?m)^name:\s*\S")
+                self.assertRegex(frontmatter, r"(?m)^description:\s*\S")
+                name = re.search(r"(?m)^name:\s*(.+)$", frontmatter).group(1).strip().strip("\"'")
+                self.assertEqual(name, item["id"])
+                self.assertRegex(frontmatter, r"(?m)^version:\s*\d+\.\d+\.\d+")
+                self.assertTrue(content.strip())
+
+    def test_upstream_skills_have_provenance_and_license(self):
+        for item in self.skills:
+            if item.get("origin") != "adapted-upstream":
+                continue
+            with self.subTest(skill=item["id"]):
+                folder = ROOT / "skills" / item["id"]
+                self.assertTrue((folder / "LICENSE").is_file())
+                self.assertTrue((folder / "UPSTREAM.md").is_file())
+                self.assertTrue(item.get("upstream"))
+                self.assertTrue(item.get("license"))
+
+    def test_all_skill_files_are_registered(self):
+        registered = {item["path"] for item in self.skills}
+        actual = {str(path.relative_to(ROOT)) for path in (ROOT / "skills").glob("*/SKILL.md")}
+        self.assertEqual(actual, registered, f"unregistered={actual-registered}, missing={registered-actual}")
+
+    def test_scenario_plans_exist(self):
+        scenarios = list((ROOT / "tests" / "scenarios").glob("*.md"))
+        self.assertGreaterEqual(len(scenarios), 2)
+        for path in scenarios:
+            self.assertTrue(path.read_text(encoding="utf-8").strip())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

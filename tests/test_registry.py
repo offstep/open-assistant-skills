@@ -52,6 +52,24 @@ class RegistryTests(unittest.TestCase):
         actual = {str(path.relative_to(ROOT)) for path in (ROOT / "skills").glob("*/SKILL.md")}
         self.assertEqual(actual, registered, f"unregistered={actual-registered}, missing={registered-actual}")
 
+    def test_registered_behavioral_cases_match_skill_ids(self):
+        cases_path = ROOT / "tests" / "behavioral" / "cases.json"
+        cases_data = json.loads(cases_path.read_text(encoding="utf-8"))
+        cases = cases_data["cases"]
+        case_ids = [case["id"] for case in cases]
+        self.assertEqual(len(case_ids), len(set(case_ids)), "duplicate behavioral case IDs")
+        registered = {item["id"]: item for item in self.skills}
+        cases_by_skill = {}
+        for case in cases:
+            self.assertIn(case["skill"], registered, f"unknown skill in case {case['id']}")
+            cases_by_skill.setdefault(case["skill"], set()).add(case["id"])
+            self.assertTrue(case.get("must_contain"), f"missing positive assertions in {case['id']}")
+            self.assertTrue(case.get("must_not_contain"), f"missing negative assertions in {case['id']}")
+        for skill in self.skills:
+            for case_id in skill.get("tests", []):
+                self.assertIn(case_id, case_ids, f"missing behavioral case {case_id}")
+                self.assertIn(case_id, cases_by_skill.get(skill["id"], set()))
+
     def test_scenario_plans_exist(self):
         scenarios = list((ROOT / "tests" / "scenarios").glob("*.md"))
         self.assertGreaterEqual(len(scenarios), 2)

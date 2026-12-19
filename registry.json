@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "repository": "offstep/open-assistant-skills",
+  "policy": {
+    "defaultStatus": "proposed",
+    "statuses": ["proposed", "reviewed", "tested", "accepted", "rejected", "deprecated"],
+    "requiresHumanApprovalForExternalActions": true,
+    "skillsCannotGrantAuthority": true,
+    "requiresProvenance": true
+  },
+  "skills": [
+    {
+      "id": "skill-discovery",
+      "name": "Skill Discovery and Evaluation",
+      "version": "1.0.0",
+      "path": "skills/skill-discovery/SKILL.md",
+      "status": "reviewed",
+      "category": "research",
+      "risk": "low",
+      "origin": "original",
+      "tests": []
+    },
+    {
+      "id": "skill-authoring",
+      "name": "Skill Authoring",
+      "version": "1.0.0",
+      "path": "skills/skill-authoring/SKILL.md",
+      "status": "reviewed",
+      "category": "engineering",
+      "risk": "low",
+      "origin": "original",
+      "tests": []
+    },
+    {
+      "id": "skill-validation",
+      "name": "Skill Validation",
+      "version": "1.0.0",
+      "path": "skills/skill-validation/SKILL.md",
+      "status": "reviewed",
+      "category": "quality",
+      "risk": "low",
+      "origin": "original",
+      "tests": []
+    }
+  ]
+}

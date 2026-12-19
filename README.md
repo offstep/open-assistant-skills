@@ -1,0 +1,40 @@
+# Open Assistant Skills
+
+A curated, tested library of reusable procedures that improve the quality, consistency, and safety of assistant work.
+
+This repository is a **skills source library**. Adding a skill here does not modify a model's weights or automatically install it into every ChatGPT session. Skills are loaded only by compatible runtimes or tools that explicitly support them.
+
+## Principles
+
+- **Evidence before confidence:** distinguish verified facts, assumptions, and unknowns.
+- **Test before adoption:** every skill must have acceptance criteria and scenario tests.
+- **Least privilege:** a skill may guide work; it cannot grant permissions or authorize external actions.
+- **Human approval:** consequential, irreversible, financial, or externally visible actions require explicit user approval.
+- **Provenance:** record upstream sources, licenses, adaptations, and version.
+- **Small and composable:** one skill should solve one coherent class of tasks.
+
+## Structure
+
+- `skills/` — skill definitions, each in its own directory with a `SKILL.md`.
+- `registry.json` — machine-readable catalogue and lifecycle state.
+- `docs/` — standards, evaluation methodology, and source provenance.
+- `tests/` — scenarios and validation scripts (to be expanded).
+
+## Lifecycle
+
+`proposed → reviewed → tested → accepted`
+
+A skill can also be `rejected` or `deprecated`. Never mark a skill tested or accepted without recorded evidence.
+
+## Adding a skill
+
+1. Create `skills/<skill-id>/SKILL.md`.
+2. Use the required frontmatter: `name`, `description`, `version`.
+3. Define when to use it, inputs, workflow, safety boundaries, output, and failure handling.
+4. Add positive, negative, and edge-case scenarios.
+5. Review licensing and provenance.
+6. Run validation and record the result in `registry.json`.
+
+## License
+
+No repository-wide license has been selected yet. Until one is added, do not assume the contents are licensed for unrestricted reuse. Each imported skill must retain its upstream license and attribution requirements.

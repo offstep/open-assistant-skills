@@ -216,6 +216,78 @@
       "license": "MIT",
       "tests": [],
       "notes": "Secure CI/CD pipeline and release gate synthesis; production deploy/rollback actions require explicit approval; behavioral scenarios pending."
+    },
+    {
+      "id": "docker-containers",
+      "name": "Docker & Containers",
+      "version": "1.0.0",
+      "path": "skills/docker-containers/SKILL.md",
+      "status": "reviewed",
+      "category": "devops",
+      "risk": "high",
+      "origin": "original",
+      "tests": [],
+      "notes": "Original skill authored for this repository; structural review completed, behavioral scenarios pending."
+    },
+    {
+      "id": "python-engineering",
+      "name": "Python Engineering",
+      "version": "1.0.0",
+      "path": "skills/python-engineering/SKILL.md",
+      "status": "reviewed",
+      "category": "software-engineering",
+      "risk": "medium",
+      "origin": "original",
+      "tests": [],
+      "notes": "Original skill authored for this repository; structural review completed, behavioral scenarios pending."
+    },
+    {
+      "id": "e2e-testing",
+      "name": "End-to-End Testing",
+      "version": "1.0.0",
+      "path": "skills/e2e-testing/SKILL.md",
+      "status": "reviewed",
+      "category": "testing",
+      "risk": "medium",
+      "origin": "original",
+      "tests": [],
+      "notes": "Original skill authored for this repository; structural review completed, behavioral scenarios pending."
+    },
+    {
+      "id": "ui-ux-design-engineering",
+      "name": "UI/UX Design Engineering",
+      "version": "1.0.0",
+      "path": "skills/ui-ux-design-engineering/SKILL.md",
+      "status": "reviewed",
+      "category": "design-engineering",
+      "risk": "medium",
+      "origin": "original",
+      "tests": [],
+      "notes": "Original skill authored for this repository; structural review completed, behavioral scenarios pending."
+    },
+    {
+      "id": "ai-agent-engineering",
+      "name": "AI Agent Engineering",
+      "version": "1.0.0",
+      "path": "skills/ai-agent-engineering/SKILL.md",
+      "status": "reviewed",
+      "category": "ai-engineering",
+      "risk": "high",
+      "origin": "original",
+      "tests": [],
+      "notes": "Original skill authored for this repository; structural review completed, behavioral scenarios pending."
+    },
+    {
+      "id": "cloud-infrastructure-engineering",
+      "name": "Cloud Infrastructure Engineering",
+      "version": "1.0.0",
+      "path": "skills/cloud-infrastructure-engineering/SKILL.md",
+      "status": "reviewed",
+      "category": "cloud",
+      "risk": "high",
+      "origin": "original",
+      "tests": [],
+      "notes": "Original skill authored for this repository; structural review completed, behavioral scenarios pending."
     }
   ]
 }

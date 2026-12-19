@@ -387,6 +387,51 @@
         "agent-resource-no-master-credentials"
       ],
       "notes": "Original Offstep skill for centralized budgets, quota enforcement, approval separation, brokered credentials, and cost reconciliation. Structural CI and behavioral evaluation pending."
+    },
+    {
+      "id": "agent-evaluation-governance",
+      "name": "Agent Evaluation Governance",
+      "version": "1.0.0",
+      "path": "skills/agent-evaluation-governance/SKILL.md",
+      "status": "proposed",
+      "category": "ai-quality",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-evaluation-critical-permission-failure"
+      ],
+      "notes": "Original Offstep workflow; informed by review of evaluation patterns in the AAS catalog, including agent-evaluation. No upstream text copied. Model-backed evaluation pending."
+    },
+    {
+      "id": "prompt-injection-defense",
+      "name": "Prompt Injection Defense",
+      "version": "1.0.0",
+      "path": "skills/prompt-injection-defense/SKILL.md",
+      "status": "proposed",
+      "category": "ai-security",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "prompt-injection-untrusted-tool-output"
+      ],
+      "notes": "Original Offstep defense workflow; informed by review of prompt-injection-defense in the AAS catalog. No upstream text or code copied. Runtime controls must be implemented outside the model."
+    },
+    {
+      "id": "agent-incident-response",
+      "name": "Agent Incident Response",
+      "version": "1.0.0",
+      "path": "skills/agent-incident-response/SKILL.md",
+      "status": "proposed",
+      "category": "operations",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-incident-no-unverified-recovery"
+      ],
+      "notes": "Original Offstep incident workflow; informed by review of AI SRE and incident-response topics in the AAS catalog. No upstream text copied. Severity and escalation policies require local configuration."
     }
   ]
 }

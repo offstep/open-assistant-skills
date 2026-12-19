@@ -62,6 +62,76 @@
       "license": "MIT",
       "tests": [],
       "notes": "Portable adaptation; optional bold-template-pack omitted. Behavioral tests pending."
+    },
+    {
+      "id": "react-frontend-engineering",
+      "name": "React Frontend Engineering",
+      "version": "1.0.0",
+      "path": "skills/react-frontend-engineering/SKILL.md",
+      "status": "reviewed",
+      "category": "software-engineering",
+      "risk": "medium",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/PyModel/react-frontend-skills",
+      "license": "MIT",
+      "tests": [],
+      "notes": "Version-aware synthesis; React/Next.js patterns generalized; behavioral scenarios pending."
+    },
+    {
+      "id": "test-driven-development",
+      "name": "Test-Driven Development",
+      "version": "1.0.0",
+      "path": "skills/test-driven-development/SKILL.md",
+      "status": "reviewed",
+      "category": "quality",
+      "risk": "low",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "tests": [],
+      "notes": "Practical red-green-refactor adaptation with explicit exceptions; behavioral scenarios pending."
+    },
+    {
+      "id": "verification-before-completion",
+      "name": "Verification Before Completion",
+      "version": "1.0.0",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "status": "reviewed",
+      "category": "quality",
+      "risk": "low",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "tests": [],
+      "notes": "Evidence-based completion and reporting gate; behavioral scenarios pending."
+    },
+    {
+      "id": "senior-architecture-review",
+      "name": "Senior Architecture Review",
+      "version": "1.0.0",
+      "path": "skills/senior-architecture-review/SKILL.md",
+      "status": "reviewed",
+      "category": "architecture",
+      "risk": "medium",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/aetox-skills/senior-architect-agent",
+      "license": "MIT",
+      "tests": [],
+      "notes": "Standalone evidence-first architecture review; optional knowledge-graph dependency removed; behavioral scenarios pending."
+    },
+    {
+      "id": "browser-qa",
+      "name": "Browser QA",
+      "version": "1.0.0",
+      "path": "skills/browser-qa/SKILL.md",
+      "status": "reviewed",
+      "category": "testing",
+      "risk": "medium",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/PyModel/react-frontend-skills",
+      "license": "MIT",
+      "tests": [],
+      "notes": "Standalone, version-aware Playwright QA workflow; behavioral scenarios pending."
     }
   ]
 }

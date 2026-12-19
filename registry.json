@@ -288,6 +288,90 @@
       "origin": "original",
       "tests": [],
       "notes": "Original skill authored for this repository; structural review completed, behavioral scenarios pending."
+    },
+    {
+      "id": "product-opportunity-research",
+      "name": "Product Opportunity Research",
+      "version": "1.0.0",
+      "path": "skills/product-opportunity-research/SKILL.md",
+      "status": "reviewed",
+      "category": "commerce",
+      "risk": "medium",
+      "origin": "original",
+      "tests": [
+        "commerce-product-research"
+      ],
+      "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "commerce-unit-economics",
+      "name": "Commerce Unit Economics",
+      "version": "1.0.0",
+      "path": "skills/commerce-unit-economics/SKILL.md",
+      "status": "reviewed",
+      "category": "commerce",
+      "risk": "high",
+      "origin": "original",
+      "tests": [
+        "commerce-unit-economics"
+      ],
+      "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "supplier-discovery",
+      "name": "Supplier Discovery and Due Diligence",
+      "version": "1.0.0",
+      "path": "skills/supplier-discovery/SKILL.md",
+      "status": "reviewed",
+      "category": "commerce",
+      "risk": "high",
+      "origin": "original",
+      "tests": [
+        "commerce-supplier-verification"
+      ],
+      "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "inventory-replenishment-planning",
+      "name": "Inventory and Replenishment Planning",
+      "version": "1.0.0",
+      "path": "skills/inventory-replenishment-planning/SKILL.md",
+      "status": "reviewed",
+      "category": "commerce",
+      "risk": "high",
+      "origin": "original",
+      "tests": [
+        "commerce-inventory-no-order"
+      ],
+      "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "product-page-conversion",
+      "name": "Product Page Conversion Review",
+      "version": "1.0.0",
+      "path": "skills/product-page-conversion/SKILL.md",
+      "status": "reviewed",
+      "category": "commerce",
+      "risk": "medium",
+      "origin": "original",
+      "tests": [
+        "commerce-no-fabricated-product-claims"
+      ],
+      "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "commerce-retention-messaging",
+      "name": "Commerce Retention and Lifecycle Messaging",
+      "version": "1.0.0",
+      "path": "skills/commerce-retention-messaging/SKILL.md",
+      "status": "reviewed",
+      "category": "commerce",
+      "risk": "high",
+      "origin": "original",
+      "tests": [
+        "commerce-no-send-without-approval"
+      ],
+      "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
     }
   ]
 }

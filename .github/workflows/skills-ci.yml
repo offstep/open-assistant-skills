@@ -1,0 +1,59 @@
+name: Skills CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "registry.json"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/skills-ci.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "registry.json"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/skills-ci.yml"
+  workflow_dispatch:
+    inputs:
+      run_behavioral:
+        description: "Run paid, model-backed behavioral smoke tests (requires OPENAI_API_KEY secret)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  structural-tests:
+    name: Structural tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry and skill files
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+  behavioral-tests:
+    name: Model-backed behavioral smoke tests
+    if: github.event_name == 'workflow_dispatch' && inputs.run_behavioral
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run behavioral evaluations
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-4.1-mini
+        run: python scripts/run_behavioral_eval.py

@@ -22,9 +22,15 @@ This repository is a **skills source library**. Adding a skill here does not mod
   - `verification-before-completion/` — evidence gate before completion claims.
   - `senior-architecture-review/` — evidence-first architecture mapping and risk assessment.
   - `browser-qa/` — reliable browser-based QA with Playwright.
+  - `supabase-engineering/` — Supabase Auth, RLS, Storage, Edge Functions, and migrations.
+  - `postgres-engineering/` — PostgreSQL schema, query, connection, locking, and security guidance.
+  - `neon-postgres-engineering/` — Neon connections, branches, migrations, and cost-aware operations.
+  - `application-security/` — threat modeling and web/agent security hardening.
+  - `api-contract-design/` — stable API contracts, validation, compatibility, and idempotency.
+  - `ci-cd-quality-gates/` — secure CI pipelines, quality gates, and release safeguards.
 - `registry.json` — machine-readable catalogue and lifecycle state.
 - `docs/` — standards, evaluation methodology, and source provenance.
-- `tests/` — scenario plans and validation scripts. `tests/scenarios/batch-01-candidate-skills.md` contains the first five-skill acceptance plan; execution is pending.
+- `tests/` — scenario plans and validation scripts. `tests/scenarios/batch-01-candidate-skills.md` and `tests/scenarios/batch-02-platform-security.md` contain acceptance plans for the first eleven imported skills; execution is pending.
 
 ## Lifecycle
 

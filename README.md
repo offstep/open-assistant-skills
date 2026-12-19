@@ -17,9 +17,14 @@ This repository is a **skills source library**. Adding a skill here does not mod
 
 - `skills/` — skill definitions, each in its own directory with a `SKILL.md`.
   - `frontend-slides/` — portable HTML presentation workflow adapted from Zara Zhang's MIT-licensed project.
+  - `react-frontend-engineering/` — version-aware React architecture, performance, accessibility, and implementation guidance.
+  - `test-driven-development/` — practical red-green-refactor workflow.
+  - `verification-before-completion/` — evidence gate before completion claims.
+  - `senior-architecture-review/` — evidence-first architecture mapping and risk assessment.
+  - `browser-qa/` — reliable browser-based QA with Playwright.
 - `registry.json` — machine-readable catalogue and lifecycle state.
 - `docs/` — standards, evaluation methodology, and source provenance.
-- `tests/` — scenarios and validation scripts (to be expanded).
+- `tests/` — scenario plans and validation scripts. `tests/scenarios/batch-01-candidate-skills.md` contains the first five-skill acceptance plan; execution is pending.
 
 ## Lifecycle
 

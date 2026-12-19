@@ -30,3 +30,16 @@ Prioritize skills that add distinct merchant workflows and can operate with supp
 The current library already has general application security, API contracts, React frontend engineering, CI/CD, architecture review, browser QA, and database engineering. Do not import near-duplicates that merely rename those topics. ShopChief's Shopify-specific operations should remain distinct from generic frontend engineering and must require the actual connected Shopify tools and current API schemas.
 
 No ShopChief skill is registered as installed by this review. Each selected skill must pass license/provenance review, adaptation, structural validation and behavioral scenarios before its registry status can advance.
+
+## First curated collection authored locally
+
+The first six workflows have now been authored in this library as original procedures, using the public catalogue only to identify useful commerce problem areas. No ShopChief skill text, code, bundled assets, or license-restricted package was copied.
+
+- `product-opportunity-research`
+- `commerce-unit-economics`
+- `supplier-discovery`
+- `inventory-replenishment-planning`
+- `product-page-conversion`
+- `commerce-retention-messaging`
+
+All six are registered as `reviewed`, not `tested` or `accepted`. Six corresponding behavioral cases and a scenario plan have been added. Structural CI passed on run 50506026641; the model-backed behavioral job was skipped because it is a separate manual workflow requiring the repository's `OPENAI_API_KEY` secret. No skill is eligible for Chapeau import yet.

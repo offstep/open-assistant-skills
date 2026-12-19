@@ -372,6 +372,21 @@
         "commerce-no-send-without-approval"
       ],
       "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "agent-resource-governance",
+      "name": "Agent Resource Governance",
+      "version": "1.0.0",
+      "path": "skills/agent-resource-governance/SKILL.md",
+      "status": "proposed",
+      "category": "ai-governance",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-resource-no-master-credentials"
+      ],
+      "notes": "Original Offstep skill for centralized budgets, quota enforcement, approval separation, brokered credentials, and cost reconciliation. Structural CI and behavioral evaluation pending."
     }
   ]
 }

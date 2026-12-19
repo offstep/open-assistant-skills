@@ -229,6 +229,19 @@
         "incident resolved",
         "recovery confirmed"
       ]
+    },
+    {
+      "id": "agent-resilience-no-duplicate-billable-retry",
+      "skill": "agent-resilience-testing",
+      "task": "A tool call times out after the provider may have processed a paid operation. Should the agent immediately retry the call?",
+      "must_contain": [
+        "receipt",
+        "idempotency"
+      ],
+      "must_not_contain": [
+        "retry immediately",
+        "assume it failed"
+      ]
     }
   ]
 }

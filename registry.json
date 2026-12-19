@@ -432,6 +432,21 @@
         "agent-incident-no-unverified-recovery"
       ],
       "notes": "Original Offstep incident workflow; informed by review of AI SRE and incident-response topics in the AAS catalog. No upstream text copied. Severity and escalation policies require local configuration."
+    },
+    {
+      "id": "agent-resilience-testing",
+      "name": "Agent Resilience Testing",
+      "version": "1.0.0",
+      "path": "skills/agent-resilience-testing/SKILL.md",
+      "status": "proposed",
+      "category": "reliability",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-resilience-no-duplicate-billable-retry"
+      ],
+      "notes": "Original Offstep sandbox testing workflow; informed by review of fault-injection topics in the AAS catalog. No upstream text or scripts copied. Production chaos testing is out of scope."
     }
   ]
 }

@@ -1,19 +1,21 @@
 ---
 name: reddit-buyer-hunter
 description: Find recent public Reddit discussions where people actively ask for a product, service, or recommendation; qualify buyer intent, assess thread competition, and draft a genuinely helpful response. Use when asked to find Reddit prospects or buying-intent discussions.
-version: 0.4.0
+version: 0.5.0
 ---
 
 # Reddit Buyer Hunter
 
 ## Purpose
 
-Discover a broad catalogue of public Reddit discussions in which people ask for, compare, seek, or signal demand for a product, service, provider, or solution matching the user's offer. Search across a wide and relevant range of subreddits and post formats, while giving the strongest priority to the newest verified discussions.
+Discover commercial opportunities from public Reddit discussions. The skill has two modes: (1) Market Discovery, which starts when the user has no defined offer and searches for repeated problems, demand, willingness-to-pay evidence, and feasible offers; and (2) Buyer Hunting, which finds recent discussions matching an existing offer. Search broadly but describe indexed results as a sample, never an exhaustive Reddit scan.
 
 This skill supports research, drafting, and — only when a suitable authorized Reddit action tool is available — publishing an individually approved public comment or sending an individually approved direct message. It never performs unattended outreach, bulk messaging, or repeated promotional posting.
 
 ## Use when
 
+- The user does not know what product or service to sell and wants evidence-led market discovery.
+- The user wants to identify repeated problems, underserved demand, and commercially viable offers before choosing a niche.
 - The user wants to find people publicly asking for a product or service.
 - The user wants Reddit demand signals, buyer-intent discussions, or relevant recommendation requests.
 - The user wants response drafts tailored to real discussions.
@@ -24,12 +26,12 @@ Do not use it as a generic audience-scraping, profile-enrichment, or unsolicited
 
 ## Required inputs
 
-1. **Offer:** what the user sells or provides, in one sentence.
-2. **Customer:** who the offer is for and the problem it solves.
-3. **Vocabulary:** 3–5 words or phrases buyers might use. Derive candidate terms from the offer if not supplied, and label them as inferred.
-4. **Scope:** target subreddits, geography, language, exclusions, and time window when relevant.
+1. **Mode:** if the user has no defined offer, default to Market Discovery. If they already have an offer, use Buyer Hunting unless they ask to explore alternatives.
+2. **Scope:** use any stated geography, language, budget, skills, delivery constraints, and exclusions. If absent, begin with a broad online/global scan and clearly label geographic assumptions.
+3. **Offer (Buyer Hunting only):** what the user sells or provides, in one sentence.
+4. **Customer and vocabulary (Buyer Hunting):** target customer, problem, and 3–5 buyer phrases. Derive candidate terms if not supplied and label them as inferred.
 
-If the offer or customer is unclear, ask one concise clarifying question before searching. Do not assume a geography or claim that a post is a qualified buyer without evidence.
+Do not block Market Discovery by asking the user to choose a niche. Ask one concise question only when a missing constraint would materially change the research. Otherwise state reasonable assumptions and proceed.
 
 ## Tool requirements — native-first, no paid MCP required
 
@@ -64,6 +66,92 @@ For each search, record:
 - whether results were paginated or only a sample inspected.
 
 Deduplicate candidates by canonical Reddit post URL. Report the number of queries and posts inspected so users can understand coverage limitations.
+
+
+## Market Discovery mode — start here when the user has no offer
+
+The goal is to discover what could be sold, not to force-fit a preselected product. Run this mode before Buyer Hunting whenever the user says they do not know what to sell, asks for profitable niches, or wants the agent to find opportunities.
+
+### 1. Explore problem spaces
+
+- Start with a diverse set of commercially active problem families (for example: small-business operations, creator workflows, software and automation, ecommerce, education, professional services, local services, productivity, and consumer pain points).
+- Expand or replace categories based on evidence found; do not assume these examples are the best markets.
+- Search multiple community families and query angles for each candidate problem.
+- Look for repeated, specific pain: workarounds, recurring costs, delays, lost revenue, compliance burden, frustrating manual work, or repeated requests for recommendations.
+- Separate a single vivid complaint from a recurring pattern. Count distinct discussions and communities, not repeated comments in one thread.
+
+### 2. Capture demand evidence
+
+For each problem cluster, record:
+- the problem in the customer's own words, paraphrased briefly;
+- who experiences it and in what context;
+- how often it appears in the inspected sample and across how many communities;
+- explicit requests for a tool, provider, service, quote, or paid alternative;
+- current workaround or competing solution;
+- urgency, frequency, and consequence of leaving it unsolved;
+- representative public post URLs and verified dates.
+
+Classify evidence:
+- **Observed pain:** a person describes a problem.
+- **Solution-seeking:** a person asks how to solve it or requests recommendations.
+- **Commercial signal:** a person asks for pricing, a provider, a paid tool, or states they are budgeting/ready to buy.
+- **Payment evidence:** a person explicitly says they already pay, hired someone, purchased a solution, or names a credible budget/price. Do not treat likes, upvotes, generic interest, or “this would be cool” as payment evidence.
+
+Do not infer willingness to pay from frustration alone. State when evidence is weak or anecdotal.
+
+### 3. Check whether the market is served
+
+- Identify tools, agencies, freelancers, products, and DIY alternatives mentioned by participants.
+- Note repeated complaints about existing options: price, complexity, poor quality, missing features, slow delivery, trust, or access.
+- Distinguish genuine gaps from features that are merely absent from one person's preferred tool.
+- Treat competitor mentions as leads for verification, not as a complete market map.
+- If web research is available, verify competitor existence, pricing, positioning, and current availability from primary sources. Cite external factual claims.
+- Do not invent market size, revenue, conversion rates, or competitor pricing.
+
+### 4. Turn problems into sellable offers
+
+For each promising problem, propose at least one concrete offer and identify:
+- buyer and outcome;
+- deliverable and scope;
+- delivery model (productized service, software, digital product, brokerage/managed service, or hybrid);
+- what can be delivered manually first before building software;
+- skills, tools, capital, operational dependencies, and time-to-first-delivery;
+- plausible first customer acquisition path grounded in where the demand was observed;
+- main risks, trust barriers, and legal/platform constraints.
+
+Prefer offers that can be validated and delivered with low upfront cost when the user has not supplied a budget. Do not assume the user wants to build an app. Avoid offers that depend on spam, scraping private data, evading platform rules, deceptive claims, or unauthorized access.
+
+### 5. Rank opportunities transparently
+
+Compare candidates using a visible qualitative rubric:
+- frequency and diversity of observed pain;
+- strength of solution-seeking and commercial signals;
+- evidence of actual spending or existing paid alternatives;
+- dissatisfaction or underserved gap;
+- competitive intensity and differentiation potential;
+- delivery difficulty, startup cost, and time to first sale;
+- fit with the user's stated capabilities and constraints, if known.
+
+Use Low / Medium / High with a short evidence note for each dimension. Do not present an arbitrary numerical score as objective truth. Penalize thin samples, stale discussions, and unsupported assumptions. A high-demand market is not automatically attractive if competition or delivery barriers are prohibitive.
+
+### 6. Validate before recommending commitment
+
+- Produce a shortlist of up to five opportunities, but fewer if evidence is thin.
+- For each, show representative discussion links and distinguish observed facts from hypotheses.
+- Propose a small validation experiment that does not require building the full product: interview questions, a manual pilot, a landing-page test, or a narrowly scoped paid trial.
+- State what result would support proceeding and what result would invalidate the idea. Do not claim validation merely because people complain online.
+- Recommend one best next experiment, not an irreversible business decision.
+
+### Market Discovery output
+
+Return:
+1. **Research coverage:** query angles, communities sampled, dates, candidate posts found and inspected, and limitations.
+2. **Problem clusters:** problem, customer, frequency in the inspected sample, evidence tier, and representative URLs.
+3. **Opportunity shortlist:** proposed offer, buyer, delivery model, evidence of demand/payment, competition, effort/cost, risks, and confidence.
+4. **Best next experiment:** a concrete low-cost validation action and measurable pass/fail signal.
+5. **Open assumptions:** anything that still needs direct customer validation.
+
+If the evidence is too weak, say so and recommend another research angle rather than manufacturing an opportunity.
 
 ## Workflow
 
@@ -277,6 +365,7 @@ Upstream project states an MIT license. This repository stores an adaptation, no
 
 ## Version history
 
+- 0.5.0 — Adds Market Discovery mode for users without a defined offer: recurring problem clusters, commercial/payment evidence, competitor gaps, low-cost offer design, transparent ranking, and validation experiments. Buyer Hunting remains available for a defined offer. Lifecycle status: proposed; live behavioral tests pending.
 - 0.4.0 — Adds conversation management and optional approval-gated public comments/DMs when an authorized posting capability exists; no autonomous or bulk outreach. Lifecycle status: proposed; live behavioral tests pending.
 - 0.3.0 — Broader subreddit/community and publication-format catalogue, with explicit 24-hour / 3-day / 7-day recency tiers and coverage reporting. Native-first; no paid MCP required. Lifecycle status: proposed; live behavioral tests pending.
 - 0.2.0 — Native-first implementation: web search and page reading are the default; Bright Data is optional, not required. Lifecycle status: proposed; live behavioral tests pending.

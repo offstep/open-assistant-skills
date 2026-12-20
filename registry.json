@@ -376,18 +376,18 @@
     {
       "id": "reddit-buyer-hunter",
       "name": "Reddit Buyer Hunter",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "path": "skills/reddit-buyer-hunter/SKILL.md",
       "status": "proposed",
       "category": "lead-research",
-      "risk": "medium",
+      "risk": "high",
       "origin": "adapted-upstream",
       "upstream": "https://github.com/ToolMonsters/hand-raisers",
       "license": "MIT",
       "tests": [
         "reddit-buyer-hunter"
       ],
-      "notes": "Native-first, broad subreddit and publication-format discovery with 24-hour / 3-day / 7-day recency tiers; no paid MCP required. Acceptance scenarios expanded; live behavioral tests pending."
+      "notes": "Broad subreddit and publication-format discovery with 24-hour / 3-day / 7-day recency tiers; conversation drafting plus optional approval-gated public comments and DMs when an authorized Reddit action capability exists. No autonomous or bulk outreach. Acceptance scenarios expanded; live behavioral tests pending."
     }
   ]
 }

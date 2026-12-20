@@ -34,6 +34,11 @@ This repository is a **skills source library**. Adding a skill here does not mod
   - `inventory-replenishment-planning/` — stock cover and reorder recommendations.
   - `product-page-conversion/` — evidence-based product-page and accessibility review.
   - `commerce-retention-messaging/` — consent-aware lifecycle messaging drafts.
+  - `agent-resource-governance/` — central budgets, quotas, approval gates, brokered credentials, and cost reconciliation.
+  - `agent-evaluation-governance/` — repeatable agent evaluations, regression gates, and evidence-based release decisions.
+  - `prompt-injection-defense/` — trust-boundary controls for untrusted content, retrieval, and tool use.
+  - `agent-incident-response/` — containment, investigation, recovery, and post-incident learning for agent systems.
+  - `agent-resilience-testing/` — deterministic sandbox fault tests for retries, checkpoints, and safe recovery.
 - `registry.json` — machine-readable catalogue and lifecycle state.
 - `docs/` — standards, evaluation methodology, and source provenance.
 - `tests/` — scenario plans and validation scripts. `tests/scenarios/` contains acceptance plans for the engineering and commerce collections; model-backed behavioral execution is tracked separately.

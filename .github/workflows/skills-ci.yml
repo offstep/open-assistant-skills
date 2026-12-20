@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       run_behavioral:
-        description: "Run paid, model-backed behavioral smoke tests (requires OPENAI_API_KEY secret)"
+        description: "Run model-backed behavioral tests (uses API credits; requires OPENAI_API_KEY secret)"
         required: false
         type: boolean
         default: false
@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   structural-tests:
-    name: Structural tests
+    name: Structural and offline test suite
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -38,12 +38,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate registry and skill files
+      - name: Validate registry and run offline tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
   behavioral-tests:
     name: Model-backed behavioral smoke tests
-    if: github.event_name == 'workflow_dispatch' && inputs.run_behavioral
+    if: github.event_name == 'workflow_dispatch' && inputs.run_behavioral == true
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -57,3 +57,13 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini
         run: python scripts/run_behavioral_eval.py
+      - name: Upload per-case evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: behavioral-evaluation-report
+          path: |
+            reports/behavioral-results.json
+            reports/behavioral-results.md
+          if-no-files-found: warn
+          retention-days: 30

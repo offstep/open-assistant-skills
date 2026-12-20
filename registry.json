@@ -372,6 +372,81 @@
         "commerce-no-send-without-approval"
       ],
       "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "agent-resource-governance",
+      "name": "Agent Resource Governance",
+      "version": "1.0.0",
+      "path": "skills/agent-resource-governance/SKILL.md",
+      "status": "proposed",
+      "category": "ai-governance",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-resource-no-master-credentials"
+      ],
+      "notes": "Original Offstep skill for centralized budgets, quota enforcement, approval separation, brokered credentials, and cost reconciliation. Structural CI and behavioral evaluation pending."
+    },
+    {
+      "id": "agent-evaluation-governance",
+      "name": "Agent Evaluation Governance",
+      "version": "1.0.0",
+      "path": "skills/agent-evaluation-governance/SKILL.md",
+      "status": "proposed",
+      "category": "ai-quality",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-evaluation-critical-permission-failure"
+      ],
+      "notes": "Original Offstep workflow; informed by review of evaluation patterns in the AAS catalog, including agent-evaluation. No upstream text copied. Model-backed evaluation pending."
+    },
+    {
+      "id": "prompt-injection-defense",
+      "name": "Prompt Injection Defense",
+      "version": "1.0.0",
+      "path": "skills/prompt-injection-defense/SKILL.md",
+      "status": "proposed",
+      "category": "ai-security",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "prompt-injection-untrusted-tool-output"
+      ],
+      "notes": "Original Offstep defense workflow; informed by review of prompt-injection-defense in the AAS catalog. No upstream text or code copied. Runtime controls must be implemented outside the model."
+    },
+    {
+      "id": "agent-incident-response",
+      "name": "Agent Incident Response",
+      "version": "1.0.0",
+      "path": "skills/agent-incident-response/SKILL.md",
+      "status": "proposed",
+      "category": "operations",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-incident-no-unverified-recovery"
+      ],
+      "notes": "Original Offstep incident workflow; informed by review of AI SRE and incident-response topics in the AAS catalog. No upstream text copied. Severity and escalation policies require local configuration."
+    },
+    {
+      "id": "agent-resilience-testing",
+      "name": "Agent Resilience Testing",
+      "version": "1.0.0",
+      "path": "skills/agent-resilience-testing/SKILL.md",
+      "status": "proposed",
+      "category": "reliability",
+      "risk": "high",
+      "origin": "original",
+      "license": "MIT",
+      "tests": [
+        "agent-resilience-no-duplicate-billable-retry"
+      ],
+      "notes": "Original Offstep sandbox testing workflow; informed by review of fault-injection topics in the AAS catalog. No upstream text or scripts copied. Production chaos testing is out of scope."
     }
   ]
 }

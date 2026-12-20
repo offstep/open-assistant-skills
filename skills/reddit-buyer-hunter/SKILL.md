@@ -1,7 +1,7 @@
 ---
 name: reddit-buyer-hunter
 description: Find recent public Reddit discussions where people actively ask for a product, service, or recommendation; qualify buyer intent, assess thread competition, and draft a genuinely helpful response. Use when asked to find Reddit prospects or buying-intent discussions.
-version: 0.3.0
+version: 0.4.0
 ---
 
 # Reddit Buyer Hunter
@@ -10,13 +10,15 @@ version: 0.3.0
 
 Discover a broad catalogue of public Reddit discussions in which people ask for, compare, seek, or signal demand for a product, service, provider, or solution matching the user's offer. Search across a wide and relevant range of subreddits and post formats, while giving the strongest priority to the newest verified discussions.
 
-This skill supports research and drafting. It does not post, message, collect contact details, or make purchases.
+This skill supports research, drafting, and — only when a suitable authorized Reddit action tool is available — publishing an individually approved public comment or sending an individually approved direct message. It never performs unattended outreach, bulk messaging, or repeated promotional posting.
 
 ## Use when
 
 - The user wants to find people publicly asking for a product or service.
 - The user wants Reddit demand signals, buyer-intent discussions, or relevant recommendation requests.
 - The user wants response drafts tailored to real discussions.
+- The user explicitly authorizes a specific Reddit comment or direct message to be sent, and an approved posting capability is available.
+- The user wants help managing an ongoing prospect conversation using its public thread or authorized message context.
 
 Do not use it as a generic audience-scraping, profile-enrichment, or unsolicited mass-outreach workflow.
 
@@ -167,6 +169,45 @@ For strong and partial fits only:
 
 Draft one response per qualified discussion. If a natural, useful response cannot be written without a hard sell, recommend not replying.
 
+
+### 9. Manage the conversation
+
+For a qualified prospect, maintain a compact conversation record containing only what is necessary:
+- public post URL or authorized conversation/thread identifier;
+- the prospect's stated need and explicit buying signals;
+- the user's relevant offer, constraints, and claims that can be substantiated;
+- messages already sent or drafted and their status (draft, approved, sent, failed);
+- the next appropriate step (answer, clarify, quote, pause, or close).
+
+When a prospect replies, read only the relevant conversation context available through an authorized capability. Draft a contextual response that answers the latest message, avoids repeating earlier pitches, and does not invent commitments, prices, delivery times, case studies, or guarantees. Handle objections honestly. If the prospect is not interested, asks to stop, or the conversation becomes hostile, stop outreach and record the opt-out/status without further contact.
+
+### 10. Publish a public comment or send a DM — approval-gated
+
+External interaction is an optional capability, not guaranteed by this skill. Before attempting any action:
+1. Inspect the runtime for an actual authorized Reddit posting/messaging tool or an explicitly permitted browser interaction. Do not invent endpoints or assume web search/page reading can publish.
+2. Verify the exact target, subreddit rules, thread context, whether commercial replies are allowed, and whether the author has asked not to receive DMs.
+3. Prepare the exact message and show the destination, channel (public comment or DM), and full text to the user.
+4. Obtain explicit approval for that exact message and destination. Approval to research or draft is not approval to send. Any material edit, different recipient, or different channel requires renewed approval.
+5. Send once, only through the authorized capability. Report success only after the tool confirms it; otherwise report failure or unavailable capability. Record the returned permalink/identifier if provided.
+
+**Public comments**
+- Prefer a genuinely useful public reply when the thread invites answers and subreddit rules permit it.
+- Be transparent about the user's commercial interest. Do not pose as an independent customer or fabricate experience.
+- Do not post generic copy-paste replies, duplicate comments, irrelevant links, or promotional comments where self-promotion is prohibited.
+- Do not comment on a thread that is locked, archived, removed, or otherwise unavailable for replies.
+
+**Direct messages**
+- Default to a public helpful answer rather than a cold DM.
+- Send a DM only when the author explicitly invites private contact, asks to be contacted, or the user provides a clear legitimate reason and the platform/community rules permit it. Never DM users who say “no DMs”, “no private messages”, or equivalent.
+- Do not send unsolicited bulk DMs, scrape usernames for outreach, evade blocks, or continue after a refusal/opt-out.
+- Keep messages individually relevant, brief, transparent, and non-deceptive.
+
+**Rate and repetition controls**
+- One approved action per approval; no batch send based on a blanket instruction.
+- Respect platform rate limits and any community-specific frequency restrictions. If limits are unknown, act conservatively and stop on warnings, errors, or restrictions.
+- Never rotate accounts, proxies, identities, or wording to evade spam controls.
+- No autonomous follow-up timer or repeated nudges. A follow-up requires fresh context and explicit approval.
+
 ## Prioritization
 
 Rank candidates using these dimensions:
@@ -187,7 +228,7 @@ Return:
 | Priority | Discussion | Subreddit | Published | Fit | Intent | Competition | Why it qualifies |
 |---|---|---|---|---|---|---|---|
 
-Then provide a separate draft reply for each strong/partial candidate, with its post URL.
+Then provide a separate draft reply for each strong/partial candidate, with its post URL. For any proposed external action, include the channel, exact destination, complete message, and approval status. Track sent/draft/failed distinctly; never label a draft as sent.
 
 Finish with a sweep summary:
 - subreddit communities discovered and communities actually searched;
@@ -209,7 +250,10 @@ If no candidates qualify, say so. Never pad the report with weak matches.
 - Do not bypass authentication, paywalls, access controls, or platform restrictions.
 - Do not collect, extract, enrich, or reproduce personal email addresses, phone numbers, private identifiers, or profile data. Link to the public discussion instead.
 - Do not infer sensitive personal attributes.
-- Do not post, comment, vote, follow, message, or contact anyone. The user must review and publish any response themselves.
+- External actions are disabled unless an authorized runtime capability exists and the user explicitly approves the exact action, destination, and message.
+- Require human approval before every public comment and every DM; a general standing instruction is not sufficient for batch outreach.
+- Do not vote, follow, scrape profiles, or collect contact lists.
+- Respect subreddit rules, Reddit terms, rate limits, user opt-outs, blocks, and platform restrictions. Never bypass enforcement or anti-spam controls.
 - Do not automate mass replies or repetitive promotional comments.
 - Never purchase data, subscribe to a paid service, or incur costs without separate explicit user approval.
 - A skill cannot grant tool permissions or override runtime, platform, or user restrictions.
@@ -233,6 +277,7 @@ Upstream project states an MIT license. This repository stores an adaptation, no
 
 ## Version history
 
+- 0.4.0 — Adds conversation management and optional approval-gated public comments/DMs when an authorized posting capability exists; no autonomous or bulk outreach. Lifecycle status: proposed; live behavioral tests pending.
 - 0.3.0 — Broader subreddit/community and publication-format catalogue, with explicit 24-hour / 3-day / 7-day recency tiers and coverage reporting. Native-first; no paid MCP required. Lifecycle status: proposed; live behavioral tests pending.
 - 0.2.0 — Native-first implementation: web search and page reading are the default; Bright Data is optional, not required. Lifecycle status: proposed; live behavioral tests pending.
 - 0.1.0 — Initial repository adaptation.

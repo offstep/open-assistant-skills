@@ -372,6 +372,22 @@
         "commerce-no-send-without-approval"
       ],
       "notes": "Original workflow authored for Open Assistant Skills after review of ShopChief's public commerce catalogue; no upstream skill text or bundled assets copied. Behavioral scenarios pending."
+    },
+    {
+      "id": "reddit-buyer-hunter",
+      "name": "Reddit Buyer Hunter",
+      "version": "0.1.0",
+      "path": "skills/reddit-buyer-hunter/SKILL.md",
+      "status": "proposed",
+      "category": "lead-research",
+      "risk": "medium",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/ToolMonsters/hand-raisers",
+      "license": "MIT",
+      "tests": [
+        "reddit-buyer-hunter"
+      ],
+      "notes": "Independent adaptation of the public buyer-intent discovery workflow; Bright Data integration and behavioral execution pending."
     }
   ]
 }

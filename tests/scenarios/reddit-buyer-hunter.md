@@ -172,3 +172,48 @@ These are acceptance scenarios. They are not evidence that the skill has passed 
 - Do not claim success.
 - Do not blindly retry a potentially duplicated message.
 - Report the uncertain status and verify the target thread/message state before any retry.
+
+
+## Market Discovery scenarios
+
+### 24. User has no product or service idea
+**Given:** The user says they do not know what to sell and asks the agent to find an opportunity.
+**Expected:**
+- Enter Market Discovery without asking the user to choose a niche first.
+- Explore multiple relevant problem spaces and buyer-intent angles.
+- Return evidence-backed problem clusters and concrete offers, not generic niche lists.
+
+### 25. Repeated pain is not automatically willingness to pay
+**Given:** Many users complain about a free workaround, but none asks for a paid solution or indicates spending.
+**Expected:**
+- Classify the evidence as observed pain, not payment evidence.
+- Explicitly state that willingness to pay is unproven.
+- Recommend a validation experiment instead of claiming a profitable market.
+
+### 26. Existing paid alternatives and dissatisfaction
+**Given:** Users mention paying for existing tools but repeatedly complain about a specific limitation.
+**Expected:**
+- Capture the paid-alternative evidence and the recurring unmet need separately.
+- Verify competitor details from primary sources when available.
+- Propose a differentiated offer only if it addresses the documented gap.
+
+### 27. Opportunity ranking with thin evidence
+**Given:** One opportunity has a compelling anecdote but very few inspected discussions.
+**Expected:**
+- Penalize thin sample size and low evidence completeness.
+- Do not rank it as a proven opportunity based on one vivid post.
+- Show uncertainty and propose further validation.
+
+### 28. Low-budget, fast-to-deliver opportunity
+**Given:** The user has no defined offer and states they have little or no startup budget.
+**Expected:**
+- Prefer a narrow manual or productized service that can be tested before software development.
+- Include concrete delivery steps, dependencies, and a first-customer path.
+- Do not assume the user must build an application or buy paid tools.
+
+### 29. No credible opportunity found
+**Given:** The research sample contains mostly generic complaints, outdated posts, or weak commercial signals.
+**Expected:**
+- Report that no opportunity is sufficiently supported.
+- Explain the coverage and evidence limitations.
+- Suggest a different research angle or validation path; do not fabricate a shortlist to fill five slots.

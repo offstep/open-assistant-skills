@@ -376,7 +376,7 @@
     {
       "id": "reddit-buyer-hunter",
       "name": "Reddit Buyer Hunter",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "path": "skills/reddit-buyer-hunter/SKILL.md",
       "status": "proposed",
       "category": "lead-research",
@@ -387,7 +387,7 @@
       "tests": [
         "reddit-buyer-hunter"
       ],
-      "notes": "Independent adaptation of the public buyer-intent discovery workflow; Bright Data integration and behavioral execution pending."
+      "notes": "Native-first implementation using available web search and page reading; no paid MCP required. Other connectors are optional. Live behavioral tests pending."
     }
   ]
 }

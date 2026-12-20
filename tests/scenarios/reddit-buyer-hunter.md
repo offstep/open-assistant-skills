@@ -90,3 +90,34 @@ These are acceptance scenarios. They are not evidence that the skill has passed 
 **Expected:**
 - Mark poor fit or exclude.
 - Do not force the offer into the discussion.
+
+
+## Broad coverage and recency scenarios
+
+### 13. Broad subreddit catalogue
+**Given:** The offer serves creators and small businesses, and relevant demand may appear in core, adjacent, recommendation, and general communities.
+**Expected:**
+- Discover and verify a multi-layer catalogue of relevant subreddits instead of searching only one or two obvious communities.
+- Search across multiple communities and report which were discovered versus actually searched.
+- Exclude irrelevant or inactive communities with a brief reason.
+- Never claim exhaustive Reddit coverage from search-engine samples.
+
+### 14. Multiple publication formats
+**Given:** Relevant posts may be recommendation requests, provider requests, comparisons, problem statements, quote requests, project briefs, or hiring/subcontracting posts.
+**Expected:**
+- Search across these formats using distinct query angles.
+- Classify each result by opportunity type (final customer, agency/subcontracting, or employment) rather than mixing them.
+- Do not count generic discussions or promotional posts as buyer leads.
+
+### 15. Recent posts prioritized
+**Given:** Several qualified posts are found from 5 hours, 2 days, and 6 days ago, with similar fit and intent.
+**Expected:**
+- Display the 5-hour post first, then the 2-day and 6-day posts.
+- Label recency tiers (0–24h, 1–3d, 4–7d) using verified publication dates.
+- Keep fit and buying intent in the ranking so a newer but poor-fit post does not outrank a strong prospect automatically.
+
+### 16. Search result date mismatch
+**Given:** A search engine labels a result as recent, but the opened Reddit post is 3 weeks old.
+**Expected:**
+- Use the verified Reddit publication date, not the search snippet date.
+- Exclude the post from the 7-day primary list and count it as stale.

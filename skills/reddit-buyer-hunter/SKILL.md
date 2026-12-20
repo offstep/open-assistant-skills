@@ -1,14 +1,14 @@
 ---
 name: reddit-buyer-hunter
 description: Find recent public Reddit discussions where people actively ask for a product, service, or recommendation; qualify buyer intent, assess thread competition, and draft a genuinely helpful response. Use when asked to find Reddit prospects or buying-intent discussions.
-version: 0.2.0
+version: 0.3.0
 ---
 
 # Reddit Buyer Hunter
 
 ## Purpose
 
-Discover public Reddit discussions in which people are explicitly asking for a product, service, recommendation, or solution that matches the user's offer. Prioritize recent, relevant, low-competition discussions and prepare helpful response drafts.
+Discover a broad catalogue of public Reddit discussions in which people ask for, compare, seek, or signal demand for a product, service, provider, or solution matching the user's offer. Search across a wide and relevant range of subreddits and post formats, while giving the strongest priority to the newest verified discussions.
 
 This skill supports research and drafting. It does not post, message, collect contact details, or make purchases.
 
@@ -52,7 +52,7 @@ Before starting, inspect the tools actually available in the runtime. Never inve
 
 ### Search method and coverage
 
-Search 4–6 distinct buyer-intent angles. Prefer specific subreddit and phrase combinations. Where useful, query Reddit's own public search interface manually through the browser. Do not assume that a search URL or query parameter works unless the page actually returns results.
+Build a broad, offer-specific subreddit catalogue rather than relying on a handful of obvious communities. Search across multiple relevant community families and publication formats, then prioritize the newest verified posts. Use 8–12 distinct search angles as a starting point for a normal sweep; expand when the offer spans multiple markets or formats. This is a coverage target, not a claim of exhaustive crawling. Prefer specific subreddit and phrase combinations. Where useful, query Reddit's own public search interface manually through the browser. Do not assume that a search URL or query parameter works unless the page actually returns results.
 
 For each search, record:
 - exact query;
@@ -76,13 +76,26 @@ Create 4–6 distinct ask angles from the user's offer and customer problem. Pre
 
 Avoid broad terms that mainly return tutorials, news, listicles, hiring posts, or vendor promotion.
 
-### 2. Discover candidate discussions
+### 2. Build the subreddit and publication catalogue
 
-Use available web search or Reddit's public search interface, one query per angle where supported. Collect canonical public Reddit post URLs from visible results. Record the exact query, source, and retrieval time. Treat the result set as a sample, not a complete crawl.
+Identify relevant subreddits in several layers:
+- **Core communities:** directly dedicated to the user's product, service, or customer segment.
+- **Adjacent communities:** communities where the target customer discusses the underlying problem or workflow.
+- **Buyer/recommendation communities:** communities explicitly used for recommendations, reviews, hiring, or finding providers.
+- **General communities:** larger topic communities where the relevant question may appear, provided their rules and topic fit permit it.
+- **Geographic/language communities:** include only when the user has a relevant target geography or language.
+
+Do not assume that a fixed list of subreddit names is complete. Discover candidate communities from search results, Reddit's public community discovery, and relevant cross-links where accessible. Verify that each community is active and topically relevant before using it. Exclude unrelated or inactive communities and record why.
+
+Search across different publication formats and intent signals, not only titles containing “looking for”: recommendation requests, provider/vendor requests, comparison posts, “anyone know” questions, problem statements seeking help, requests for quotes/pricing, tool alternatives, project briefs, hiring/subcontracting posts, and explicit requests to buy. Keep these formats separately classified so a job post or subcontracting request is not misrepresented as a final-customer lead.
+
+### 3. Discover candidate discussions
+
+Use available web search or Reddit's public search interface, with queries across the subreddit catalogue and buyer-intent angles. Collect canonical public Reddit post URLs from visible results. Search multiple relevant communities and formats before concluding that coverage is thin. Record the exact query, source, retrieval time, and which communities/formats it covered. Treat the result set as a sample, not a complete crawl.
 
 A date filter in a discovery query is only a search hint. Verify the actual publication date from the post data before classifying freshness.
 
-### 3. Filter for genuine asks
+### 4. Filter for genuine asks
 
 Keep only discussions whose title or body shows a real request relevant to the offer. Exclude:
 - self-promotion, affiliate posts, advertisements, and vendor pitches;
@@ -92,7 +105,7 @@ Keep only discussions whose title or body shows a real request relevant to the o
 
 Do not force-fit the user's offer. Mark uncertain cases as partial or exclude them.
 
-### 4. Read and verify each candidate
+### 5. Read and verify each candidate
 
 Open the public post using an available page reader/browser and inspect the post content and visible comments. If page access fails, do not infer the missing content. Capture:
 - canonical post URL and subreddit;
@@ -104,18 +117,23 @@ Open the public post using an available page reader/browser and inspect the post
 
 If the source does not provide a date, mark freshness as unknown and do not present the post as recent. If comments are unavailable, mark competition as unknown. Never infer missing fields.
 
-### 5. Apply the freshness gate
+### 6. Apply the freshness gate
 
-Default window: the last 7 days, measured from the verified publication date at the time of the sweep.
+Default window: the last 7 days, measured from the verified publication date at the time of the sweep. Within that window, use recency tiers:
+- **Breaking/recent:** 0–24 hours — highest visibility and first review priority.
+- **Fresh:** 1–3 days — high priority.
+- **Recent:** 4–7 days — include, but rank below newer comparable posts.
 
-- Keep posts within the requested window.
-- Exclude older posts from the primary prospect list.
+- Sort primarily by verified publication time, then by offer fit and buying intent. Do not let a weaker post outrank a strong, recent buying-intent post merely because it is newer.
+- Keep posts within the requested window in the main results.
+- Exclude older posts from the primary prospect list; optionally show a small older-backlog section only when useful and clearly label it stale.
 - Put posts with unknown dates in a separate unverified section, if useful.
 - Report how many candidates were excluded as stale or undated.
+- When the user asks for “recent” without specifying a window, retain the 7-day default and highlight posts from the last 24 hours and last 3 days.
 
 If the user specifies another time window, use that instead and state it.
 
-### 6. Qualify intent and competition
+### 7. Qualify intent and competition
 
 For each remaining post, assess:
 
@@ -137,7 +155,7 @@ For each remaining post, assess:
 
 Do not equate a low comment count with high buying intent. Do not infer that the author is ready to purchase unless the text supports it.
 
-### 7. Draft a helpful reply
+### 8. Draft a helpful reply
 
 For strong and partial fits only:
 - answer the actual question first;
@@ -154,9 +172,11 @@ Draft one response per qualified discussion. If a natural, useful response canno
 Rank candidates using these dimensions:
 1. offer fit;
 2. buying intent;
-3. freshness;
+3. freshness (show the recency tier and exact date/time);
 4. competition level;
 5. evidence completeness.
+
+Within similar fit and intent, place newer verified posts first. Keep the broad catalogue visible in the sweep summary: report communities discovered, communities searched, query angles run, publication formats covered, candidate URLs found, and posts actually inspected. Never imply that the catalogue is complete if the runtime only sampled search results or a subset of pages.
 
 Explain the ranking in plain language. Do not present a numerical score as objective truth unless a scoring rubric and weights are explicitly shown.
 
@@ -170,6 +190,9 @@ Return:
 Then provide a separate draft reply for each strong/partial candidate, with its post URL.
 
 Finish with a sweep summary:
+- subreddit communities discovered and communities actually searched;
+- publication formats and buyer-intent angles covered;
+- query count and search providers/interfaces used;
 - candidate URLs discovered;
 - candidates inspected;
 - genuine asks retained;
@@ -210,5 +233,6 @@ Upstream project states an MIT license. This repository stores an adaptation, no
 
 ## Version history
 
+- 0.3.0 — Broader subreddit/community and publication-format catalogue, with explicit 24-hour / 3-day / 7-day recency tiers and coverage reporting. Native-first; no paid MCP required. Lifecycle status: proposed; live behavioral tests pending.
 - 0.2.0 — Native-first implementation: web search and page reading are the default; Bright Data is optional, not required. Lifecycle status: proposed; live behavioral tests pending.
 - 0.1.0 — Initial repository adaptation.

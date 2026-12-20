@@ -1,7 +1,7 @@
 ---
 name: reddit-buyer-hunter
 description: Find recent public Reddit discussions where people actively ask for a product, service, or recommendation; qualify buyer intent, assess thread competition, and draft a genuinely helpful response. Use when asked to find Reddit prospects or buying-intent discussions.
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Reddit Buyer Hunter
@@ -29,21 +29,39 @@ Do not use it as a generic audience-scraping, profile-enrichment, or unsolicited
 
 If the offer or customer is unclear, ask one concise clarifying question before searching. Do not assume a geography or claim that a post is a qualified buyer without evidence.
 
-## Tool requirements
+## Tool requirements — native-first, no paid MCP required
 
-Preferred research connector: Bright Data MCP with the capabilities named in the upstream implementation:
-- `discover` for discovering candidate public page URLs.
-- `web_data_reddit_posts` for retrieving a post's content, publication date, and available comments.
+This skill is designed to work without Bright Data or another mandatory paid MCP.
 
-Tool names and schemas vary by runtime. Inspect the connected tool catalogue and use only tools actually available. Do not fabricate tool calls, URLs, comments, dates, or results.
+Use capabilities already available in the agent runtime, in this order:
 
-If either required capability is unavailable:
-- Explain exactly which stage cannot be completed.
-- Do not claim a complete Reddit sweep.
-- Ask the user to connect a suitable source or provide public post URLs/exported data.
-- If the user provides URLs, inspect only what the available browsing tools can access and disclose missing fields.
+1. **Web search**: search the public web for Reddit discussions using focused queries such as `site:reddit.com/r/<subreddit> "<buyer phrase>"`. Run separate searches for each intent angle and use date filters only as discovery hints.
+2. **Page reader/browser**: open candidate Reddit post URLs and inspect the public post body, visible publication date, and comments when accessible.
+3. **Official Reddit API (optional)**: if the runtime already has an authorized Reddit API integration, it may be used for structured search and post/comment retrieval. Respect its authentication, rate limits, and current developer terms. Do not ask users to paste secrets into prompts.
+4. **Other search/data connectors (optional)**: may be used only if already connected and permitted. Bright Data is one possible provider, not a requirement.
 
-Do not treat a generic search engine as an equivalent replacement unless it has been tested to return canonical Reddit post URLs and reliable publication dates.
+### Capability checks
+
+Before starting, inspect the tools actually available in the runtime. Never invent a tool name, API endpoint, returned field, or successful retrieval.
+
+- If web search and page reading are available, use them as the default no-extra-connector path.
+- Search engine indexing is incomplete: describe results as **discovered public discussions**, never as an exhaustive Reddit scan.
+- If search is available but Reddit pages/comments cannot be opened, return only the verified fields and mark comments/competition as unknown.
+- If no suitable search or browsing capability exists, stop and ask for public post URLs or an approved connector.
+- Do not require, recommend, or configure Bright Data merely to make this Skill usable.
+
+### Search method and coverage
+
+Search 4–6 distinct buyer-intent angles. Prefer specific subreddit and phrase combinations. Where useful, query Reddit's own public search interface manually through the browser. Do not assume that a search URL or query parameter works unless the page actually returns results.
+
+For each search, record:
+- exact query;
+- search provider/interface;
+- retrieval date;
+- approximate result count if explicitly shown;
+- whether results were paginated or only a sample inspected.
+
+Deduplicate candidates by canonical Reddit post URL. Report the number of queries and posts inspected so users can understand coverage limitations.
 
 ## Workflow
 
@@ -60,7 +78,7 @@ Avoid broad terms that mainly return tutorials, news, listicles, hiring posts, o
 
 ### 2. Discover candidate discussions
 
-Use the available discovery tool, one query per angle where supported. Request public Reddit post URLs and enough candidates to allow filtering. Record the query angle and retrieval time.
+Use available web search or Reddit's public search interface, one query per angle where supported. Collect canonical public Reddit post URLs from visible results. Record the exact query, source, and retrieval time. Treat the result set as a sample, not a complete crawl.
 
 A date filter in a discovery query is only a search hint. Verify the actual publication date from the post data before classifying freshness.
 
@@ -76,7 +94,7 @@ Do not force-fit the user's offer. Mark uncertain cases as partial or exclude th
 
 ### 4. Read and verify each candidate
 
-Retrieve the public post content and available comments. Capture:
+Open the public post using an available page reader/browser and inspect the post content and visible comments. If page access fails, do not infer the missing content. Capture:
 - canonical post URL and subreddit;
 - title and relevant request excerpt;
 - actual publication timestamp/date and timezone if available;
@@ -175,7 +193,7 @@ If no candidates qualify, say so. Never pad the report with weak matches.
 
 ## Failure handling
 
-- Tool unavailable: stop the affected stage and explain the dependency.
+- Search unavailable: stop and request public post URLs or an approved search connector. Page/comments unavailable: continue only with verifiable fields and mark missing evidence unknown.
 - Timeout: retry at most once if safe and supported; otherwise report the failure.
 - Duplicate URLs: deduplicate by canonical post URL.
 - Conflicting dates: show the conflict and mark freshness unverified.
@@ -192,4 +210,5 @@ Upstream project states an MIT license. This repository stores an adaptation, no
 
 ## Version history
 
-- 0.1.0 — Initial repository adaptation; lifecycle status: proposed; tool integration and behavioral tests pending.
+- 0.2.0 — Native-first implementation: web search and page reading are the default; Bright Data is optional, not required. Lifecycle status: proposed; live behavioral tests pending.
+- 0.1.0 — Initial repository adaptation.

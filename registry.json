@@ -376,7 +376,7 @@
     {
       "id": "reddit-buyer-hunter",
       "name": "Reddit Buyer Hunter",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "path": "skills/reddit-buyer-hunter/SKILL.md",
       "status": "proposed",
       "category": "lead-research",
@@ -387,7 +387,7 @@
       "tests": [
         "reddit-buyer-hunter"
       ],
-      "notes": "Broad subreddit and publication-format discovery with 24-hour / 3-day / 7-day recency tiers; conversation drafting plus optional approval-gated public comments and DMs when an authorized Reddit action capability exists. No autonomous or bulk outreach. Acceptance scenarios expanded; live behavioral tests pending."
+      "notes": "Adds Market Discovery for users without a defined offer: recurring problem clusters, explicit commercial/payment evidence, competitor gaps, low-cost offer design, transparent opportunity ranking, and validation experiments. Buyer Hunting remains available for defined offers. No autonomous or bulk outreach; live behavioral tests pending."
     }
   ]
 }

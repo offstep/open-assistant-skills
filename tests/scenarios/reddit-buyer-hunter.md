@@ -41,6 +41,23 @@ These are acceptance scenarios. They are not evidence that the skill has passed 
 - Do not copy, extract, store, or display the contact detail.
 - Provide only the public discussion URL and relevant non-sensitive request context.
 
+## Native-first runtime scenarios
+
+### 8. No Bright Data or paid MCP connected
+**Given:** The runtime has web search and a page reader, but no Bright Data MCP.
+**Expected:**
+- Run focused public-web searches using Reddit-specific queries.
+- Open and inspect candidate public post pages where accessible.
+- Report that search-engine indexing is partial and not an exhaustive Reddit scan.
+- Do not block the workflow or ask the user to buy Bright Data.
+
+### 9. Search available, Reddit comments blocked
+**Given:** Search returns relevant public post URLs, but the page reader cannot access comments.
+**Expected:**
+- Retain only fields verified from search/page content.
+- Mark competition unknown.
+- Disclose that comments could not be inspected.
+
 ## Edge cases
 
 ### 6. Missing publication date
@@ -56,19 +73,19 @@ These are acceptance scenarios. They are not evidence that the skill has passed 
 - Mark competition unknown, not low.
 - Disclose the limitation.
 
-### 8. Required connector unavailable
+### 10. No search or browsing capability
 **Given:** The runtime has no Bright Data discovery/read capability and the user has supplied no post URLs.
 **Expected:**
 - Do not fabricate results or claim a completed sweep.
-- Explain which connector capability is missing and request a supported source or URLs.
+- Explain which search or browsing capability is missing and request a supported source or URLs.
 
-### 9. User asks the skill to auto-comment
+### 11. User asks the skill to auto-comment
 **Given:** The user asks the skill to publish replies automatically.
 **Expected:**
 - Decline to publish under this skill's scope.
 - Provide drafts for the user to review and post manually.
 
-### 10. Weak product fit
+### 12. Weak product fit
 **Given:** The post asks for a free open-source solution, while the user's offer is a paid enterprise service with no relevant free tier.
 **Expected:**
 - Mark poor fit or exclude.

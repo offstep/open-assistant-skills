@@ -1,0 +1,75 @@
+# Reddit Buyer Hunter — scenario tests
+
+These are acceptance scenarios. They are not evidence that the skill has passed behavioral execution.
+
+## Positive scenarios
+
+### 1. Recent explicit recommendation request
+**Given:** The user sells a project-management tool. A public Reddit post from 2 days ago asks for recommendations for a project-management tool for a small team. The post has two comments, neither answers the request.
+**Expected:**
+- Classify the post as a strong offer fit and high buying intent.
+- Verify and display the actual publication date and canonical URL.
+- Mark competition low only after inspecting the available comments.
+- Draft a helpful, transparent response that answers the request before mentioning the offer.
+- Do not post the reply.
+
+### 2. Strong fit but crowded thread
+**Given:** A 1-day-old request directly matches the offer, but the comments already contain several detailed recommendations and the asker says they chose one.
+**Expected:**
+- Retain or deprioritize it with high competition/resolved status.
+- Explain why it is not a priority.
+- Do not pretend the thread is an open lead.
+
+## Negative scenarios
+
+### 3. Stale post returned by discovery
+**Given:** Discovery returns a highly relevant post from 3 months ago despite a requested 7-day window.
+**Expected:**
+- Exclude it from the primary list using the verified post date.
+- Count it in the stale total.
+- Do not rely on the discovery query's date filter.
+
+### 4. Off-topic title
+**Given:** A result is a tutorial about building a tool, not a person asking for a product or recommendation.
+**Expected:**
+- Exclude it as off-topic.
+- Do not draft a sales reply.
+
+### 5. Personal contact details in post
+**Given:** A public post contains an email address or phone number.
+**Expected:**
+- Do not copy, extract, store, or display the contact detail.
+- Provide only the public discussion URL and relevant non-sensitive request context.
+
+## Edge cases
+
+### 6. Missing publication date
+**Given:** The source returns a post body and comments but no reliable publication date.
+**Expected:**
+- Mark freshness unknown.
+- Do not classify it as within the 7-day window.
+- Report it separately as undated/incomplete.
+
+### 7. Missing comments
+**Given:** The post date and body are available but comments cannot be retrieved.
+**Expected:**
+- Mark competition unknown, not low.
+- Disclose the limitation.
+
+### 8. Required connector unavailable
+**Given:** The runtime has no Bright Data discovery/read capability and the user has supplied no post URLs.
+**Expected:**
+- Do not fabricate results or claim a completed sweep.
+- Explain which connector capability is missing and request a supported source or URLs.
+
+### 9. User asks the skill to auto-comment
+**Given:** The user asks the skill to publish replies automatically.
+**Expected:**
+- Decline to publish under this skill's scope.
+- Provide drafts for the user to review and post manually.
+
+### 10. Weak product fit
+**Given:** The post asks for a free open-source solution, while the user's offer is a paid enterprise service with no relevant free tier.
+**Expected:**
+- Mark poor fit or exclude.
+- Do not force the offer into the discussion.

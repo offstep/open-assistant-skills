@@ -2922,6 +2922,20 @@
       "license": "MIT",
       "tests": [],
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (storefront-ui); not yet independently reviewed or behaviorally tested. Source risk: safe."
+    },
+    {
+      "id": "small-budget-paid-ads",
+      "name": "Small-Budget Paid Ads",
+      "version": "1.0.0",
+      "path": "skills/small-budget-paid-ads/SKILL.md",
+      "status": "proposed",
+      "category": "commerce-marketing",
+      "risk": "high",
+      "origin": "original",
+      "tests": [
+        "small-budget-paid-ads"
+      ],
+      "notes": "Original low-budget paid acquisition workflow; informed by Boring Marketing's MIT-licensed paid-ads skill. Scenario plan added; behavioral execution not yet run."
     }
   ]
 }

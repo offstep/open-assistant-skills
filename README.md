@@ -38,6 +38,10 @@ This repository is a **skills source library**. Adding a skill here does not mod
 - `docs/` — standards, evaluation methodology, and source provenance.
 - `tests/` — scenario plans and validation scripts. `tests/scenarios/` contains acceptance plans for the engineering and commerce collections; model-backed behavioral execution is tracked separately.
 
+## Imported E-Commerce Collection
+
+This library includes 181 proposed skills imported from [finsilabs/awesome-ecommerce-skills](https://github.com/finsilabs/awesome-ecommerce-skills). They are catalogued under `ecommerce/*` categories in `registry.json`. All remain `proposed` pending independent review and behavioral testing. Attribution and license: `docs/sources/awesome-ecommerce-skills.md`.
+
 ## Lifecycle
 
 `proposed → reviewed → tested → accepted`

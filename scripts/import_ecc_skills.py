@@ -21,7 +21,7 @@ def frontmatter(text: str) -> dict[str, str]:
         if line.startswith("  ") and current == "metadata":
             m = re.match(r"\s+([A-Za-z0-9_-]+):\s*(.*)", line)
             if m:
-                out["metadata_" + m.group(1)] = m.group(2).strip().strip('"\\'')
+                out["metadata_" + m.group(1)] = m.group(2).strip().strip('"').strip("'")
             continue
         m = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
         if m:

@@ -3,7 +3,7 @@ name: Import ECC skills into the library
 on:
   push:
     branches:
-      - import/ecc-skills-library
+      - main
     paths:
       - .github/workflows/import-ecc-skills.yml
       - scripts/import_ecc_skills.py
@@ -16,16 +16,18 @@ jobs:
   import:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout library branch
+      - name: Checkout library default branch
         uses: actions/checkout@v4
         with:
-          ref: import/ecc-skills-library
+          ref: ${{ github.ref_name }}
       - name: Checkout pinned ECC source
         uses: actions/checkout@v4
         with:
           repository: affaan-m/ECC
           ref: 88e768f5966094ce7ee163d205ce61c0a566ae31
           path: ecc-source
+      - name: Validate importer
+        run: python3 -m py_compile scripts/import_ecc_skills.py
       - name: Import skills as proposed library entries
         run: python3 scripts/import_ecc_skills.py --source ecc-source
       - name: Commit imported skills
@@ -37,5 +39,5 @@ jobs:
             echo "No new ECC skills to import."
           else
             git commit -m "Import ECC skills as proposed library entries"
-            git push origin HEAD:import/ecc-skills-library
+            git push origin HEAD:${GITHUB_REF_NAME}
           fi

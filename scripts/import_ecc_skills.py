@@ -26,7 +26,7 @@ def frontmatter(text: str) -> dict[str, str]:
         m = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
         if m:
             current = m.group(1)
-            out[current] = m.group(2).strip().strip('"').strip("'")
+            out[current] = m.group(2).strip().strip(chr(34)).strip(chr(39))
     return out
 
 def normalize_skill(text: str, slug: str, version: str) -> str:

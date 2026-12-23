@@ -126,7 +126,7 @@ def main() -> None:
             "tests": [],
             "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
         })
-        imported.append({"id": slug, "name": name, "version": version, "description": description})
+        imported.append({"id": slug, "name": slug, "title": original_name, "version": version, "description": description})
     registry["skills"].sort(key=lambda x: x["id"])
     registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

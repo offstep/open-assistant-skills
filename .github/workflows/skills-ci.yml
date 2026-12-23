@@ -43,6 +43,28 @@ jobs:
       - name: Validate registry and skill files
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
+  ecc-import-preview:
+    name: ECC import preview
+    if: github.event_name == 'pull_request' && github.head_ref == 'import/ecc-skills-library'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout library branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checkout pinned ECC source
+        uses: actions/checkout@v4
+        with:
+          repository: affaan-m/ECC
+          ref: 88e768f5966094ce7ee163d205ce61c0a566ae31
+          path: ecc-source
+      - name: Import ECC skills into the temporary runner workspace
+        run: python scripts/import_ecc_skills.py --source ecc-source
+      - name: Validate imported registry and skill files
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
   behavioral-tests:
     name: Model-backed behavioral smoke tests
     if: github.event_name == 'workflow_dispatch' && inputs.run_behavioral

@@ -31,22 +31,22 @@ def frontmatter(text: str) -> dict[str, str]:
 
 def normalize_skill(text: str, slug: str, version: str) -> str:
     if not text.startswith("---"):
-        text = f"---\\nname: {slug}\\ndescription: Imported ECC skill.\\nversion: {version}\\n---\\n\\n" + text
+        text = f"---\nname: {slug}\ndescription: Imported ECC skill.\nversion: {version}\n---\n\n" + text
         return text
-    end = text.find("\\n---", 3)
+    end = text.find("\n---", 3)
     if end < 0:
-        return f"---\\nname: {slug}\\ndescription: Imported ECC skill.\\nversion: {version}\\n---\\n\\n" + text
+        return f"---\nname: {slug}\ndescription: Imported ECC skill.\nversion: {version}\n---\n\n" + text
     lines = text[3:end].splitlines()
     out = []
     saw_name = saw_description = saw_version = False
     for line in lines:
-        if re.match(r"^name:\\s*", line):
+        if re.match(r"^name:\s*", line):
             out.append(f"name: {slug}")
             saw_name = True
-        elif re.match(r"^version:\\s*", line):
+        elif re.match(r"^version:\s*", line):
             out.append(f"version: {version}")
             saw_version = True
-        elif re.match(r"^description:\\s*", line):
+        elif re.match(r"^description:\s*", line):
             out.append(line)
             saw_description = True
         else:
@@ -58,7 +58,7 @@ def normalize_skill(text: str, slug: str, version: str) -> str:
     if not saw_version:
         insert_at = 2 if len(out) >= 2 else len(out)
         out.insert(insert_at, f"version: {version}")
-    return "---\\n" + "\\n".join(out) + text[end:]
+    return "---\n" + "\n".join(out) + text[end:]
 
 def category_for(slug: str) -> str:
     s = slug.lower()

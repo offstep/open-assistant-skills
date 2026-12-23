@@ -42,6 +42,10 @@ This repository is a **skills source library**. Adding a skill here does not mod
 
 This library includes 181 proposed skills imported from [finsilabs/awesome-ecommerce-skills](https://github.com/finsilabs/awesome-ecommerce-skills). They are catalogued under `ecommerce/*` categories in `registry.json`. All remain `proposed` pending independent review and behavioral testing. Attribution and license: `docs/sources/awesome-ecommerce-skills.md`.
 
+## Imported ECC Collection
+
+This library includes 326 additional skills imported from [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit `88e768f5966094ce7ee163d205ce61c0a566ae31`. Three matching skill IDs were already present and were preserved without overwrite. Imported skills and their supporting resources remain `proposed` until individually reviewed and tested. Only skill folders were imported; ECC agents, commands, hooks, rules, and runtime configuration were not installed. Supporting scripts remain inert resources. Provenance and review notes: `docs/sources/ecc.md` and `docs/source-reviews/ecc.md`. License: MIT, retained in `docs/sources/ECC-LICENSE-MIT.txt`.
+
 ## Lifecycle
 
 `proposed → reviewed → tested → accepted`

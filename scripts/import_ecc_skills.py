@@ -29,6 +29,37 @@ def frontmatter(text: str) -> dict[str, str]:
             out[current] = m.group(2).strip().strip('"').strip("'")
     return out
 
+def normalize_skill(text: str, slug: str, version: str) -> str:
+    if not text.startswith("---"):
+        text = f"---\\nname: {slug}\\ndescription: Imported ECC skill.\\nversion: {version}\\n---\\n\\n" + text
+        return text
+    end = text.find("\\n---", 3)
+    if end < 0:
+        return f"---\\nname: {slug}\\ndescription: Imported ECC skill.\\nversion: {version}\\n---\\n\\n" + text
+    lines = text[3:end].splitlines()
+    out = []
+    saw_name = saw_description = saw_version = False
+    for line in lines:
+        if re.match(r"^name:\\s*", line):
+            out.append(f"name: {slug}")
+            saw_name = True
+        elif re.match(r"^version:\\s*", line):
+            out.append(f"version: {version}")
+            saw_version = True
+        elif re.match(r"^description:\\s*", line):
+            out.append(line)
+            saw_description = True
+        else:
+            out.append(line)
+    if not saw_name:
+        out.insert(0, f"name: {slug}")
+    if not saw_description:
+        out.insert(1 if out else 0, "description: Imported ECC skill.")
+    if not saw_version:
+        insert_at = 2 if len(out) >= 2 else len(out)
+        out.insert(insert_at, f"version: {version}")
+    return "---\\n" + "\\n".join(out) + text[end:]
+
 def category_for(slug: str) -> str:
     s = slug.lower()
     if any(k in s for k in ("security", "owasp", "hipaa", "compliance", "osint")): return "security"
@@ -72,13 +103,18 @@ def main() -> None:
             continue
         target = dest / slug
         shutil.copytree(folder, target)
-        meta = frontmatter(skill_file.read_text(encoding="utf-8", errors="replace"))
-        name = meta.get("name") or slug
-        description = meta.get("description") or f"Imported ECC skill: {name}"
-        version = meta.get("metadata_version") or meta.get("version") or "1.0.0"
+        raw_skill = skill_file.read_text(encoding="utf-8", errors="replace")
+        meta = frontmatter(raw_skill)
+        original_name = meta.get("name") or slug
+        description = meta.get("description") or f"Imported ECC skill: {original_name}"
+        candidate_version = meta.get("metadata_version") or meta.get("version") or "1.0.0"
+        version_match = re.search(r"\\d+\\.\\d+\\.\\d+", candidate_version)
+        version = version_match.group(0) if version_match else "1.0.0"
+        (target / "SKILL.md").write_text(normalize_skill(raw_skill, slug, version), encoding="utf-8")
         registry["skills"].append({
             "id": slug,
-            "name": name,
+            "name": slug,
+            "title": original_name,
             "version": version,
             "path": f"skills/{slug}/SKILL.md",
             "status": "proposed",
@@ -88,7 +124,7 @@ def main() -> None:
             "upstream": f"{UPSTREAM}/tree/{UPSTREAM_COMMIT}/skills/{slug}",
             "license": "MIT",
             "tests": [],
-            "notes": "Imported verbatim from ECC. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+            "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
         })
         imported.append({"id": slug, "name": name, "version": version, "description": description})
     registry["skills"].sort(key=lambda x: x["id"])
@@ -117,7 +153,7 @@ Only the upstream `skills/` tree is imported. ECC agent definitions, commands, h
 
 The upstream repository is MIT-licensed. This import is pinned to commit `{UPSTREAM_COMMIT}` and retains the upstream license notice.
 
-A total of {len(imported)} previously absent skill directories were copied verbatim. Existing library entries were not overwritten; duplicate IDs skipped: {", ".join(skipped)}.
+A total of {len(imported)} previously absent skill directories were imported with library-compatible frontmatter normalization; skill bodies and supporting resources are preserved. Existing library entries were not overwritten; duplicate IDs skipped: {", ".join(skipped)}.
 
 ## Review status
 

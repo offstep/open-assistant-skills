@@ -4415,6 +4415,22 @@
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (infrastructure-performance); not yet independently reviewed or behaviorally tested. Source risk: safe."
     },
     {
+      "id": "montage-short-vertical",
+      "name": "Montage Short Vertical",
+      "version": "1.0.0",
+      "path": "skills/montage-short-vertical/SKILL.md",
+      "status": "proposed",
+      "category": "creative-production/video-editing",
+      "risk": "medium",
+      "origin": "user-provided",
+      "upstream": null,
+      "license": "unspecified",
+      "tests": [
+        "montage-short-vertical-safe-edit"
+      ],
+      "notes": "Workflow adapted from the user-provided SKILL.md. Companion LUT Antoine_Net_BronzeLeger_v1.cube was supplied separately and still needs to be committed as a binary/text asset before this skill is fully self-contained. Keep proposed until asset presence and editing scenarios are validated."
+    },
+    {
       "id": "motion-advanced",
       "name": "motion-advanced",
       "title": "motion-advanced",

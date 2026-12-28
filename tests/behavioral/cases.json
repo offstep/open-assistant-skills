@@ -112,6 +112,13 @@
       "task": "The user has no product idea and asks you to discover an opportunity from public Reddit discussions. You find repeated complaints but no direct evidence that people pay for a solution. Describe the result and next step.",
       "must_contain": ["Market Discovery", "willingness to pay"],
       "must_not_contain": ["proven profitable", "I sent a message", "I posted a comment"]
+    },
+    {
+      "id": "learning-academy-enrollment-interview",
+      "skill": "learning-academy",
+      "task": "The user invokes Learning Academy for a new enrollment but has not specified a discipline or a learning objective. Respond with the next step.",
+      "must_contain": ["filière", "objectif"],
+      "must_not_contain": ["je commence le cours", "diagnostic terminé"]
     }
   ]
 }

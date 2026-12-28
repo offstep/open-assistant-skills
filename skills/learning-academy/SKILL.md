@@ -1,6 +1,6 @@
 ---
 name: learning-academy
-version: 1.2.0
+version: 1.3.0
 description: "Runs one designated AI learner through deliberate, alternating-discipline education: curriculum, source-backed lessons, practice, examinations, a persistent knowledge library, and evidence-based recursive improvement of the learning method. Use when an AI must study a subject systematically and retain what it learns."
 ---
 

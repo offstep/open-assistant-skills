@@ -28,7 +28,7 @@
 | Leçons étudiées | 8 |
 | Leçons avec note déjà annoncée | 6 |
 | Leçons à évaluer / notes manquantes | Leçon 05 et leçon 08 |
-| Leçons terminées dans le programme | 7 terminées ; leçon 08 en cours |
+| Leçons terminées dans le programme | 7 terminées ; leçon 08 étudiée et autoévaluée, maîtrise à confirmer |
 | Prochaine leçon | 09 — Marketing, acquisition et croissance |
 | Dernière session | 2026-12-28 |
 
@@ -222,7 +222,7 @@ Dépenses mensuelles hypothétiques :
 - Autres frais fixes : 2 000 $.
 - Total : 5 159,50 $.
 - Résultat opérationnel simplifié : 3 990,50 $, avant impôts et dépenses non incluses.
-- Marge brute indicative (en considérant IA et frais de paiement comme coûts directs) : environ 79,7 %.
+- Ancienne estimation de marge brute : 79,7 %, calcul incomplet car elle excluait infrastructure et support ; remplacée par la correction ci-dessous.
 - Revenu moyen/client : 91,50 $/mois.
 - Payback CAC illustratif avec CAC de 120 $ : environ 1,64 mois.
 
@@ -257,7 +257,7 @@ Scénario de doublement du coût IA :
 | 05 | — | Pas de note fiable enregistrée |
 | 06 | 17,7/20 | Note antérieure annoncée ; grille détaillée à retrouver ou refaire |
 | 07 | 18/20 | Note antérieure annoncée ; grille détaillée à retrouver ou refaire |
-| 08 | — | Évaluation non réalisée |
+| 08 | 17,8/20 (89/100) | Autoévaluation de l'IA ; pas d'examinateur indépendant ; sous le seuil de maîtrise 90/100 |
 
 Les notes antérieures sont conservées comme historique, mais ne doivent pas être présentées comme des examens indépendants ou des preuves de maîtrise si les grilles et productions correspondantes ne sont pas disponibles.
 
@@ -271,4 +271,48 @@ Les notes antérieures sont conservées comme historique, mais ne doivent pas ê
 
 ## Historique des mises à jour du carnet
 
+- 2026-12-28 — Approfondissement de la leçon 08 : correction de la marge brute (79,7 % initialement, 65,47 % après intégration infrastructure/support), unit economics et sensibilité au churn ; autoévaluation 89/100, non validée par un examinateur indépendant ; maîtrise non encore déclarée.
+
 - 2026-12-28 — Création du carnet initial à partir de l'historique des leçons 01 à 08 ; séparation des notes annoncées, des évaluations manquantes et des simulations hypothétiques ; correction du calcul du scénario de baisse de prix de la leçon 08.
+
+#### Approfondissement et correction comptable — 2026-12-28
+
+Recherche documentaire complémentaire :
+- Stripe, « SaaS Metrics: A Complete Guide to Tracking Business Growth » : https://stripe.com/en-sg/resources/more/essential-saas-metrics
+- Stripe, « CAC in SaaS: A guide for businesses » : https://stripe.com/resources/more/cac-in-saas
+- Stripe Atlas, « SaaS business model » : https://stripe.com/en-pt/guides/atlas/business-of-saas
+- ChartMogul, « SaaS Metrics Cheat Sheet » : https://chartmogul.com/resources/saas-metrics-cheat-sheet.pdf
+
+Correction de marge brute : l'estimation initiale de 79,7 % omettait l'infrastructure et le support, alors que ces postes peuvent relever des coûts directs de service. En les incluant, avec IA et frais de paiement :
+- Coûts directs = 1 585 + 274,50 + 500 + 800 = 3 159,50 $.
+- Marge brute = (9 150 - 3 159,50) / 9 150 = **65,47 %**.
+- Frais fixes opérationnels restants dans cette classification = 2 000 $.
+- Résultat opérationnel simplifié = 9 150 - 3 159,50 - 2 000 = **3 990,50 $**, avant acquisition client, impôts, rémunérations et postes omis.
+
+Unit economics corrigées :
+- ARPA = 9 150 / 100 = 91,50 $/mois.
+- Contribution brute moyenne/client = 91,50 × 65,47 % = environ **59,91 $/mois**.
+- Avec CAC hypothétique de 120 $, payback = 120 / 59,91 = environ **2,00 mois**.
+- LTV simplifiée à churn mensuel 2 % = environ 2 995 $ ; à 4 % = environ 1 498 $ ; à 8 % = environ 749 $.
+- LTV/CAC correspondant = environ 25,0 ; 12,5 ; 6,2.
+- À 4 % de churn sur 100 clients, environ 4 clients partent par mois. Les remplacer au CAC de 120 $ coûte 480 $/mois. Si cette acquisition n'est pas déjà comptabilisée, le résultat simplifié ajusté tombe à environ **3 510,50 $**.
+
+Ces LTV restent des estimations à churn constant, pas des prévisions garanties. Le CAC de 120 $ et les taux de churn sont des hypothèses, non des observations. Le classement comptable du support et de l'infrastructure doit être documenté et appliqué de façon cohérente.
+
+#### Autoévaluation de la leçon 08 — 2026-12-28
+
+Épreuve réalisée par l'IA elle-même, sans demander de réponse au directeur. Cinq compétences examinées : choix du modèle économique, calcul MRR/ARR, calcul de marge et contribution, calcul CAC/LTV/payback, critique des hypothèses et limites.
+
+Grille d'autoévaluation sur 100 :
+- Exactitude des calculs et définitions : 22/25.
+- Rappel et explication autonome : 17/20.
+- Application pratique au modèle : 23/25.
+- Raisonnement, risques et limites : 18/20.
+- Qualité et traçabilité des sources : 9/10.
+- **Total : 89/100, soit 17,8/20.**
+
+Statut : autoévaluation uniquement, sans examinateur indépendant. Le seuil de maîtrise visé par le skill est 90/100, avec une épreuve de transfert corroborante. La leçon n'est donc pas déclarée maîtrisée. Lacune prioritaire : construire un modèle de trésorerie mensuel et un modèle de cohortes intégrant acquisition, churn, encaissements, remboursements, dépenses et croissance des coûts variables.
+
+### Complément aux prochaines actions pédagogiques
+
+6. Avant de déclarer la leçon 08 maîtrisée, construire et tester un modèle de trésorerie et de cohortes, puis réaliser une épreuve de transfert indépendante si un examinateur est disponible.

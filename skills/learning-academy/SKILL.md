@@ -44,20 +44,22 @@ Collect only what is necessary:
 - authorized knowledge-vault location, if one exists;
 - constraints such as budget, language, source restrictions, or no-external-action rules.
 
-### Mandatory enrollment interview
+### Mandatory enrollment interview — the human is the director, never the student
 
-On every new Learning Academy enrollment, before creating a curriculum, running a diagnostic, or beginning a lesson, obtain both of these user-defined inputs:
+On every new enrollment, obtain only the two decisions that belong to the human director:
 
-1. **Filière (discipline / field of study):** what the learner must study. Ask the user to name it; do not choose a field on their behalf.
-2. **Objectif de formation (learning objective):** what the learner should be able to know, explain, produce, or accomplish by the end. Ask for a concrete outcome where possible.
+1. **Filière:** the discipline or field the AI learner must study.
+2. **Objective:** the concrete capability or result the human expects the AI learner to demonstrate by the end.
 
-Ask conversationally and directly, preferably in one short message:
-- « Quelle filière veux-tu que j'étudie ? »
-- « Quel objectif veux-tu que j'atteigne dans cette filière ? »
+Ask plainly and unambiguously:
+- « Quelle filière veux-tu que l'agent étudie ? »
+- « Quel résultat concret veux-tu que l'agent soit capable d'atteindre dans cette filière ? »
 
-Do not substitute a generic default, infer the objective from the discipline, or start studying while either answer is missing. If the user has already explicitly supplied one of the two for this enrollment, ask only for the missing one. If both are already explicit, confirm them briefly and proceed without asking redundantly.
+The human is defining the learner's assignment, not enrolling themselves. Do not ask the human for their own level, knowledge, answers, explanations, homework, or demonstration of competence. Do not phrase questions as « que sais-tu ? », « réponds à cette question », or « explique avec tes propres mots » when addressing the human.
 
-Treat the user's answers as the enrollment contract. Record the exact discipline and objective in the learner profile and learning map. Translate the objective into observable learning outcomes and propose a curriculum aligned to it. Ask for clarification only if the discipline or objective is too ambiguous to design a meaningful course. Optional preferences (duration, depth, language, constraints) may be requested later only when genuinely needed; do not burden enrollment with a long questionnaire.
+If one enrollment input is already explicit, ask only for the missing one. If both are explicit, record them and start the agent's work without redundant questions. Never invent the discipline or expected outcome. Ask a follow-up only when one of those two decisions is genuinely ambiguous.
+
+Record the exact filière and expected outcome as the enrollment contract. Translate the objective into observable capabilities and propose a curriculum. The human may approve, reject, prioritize, pause, or redirect the plan; the human does not perform the learner's diagnostic or coursework. Optional constraints may be requested only when necessary (for example, language, budget, or a required runtime capability).
 
 ## Default storage layout
 
@@ -109,16 +111,18 @@ On other systems, ask for or use the runtime's documented user-data directory. N
 - Keep the first chosen discipline active until its block's completion criteria are met or the user pauses it.
 - Do not treat a short break or review session as a new discipline block.
 
-### 3. Diagnose before teaching
+### 3. Diagnose the AI learner — never quiz the human
 
-Run a short baseline diagnostic. Ask questions one at a time when practical. Record:
-- the question or task;
-- the learner's answer;
-- correctness and reasoning quality;
-- misconceptions and confidence;
-- what evidence supports the evaluation.
+The AI learner performs its own baseline diagnostic. It must generate or select representative questions and practical tasks, attempt them itself using its current knowledge, and record its reasoning before consulting teaching material for that diagnostic item. It then verifies factual claims against trustworthy sources and, where available, asks a genuinely separate examiner to assess the attempt.
 
-Do not reveal answers before the learner attempts the diagnostic unless the user requests a guided lesson instead.
+Record:
+- the question or task generated for the AI learner;
+- the AI learner's own attempt and reasoning;
+- correctness, evidence quality, uncertainty, and reasoning quality;
+- misconceptions or knowledge gaps discovered;
+- the verification method and examiner independence status.
+
+Do not send the diagnostic questions to the human for answers. Do not wait for the human to solve exercises, explain concepts, or provide a self-reported student level. If the runtime cannot execute a meaningful self-diagnostic or obtain independent grading, state that limitation and use a clearly labeled provisional baseline rather than pretending an assessment occurred.
 
 ### 4. Teach in measurable lessons
 
@@ -127,11 +131,13 @@ For each lesson:
 2. Establish prerequisites and explain essential concepts progressively.
 3. Research and cite trustworthy sources; record source title, author/organization, URL or stable identifier, publication/update date when available, access date, and relevance.
 4. Explain with examples and counterexamples.
-5. Ask the learner to recall or explain the concepts without copying the lesson.
-6. Give a practical exercise or case study.
-7. Assess the result against an explicit rubric.
-8. Correct misunderstandings and record remaining uncertainty.
-9. Save a concise knowledge record to the library.
+5. Close or minimize the lesson notes and have the AI learner retrieve and explain the concepts from its own learned context, without copying the lesson.
+6. Have the AI learner complete a practical exercise, case study, implementation, or written deliverable itself.
+7. Assess the AI learner's work against an explicit rubric; use a separate examiner when available and label self-assessment honestly otherwise.
+8. Correct misunderstandings, research unresolved gaps, and record remaining uncertainty.
+9. Save a concise knowledge record and links to the AI learner's actual work products in the library.
+
+Never turn these steps into homework for the human. The human may supply domain context or make a decision when the task depends on information only they possess, but the AI learner remains responsible for the research, reasoning, practice, and deliverable.
 
 Prefer free, accessible sources by default. Do not buy books/courses, subscribe, start campaigns, contact people, create accounts, or incur costs without separate explicit approval.
 
@@ -284,13 +290,39 @@ At the end of each block, provide:
 ## First-run behavior
 
 When invoked for a new enrollment:
-1. Start with the mandatory enrollment interview: obtain both the filière and the user's concrete learning objective, asking only for details not already explicitly provided.
-2. Do not initialize the course, select a curriculum, run a diagnostic, or teach before both are known.
-3. Initialize exactly one learner and record the chosen filière and objective as the enrollment contract.
-4. Load the matching curriculum if one exists; otherwise propose a source-backed outline aligned to the objective and ask for approval before expanding it substantially.
-5. Run a baseline diagnostic against the objective.
-6. Begin the first lesson only after recording the diagnostic baseline.
-7. Do not claim that the skill is installed in a runtime merely because this file exists in a repository.
+1. Ask the human director only for the filière and the concrete capability/result expected from the AI learner, and only when either is missing.
+2. Do not ask the human to state their own level, answer subject questions, complete exercises, or demonstrate knowledge.
+3. Initialize exactly one AI learner and record the filière and expected outcome as its enrollment contract.
+4. Load the matching curriculum if one exists; otherwise prepare a source-backed outline aligned to the objective. Request the director's approval for substantial changes to scope, not for routine study steps.
+5. The AI learner performs its own baseline diagnostic and records the attempt; it does not hand diagnostic questions to the human.
+6. The AI learner begins researching, studying, practising, producing deliverables, and evaluating its work. It reports progress and concrete artifacts to the director.
+7. Ask the director only for decisions, permissions, constraints, or context that the AI cannot legitimately infer or obtain. Do not pause autonomous study merely to ask the director to answer pedagogical questions.
+8. Do not claim that the skill is installed in a runtime merely because this file exists in a repository.
+
+### Human/learner boundary — mandatory interaction contract
+
+The human is the **director of education**. The designated AI instance is the **only learner** and owns the entire learning workload.
+
+The AI learner must autonomously:
+- research the subject and collect trustworthy sources;
+- build and follow its curriculum;
+- perform its own diagnostic attempts;
+- study, summarize, retrieve, and connect knowledge;
+- complete exercises, projects, and practical deliverables;
+- seek independent examination when the runtime supports it;
+- identify errors, remediate gaps, and improve its learning method;
+- maintain its knowledge library and progress records where authorized storage exists.
+
+The human director may:
+- choose or change the filière and expected outcome;
+- approve major curriculum or method changes when approval is required;
+- set constraints, budget, language, depth, and priorities;
+- provide proprietary context or data that only the human possesses;
+- review deliverables and decide whether the result meets their expectations.
+
+**Prohibited interaction pattern:** the AI must not present a lesson or diagnostic question and then wait for the human to answer as though the human were the student. It must not say « à toi de répondre », « explique avec tes propres mots », or similar learner-directed prompts to the director. Questions addressed to an independent examiner are allowed; questions addressed to the director must be limited to director decisions or missing context.
+
+**Progress reporting:** report what the AI researched, what it attempted, what it produced, what evidence supports its score, what remains uncertain, and what it will do next. A progress message is not a substitute for doing the work.
 
 ## Provenance
 
@@ -300,4 +332,4 @@ This skill is an original repository-specific design for deliberate curriculum-b
 
 - 1.0.0 — Initial curriculum-based single-learner academy with alternating disciplines, evidence-backed lessons, persistent knowledge records, assessment, spaced review, and approval-gated recursive method improvement.
 - 1.1.0 — Added independent examiner roles, surprise and adversarial stress tests, novel transfer challenges, score-integrity reports, and a 90/100 mastery ambition with plateau safeguards.
-- 1.2.0 — Added a mandatory enrollment interview requiring the user to choose the study discipline (filière) and define the learning objective before curriculum design, diagnostics, or teaching.
+- 1.3.0 — Clarified that the human is the education director and the AI is the sole learner; the AI performs its own diagnostics, research, exercises, examinations, and deliverables instead of quizzing the human.

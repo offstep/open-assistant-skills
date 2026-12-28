@@ -7812,6 +7812,20 @@
       "license": "MIT",
       "tests": [],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+    },
+    {
+      "id": "learning-academy",
+      "name": "Learning Academy",
+      "version": "1.0.0",
+      "path": "skills/learning-academy/SKILL.md",
+      "status": "proposed",
+      "category": "education",
+      "risk": "medium",
+      "origin": "original",
+      "tests": [
+        "learning-academy"
+      ],
+      "notes": "Original curriculum-based single-learner education workflow with alternating disciplines, persistent knowledge records, assessment, spaced review, and approval-gated recursive method improvement. Scenario plan added; behavioral execution pending."
     }
   ]
 }

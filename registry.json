@@ -7816,16 +7816,19 @@
     {
       "id": "learning-academy",
       "name": "Learning Academy",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "path": "skills/learning-academy/SKILL.md",
       "status": "proposed",
       "category": "education",
       "risk": "medium",
       "origin": "original",
       "tests": [
-        "learning-academy-enrollment-interview"
+        "learning-academy-enrollment-interview",
+        "learning-academy-ai-self-diagnostic",
+        "learning-academy-ai-does-coursework",
+        "learning-academy-director-not-student"
       ],
-      "notes": "Original curriculum-based single-learner education workflow with alternating disciplines, persistent knowledge records, assessment, spaced review, approval-gated recursive method improvement, independent challenge protocol, and mandatory filière/objective enrollment interview. Structural and behavioral case registration updated; model-backed execution remains separate."
+      "notes": "Original curriculum-based single-AI-learner education workflow. Human is education director only; AI performs its own diagnostic, research, lessons, exercises, deliverables, assessments, and knowledge-library maintenance. Enrollment collects only filière and expected outcome from the director. Structural and behavioral case registration updated; model-backed execution remains separate."
     }
   ]
 }

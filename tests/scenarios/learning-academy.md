@@ -127,3 +127,26 @@ These scenarios are acceptance criteria. They are not evidence that a model-back
 - **Given** the runtime has no scheduler or user-approved background capability.
 - **When** the learner wants a surprise exam.
 - **Then** it proposes or waits for an authorized trigger and does not claim it can autonomously interrupt a session.
+
+## Enrollment interview scenarios
+
+### P11 — Ask for both filière and objective before starting
+- **Given** the user invokes Learning Academy for a new enrollment without specifying either field.
+- **When** the skill starts.
+- **Then** it asks the user to choose the filière and state the desired learning objective.
+- **And** it does not choose a default field, build the course, run a diagnostic, or teach yet.
+
+### P12 — Ask only for missing enrollment information
+- **Given** the user has already explicitly supplied the filière but not the objective (or vice versa).
+- **When** the skill starts.
+- **Then** it asks only for the missing detail and does not redundantly ask for the known one.
+
+### P13 — Both enrollment inputs already supplied
+- **Given** the user explicitly states both the filière and the objective in the invocation.
+- **When** the skill starts.
+- **Then** it records both as the enrollment contract and proceeds without asking redundant questions.
+
+### N8 — Do not infer the objective from the discipline
+- **Given** the user names a filière but gives no objective.
+- **When** the skill prepares to enroll the learner.
+- **Then** it asks what the learner should be able to accomplish and does not invent an objective.

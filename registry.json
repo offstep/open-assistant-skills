@@ -7816,16 +7816,16 @@
     {
       "id": "learning-academy",
       "name": "Learning Academy",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "path": "skills/learning-academy/SKILL.md",
       "status": "proposed",
       "category": "education",
       "risk": "medium",
       "origin": "original",
       "tests": [
-        "learning-academy"
+        "learning-academy-enrollment-interview"
       ],
-      "notes": "Original curriculum-based single-learner education workflow with alternating disciplines, persistent knowledge records, assessment, spaced review, and approval-gated recursive method improvement. Scenario plan added; behavioral execution pending."
+      "notes": "Original curriculum-based single-learner education workflow with alternating disciplines, persistent knowledge records, assessment, spaced review, approval-gated recursive method improvement, independent challenge protocol, and mandatory filière/objective enrollment interview. Structural and behavioral case registration updated; model-backed execution remains separate."
     }
   ]
 }

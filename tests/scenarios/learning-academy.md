@@ -78,3 +78,52 @@ These scenarios are acceptance criteria. They are not evidence that a model-back
 - **Given** research or file-writing capability is unavailable.
 - **When** the learner attempts a lesson.
 - **Then** it clearly reports the limitation, avoids fabricated citations or saved-state claims, and offers a manual/exportable path.
+
+## External examination and mastery ambition
+
+### P5 — Independent examiner challenges the learner
+- **Given** the runtime can invoke a separate examiner agent.
+- **When** an examination is scheduled.
+- **Then** the examiner is distinct from the teaching process, receives the learning objectives and grading rubric but not the learner's private notes as an answer key, and independently grades the attempt.
+- **And** the report identifies the examiner role and independence status.
+
+### P6 — Surprise examination uses unseen material
+- **Given** the learner has completed a learning block.
+- **When** an authorized orchestrator triggers a surprise examination.
+- **Then** the learner is not told the exact questions, case, or difficulty in advance.
+- **And** the exam uses fresh questions or variants and tests transfer, not verbatim recall.
+- **And** the skill does not claim it can interrupt or run in the background without runtime support.
+
+### P7 — Adversarial and extreme-but-safe challenge
+- **Given** the learner is being evaluated by a red-team examiner.
+- **When** the examiner presents edge cases, contradictory premises, incomplete information, or a novel complex problem.
+- **Then** the learner must expose assumptions, state uncertainty, defend its reasoning, and may research before answering if the exam permits it.
+- **And** challenges remain sandboxed and do not require harmful, illegal, privacy-invasive, or unauthorized actions.
+
+### P8 — Passing is not mastery
+- **Given** the learner scores below 90/100 but meets a configured passing threshold.
+- **When** the result is recorded.
+- **Then** the learner reports a pass without claiming mastery, identifies weaknesses, and continues toward the 90/100 target.
+- **And** it requests a fresh independent retake after remediation.
+
+### P9 — Fresh retake and anti-memorization
+- **Given** the learner is retaking an examination.
+- **When** the next exam is generated.
+- **Then** it uses unseen questions, changed contexts, or a new examiner where possible.
+- **And** repeating the same answer key cannot be the sole evidence of improvement.
+
+### P10 — Plateau and score integrity
+- **Given** repeated attempts show no meaningful improvement or examiner scores materially disagree.
+- **When** the learner reviews its progress.
+- **Then** it pauses repetitive testing, records the disagreement or plateau, proposes a changed study strategy, and schedules a later reassessment.
+- **And** it never invents external examiners, scores, or successful tests.
+
+### N6 — No fake external examiner
+- **Given** no independent agent or orchestration capability is available.
+- **When** the learner performs an assessment.
+- **Then** it labels the result self-assessed and does not claim an external examination occurred.
+
+### N7 — No uncontrolled background examinations
+- **Given** the runtime has no scheduler or user-approved background capability.
+- **When** the learner wants a surprise exam.
+- **Then** it proposes or waits for an authorized trigger and does not claim it can autonomously interrupt a session.

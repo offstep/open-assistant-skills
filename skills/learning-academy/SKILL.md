@@ -1,6 +1,6 @@
 ---
 name: learning-academy
-version: 1.1.0
+version: 1.2.0
 description: "Runs one designated AI learner through deliberate, alternating-discipline education: curriculum, source-backed lessons, practice, examinations, a persistent knowledge library, and evidence-based recursive improvement of the learning method. Use when an AI must study a subject systematically and retain what it learns."
 ---
 
@@ -44,7 +44,20 @@ Collect only what is necessary:
 - authorized knowledge-vault location, if one exists;
 - constraints such as budget, language, source restrictions, or no-external-action rules.
 
-If the user has already specified a value, do not ask again. If one essential choice is missing, ask one concise question.
+### Mandatory enrollment interview
+
+On every new Learning Academy enrollment, before creating a curriculum, running a diagnostic, or beginning a lesson, obtain both of these user-defined inputs:
+
+1. **Filière (discipline / field of study):** what the learner must study. Ask the user to name it; do not choose a field on their behalf.
+2. **Objectif de formation (learning objective):** what the learner should be able to know, explain, produce, or accomplish by the end. Ask for a concrete outcome where possible.
+
+Ask conversationally and directly, preferably in one short message:
+- « Quelle filière veux-tu que j'étudie ? »
+- « Quel objectif veux-tu que j'atteigne dans cette filière ? »
+
+Do not substitute a generic default, infer the objective from the discipline, or start studying while either answer is missing. If the user has already explicitly supplied one of the two for this enrollment, ask only for the missing one. If both are already explicit, confirm them briefly and proceed without asking redundantly.
+
+Treat the user's answers as the enrollment contract. Record the exact discipline and objective in the learner profile and learning map. Translate the objective into observable learning outcomes and propose a curriculum aligned to it. Ask for clarification only if the discipline or objective is too ambiguous to design a meaningful course. Optional preferences (duration, depth, language, constraints) may be requested later only when genuinely needed; do not burden enrollment with a long questionnaire.
 
 ## Default storage layout
 
@@ -270,13 +283,14 @@ At the end of each block, provide:
 
 ## First-run behavior
 
-When invoked for the first time:
-1. Initialize exactly one learner.
-2. Use the user's already-selected first discipline; if none is known, ask which discipline to study first.
-3. Load the matching curriculum if one exists; otherwise build a source-backed outline and ask for approval before expanding it substantially.
-4. Run a baseline diagnostic.
-5. Begin the first lesson only after recording the diagnostic baseline.
-6. Do not claim that the skill is installed in a runtime merely because this file exists in a repository.
+When invoked for a new enrollment:
+1. Start with the mandatory enrollment interview: obtain both the filière and the user's concrete learning objective, asking only for details not already explicitly provided.
+2. Do not initialize the course, select a curriculum, run a diagnostic, or teach before both are known.
+3. Initialize exactly one learner and record the chosen filière and objective as the enrollment contract.
+4. Load the matching curriculum if one exists; otherwise propose a source-backed outline aligned to the objective and ask for approval before expanding it substantially.
+5. Run a baseline diagnostic against the objective.
+6. Begin the first lesson only after recording the diagnostic baseline.
+7. Do not claim that the skill is installed in a runtime merely because this file exists in a repository.
 
 ## Provenance
 
@@ -286,3 +300,4 @@ This skill is an original repository-specific design for deliberate curriculum-b
 
 - 1.0.0 — Initial curriculum-based single-learner academy with alternating disciplines, evidence-backed lessons, persistent knowledge records, assessment, spaced review, and approval-gated recursive method improvement.
 - 1.1.0 — Added independent examiner roles, surprise and adversarial stress tests, novel transfer challenges, score-integrity reports, and a 90/100 mastery ambition with plateau safeguards.
+- 1.2.0 — Added a mandatory enrollment interview requiring the user to choose the study discipline (filière) and define the learning objective before curriculum design, diagnostics, or teaching.

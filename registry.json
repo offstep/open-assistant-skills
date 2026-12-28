@@ -7812,6 +7812,21 @@
       "license": "MIT",
       "tests": [],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+    },
+    {
+      "id": "creation-boutique-en-ligne",
+      "name": "Création de boutique en ligne",
+      "version": "1.0.0",
+      "path": "skills/creation-boutique-en-ligne/SKILL.md",
+      "status": "proposed",
+      "category": "ecommerce/storefront-ui",
+      "risk": "medium",
+      "origin": "user-provided",
+      "license": "not-provided",
+      "tests": [
+        "tests/scenarios/creation-boutique-en-ligne.md"
+      ],
+      "notes": "Skill fourni par l'utilisateur dans creation-boutique-en-ligne.skill. Licence non indiquée dans le fichier source ; conservé comme contenu proposé, sans attribution de licence ni statut testé."
     }
   ]
 }

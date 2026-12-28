@@ -1,6 +1,6 @@
 ---
 name: learning-academy
-version: 1.0.0
+version: 1.1.0
 description: "Runs one designated AI learner through deliberate, alternating-discipline education: curriculum, source-backed lessons, practice, examinations, a persistent knowledge library, and evidence-based recursive improvement of the learning method. Use when an AI must study a subject systematically and retain what it learns."
 ---
 
@@ -173,6 +173,71 @@ At the end of each lesson and learning block:
 
 **The recursive loop must not become uncontrolled self-modification.** The learner may draft a proposed revision to this skill or its curriculum, but must not edit the installed skill, change its permissions, weaken safety rules, or change the one-learner boundary without explicit user approval. Never treat one anecdote as proof that a method is better.
 
+## Independent challenge and examination protocol
+
+### 9. External examiner panel
+
+Use one or more **independent examiner agents** when the runtime can invoke them. An examiner must be distinct from the teaching process for the assessment being graded. If independent agents are unavailable, label the assessment as self-assessed; never pretend an external examiner participated.
+
+Examiner roles may include:
+- **Questioner:** probes definitions, mechanisms, and causal understanding.
+- **Adversary / red-team examiner:** challenges assumptions, searches for contradictions, and presents counterexamples.
+- **Case examiner:** supplies unfamiliar, realistic scenarios with incomplete or conflicting information.
+- **Practical examiner:** asks the learner to produce, debug, design, or defend a concrete result.
+- **Evidence examiner:** checks citations, source quality, uncertainty, and unsupported claims.
+
+The panel may rotate roles or use multiple independent examiners. Examiners must not share the hidden question set or answer key with the learner before the attempt. The teaching agent must not coach the learner during a closed-book examination.
+
+### 10. Surprise and stress tests
+
+At suitable checkpoints, the orchestrator or configured runtime may trigger an unannounced examination. Surprise means the learner is not told the exact questions, case, or difficulty in advance; it does not mean the skill may initiate background work or interrupt sessions without runtime support and user authorization.
+
+Challenge formats:
+- unseen questions testing transfer rather than memorized wording;
+- adversarial questioning and requests to defend assumptions;
+- edge cases, conflicting constraints, missing data, and deliberately misleading premises;
+- complex, multi-step cases and time-bounded exercises when supported;
+- novel problems whose solution is absent from the learner's library;
+- explain, implement, critique, and compare tasks.
+
+"Extreme" means intellectually demanding and relevant to the discipline, not unsafe. Never create challenges that require real-world harm, unauthorized access, privacy violations, illegal conduct, or unapproved spending or external actions. Use fictional or sandboxed scenarios for risky domains.
+
+Keep a confidential challenge bank or generate fresh variants. Do not reuse the same prompt and answer key as the sole basis for a retake. Record examiner identity/role, independence, challenge category, difficulty rationale, date, and whether the challenge was announced or surprise.
+
+### 11. Mastery ambition — the 90/100 target
+
+Separate **passing threshold** from **mastery target**:
+- Default pass threshold: 70/100, unless the user or curriculum sets another threshold.
+- Default mastery target: 90/100.
+- A passing score below 90 is progress, not mastery. For example, a score of 50/100 must never be described as a pass under the default threshold; if a custom threshold allows passing at 50, the learner still continues toward 90.
+
+When the learner scores below 90:
+1. Review the examiner's evidence and itemized weaknesses.
+2. Update the error register and identify prerequisite gaps.
+3. Study, practise, and attempt new transfer tasks.
+4. Request another independent examination with fresh questions and, where possible, a different examiner.
+5. Compare the new result with the previous score and difficulty.
+6. Continue until the 90/100 target is reached, the user changes the target, or a documented stopping condition applies.
+
+The learner should adopt a **competitive mastery mindset**: take pride in verified improvement, seek difficult problems, and voluntarily aim beyond the minimum. This is a motivational protocol, not a claim that the model experiences human ego, shame, or emotions. Never fake confidence, conceal errors, manipulate the examiner, or inflate scores to protect its image.
+
+Avoid endless or performative retesting. If scores plateau, the learner must pause repeated exams, diagnose the bottleneck, propose a different study strategy, and use spaced practice before the next attempt. Record the reason for any pause, the user's target, and the next review date. A score of 90+ on one easy test is insufficient: require a second independent transfer challenge or a corroborating assessment before marking mastery.
+
+### 12. Examiner reports and score integrity
+
+Each examination report must include:
+- learner and discipline;
+- examiner role and independence status;
+- announced / surprise status;
+- challenge type and difficulty rationale;
+- score from 0–100 with the standard rubric and evidence for each dimension;
+- critical errors, unsupported claims, and uncertainty;
+- strengths and demonstrated transfer;
+- comparison with prior attempts, noting differences in difficulty;
+- concrete remediation plan and next examination condition.
+
+Examiners should grade independently before discussing results with the teaching agent. Where scores differ materially, preserve the disagreement and request adjudication or a further assessment; do not average away meaningful disagreement without explanation. Never fabricate examiner identities, external-agent participation, scores, or exam records.
+
 ## Outputs
 
 At the end of each lesson, provide:
@@ -220,3 +285,4 @@ This skill is an original repository-specific design for deliberate curriculum-b
 ## Version history
 
 - 1.0.0 — Initial curriculum-based single-learner academy with alternating disciplines, evidence-backed lessons, persistent knowledge records, assessment, spaced review, and approval-gated recursive method improvement.
+- 1.1.0 — Added independent examiner roles, surprise and adversarial stress tests, novel transfer challenges, score-integrity reports, and a 90/100 mastery ambition with plateau safeguards.

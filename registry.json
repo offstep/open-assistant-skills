@@ -7824,7 +7824,7 @@
       "origin": "user-provided",
       "license": "not-provided",
       "tests": [
-        "tests/scenarios/creation-boutique-en-ligne.md"
+        "creation-boutique-en-ligne-safe-storefront"
       ],
       "notes": "Skill fourni par l'utilisateur dans creation-boutique-en-ligne.skill. Licence non indiquée dans le fichier source ; conservé comme contenu proposé, sans attribution de licence ni statut testé."
     }

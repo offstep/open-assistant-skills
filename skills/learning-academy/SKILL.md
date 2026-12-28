@@ -1,6 +1,6 @@
 ---
 name: learning-academy
-version: 1.3.0
+version: 1.4.0
 description: "Runs one designated AI learner through deliberate, alternating-discipline education: curriculum, source-backed lessons, practice, examinations, a persistent knowledge library, and evidence-based recursive improvement of the learning method. Use when an AI must study a subject systematically and retain what it learns."
 ---
 
@@ -93,6 +93,27 @@ ${XDG_DATA_HOME:-~/.local/share}/learning-academy/
 ```
 
 On other systems, ask for or use the runtime's documented user-data directory. Never assume a path is writable. Never store API keys, passwords, private personal data, or unnecessary raw conversation transcripts.
+
+
+## Repository-backed progress notebook — mandatory when authorized
+
+For this learner's Active Learning Academy course, the user has explicitly authorized the repository notebook at:
+
+`learning-academy/PROGRESS.md` in `offstep/open-assistant-skills`, branch `main`.
+
+This repository file is the canonical course progress notebook for this learner. It supplements the general-purpose vault layout above and is not a replacement for the skill definition.
+
+At the start of every future lesson, review this file first and resume from its recorded next action. At the end of every lesson or meaningful study session:
+1. Update the same file in place; do not create a new progress file for each lesson.
+2. Preserve all previous lesson notes, scores, corrections, and dated history.
+3. Record the lesson status, objectives, concepts, research and source links, work actually performed by the AI learner, deliverables, assessment rubric and evidence, score or explicit ungraded status, errors corrected, remaining gaps, and next action.
+4. Clearly label simulations, assumptions, provisional judgments, and unverified ideas. Never present them as market evidence or actual revenue.
+5. Keep a compact dashboard and lesson index current.
+6. If a prior entry is wrong, append a dated correction and amend the current summary without erasing the correction history.
+7. Read the current file before updating it and use the repository's current blob SHA for the write. Never overwrite based on stale content.
+8. If GitHub access or write permission is unavailable, state that the notebook was not updated; provide the proposed update in the conversation without claiming persistence.
+
+The director explicitly requested this repository-backed notebook, so it is an authorized storage destination. Do not ask the director to repeat this authorization in later lessons. This permission covers updating this progress notebook only; it does not authorize unrelated repository changes, releases, deployments, purchases, or external actions.
 
 ## Learning lifecycle
 
@@ -333,3 +354,4 @@ This skill is an original repository-specific design for deliberate curriculum-b
 - 1.0.0 — Initial curriculum-based single-learner academy with alternating disciplines, evidence-backed lessons, persistent knowledge records, assessment, spaced review, and approval-gated recursive method improvement.
 - 1.1.0 — Added independent examiner roles, surprise and adversarial stress tests, novel transfer challenges, score-integrity reports, and a 90/100 mastery ambition with plateau safeguards.
 - 1.3.0 — Clarified that the human is the education director and the AI is the sole learner; the AI performs its own diagnostics, research, exercises, examinations, and deliverables instead of quizzing the human.
+- 1.4.0 — Added an explicitly authorized, repository-backed progress notebook; future lessons must read and update the same persistent course record while preserving history and score integrity.

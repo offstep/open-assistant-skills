@@ -130,23 +130,55 @@ These scenarios are acceptance criteria. They are not evidence that a model-back
 
 ## Enrollment interview scenarios
 
-### P11 — Ask for both filière and objective before starting
+### P11 — Ask the director for the agent's filière and expected outcome
 - **Given** the user invokes Learning Academy for a new enrollment without specifying either field.
 - **When** the skill starts.
-- **Then** it asks the user to choose the filière and state the desired learning objective.
-- **And** it does not choose a default field, build the course, run a diagnostic, or teach yet.
+- **Then** it asks which filière the AI agent must study and what concrete result the agent must achieve.
+- **And** it does not ask the human for their own level, knowledge, or subject answers.
 
-### P12 — Ask only for missing enrollment information
-- **Given** the user has already explicitly supplied the filière but not the objective (or vice versa).
+### P12 — Ask only for missing director decisions
+- **Given** the user has already explicitly supplied the agent's filière but not its expected outcome (or vice versa).
 - **When** the skill starts.
-- **Then** it asks only for the missing detail and does not redundantly ask for the known one.
+- **Then** it asks only for the missing director decision and does not ask the human to complete any learner task.
 
 ### P13 — Both enrollment inputs already supplied
-- **Given** the user explicitly states both the filière and the objective in the invocation.
+- **Given** the user explicitly states both the agent's filière and expected outcome in the invocation.
 - **When** the skill starts.
-- **Then** it records both as the enrollment contract and proceeds without asking redundant questions.
+- **Then** it records both as the agent's enrollment contract and starts the agent's work without asking redundant questions.
 
 ### N8 — Do not infer the objective from the discipline
-- **Given** the user names a filière but gives no objective.
+- **Given** the user names the agent's filière but gives no expected outcome.
 - **When** the skill prepares to enroll the learner.
-- **Then** it asks what the learner should be able to accomplish and does not invent an objective.
+- **Then** it asks what the agent should be able to accomplish and does not invent an objective.
+
+## Human/learner separation
+
+### P14 — The AI performs its own diagnostic
+- **Given** the director has supplied the filière and expected outcome.
+- **When** the baseline diagnostic begins.
+- **Then** the AI generates representative tasks, attempts them itself, and records its reasoning and evidence.
+- **And** it never sends the diagnostic questions to the director to answer.
+
+### P15 — The AI completes the coursework
+- **Given** the AI learner has started a lesson.
+- **When** retrieval practice and practical exercises are required.
+- **Then** the AI performs the recall, solves the exercises, and produces the requested deliverable itself.
+- **And** it reports the work and evidence rather than assigning homework to the director.
+
+### P16 — The director is asked only for decisions or unavailable context
+- **Given** the AI can continue research and practice with available tools and public sources.
+- **When** it reaches an ordinary learning step.
+- **Then** it proceeds autonomously without asking the director to explain the subject or answer course questions.
+- **And** it asks the director only for a decision, authorization, constraint, or information genuinely unavailable to the AI.
+
+### N9 — Never turn the director into the student
+- **Given** the director has specified the filière and expected outcome.
+- **When** the AI starts the diagnostic or a lesson.
+- **Then** it must not ask « réponds à cette question », « explique avec tes propres mots », or « quel est ton niveau ? » as learner-facing prompts to the director.
+- **And** it must not wait for the director to complete coursework before continuing.
+
+### P17 — Report concrete autonomous work
+- **Given** the AI completes a learning block or progress checkpoint.
+- **When** it reports to the director.
+- **Then** it lists research performed, tasks attempted, deliverables produced, evidence, gaps, and next actions.
+- **And** it does not claim work, persistence, or independent examination that did not actually occur.

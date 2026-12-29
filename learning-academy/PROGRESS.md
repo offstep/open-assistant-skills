@@ -5,7 +5,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29.
+> **Dernière mise à jour :** 2026-12-29 (révision immédiate de la leçon 09).
 
 ## Règles permanentes de la formation
 
@@ -29,7 +29,7 @@
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Révision espacée de la leçon 09, puis proposer au directeur le choix d'une nouvelle discipline pour le bloc suivant |
+| Prochaine étape | Proposer au directeur le choix d'une nouvelle discipline pour le bloc suivant |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -619,3 +619,72 @@ Prochaine étape : proposer au directeur le choix d'une nouvelle discipline pour
 
 
 - 2026-12-29 — Correction du tableau de bord après validation renforcée de la leçon 09 : elle ne figure plus parmi les leçons à évaluer ; la seule note manquante est celle de la leçon 05. La réserve sur l'absence d'examinateur externe demeure.
+
+
+### Révision immédiate de la leçon 09 — 2026-12-29
+
+**Motif :** le directeur a demandé de poursuivre immédiatement sans attendre les dates de révision espacée prévues. La révision a donc été effectuée à cette séance ; les dates du calendrier ne constituent plus un blocage.
+
+#### Rappel actif des notions
+
+- **Segmentation** : regrouper des clients selon besoins, comportements ou contexte ; **ciblage** : choisir les segments prioritaires ; **positionnement** : établir une place distinctive et crédible dans l'esprit du segment.
+- **Funnel** : acquisition/visibilité → intérêt → considération → conversion → activation → rétention → recommandation. Les définitions exactes peuvent varier selon le produit ; il faut fixer les événements mesurés.
+- **CAC attribué** : dépenses divisées par les clients auxquels un modèle d'attribution crédite le canal. **CAC incrémental** : dépenses divisées par les clients supplémentaires estimés grâce au canal, idéalement par expérience causale.
+- **Attribution** répartit le crédit entre points de contact ; elle ne démontre pas à elle seule la causalité. **Incrémentalité** estime l'effet additionnel, idéalement via randomisation et groupe témoin. **MMM** exploite des données agrégées pour estimer les contributions des canaux, les effets retardés et la saturation.
+- **Rétention** et qualité des cohortes comptent autant que le coût d'acquisition. Une LTV extrapolée à partir d'un seul point de rétention est fragile.
+- **CAC moyen** ne prédit pas le CAC marginal : l'augmentation du budget peut faire monter le coût des prochains clients en raison de la saturation.
+- Une croissance des visites ou inscriptions n'est pas une croissance rentable si activation, conversion payante, rétention et contribution ne suivent pas.
+
+#### Cas de révision — SaaS B2B, données fictives
+
+Données : dépenses d'un canal = 12 000 $ ; 80 clients attribués ; expérience randomisée sur des groupes comparables de 10 000 personnes chacun ; conversion témoin = 1,0 %, conversion exposée = 1,4 % ; contribution mensuelle par client = 60 $ ; rétention à six mois = 80 %.
+
+Calculs :
+- CAC attribué = 12 000 / 80 = **150 $**.
+- Gain absolu de conversion = 1,4 % − 1,0 % = **0,4 point de pourcentage**.
+- Clients incrémentaux estimés dans le groupe exposé = 10 000 × 0,4 % = **40**.
+- CAC incrémental = 12 000 / 40 = **300 $**.
+- Churn mensuel équivalent, sous hypothèse de churn constant : 1 − 0,80^(1/6) = **3,65 %**.
+- LTV simplifiée = 60 / 0,0365 ≈ **1 643 $**.
+- LTV/CAC incrémental ≈ **5,48**.
+- Payback = 300 / 60 = **5 mois**.
+
+Interprétation : le modèle d'attribution présente un CAC deux fois plus favorable que l'estimation incrémentale. Pour la décision économique, le CAC incrémental est plus pertinent si le test est valide. Le résultat reste une estimation : il faut vérifier puissance statistique, intervalles de confiance, randomisation, contamination et durée d'observation. La LTV suppose une contribution stable et un churn constant.
+
+#### Contre-exemple adversarial — canal apparemment bon marché
+
+Données fictives : dépenses = 5 000 $ ; 50 clients attribués ; seulement 10 clients incrémentaux estimés ; contribution mensuelle = 30 $ ; churn mensuel observé supposé = 10 %.
+
+- CAC attribué = 5 000 / 50 = **100 $**.
+- CAC incrémental = 5 000 / 10 = **500 $**.
+- LTV simplifiée = 30 / 10 % = **300 $**.
+- LTV/CAC incrémental = **0,6**.
+- Payback = 500 / 30 = **16,7 mois**.
+
+Verdict : ne pas développer ce canal malgré un CAC attribué séduisant de 100 $. Avec les hypothèses fournies, chaque client incrémental rapporte une LTV estimée inférieure à son coût d'acquisition. Il faut d'abord vérifier les données, améliorer la rétention ou la contribution, ou arrêter/réorienter le canal. La décision ne doit pas être fondée sur le CAC attribué seul.
+
+#### Contrôles de cohérence et limites
+
+- Vérifier que le dénominateur du CAC correspond bien à des clients nouveaux, payants et dédupliqués, et non à des inscriptions ou conversions attribuées sans incrémentalité.
+- Ne pas mélanger chiffre d'affaires, marge brute et contribution : le payback doit utiliser la contribution réellement disponible pour récupérer le CAC.
+- Définir la fenêtre d'attribution et la fenêtre de rétention ; les comparer sur des cohortes cohérentes.
+- Ne pas extrapoler une LTV à partir d'une rétention isolée sans présenter l'hypothèse de churn constant et son incertitude.
+- Avant d'augmenter un budget, examiner CAC marginal, saturation, capacité opérationnelle et trésorerie.
+- Les jeux de données ci-dessus sont des exercices fictifs ; aucun résultat de campagne réel n'a été observé.
+
+#### Résultat de la révision
+
+**Compétences réexaminées :** segmentation/positionnement, funnel, distinction attribution/incrémentalité/MMM, CAC attribué et incrémental, conversion absolue vs relative, rétention, LTV, LTV/CAC, payback, saturation et arbitrage budgétaire.
+
+**Autoévaluation de révision : 94/100 (18,8/20).**
+- Exactitude des définitions et calculs : 24/25.
+- Rappel autonome : 19/20.
+- Application au cas chiffré : 24/25.
+- Détection des pièges et raisonnement : 18/20.
+- Limites et qualité des preuves : 9/10.
+
+**Réserve :** autoévaluation réalisée par l'IA elle-même, sans examinateur indépendant. Les cas sont simulés et ne certifient pas une performance commerciale réelle. Cette note évalue la révision actuelle ; elle ne remplace pas et n'efface pas la note antérieure de 92/100.
+
+**Décision pédagogique :** révision effectuée. La leçon 09 reste déclarée maîtrisée au niveau de l'autoévaluation de l'IA. La prochaine étape est de proposer au directeur le choix d'une nouvelle discipline pour le bloc suivant, sans démarrer automatiquement une leçon 10 de la filière actuelle.
+
+- 2026-12-29 — Révision espacée avancée à la demande du directeur : rappel actif, cas SaaS B2B avec test témoin/exposé, contre-exemple adversarial et contrôles de cohérence. Autoévaluation de révision 94/100 ; aucune certification externe.

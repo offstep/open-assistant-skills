@@ -6,7 +6,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (révision immédiate de la leçon 09).
+> **Dernière mise à jour :** 2026-12-29 (leçon 02 du bloc Product Management).
 
 ## Règles permanentes de la formation
 
@@ -27,7 +27,7 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 01 — Comprendre le Product Management (étudiée, non notée) |
+| Leçon du bloc actif | 02 — Product Strategy : vision, objectifs et feuille de route (étudiée, non notée) |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
@@ -798,3 +798,109 @@ Arbitrage : ne pas construire immédiatement les vingt fonctionnalités. Vérifi
 **Leçon 02 — Product Strategy : vision, objectifs et feuille de route.**
 
 - 2026-12-29 — Ouverture du bloc Product Management & Product Leadership après validation du directeur ; leçon 01 étudiée, cas AI Evaluation Studio simulé, note non attribuée.
+
+
+## Leçon 02 — Product Strategy : vision, objectifs et feuille de route
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; note non attribuée ; aucune certification indépendante.
+
+### Objectifs pédagogiques
+
+- Distinguer vision, stratégie, objectifs et roadmap.
+- Définir une vision produit centrée sur le changement apporté aux utilisateurs.
+- Formuler une stratégie avec des choix et des renoncements explicites.
+- Distinguer outputs (livrables) et outcomes (résultats).
+- Construire des objectifs et résultats clés (OKR) mesurables.
+- Construire une roadmap adaptative orientée résultats.
+
+### Notions étudiées
+
+**Vision produit :** description durable du futur que le produit veut contribuer à créer pour ses utilisateurs. Elle n'est ni une liste de fonctionnalités, ni un objectif financier à court terme.
+
+**Product Strategy :** choix cohérents qui indiquent comment la vision sera rendue possible : segments prioritaires, problèmes à résoudre, proposition de valeur, différenciation, capacités mobilisées, hypothèses, risques et renoncements. Une stratégie doit expliquer ce que l'organisation ne fera pas, au moins pour le moment.
+
+**Product Goals :** résultats mesurables qui indiquent si la stratégie progresse.
+
+**Product Roadmap :** représentation partagée de la direction et des initiatives prioritaires au fil du temps. Elle relie les activités à la stratégie et doit évoluer avec les apprentissages. Elle n'est pas une spécification détaillée ni un engagement rigide sur des dates lointaines.
+
+Distinction output/outcome :
+- Output : fonctionnalité, écran, intégration ou livrable produit.
+- Outcome : changement observable chez l'utilisateur ou dans les résultats de l'entreprise.
+- Un output n'est utile que s'il contribue à un outcome recherché.
+
+**OKR :** Objective qualitatif qui exprime un changement important, accompagné de Key Results quantitatifs qui mesurent les résultats. Les Key Results ne doivent pas être une simple liste de tâches.
+
+Structure de roadmap étudiée :
+- Now : problèmes et initiatives suffisamment compris pour être prioritaires.
+- Next : prochaines opportunités probables, encore susceptibles d'évoluer.
+- Later : orientations à explorer, avec davantage d'incertitude.
+
+Plus l'horizon est éloigné, plus les détails et dates doivent être considérés comme provisoires. Une roadmap utile communique le pourquoi et le résultat visé, pas seulement les fonctionnalités.
+
+### Étude de cas réalisée par l'IA — AI Evaluation Studio
+
+**Nature :** cas stratégique simulé, non validé auprès de clients réels.
+
+Vision proposée :
+« Permettre aux équipes qui développent des logiciels IA de créer des systèmes fiables, mesurables et économiquement maîtrisés, sans dépendre d'un seul fournisseur. »
+
+Choix stratégiques hypothétiques :
+- Segment initial : startups développant des applications IA.
+- Problème prioritaire : régressions de qualité et coûts imprévus.
+- Proposition de valeur : tester, comparer et surveiller les modèles IA.
+- Différenciation recherchée : évaluations reproductibles et visibilité sur les coûts.
+- Segment temporairement non prioritaire : grandes entreprises ayant des exigences complexes de conformité et d'approvisionnement.
+
+Exemple d'OKR fictif :
+- Objective : améliorer la fiabilité des évaluations IA.
+- KR1 : faire passer la proportion d'évaluations reproductibles de 70 % à 95 %.
+- KR2 : réduire de 40 % les échecs inexpliqués.
+- KR3 : faire passer de 50 % à 80 % la proportion d'utilisateurs capables d'identifier la cause d'une régression.
+
+Ces chiffres sont des cibles illustratives, pas des résultats observés. Ils nécessiteraient des définitions opérationnelles, une baseline mesurée, une période, une population et des règles de calcul.
+
+Roadmap illustrative orientée résultats :
+- Now : comprendre les échecs, tester un diagnostic explicatif, vérifier la reproductibilité.
+- Next : comparaison fiable entre modèles, suivi des coûts par projet, historique des régressions.
+- Later : alertes automatisées, intégrations avancées, collaboration et fonctionnalités entreprise.
+
+Arbitrage : ne pas annoncer toutes les fonctionnalités futures comme des engagements. Les initiatives doivent être réévaluées en fonction des apprentissages de discovery, des résultats, des dépendances et de la faisabilité.
+
+### Contrôle de cohérence et pièges identifiés
+
+- Une vision vague (« devenir le meilleur ») n'indique ni le bénéficiaire ni le changement attendu.
+- Une stratégie sans renoncement ressemble souvent à une liste d'ambitions, pas à un choix.
+- Une roadmap composée uniquement de fonctionnalités mesure l'activité de livraison, pas la valeur créée.
+- Un KR formulé comme « livrer trois intégrations » est un output ; il ne prouve pas que les utilisateurs en tirent un bénéfice.
+- Des objectifs chiffrés sans baseline, définition, période et source de données sont difficilement vérifiables.
+- Des dates trop précises sur un horizon lointain créent une fausse certitude.
+- Les OKR ne remplacent ni la recherche utilisateur ni l'analyse financière et technique.
+
+### Livrable
+
+Cadre stratégique synthétique AI Evaluation Studio : vision, segment initial, problème, proposition de valeur, renoncements, OKR illustratifs et roadmap Now/Next/Later.
+
+### Sources consultées
+
+- Atlassian, « Product strategy: Definition, best practices & how to build one » : https://www.atlassian.com/agile/product-management/product-strategy
+- Atlassian, « Product Roadmap Guide » : https://www.atlassian.com/agile/product-management/product-roadmaps
+- Silicon Valley Product Group, « Product Strategy — Overview » : https://www.svpg.com/product-strategy-overview/
+- Silicon Valley Product Group, « Product Roadmaps » : https://www.svpg.com/product-roadmaps/
+- Silicon Valley Product Group, « Product Success » : https://www.svpg.com/product-success/
+- Silicon Valley Product Group, « Vision vs. Strategy » : https://svpg.pensocostud.io/vision-vs-strategy/
+- Silicon Valley Product Group, « Changing How You Decide Which Problems To Solve » : https://www.svpg.com/changing-how-you-decide-which-problems-to-solve/
+- VMware Tanzu Labs, « Product Manager Playbook » : https://www.vmware.com/docs/white-paper-vmware-tanzu-labs-product-manager-playbook
+
+### Limites et lacunes
+
+- Vision, positionnement, segments, OKR et roadmap sont des propositions pédagogiques simulées.
+- Aucun entretien client, test d'hypothèse, baseline produit ou résultat opérationnel n'a été mesuré.
+- Les OKR proposés devront être révisés après définition des événements analytiques et collecte de données fiables.
+- Aucune note attribuée : une évaluation structurée et une épreuve de transfert sont nécessaires avant de déclarer la maîtrise.
+
+### Prochaine étape
+
+**Leçon 03 — Priorisation : arbitrage entre valeur, effort, risque et coûts.**
+
+- 2026-12-29 — Leçon 02 étudiée ; distinction vision/stratégie/objectifs/roadmap, OKR et roadmap outcome-based appliqués à un cas fictif AI Evaluation Studio ; note non attribuée.

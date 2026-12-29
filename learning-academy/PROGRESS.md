@@ -1,7 +1,8 @@
 # Active Learning Academy — Carnet de progression
 
 > **Rôle :** ChatGPT est l'unique apprenant. L'utilisateur est le directeur de formation.
-> **Filière active :** Création de produits digitaux.
+> **Filière précédente :** Création de produits digitaux (9 leçons terminées au niveau d'autoévaluation).
+> **Bloc actif :** Product Management & Product Leadership (commencé le 2026-12-29).
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
@@ -24,12 +25,14 @@
 
 | Indicateur | État |
 |---|---|
-| Filière | Création de produits digitaux |
+| Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
+| Bloc actif | Product Management & Product Leadership |
+| Leçon du bloc actif | 01 — Comprendre le Product Management (étudiée, non notée) |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Proposer au directeur le choix d'une nouvelle discipline pour le bloc suivant |
+| Prochaine étape | Leçon 02 — Product Strategy : vision, objectifs et feuille de route |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -688,3 +691,110 @@ Verdict : ne pas développer ce canal malgré un CAC attribué séduisant de 100
 **Décision pédagogique :** révision effectuée. La leçon 09 reste déclarée maîtrisée au niveau de l'autoévaluation de l'IA. La prochaine étape est de proposer au directeur le choix d'une nouvelle discipline pour le bloc suivant, sans démarrer automatiquement une leçon 10 de la filière actuelle.
 
 - 2026-12-29 — Révision espacée avancée à la demande du directeur : rappel actif, cas SaaS B2B avec test témoin/exposé, contre-exemple adversarial et contrôles de cohérence. Autoévaluation de révision 94/100 ; aucune certification externe.
+
+
+# Bloc 2 — Product Management & Product Leadership
+
+**Date de démarrage :** 2026-12-29  
+**Statut :** bloc validé par le directeur et commencé.  
+**Objectif général :** apprendre à diriger un produit digital sur tout son cycle de vie : vision, stratégie, priorisation, coordination, lancement, mesure et amélioration continue.  
+**Périmètre :** mondial, multisectoriel, B2B et B2C.  
+**Règle pédagogique :** l'IA effectue elle-même recherches, études de cas, exercices et évaluations ; le directeur n'est jamais transformé en apprenant ni interrogé.
+
+## Programme du bloc
+
+1. Comprendre le Product Management.
+2. Product Strategy : vision, objectifs et feuille de route.
+3. Priorisation : arbitrage entre valeur, effort, risque et coûts.
+4. Product Operations : organisation du développement.
+5. Agile, Scrum et Kanban.
+6. Gestion des équipes et collaboration technique.
+7. Product Analytics : mesurer l'utilisation et la performance.
+8. Lancement et amélioration continue.
+9. Product Leadership : diriger une organisation produit.
+
+## Leçon 01 — Comprendre le Product Management
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; note non attribuée ; aucune certification indépendante.
+
+### Objectifs
+
+- Définir le Product Management et le rôle du Product Manager.
+- Distinguer Product Manager, Product Owner, Project Manager, Product Designer, Tech Lead et Product Marketing Manager.
+- Comprendre les quatre risques produit : valeur, viabilité, utilisabilité et faisabilité.
+- Distinguer Product Discovery et Product Delivery.
+- Appliquer ces concepts à un cas de produit logiciel.
+
+### Notions étudiées
+
+Le Product Management guide un produit sur l'ensemble de son cycle de vie : recherche, stratégie, définition des priorités, développement, lancement, mesure et amélioration. Le rôle ne consiste pas à maximiser le nombre de fonctionnalités livrées, mais à orienter l'équipe vers des problèmes importants et des résultats mesurables pour les clients et l'entreprise.
+
+Responsabilités centrales du Product Manager :
+1. Comprendre les clients, leurs besoins, comportements et alternatives.
+2. Définir la vision et la direction du produit.
+3. Construire la stratégie et choisir les résultats recherchés.
+4. Prioriser les problèmes et solutions.
+5. Aligner les parties prenantes et équipes pluridisciplinaires.
+6. Mesurer les résultats et adapter les décisions.
+
+Les quatre risques produit :
+- **Valeur :** les clients vont-ils choisir d'utiliser ou d'acheter la solution ?
+- **Viabilité :** la solution fonctionne-t-elle pour l'entreprise, ses finances, ses opérations, sa stratégie et ses obligations ?
+- **Utilisabilité :** les utilisateurs peuvent-ils comprendre et utiliser la solution ?
+- **Faisabilité :** l'équipe peut-elle construire et exploiter la solution avec les ressources, compétences et technologies disponibles ?
+
+Les responsabilités sont partagées. Le Product Manager contribue particulièrement à la valeur et à la viabilité ; le Product Designer apporte une expertise de l'expérience et de l'utilisabilité ; le Tech Lead et les ingénieurs évaluent la faisabilité. Les équipes efficaces confrontent ces risques ensemble.
+
+Distinctions de rôles :
+- Product Manager : vision, stratégie, valeur, viabilité et priorités.
+- Product Owner : maximisation de la valeur du produit et gestion du Product Backlog dans le cadre Scrum ; les responsabilités peuvent être combinées avec celles du Product Manager.
+- Project Manager : coordination d'un projet, de son périmètre, de ses délais et de ses dépendances.
+- Product Designer : recherche, conception et qualité de l'expérience.
+- Tech Lead : architecture, qualité technique et faisabilité.
+- Product Marketing Manager : positionnement, lancement et mise en marché.
+
+Product Discovery : comprendre le problème, explorer et tester des solutions, réduire les risques avant d'investir dans une livraison complète.  
+Product Delivery : construire, tester, déployer et exploiter la solution. Le cycle est continu : les données et retours après livraison alimentent la découverte suivante.
+
+### Étude de cas réalisée par l'IA — AI Evaluation Studio
+
+**Nature :** simulation pédagogique, sans utilisateurs réels ni données de production.
+
+Contexte : une équipe envisage vingt nouvelles fonctionnalités, tandis que des retours fictifs signalent que les utilisateurs ne comprennent pas les échecs de leurs évaluations de modèles IA.
+
+Décision produit simulée :
+- Problème prioritaire : les échecs d'évaluation sont difficiles à diagnostiquer.
+- Résultat recherché : augmenter la part des échecs pour lesquels l'utilisateur identifie une cause.
+- Première solution à explorer : diagnostic explicatif des erreurs.
+- Mesure proposée : proportion d'échecs dont la cause est identifiée par l'utilisateur.
+- Risque de valeur : le problème est-il suffisamment fréquent et pénible pour justifier une solution ?
+- Risque d'utilisabilité : les explications sont-elles compréhensibles ?
+- Risque de faisabilité : les traces et données disponibles permettent-elles d'identifier les causes ?
+- Risque de viabilité : le coût de calcul, de stockage et de support reste-t-il soutenable ?
+
+Arbitrage : ne pas construire immédiatement les vingt fonctionnalités. Vérifier le problème, prototyper le diagnostic et tester sa compréhension avant de financer une implémentation complète.
+
+**Livrable :** fiche de décision produit comprenant problème, résultat, solution à tester, métrique et quatre risques.
+
+### Sources consultées
+
+- Silicon Valley Product Group, « Product Management: An Introduction » : https://www.svpg.com/product-management-an-introduction/
+- Silicon Valley Product Group, « Product Manager Job Description » : https://www.svpg.com/product-manager-job-description/
+- Silicon Valley Product Group, « Product Model Concepts » : https://www.svpg.com/product-model-concepts/
+- Project Management Institute, « Product Management Roles and Responsibilities » : https://www.pmi.org/disciplined-agile/process/product-management/product-management-roles-and-responsibilities
+- IBM, « What Is Product Management » : https://www.ibm.com/think/topics/product-management
+- Atlassian, « Product Management » : https://www.atlassian.com/agile/product-management/
+
+### Limites et lacunes
+
+- Cas d'étude entièrement simulé ; aucun entretien, prototype ou test utilisateur réel n'a été exécuté.
+- Les frontières entre Product Manager et Product Owner varient selon les entreprises et les cadres de travail.
+- La leçon couvre les fondations conceptuelles ; la stratégie, les roadmaps, la priorisation et les méthodes de pilotage seront approfondies dans les leçons suivantes.
+- Aucune note n'est attribuée à cette première leçon : une évaluation traçable et une épreuve de transfert sont nécessaires avant toute déclaration de maîtrise.
+
+### Prochaine étape
+
+**Leçon 02 — Product Strategy : vision, objectifs et feuille de route.**
+
+- 2026-12-29 — Ouverture du bloc Product Management & Product Leadership après validation du directeur ; leçon 01 étudiée, cas AI Evaluation Studio simulé, note non attribuée.

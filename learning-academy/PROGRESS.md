@@ -28,7 +28,7 @@
 | Leçons étudiées | 8 |
 | Leçons avec note déjà annoncée | 6 |
 | Leçons à évaluer / notes manquantes | Leçon 05 et leçon 08 |
-| Leçons terminées dans le programme | 7 terminées ; leçon 08 étudiée et autoévaluée, maîtrise à confirmer |
+| Leçons terminées dans le programme | 8 étudiées ; leçon 08 validée par autoévaluation et épreuve de transfert, sans examinateur externe |
 | Prochaine leçon | 09 — Marketing, acquisition et croissance |
 | Dernière session | 2026-12-28 |
 
@@ -316,3 +316,94 @@ Statut : autoévaluation uniquement, sans examinateur indépendant. Le seuil de 
 ### Complément aux prochaines actions pédagogiques
 
 6. Avant de déclarer la leçon 08 maîtrisée, construire et tester un modèle de trésorerie et de cohortes, puis réaliser une épreuve de transfert indépendante si un examinateur est disponible.
+
+
+#### Modèle financier sur 12 mois et analyse de cohortes — 2026-12-29
+
+**Objectif :** approfondir la leçon 08 par un modèle mensuel, l'analyse des cohortes, des scénarios de résistance et une épreuve de transfert vers un autre modèle économique.
+
+##### Hypothèses du modèle AI Evaluation Studio
+
+Toutes les valeurs sont des hypothèses pédagogiques, non des observations commerciales. ARPA 91,50 $/mois ; nouveaux clients par mois [12, 15, 18, 22, 26, 30, 34, 38, 42, 46, 50, 55] ; churn 3 %/mois ; remboursements 1,5 % du CA brut ; frais de paiement 3 % du CA brut ; IA 15,85 $/client/mois ; support 8 $/client/mois ; infrastructure 500 $/mois ; frais fixes 2 000 $/mois ; CAC 120 $/nouveau client.
+
+Formule d'évolution : clients actifs du mois t = clients actifs du mois t−1 × (1 − churn) + nouveaux clients du mois t. Les nouveaux clients sont supposés actifs pendant tout le mois d'acquisition ; les dates exactes d'arrivée, délais d'encaissement et échéances de facturation ne sont pas modélisés.
+
+| Mois | Nouveaux clients | Clients actifs calculés | CA brut ($) | Résultat mensuel simplifié ($) |
+|---:|---:|---:|---:|---:|
+| 1 | 12 | 12,0 | 1 098 | -3 178 |
+| 2 | 15 | 26,6 | 2 438 | -2 607 |
+| 3 | 18 | 43,8 | 4 011 | -1 875 |
+| 4 | 22 | 64,5 | 5 904 | -1 041 |
+| 5 | 26 | 88,6 | 8 106 | 8 |
+| 6 | 30 | 115,9 | 10 608 | 1 265 |
+| 7 | 34 | 146,5 | 13 401 | 2 725 |
+| 8 | 38 | 180,1 | 16 476 | 4 380 |
+| 9 | 42 | 216,7 | 19 824 | 6 225 |
+| 10 | 46 | 256,2 | 23 439 | 8 254 |
+| 11 | 50 | 298,5 | 27 310 | 10 463 |
+| 12 | 55 | 344,5 | 31 524 | 12 788 |
+
+Résultats cumulés et interprétation :
+- 388 nouveaux clients acquis au total et environ 344,5 clients actifs à M12.
+- CA brut cumulé : environ 164 139 $.
+- Résultat simplifié cumulé : environ 37 408 $.
+- Résultat mensuel positif à partir de M5 ; cumul positif à partir de M9.
+- Déficit cumulé maximal : environ 8 700 $ à M4. Ce déficit indique un besoin minimal de financement dans cette simulation, avant marge de sécurité et postes omis.
+- Le résultat n'est pas une prévision de trésorerie complète : fiscalité, salaires fondateurs, investissements, délais d'encaissement, remboursements décalés et besoin en fonds de roulement ne sont pas intégralement modélisés.
+
+##### Cohortes et unit economics
+
+Avec 3 % de churn mensuel constant, rétention après n mois = 0,97^n. La rétention théorique à 12 mois est 69,38 %.
+
+Contribution mensuelle moyenne/client après remboursements, frais de paiement, IA et support :
+91,50 × (1 − 1,5 %) − (91,50 × 3 %) − 15,85 − 8 = 63,5325 $.
+
+- CAC : 120 $.
+- Payback CAC : 120 / 63,5325 = environ 1,89 mois.
+- LTV simplifiée : 63,5325 / 3 % = environ 2 117,75 $.
+- LTV/CAC : environ 17,65.
+- La LTV est un modèle simplifié fondé sur un churn constant et une contribution stable ; elle n'est ni garantie ni une mesure observée. Elle exclut certains coûts fixes et doit être complétée par des analyses de cohortes réelles.
+
+##### Tests de résistance
+
+| Scénario | Churn | CAC | Coût IA/client | Résultat cumulé M12 |
+|---|---:|---:|---:|---:|
+| Base | 3 % | 120 $ | 15,85 $ | +37 408 $ |
+| Intermédiaire | 4 % | 150 $ | 20 $ | +15 309 $ |
+| Dégradé | 6 % | 180 $ | 25 $ | -10 228 $ |
+
+Dans le scénario dégradé, le résultat mensuel de M12 reste positif (environ 4 327 $), mais le cumul annuel demeure négatif (environ -10 228 $). Cela distingue rentabilité mensuelle et récupération des pertes de démarrage. Les chiffres sont issus des hypothèses ci-dessus, pas de données réelles.
+
+##### Épreuve de transfert — ReturnFlow (cas fictif)
+
+Produit B2B de gestion des retours e-commerce, avec abonnement + facturation à l'usage. Hypothèses d'un mois : 30 marchands actifs, abonnement 199 $/mois, 120 retours/marchand, supplément 0,50 $/retour, coût technique 0,08 $/retour, frais de paiement 3 %, support 12 $/marchand, infrastructure directe 700 $, frais fixes 1 500 $, 8 nouveaux marchands acquis à CAC 250 $.
+
+- Abonnements : 30 × 199 = 5 970 $.
+- Usage : 30 × 120 × 0,50 = 1 800 $.
+- CA : 7 770 $.
+- Coût traitement : 3600 × 0,08 = 288 $.
+- Frais paiement : 233,10 $ ; support : 360 $ ; infrastructure directe : 700 $.
+- Marge brute : 6 188,90 $, soit 79,65 %.
+- Acquisition : 8 × 250 = 2 000 $.
+- Résultat simplifié : 7 770 − 288 − 233,10 − 360 − 700 − 2 000 − 1 500 = 2 688,90 $.
+- Contribution mensuelle par marchand après coûts directs et allocation de l'infrastructure (700/30) : environ 206,30 $ ; payback CAC : environ 1,21 mois.
+
+Ce cas est un exercice de transfert, pas une validation commerciale. Il montre l'application des unit economics à un modèle hybride abonnement/usage et à un secteur différent.
+
+##### Évaluation de transfert et décision
+
+Grille d'autoévaluation par l'IA, sur 100 :
+- Exactitude des calculs et formules : 23/25.
+- Explication et compréhension des mécanismes : 18/20.
+- Application du modèle sur 12 mois et cohortes : 24/25.
+- Analyse des risques, trésorerie et limites : 19/20.
+- Traçabilité et distinction hypothèses/faits : 9/10.
+- **Total : 93/100 (18,6/20).**
+
+Décision pédagogique : seuil interne de 90/100 dépassé et exercice de transfert réalisé. La leçon 08 est déclarée **maîtrisée au niveau de l'autoévaluation de l'IA**. Limite de preuve : aucun examinateur indépendant n'a vérifié cette note ; les résultats ne constituent pas une certification externe ni une preuve de performance commerciale. Les compétences sont jugées maîtrisées dans le cadre de cette formation, avec pratique future nécessaire sur des données réelles.
+
+##### Prochaine étape
+
+Leçon 09 — Marketing, acquisition et stratégies de croissance : segmentation, positionnement, proposition de valeur, canaux d'acquisition, funnel, conversion, activation, rétention, referral, expérimentation et mesure CAC par canal. Approche mondiale et multisectorielle.
+
+- 2026-12-29 — Ajout du modèle financier sur 12 mois, analyse de cohortes, trois scénarios de résistance, exercice de transfert ReturnFlow et autoévaluation 93/100. Leçon 08 déclarée maîtrisée au niveau de l'autoévaluation de l'IA, avec réserve explicite sur l'absence d'examinateur externe.

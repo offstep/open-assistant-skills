@@ -12,7 +12,8 @@ export function mount(root, config, data, adapter) {
   const has = (id) => mods.has(id);
   const v = (id) => mods.get(id)?.variant;
   const cur = config.currency;
-  const readFavorites = () => { try { const value = JSON.parse(localStorage.getItem("boutique:favorites") || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };\n  const st = { page: "home", id: "", cart: [], favs: readFavorites(), choices: {}, error: "", query: "", category: "", sort: "", done: "" };
+  const readFavorites = () => { try { const value = JSON.parse(localStorage.getItem("boutique:favorites") || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
+  const st = { page: "home", id: "", cart: [], favs: readFavorites(), choices: {}, error: "", query: "", category: "", sort: "", done: "" };
   const byId = (id) => data.products.find((p) => String(p.id) === id);
 
   const home = {
@@ -48,7 +49,8 @@ export function mount(root, config, data, adapter) {
   };
   const views = {
     home: () => config.home.filter((id) => has(id) && home[id]).map((id) => home[id]()).join(""),
-    catalog, product, cart, checkout,\n    favorites: () => S.productGrid({ products: data.products.filter((p) => st.favs.includes(p.id)), title: "Mes favoris", card: v("product-card"), currency: cur }) || "<p>Aucun favori pour le moment.</p>",
+    catalog, product, cart, checkout,
+    favorites: () => S.productGrid({ products: data.products.filter((p) => st.favs.includes(p.id)), title: "Mes favoris", card: v("product-card"), currency: cur }) || "<p>Aucun favori pour le moment.</p>",
     done: () => `<h1>Commande reçue</h1><p>${esc(st.done)}</p>`,
   };
 
@@ -64,7 +66,8 @@ export function mount(root, config, data, adapter) {
     if (!b) return;
     const { action, id, i, d, option, value } = b.dataset;
     if (action === "home") go("home");
-    else if (action === "catalog") go("catalog", { category: "", query: "", sort: "" });\n    else if (action === "favorites" && has("favorites")) go("favorites");
+    else if (action === "catalog") go("catalog", { category: "", query: "", sort: "" });
+    else if (action === "favorites" && has("favorites")) go("favorites");
     else if (action === "category") go("catalog", { category: id, query: "" });
     else if (action === "open") go("product", { id, choices: {} });
     else if (action === "cart") go("cart");

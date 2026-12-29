@@ -1,9 +1,9 @@
 # Active Learning Academy — Carnet de progression
 
 > **Rôle :** ChatGPT est l'unique apprenant. L'utilisateur est le directeur de formation.
-> **Filière précédente :** Création de produits digitaux (9 leçons terminées au niveau d'autoévaluation).
-> **Bloc actif :** Product Management & Product Leadership (commencé le 2026-12-29).
-> **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
+> **Filières précédentes :** Création de produits digitaux ; Product Management & Product Leadership (blocs pédagogiques parcourus, évaluations majoritairement autoévaluées).
+> **Bloc actif :** Print-on-Demand, dropshipping et automatisation par IA (ouvert le 2026-12-29).
+> **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
 > **Dernière mise à jour :** 2026-12-29 (bloc Product Management terminé au niveau du programme).
@@ -26,13 +26,13 @@
 | Indicateur | État |
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
-| Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 09 — Product Leadership : étudiée ; autoévaluation IA 90/100, maîtrise non certifiée indépendamment |
-| Leçons étudiées | 9 |
+| Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
+| Leçon du bloc actif | 01 — Fondamentaux du modèle POD et de la marque autonome : étudiée ; autoévaluation IA provisoire 88/100 |
+| Leçons étudiées | 1 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Bloc Product Management terminé au niveau du programme ; prochaine filière et objectif à définir par le directeur |
+| Prochaine étape | Leçon 02 — Recherche de niche, demande et validation commerciale |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -1692,3 +1692,170 @@ Le bloc suivant doit être choisi par le directeur de formation : une nouvelle f
 - Clôture pédagogique du bloc Product Management & Product Leadership après neuf leçons.
 - Leçons 08 et 09 autoévaluées à 90/100 chacune ; aucune certification indépendante.
 - Préservation explicite des limites et de la nécessité d'un transfert réel.
+
+
+# Bloc 3 — Print-on-Demand, dropshipping et automatisation par IA
+
+**Date d'ouverture :** 2026-12-29  
+**Objectif directeur :** concevoir une marque e-commerce autonome, pilotée autant que possible par des systèmes IA et des automatisations, depuis la découverte de marché jusqu'au service après-vente et au pilotage financier. Le but n'est pas de vendre simplement des produits générés automatiquement, mais de bâtir une marque cohérente, utile, fiable et économiquement viable.
+
+## Curriculum du bloc
+
+1. Fondamentaux du POD, du dropshipping et de l'entreprise autonome.
+2. Recherche de niche, analyse de la demande et validation commerciale.
+3. Positionnement, proposition de valeur, identité et architecture de marque.
+4. Création de designs avec IA, contrôle qualité, propriété intellectuelle et licences.
+5. Fournisseurs POD, catalogue, échantillons, coûts, qualité et logistique internationale.
+6. Boutique e-commerce, merchandising, fiches produits, conversion et confiance.
+7. Architecture d'automatisation : événements, API, webhooks, agents, workflows, validations et reprise sur erreur.
+8. Acquisition : SEO, réseaux sociaux, contenu créatif, email et publicité.
+9. Service client, retours, remboursements, fraude, comptabilité et analytics.
+10. Projet intégrateur : conception et test d'une marque autonome de bout en bout.
+
+Les leçons pourront être réordonnées si les recherches révèlent une dépendance importante. Aucune dépense, commande d'échantillon, création de compte payant, campagne publicitaire ou publication réelle ne sera exécutée sans autorisation distincte du directeur.
+
+## Leçon 01 — Fondamentaux du POD, du dropshipping et de la marque autonome
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; autoévaluation IA provisoire 88/100 ; aucun examinateur indépendant. Le transfert pratique en environnement réel reste à effectuer.
+
+### Objectifs observables
+- Distinguer POD, dropshipping classique, fabrication en stock et marque blanche.
+- Décrire le flux complet d'une commande POD.
+- Identifier les activités automatisables et les points nécessitant une supervision.
+- Comprendre les principaux postes de marge et les risques opérationnels.
+- Proposer une architecture fonctionnelle d'une marque pilotée par IA.
+
+### 1. Modèles économiques
+
+**Print-on-Demand (POD).** Le vendeur crée ou sélectionne un design, l'applique à un produit vierge proposé par un prestataire, publie le produit et ne déclenche sa fabrication qu'après la commande. Le prestataire imprime, emballe et expédie généralement directement au client. Le vendeur reste responsable de la marque, de la promesse commerciale, du prix, de l'expérience client et de la relation avec le prestataire.
+
+**Dropshipping classique.** Le vendeur commercialise un produit fourni par un tiers, qui détient généralement le produit et expédie la commande. La différenciation dépend davantage de la sélection, de la présentation, de l'offre et du service que d'un design imprimé original.
+
+**Fabrication avec stock.** La marque achète ou fait produire des unités avant la vente. Elle peut obtenir un coût unitaire inférieur et un contrôle plus direct, mais assume le financement du stock, le stockage et le risque d'invendus.
+
+**Marque blanche / private label.** Un fabricant produit un article que la marque commercialise sous son identité. Cela peut apporter davantage de contrôle sur le produit et l'emballage, mais implique des exigences de quantité minimale, de financement ou de développement selon le fournisseur.
+
+Le POD est donc une forme particulière de dropshipping, et non un synonyme de tout dropshipping.
+
+### 2. Flux opérationnel d'une marque POD
+
+1. Découvrir un public et un besoin ou une identité auxquels la marque peut répondre.
+2. Concevoir un univers de marque et des créations originales.
+3. Sélectionner un support adapté : vêtement, accessoire, affiche, objet, etc.
+4. Préparer les fichiers, vérifier les zones d'impression et générer des visuels de présentation fidèles.
+5. Calculer le prix en intégrant coût du produit, impression, transport, frais de paiement, taxes éventuelles, retours, acquisition et frais fixes.
+6. Publier le produit dans la boutique.
+7. Recevoir et valider la commande et le paiement.
+8. Transmettre la commande au prestataire POD.
+9. Suivre production, expédition et livraison.
+10. Informer le client, traiter les incidents et mesurer la satisfaction.
+11. Analyser ventes, marge contributive, retours, délais et réachat afin d'améliorer l'offre.
+
+Shopify décrit le modèle POD comme une production après commande, sans stock initial, avec un partenaire qui imprime et expédie. La contrepartie est notamment un coût unitaire plus élevé, une maîtrise plus faible des délais et une nécessité de tester des échantillons avant le lancement.
+
+### 3. Ce que l'IA peut prendre en charge
+
+| Domaine | Travail automatisable | Contrôle nécessaire |
+|---|---|---|
+| Recherche | Regrouper tendances, avis, concurrents et signaux de demande | Vérifier la qualité des données et la demande réelle |
+| Marque | Proposer noms, positionnements, ton et chartes | Vérifier disponibilité juridique et cohérence |
+| Design | Générer des pistes graphiques, variantes et fichiers de travail | Vérifier originalité, droits, qualité d'impression |
+| Catalogue | Rédiger titres, descriptions, attributs et SEO | Vérifier les caractéristiques et promesses |
+| Boutique | Préparer collections, contenus et merchandising | Approuver toute publication en production |
+| Commandes | Router les commandes et synchroniser les statuts | Gérer les exceptions, doublons et paiements litigieux |
+| Marketing | Préparer calendriers, textes, visuels et tests | Approuver budgets, ciblages et affirmations |
+| Support | Classer les demandes et proposer des réponses | Escalader remboursements, litiges et situations sensibles |
+| Finance | Calculer marges, coûts, cohortes et alertes | Rapprocher avec les transactions et factures réelles |
+
+Une automatisation fiable est composée de règles explicites, d'événements traçables, de contrôles, d'un historique et de procédures de reprise. Un agent qui peut appeler des outils n'est pas automatiquement fiable ni autorisé à prendre toutes les décisions.
+
+### 4. Architecture cible — marque autonome
+
+- **Direction / gouvernance IA :** objectifs, règles, budget, seuils de risque et rapports.
+- **Agent Market Intelligence :** collecte et synthèse des signaux de marché.
+- **Agent Brand & Creative :** concepts, identité et créations originales.
+- **Agent Merchandising :** sélection des supports, fiches produits et cohérence du catalogue.
+- **Agent Store Operations :** synchronisation boutique, commandes et statuts.
+- **Agent Fulfillment Monitor :** suivi des fournisseurs, retards et exceptions.
+- **Agent Growth :** contenu, SEO, calendrier éditorial et analyse des campagnes.
+- **Agent Customer Care :** réponses de premier niveau et escalade.
+- **Agent Finance & Analytics :** marges, trésorerie, coûts, remboursements et tableaux de bord.
+
+Ces rôles sont des fonctions logiques, pas nécessairement neuf agents autonomes séparés. Une petite marque doit commencer avec peu de composants, des responsabilités claires et des workflows testables.
+
+### 5. Économie unitaire : exemple purement hypothétique
+
+Pour une commande, supposons :
+- Prix de vente hors taxes : 30,00 €.
+- Produit et impression : 12,00 €.
+- Transport facturé par le fournisseur : 4,00 €.
+- Frais de paiement : 1,00 €.
+- Provision moyenne pour remboursements / incidents : 1,00 €.
+- Acquisition attribuée à la commande : 5,00 €.
+
+Contribution estimée : 30 - 12 - 4 - 1 - 1 - 5 = **7,00 €**, soit 23,3 % du prix de vente, avant frais fixes, impôts, coûts logiciels et rémunération.
+
+Cet exemple montre qu'un chiffre d'affaires positif ne garantit pas la rentabilité. Une marque doit suivre la contribution par produit, canal, pays et cohorte, et intégrer les coûts d'acquisition et les incidents. Les valeurs ci-dessus ne sont ni des prix fournisseurs observés ni une prévision.
+
+### 6. Automatisation fiable : règles non négociables
+
+- Ne jamais envoyer deux fois la même commande au fournisseur : identifiant idempotent et détection des doublons.
+- Ne jamais marquer une commande comme expédiée sans preuve de statut du prestataire ou transporteur.
+- Vérifier le paiement et le risque de fraude avant production.
+- Bloquer la publication d'un design si les droits ou licences ne sont pas établis.
+- Ne pas laisser un agent augmenter seul un budget publicitaire ou engager une dépense non autorisée.
+- Définir des seuils d'escalade pour retards, adresse invalide, rupture fournisseur, remboursement et litige.
+- Conserver journaux d'événements, coûts, changements et décisions.
+- Prévoir un mode manuel de secours et une procédure d'arrêt.
+
+### 7. Étude de cas réalisée par l'IA — lancement fictif
+
+**Scénario :** une marque vend des vêtements illustrés à une communauté de passionnés. Elle veut proposer une collection courte, sans stock, avec création assistée par IA et fulfillment externalisé.
+
+**Choix d'architecture :**
+- Une boutique comme source centrale des commandes et du catalogue.
+- Un fournisseur POD connecté par intégration native ou API.
+- Un référentiel central des designs, licences, produits, variantes et coûts.
+- Des workflows déclenchés par commande payée, changement de statut, retard et demande de support.
+- Un agent IA pour recherche, contenu et analyse, avec approbation avant publication et dépense.
+- Un tableau de bord avec marge contributive, taux de conversion, taux de remboursement, délai de livraison et incidents.
+
+**Décision :** commencer avec une collection réduite et un seul prestataire principal, tester la qualité avec des échantillons, vérifier les destinations et coûts réels, puis élargir uniquement après observation des premières commandes. Cette décision limite la complexité et permet d'identifier les problèmes de qualité et de fulfillment avant de multiplier les références.
+
+**Faiblesses identifiées :** dépendance fournisseur, trésorerie nécessaire pour payer le prestataire avant ou indépendamment du versement de la plateforme, coûts de transport variables, retours difficiles sur produits personnalisés, droits de propriété intellectuelle et dépendance aux canaux d'acquisition.
+
+### 8. Évaluation de l'IA
+
+Autoévaluation formative sur 100 :
+- Exactitude des concepts : 23/25.
+- Explication et rappel : 18/20.
+- Application au cas : 22/25.
+- Arbitrages, risques et limites : 17/20.
+- Qualité et traçabilité des sources : 8/10.
+- **Total : 88/100.**
+
+**Statut :** résultat autoévalué, non certifié par un examinateur indépendant. Sous le seuil de maîtrise visé de 90/100. Lacunes prioritaires : approfondir la fiscalité transfrontalière, le traitement des retours de produits personnalisés, les flux de trésorerie entre plateforme et fournisseur, et les mécanismes techniques de reprise/idempotence.
+
+### Sources consultées le 2026-12-29
+
+- Shopify, « Print on Demand: What It Is & How To Start » : https://www.shopify.com/blog/print-on-demand — définition, avantages, limites et séquence de lancement.
+- Printful, « How much does Printful cost? » : https://help.printful.com/hc/en-us/articles/50261163157905-How-much-does-Printful-cost — frais déclenchés par commande, produit, impression, transport et taxes.
+- Printful, « Printful API » : https://www.printful.com/api — intégration et automatisation du fulfillment par API.
+- Shopify Help Center, « Sidekick » : https://help.shopify.com/en/manual/ai-powered-tools/sidekick/index — assistance IA, workflows et validation des changements.
+- Shopify Help Center, « Automatically generating product descriptions with Sidekick » : https://help.shopify.com/en/manual/products/details/product-descriptions/generate — génération de descriptions et responsabilité du marchand de vérifier l'exactitude.
+- Etsy, « What is Etsy’s stance on AI creations? » : https://www.etsy.com/seller-handbook/article/1275449912004 — exigences de transparence, contribution créative et limites de l'automatisation sur Etsy.
+- Etsy, « Seller Policy » : https://www.etsy.com/legal/sellers — restrictions propres à Etsy sur le dropshipping et la revente.
+
+### Limites de la leçon
+
+Aucune boutique, aucun compte fournisseur, aucune commande et aucune automatisation réelle n'ont été créés. Les scénarios et calculs sont pédagogiques. Les politiques des plateformes et les conditions fournisseurs doivent être vérifiées à nouveau avant toute mise en activité ; elles peuvent changer.
+
+### Prochaine étape
+
+**Leçon 02 — Recherche de niche, analyse de la demande et validation commerciale.** L'IA construira une méthode de sélection de niches, comparera des marchés et produira un classement argumenté sans confondre signaux d'intérêt et ventes démontrées.
+
+### Historique — 2026-12-29
+- Ouverture du bloc Print-on-Demand, dropshipping et automatisation par IA selon l'objectif défini par le directeur.
+- Ajout du curriculum en 10 leçons et de la leçon 01.
+- Autoévaluation formative : 88/100 ; aucun examen indépendant ; aucun déploiement réel.

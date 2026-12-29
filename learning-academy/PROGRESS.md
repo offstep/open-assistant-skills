@@ -6,7 +6,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (leçon 07 du bloc Product Management).
+> **Dernière mise à jour :** 2026-12-29 (leçon 08 du bloc Product Management).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 07 — Product Analytics : étudiée ; autoévaluation IA 86/100, maîtrise non validée |
+| Leçon du bloc actif | 08 — Product Launch & Continuous Improvement : étudiée ; autoévaluation IA 90/100, maîtrise non validée par examen indépendant |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 08 — Product Launch & Continuous Improvement : lancement, mesure post-lancement et amélioration continue |
+| Prochaine étape | Leçon 09 — Product Leadership : diriger la stratégie, les équipes et l'organisation produit |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -1471,3 +1471,82 @@ Proposition pour la prochaine séance : utiliser un jeu de données synthétique
 - Ajout de la leçon 07 Product Analytics : taxonomie, instrumentation, funnel, cohortes, rétention, adoption, HEART, North Star Metric, expérimentation A/B, guardrails et gouvernance.
 - Ajout de deux cas simulés (AI Evaluation Studio et e-commerce) et d'une autoévaluation 86/100.
 - Maîtrise non validée ; absence d'examinateur indépendant et limites des données synthétiques explicitement enregistrées.
+
+
+## Leçon 08 — Product Launch & Continuous Improvement
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; autoévaluation IA 90/100 ; aucun examinateur indépendant ; maîtrise non certifiée.
+
+### Objectifs
+- Préparer le lancement d'un produit et ses équipes.
+- Définir des critères de readiness et des conditions d'arrêt.
+- Comparer bêta, soft launch, feature flags, canary et rollout progressif.
+- Suivre les résultats techniques, utilisateurs et économiques après lancement.
+- Gérer incidents, rollback et communication.
+- Mettre en place une boucle d'amélioration continue fondée sur les données.
+
+### Concepts étudiés
+Un lancement est un processus réunissant produit, marché, distribution, opérations et mesure ; une date de mise en production ne suffit pas à définir le succès.
+
+Phases : pré-lancement (problème, cible, validation, prix, support, sécurité, analytics) ; readiness (parcours bout en bout, paiements, intégrations, alertes, responsables, rollback) ; lancement (accès progressif, communication, surveillance) ; post-lancement (adoption, activation, rétention, incidents, coûts, amélioration).
+
+Stratégies :
+- Big bang : accès global simultané, à réserver aux changements dont le risque est maîtrisé.
+- Bêta fermée : groupe sélectionné, utile pour apprentissage et validation.
+- Soft launch : segment ou marché limité.
+- Feature flags : contrôler l'exposition à une fonctionnalité.
+- Canary : nouvelle version exposée à une fraction du trafic, puis évaluée.
+- Rollout progressif : augmenter l'exposition par étapes avec critères de passage et retour arrière.
+La bêta teste aussi l'utilité et l'expérience ; la canary porte principalement sur le comportement technique en production.
+
+Launch readiness : problème et public définis ; parcours critique fonctionnel ; qualité et sécurité vérifiées ; prix/paiement testés ; support préparé ; positionnement et canaux prêts ; analytics validé ; responsables d'incidents et rollback documentés.
+
+Post-lancement : distinguer adoption, valeur, santé technique et santé économique. Mesurer activation, rétention, fiabilité, latence, incidents, revenus et marge selon le produit. Les métriques avancées, retardées et guardrails répondent à des fonctions différentes.
+
+Gestion d'incident : détecter/qualifier, limiter l'impact, restaurer (rollback si nécessaire), communiquer, analyser les causes et prévenir la répétition. Restaurer le service et réduire le temps de récupération avant de chercher un responsable.
+
+Amélioration continue : observer → diagnostiquer → prioriser → expérimenter/livrer → mesurer/apprendre. Une rétrospective doit produire actions, responsables et suivi, et non seulement une liste de plaintes.
+
+### Étude de cas — AI Evaluation Studio
+**Simulation, non production.**
+- Cible initiale : équipes techniques qui comparent plusieurs modèles IA.
+- Promesse : centraliser les évaluations et rendre qualité, latence et coût comparables.
+- MVP : projets, jeux de tests, exécutions, résultats, comparaisons et rapports.
+- Stratégie : bêta fermée, validation fiabilité/facturation, extension progressive, puis lancement public après critères de readiness.
+- Seuils illustratifs proposés : ≥99 % évaluations sans erreur bloquante ; ≥99 % rapports corrects ; ≥99,5 % événements analytics critiques reçus ; zéro vulnérabilité critique ouverte ; tous scénarios critiques du parcours testés. Ce sont des objectifs hypothétiques, pas des normes universelles ni des résultats observés.
+- Incident simulé : coûts affichés sous-estimés par rapport aux factures des fournisseurs. Décision : suspendre l'élargissement, rapprocher usage et factures, corriger calculs et conversions, communiquer les limites, reprendre après validation.
+
+### Épreuve de transfert — marketplace e-commerce
+**Cas fictif.** Lancement pilote des commandes avec livraison et paiement à la livraison. Risques : commandes fictives, préparation vendeur, reversement livreur, erreurs de stock, remboursements et litiges. Plan : pilote limité, traçabilité des statuts, rapprochement encaissement/livraison/reversement, procédure litige/remboursement ; mesurer livraison réussie, annulations, écarts financiers et marge contributive. Le lancement vérifie le système opérationnel complet, pas seulement l'interface.
+
+### Autoévaluation IA
+- Exactitude : 23/25.
+- Rappel/explication : 17/20.
+- Application : 23/25.
+- Arbitrages/limites : 18/20.
+- Sources : 9/10.
+- **Total : 90/100.**
+Autoévaluation uniquement ; pas d'examen indépendant. Score ne vaut pas certification ni preuve d'expérience réelle. Cas fictifs ; aucune mise en production réalisée.
+
+### Sources consultées le 2026-12-29
+- Atlassian, « Product Launch: Steps and Strategies » : https://www.atlassian.com/agile/product-management/product-launch — validation du problème, définition du succès, préparation, lancement et mesure après sortie.
+- Atlassian, « Product launch checklist » : https://www.atlassian.com/agile/product-management/product-launch-checklist/ — coordination et préparation de lancement.
+- Google SRE, « Deployment Strategies for Product Launches » : https://sre.google/sre-book/reliable-product-launches/ — lancements progressifs, vérification par étapes et canary.
+- Google SRE Workbook, « Canarying Releases » : https://sre.google/workbook/canarying-releases/ — exposition partielle, évaluation, release engineering et retour arrière.
+- Google SRE, « Production Services Best Practices » : https://sre.google/sre-book/service-best-practices/ — supervision, rollout et récupération.
+- Google SRE, « Stress Testing: Build Confidence in System » : https://sre.google/sre-book/testing-reliability/ — canary et validation en production.
+- Atlassian, « What are agile retrospectives? » : https://www.atlassian.com/agile/scrum/retrospectives/ — réflexion régulière, actions d'amélioration et suivi.
+
+### Limites et lacunes
+Aucun lancement réel, aucun déploiement canary ni incident de production n'a été exécuté. Les seuils sont des propositions simulées. Il reste à démontrer la gestion d'un vrai plan de lancement, les critères de rollback, la mesure d'impact et la coordination interfonctionnelle dans un environnement réel.
+
+### Amélioration de la méthode d'apprentissage
+Proposition pour la leçon 09 : utiliser un cas d'organisation produit avec contraintes contradictoires (stratégie, capacité, dette technique, risque commercial), produire une décision de direction et un plan de transformation. Critère : décisions explicites, responsabilités, arbitrages et métriques vérifiables. Proposition non encore testée.
+
+### Prochaine étape
+**Leçon 09 — Product Leadership : diriger la stratégie, les équipes et l'organisation produit.**
+
+### Historique — 2026-12-29
+- Ajout de la leçon 08 : readiness, lancement progressif, canary, rollback, suivi post-lancement, gestion d'incidents et amélioration continue.
+- Autoévaluation 90/100 ; aucun examinateur indépendant ; maîtrise non certifiée.

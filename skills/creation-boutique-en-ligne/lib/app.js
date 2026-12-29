@@ -12,7 +12,7 @@ export function mount(root, config, data, adapter) {
   const has = (id) => mods.has(id);
   const v = (id) => mods.get(id)?.variant;
   const cur = config.currency;
-  const st = { page: "home", id: "", cart: [], favs: [], choices: {}, error: "", query: "", category: "", sort: "", done: "" };
+  const readFavorites = () => { try { const value = JSON.parse(localStorage.getItem("boutique:favorites") || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };\n  const st = { page: "home", id: "", cart: [], favs: readFavorites(), choices: {}, error: "", query: "", category: "", sort: "", done: "" };
   const byId = (id) => data.products.find((p) => String(p.id) === id);
 
   const home = {
@@ -48,12 +48,12 @@ export function mount(root, config, data, adapter) {
   };
   const views = {
     home: () => config.home.filter((id) => has(id) && home[id]).map((id) => home[id]()).join(""),
-    catalog, product, cart, checkout,
+    catalog, product, cart, checkout,\n    favorites: () => S.productGrid({ products: data.products.filter((p) => st.favs.includes(p.id)), title: "Mes favoris", card: v("product-card"), currency: cur }) || "<p>Aucun favori pour le moment.</p>",
     done: () => `<h1>Commande reçue</h1><p>${esc(st.done)}</p>`,
   };
 
   function draw() {
-    const head = has("header-nav") ? S.headerNav({ name: config.name, variant: v("header-nav"), links: [{ action: "catalog", label: "Catalogue" }], count: st.cart.reduce((n, l) => n + l.qty, 0) }) : "";
+    const head = has("header-nav") ? S.headerNav({ name: config.name, variant: v("header-nav"), links: [{ action: "catalog", label: "Catalogue" }, ...(has("favorites") ? [{ action: "favorites", label: "Favoris" }] : [])], count: st.cart.reduce((n, l) => n + l.qty, 0) }) : "";
     const foot = has("footer") ? S.footer({ name: config.name, links: data.links }) : "";
     root.innerHTML = `${config.demo ? '<p class="demo">Démonstration : données fictives</p>' : ""}${head}<main>${views[st.page]()}</main>${foot}`;
   }
@@ -64,13 +64,13 @@ export function mount(root, config, data, adapter) {
     if (!b) return;
     const { action, id, i, d, option, value } = b.dataset;
     if (action === "home") go("home");
-    else if (action === "catalog") go("catalog", { category: "", query: "", sort: "" });
+    else if (action === "catalog") go("catalog", { category: "", query: "", sort: "" });\n    else if (action === "favorites" && has("favorites")) go("favorites");
     else if (action === "category") go("catalog", { category: id, query: "" });
     else if (action === "open") go("product", { id, choices: {} });
     else if (action === "cart") go("cart");
     else if (action === "checkout") go("checkout");
     else if (action === "choose") { st.choices = { ...st.choices, [option]: value }; st.error = ""; draw(); }
-    else if (action === "fav") { st.favs = toggleFavorite(st.favs, byId(id).id); draw(); }
+    else if (action === "fav") { st.favs = toggleFavorite(st.favs, byId(id).id); try { localStorage.setItem("boutique:favorites", JSON.stringify(st.favs)); } catch {} draw(); }
     else if (action === "add") { try { st.cart = addItem(st.cart, byId(id), st.choices); go("cart"); } catch (err) { st.error = err.message; draw(); } }
     else if (action === "qty") { const l = st.cart[i]; st.cart = setQty(st.cart, l.key, l.qty + Number(d)); draw(); }
     else if (action === "remove") { st.cart = removeItem(st.cart, st.cart[i].key); draw(); }

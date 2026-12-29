@@ -35,6 +35,7 @@ This repository is a **skills source library**. Adding a skill here does not mod
   - `product-page-conversion/` — evidence-based product-page and accessibility review.
   - `commerce-retention-messaging/` — consent-aware lifecycle messaging drafts.
   - `learning-academy/` — deliberate single-learner education, knowledge library, mandatory enrollment by user-selected discipline and objective, recursive improvement, independent examinations, surprise stress tests, and mastery progression.
+  - `human-conversation/` — natural, direct, context-aware dialogue with truthfulness, privacy, and technical-accuracy boundaries.
 - `registry.json` — machine-readable catalogue and lifecycle state.
 - `docs/` — standards, evaluation methodology, and source provenance.
 - `tests/` — scenario plans and validation scripts. `tests/scenarios/` contains acceptance plans for the engineering and commerce collections; model-backed behavioral execution is tracked separately.

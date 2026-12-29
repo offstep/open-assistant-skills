@@ -6,7 +6,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (leçon 08 du bloc Product Management).
+> **Dernière mise à jour :** 2026-12-29 (bloc Product Management terminé au niveau du programme).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 08 — Product Launch & Continuous Improvement : étudiée ; autoévaluation IA 90/100, maîtrise non validée par examen indépendant |
+| Leçon du bloc actif | 09 — Product Leadership : étudiée ; autoévaluation IA 90/100, maîtrise non certifiée indépendamment |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 09 — Product Leadership : diriger la stratégie, les équipes et l'organisation produit |
+| Prochaine étape | Bloc Product Management terminé au niveau du programme ; prochaine filière et objectif à définir par le directeur |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -1550,3 +1550,145 @@ Proposition pour la leçon 09 : utiliser un cas d'organisation produit avec cont
 ### Historique — 2026-12-29
 - Ajout de la leçon 08 : readiness, lancement progressif, canary, rollback, suivi post-lancement, gestion d'incidents et amélioration continue.
 - Autoévaluation 90/100 ; aucun examinateur indépendant ; maîtrise non certifiée.
+
+
+## Leçon 09 — Product Leadership : diriger la stratégie, les équipes et l'organisation produit
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; autoévaluation IA 90/100 ; aucun examinateur indépendant ; maîtrise professionnelle non certifiée.
+
+### Objectifs
+- Distinguer management de produit et leadership produit.
+- Définir les responsabilités d'un Product Leader.
+- Passer d'une organisation pilotée par les fonctionnalités à une organisation orientée résultats.
+- Concevoir une structure d'équipes cohérente avec les flux de valeur.
+- Diriger un portefeuille de priorités et arbitrer capacité, risques et investissements.
+- Développer autonomie, responsabilité, communication et compétences.
+
+### Concepts étudiés
+
+**Responsabilités du Product Leader :**
+1. Vision produit : direction de long terme.
+2. Stratégie : choix des marchés, problèmes et investissements.
+3. Organisation : structure des équipes et dépendances.
+4. Talents : recrutement, coaching, développement des responsables.
+5. Résultats : responsabilité de la valeur client et business.
+
+**Command & Control vs équipes responsabilisées :**
+- Command & Control : la direction prescrit les fonctionnalités et les équipes exécutent ; risque de livrer des outputs sans résultats.
+- Empowered Product Teams : les équipes reçoivent des problèmes et du contexte stratégique, découvrent les solutions et rendent compte des résultats.
+L'autonomie est bornée par stratégie, budget, sécurité, réglementation et responsabilité. Le leadership fournit contexte, coaching et contraintes explicites plutôt que de contrôler chaque action.
+
+**Team Topologies :**
+- Stream-aligned : responsabilité d'un flux de valeur.
+- Platform : produit interne de capacités réutilisables.
+- Enabling : aide et développement des compétences d'autres équipes.
+- Complicated subsystem : expertise technique spécialisée.
+Modes d'interaction : collaboration temporaire, X-as-a-Service, facilitation. L'objectif est le flux de valeur et la réduction des dépendances, pas la multiplication des équipes.
+
+**Portefeuille :** arbitrer croissance, rétention, fiabilité/sécurité, dette technique, innovation, rentabilité et trésorerie. Une allocation budgétaire illustrative n'est pas une règle universelle.
+
+**Pilotage par résultats :** relier vision, stratégie, objectifs d'équipe, résultats clés et indicateurs de protection. « Construire un tableau de bord » est un output ; « permettre aux clients de détecter plus rapidement les erreurs » est un outcome. Les OKR ne doivent pas devenir une liste de fonctionnalités.
+
+**Leadership humain :** recrutement, coaching, feedback, développement des responsables, gestion des conflits, sécurité psychologique, communication des décisions, reconnaissance des apprentissages et humilité sur ses limites d'expertise.
+
+### Étude de cas — AI Evaluation Studio
+
+**Simulation pédagogique.** Problèmes fictifs : demandes d'intégrations, dette technique, hausse des coûts d'inférence et rétention stagnante.
+
+Diagnostic : ajouter immédiatement de nombreuses intégrations serait une réponse centrée sur les fonctionnalités, pas une stratégie. Priorités proposées :
+- fiabilité et coûts des évaluations ;
+- compréhension des causes de non-rétention ;
+- réduction des dépendances qui ralentissent les corrections.
+
+Organisation conceptuelle :
+- Evaluation Core : fiabilité, résultats et comparaisons ;
+- Experience & Adoption : onboarding, rapports, activation et rétention ;
+- capacité Platform : identité, observabilité, infrastructure et intégrations communes.
+Pour une petite entreprise, ces responsabilités peuvent être regroupées ; aucun besoin de créer mécaniquement trois départements.
+
+Décisions : stabiliser les interfaces fournisseurs avant d'élargir les intégrations ; réserver de la capacité à la dette qui compromet la fiabilité ; analyser les cohortes ; confier des objectifs mesurables plutôt que des listes rigides de fonctionnalités.
+
+### Épreuve de transfert — commerce international
+
+**Cas fictif.** Marketplace, paiements, livraison et gestion des vendeurs ; équipes organisées en silos technologiques et dépendances réciproques.
+Proposition : équipes orientées vers commande, paiement et livraison ; plateforme technique pour les services communs ; contrats API et responsabilités documentées ; objectifs communs de livraison réussie et satisfaction ; suivi des dépendances et de la performance.
+Limite : un nouvel organigramme sans correction des dépendances techniques ne transforme pas l'organisation.
+
+### Épreuve de direction — cas inédit
+
+**Simulation.** Entreprise SaaS avec six semaines de capacité ; grand client menaçant de ne pas renouveler sans une fonctionnalité ; vulnérabilité importante découverte ; hausse des coûts d'infrastructure.
+
+Décisions :
+1. Qualifier immédiatement la vulnérabilité, limiter l'exposition et corriger selon sa gravité.
+2. Comprendre le besoin réel du client, quantifier le risque de renouvellement et rechercher une solution temporaire sûre.
+3. Mesurer les coûts par usage avant de réduire les ressources.
+4. Réserver la capacité de sécurité, puis arbitrer entre rétention et coûts.
+5. Communiquer engagements réalistes, incertitudes et prochaines décisions.
+
+Gouvernance : direction produit arbitre les priorités et résultats ; sécurité/technique qualifie le risque ; équipe produit découvre la solution ; finance vérifie l'effet économique ; commercial gère la relation sans promesse non validée.
+
+Critères : risque de sécurité traité ; renouvellement suivi ; coûts expliqués ; faisabilité validée avant engagement ; résultats mesurés après décision.
+
+### Autoévaluation IA
+- Exactitude : 22/25.
+- Rappel et explication : 18/20.
+- Application pratique : 23/25.
+- Arbitrages et limites : 18/20.
+- Sources : 9/10.
+- **Total : 90/100.**
+Autoévaluation uniquement ; aucun examinateur indépendant. Les cas sont simulés ; la note ne constitue pas une certification ni une preuve d'expérience réelle.
+
+### Sources consultées le 2026-12-29
+- Silicon Valley Product Group, « Product Model Concepts » : https://www.svpg.com/product-model-concepts/ — culture produit, outcomes, stratégie et équipes responsabilisées.
+- Silicon Valley Product Group, « The Product Operating Model: An Introduction » : https://www.svpg.com/the-product-operating-model-an-introduction/ — compétences et structure du modèle opérationnel produit.
+- Silicon Valley Product Group, « Product Leadership Is Hard » : https://www.svpg.com/product-leadership-is-hard/ — leadership par le contexte, stratégie, objectifs et topologie d'équipes.
+- Silicon Valley Product Group, « Pledge To Executives » : https://www.svpg.com/pledge-to-executives/ — relation entre direction, contexte stratégique et responsabilité par résultats.
+- Silicon Valley Product Group, « Empowered Product Teams » : https://www.svpg.com/empowered-product-teams/ — vision, stratégie, principes, priorités et autonomie.
+- Team Topologies, « Key Concepts » : https://teamtopologies.com/key-concepts/ — quatre topologies et trois modes d'interaction.
+- Team Topologies, « Team Interaction Modeling » : https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies — collaboration, X-as-a-Service et facilitation.
+- DORA, « Customer feedback » : https://dora.dev/capabilities/customer-feedback/ — retour client et performance.
+- McKinsey, « What makes product teams effective? », 10 décembre 2024 : https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/what-makes-product-teams-effective — étude de plus de 1 700 équipes dans 75 organisations ; capacités et résultats organisationnels.
+
+### Limites et lacunes
+Aucune organisation réelle n'a été dirigée ou transformée. Les cas sont fictifs ; aucun résultat commercial ou opérationnel n'est observé. Les modèles SVPG et Team Topologies sont des cadres de référence, pas des recettes universelles. Les décisions de direction doivent être adaptées à la taille, au secteur, aux personnes et aux contraintes réelles.
+
+### Amélioration de la méthode d'apprentissage
+La leçon a intégré un cas de direction avec contraintes contradictoires et une épreuve de transfert. Le prochain cycle devrait introduire une évaluation indépendante et des données opérationnelles réelles ou un cas de simulation plus formalisé, avec examen des décisions par un évaluateur distinct.
+
+### Historique — 2026-12-29
+- Ajout de la leçon 09 Product Leadership, étude de cas AI Evaluation Studio, transfert commerce international et épreuve de direction.
+- Autoévaluation IA 90/100 ; aucun examinateur indépendant ; maîtrise professionnelle non certifiée.
+
+## Bilan du bloc 2 — Product Management & Product Leadership
+
+**Statut :** neuf leçons du programme étudiées ; bloc terminé au niveau du contenu pédagogique. Cela ne signifie pas que toutes les compétences sont certifiées ou maîtrisées en situation professionnelle.
+
+### Compétences couvertes
+- Fondamentaux du Product Management.
+- Vision, stratégie, objectifs et roadmap.
+- Priorisation, valeur, effort, risque et dépendances.
+- Product Operations et organisation de l'exécution.
+- Agile, Scrum et Kanban.
+- Équipes produit, collaboration et leadership technique.
+- Product Analytics, métriques, cohortes et expérimentation.
+- Lancement, déploiement progressif et amélioration continue.
+- Product Leadership et organisation produit.
+
+### Limites générales
+- Plusieurs évaluations sont des autoévaluations de l'IA, sans examinateur indépendant.
+- Les cas sont principalement simulés.
+- Aucun lancement de produit, management d'équipe, revenu ou résultat de marché réel n'a été exécuté ou mesuré dans le cadre de ce bloc.
+- La maîtrise professionnelle exige une pratique réelle, des retours externes et des résultats observables.
+- La leçon 05 du bloc précédent (Product Discovery) conserve une note fiable manquante dans l'historique.
+
+### Conclusion
+Le programme pédagogique du bloc Product Management est parcouru. Les compétences ont été étudiées et appliquées sur des cas fictifs ; la certification externe et la preuve de maîtrise en situation réelle restent absentes.
+
+### Prochaine étape
+Le bloc suivant doit être choisi par le directeur de formation : une nouvelle filière et le résultat concret attendu sont nécessaires avant d'ouvrir un nouveau bloc.
+
+### Historique — 2026-12-29
+- Clôture pédagogique du bloc Product Management & Product Leadership après neuf leçons.
+- Leçons 08 et 09 autoévaluées à 90/100 chacune ; aucune certification indépendante.
+- Préservation explicite des limites et de la nécessité d'un transfert réel.

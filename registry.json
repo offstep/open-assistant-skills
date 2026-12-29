@@ -7829,6 +7829,18 @@
         "learning-academy-director-not-student"
       ],
       "notes": "Original curriculum-based single-AI-learner education workflow. Human is education director only; AI performs its own diagnostic, research, lessons, exercises, deliverables, assessments, and knowledge-library maintenance. Enrollment collects only filière and expected outcome from the director. Structural and behavioral case registration updated; model-backed execution remains separate."
+    },
+    {
+      "id": "creation-boutique-en-ligne",
+      "name": "Création de boutique en ligne",
+      "version": "2.0.0",
+      "path": "skills/creation-boutique-en-ligne/SKILL.md",
+      "status": "proposed",
+      "category": "ecommerce/storefront",
+      "risk": "high",
+      "origin": "original",
+      "tests": [],
+      "notes": "Skill v2.0 transféré dans la bibliothèque Open Agent Skills. Revue indépendante et tests comportementaux à effectuer avant acceptation."
     }
   ]
 }

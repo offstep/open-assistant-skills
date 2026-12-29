@@ -26,9 +26,9 @@
 |---|---|
 | Filière | Création de produits digitaux |
 | Leçons étudiées | 9 |
-| Leçons avec note annoncée ou autoévaluation | 8 |
-| Leçons à évaluer / notes manquantes | Leçon 05 ; leçon 09 à confirmer par transfert indépendant |
-| Leçons terminées dans le programme | 8 maîtrisées/étudiées selon preuves consignées ; leçon 09 étudiée, maîtrise non encore validée |
+| Leçons avec note annoncée ou autoévaluation | 9 |
+| Leçons à évaluer / notes manquantes | Leçon 05 ; leçon 09 validée par autoévaluation et transferts, sans examinateur externe |
+| Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
 | Prochaine étape | Consolider et faire évaluer indépendamment la leçon 09 — Marketing, acquisition et croissance |
 | Dernière session | 2026-12-29 |
 
@@ -257,7 +257,7 @@ Scénario de doublement du coût IA :
 | 05 | — | Pas de note fiable enregistrée |
 | 06 | 17,7/20 | Note antérieure annoncée ; grille détaillée à retrouver ou refaire |
 | 07 | 18/20 | Note antérieure annoncée ; grille détaillée à retrouver ou refaire |
-| 08 | 18,6/20 (93/100) | Autoévaluation de l'IA après étude de cas et transfert ; aucun examinateur indépendant |
+| 08 | 18,6/20 (93/100) | Autoévaluation de l'IA après étude de cas et transfert ; aucun examinateur indépendant |\n| 09 | 18,4/20 (92/100) | Autoévaluation renforcée après deux transferts supplémentaires et cas multi-canaux ; aucun examinateur indépendant |
 
 Les notes antérieures sont conservées comme historique, mais ne doivent pas être présentées comme des examens indépendants ou des preuves de maîtrise si les grilles et productions correspondantes ne sont pas disponibles.
 
@@ -500,3 +500,119 @@ Décision : leçon étudiée et autoévaluée à 89/100, mais **pas encore maît
 Prochaine action : approfondir les modèles de croissance, le calcul du CAC par canal et l'incrémentalité ; puis effectuer une épreuve de transfert plus difficile.
 
 - 2026-12-29 — Leçon 09 étudiée ; plan GTM AI Evaluation Studio, simulation de funnel, expériences marketing et transfert B2C freemium réalisés. Autoévaluation 89/100 ; maîtrise non déclarée.
+
+
+#### Approfondissement CAC par canal, attribution, incrémentalité et cohortes — 2026-12-29
+
+**Objectif :** combler les lacunes de la première séance de la leçon 09 et vérifier le transfert dans des contextes B2C et B2B distincts.
+
+Sources officielles consultées :
+- Meta for Business, « Conversion Lift » : https://www.facebook.com/business/measurement/conversion-lift — comparaison d'un groupe test éligible à l'exposition et d'un groupe témoin pour estimer l'effet incrémental.
+- Meta for Business, « Incrementality measurement » : https://www.facebook.com/business/measurement/incrementality — incrémentalité, randomisation et calibration de la mesure.
+- Google Analytics Help, « Get started with attribution » : https://support.google.com/analytics/answer/10596866 — attribution data-driven, parcours de conversion et limites du crédit dernier clic.
+- Google Analytics Help, « Key event attribution paths report » : https://support.google.com/analytics/answer/10595568 — analyse des chemins, touchpoints et délais avant conversion.
+- Google Meridian, documentation : https://developers.google.com/meridian/ — MMM open source, mesure agrégée et optimisation de budget.
+- Google Meridian, « Glossary » : https://developers.google.com/meridian/docs/basics/glossary — saturation et rendements marginaux décroissants.
+- Google Meridian, « Plot the media visualizations » : https://developers.google.com/meridian/docs/user-guide/plot-media-visualizations — courbes de saturation et adstock.
+- Google Developers, « The What and Why on Meridian », 28 mai 2026 : https://developers.google.com/ads/blog/posts/2026/05/the-what-and-why-on-meridian-ads — articulation attribution, expériences et MMM.
+- Updata Partners, « SaaS Metrics Framework » : https://updata.com/white-paper/saas-metrics-framework/ — gross margin payback et retour sur CAC, à utiliser comme cadre d'analyse et non comme règle universelle.
+
+##### Différence entre CAC attribué et CAC incrémental
+
+CAC canal attribué = dépenses canal / clients crédités par le modèle d'attribution.
+CAC incrémental = dépenses canal / clients supplémentaires estimés par une expérience causale.
+
+Cas AI Evaluation Studio simulé :
+| Canal | Dépenses | Clients attribués | Clients incrémentaux estimés | CAC attribué | CAC incrémental |
+|---|---:|---:|---:|---:|---:|
+| Recherche payante | 12 000 $ | 60 | 40 | 200 $ | 300 $ |
+| SEO/contenu | 8 000 $ | 50 | 35 | 160 $ | 228,57 $ |
+| Prospection B2B | 10 000 $ | 40 | 25 | 250 $ | 400 $ |
+| Partenariats | 6 000 $ | 30 | 24 | 200 $ | 250 $ |
+| Total | 36 000 $ | 180 | 124 | 200 $ | 290,32 $ |
+
+La mesure attribuée seule surestime ici l'effet commercial des canaux. Les volumes incrémentaux sont des estimations hypothétiques : sans protocole, randomisation, taille d'échantillon, intervalle de confiance et contrôle de contamination, ils ne doivent pas être considérés comme des effets causaux démontrés.
+
+##### Attribution et incrémentalité
+
+- First-click : crédit au premier contact.
+- Last-click : crédit au dernier contact.
+- Attribution data-driven : répartit le crédit en fonction des données et des parcours, sans remplacer un test causal dédié.
+- Incrémentalité : mesure ce qui n'aurait probablement pas eu lieu sans intervention, idéalement par groupe test et témoin randomisés.
+- MMM : analyse des données agrégées et facteurs externes ; utile pour planification stratégique et rendements marginaux, pas pour identifier à lui seul le parcours individuel de chaque client.
+
+Exemple de test fictif : 10 000 personnes dans le groupe témoin, 100 conversions (1 %) ; 10 000 dans le groupe exposé, 130 conversions (1,3 %). Écart observé : 30 conversions supplémentaires, soit +30 % relatif. Si campagne à 9 000 $, CAC incrémental illustratif = 300 $. Une décision réelle nécessiterait test statistique, intervalles de confiance, contrôle de contamination et vérification de la période d'observation.
+
+##### Cohortes et qualité des canaux
+
+Hypothèses de rétention à six mois : recherche 75 %, contenu 82 %, outbound 88 %, partenaires 92 %. Churn mensuel équivalent sous hypothèse de churn constant : 1 − rétention_6^(1/6). Contribution mensuelle/client : 90 $.
+
+| Canal | CAC incrémental | Rétention M6 | Churn mensuel équivalent | LTV simplifiée | LTV/CAC | Payback |
+|---|---:|---:|---:|---:|---:|---:|
+| Recherche | 300 $ | 75 % | 4,68 % | 1 922 $ | 6,41 | 3,33 mois |
+| Contenu | 228,57 $ | 82 % | 3,25 % | 2 766 $ | 12,10 | 2,54 mois |
+| Outbound | 400 $ | 88 % | 2,11 % | 4 269 $ | 10,67 | 4,44 mois |
+| Partenaires | 250 $ | 92 % | 1,38 % | 6 521 $ | 26,09 | 2,78 mois |
+
+La LTV extrapole un churn constant et une contribution stable à partir d'une seule rétention M6 ; elle est particulièrement sensible aux hypothèses et ne remplace pas les revenus réellement observés par cohorte. La capacité et le CAC marginal doivent être mesurés avant de multiplier les budgets.
+
+##### Saturation et budget
+
+Le CAC moyen historique n'est pas le CAC marginal des prochains clients. Les canaux peuvent saturer : audiences moins réceptives, fréquence publicitaire plus élevée, rendements décroissants. Meridian modélise notamment les effets retardés (adstock) et les courbes de saturation. Le budget doit être réalloué selon les rendements marginaux estimés, avec prudence hors de la plage des données historiques.
+
+##### Transfert 1 — LinguaFlow, application B2C freemium
+
+Cas fictif : contribution mensuelle 7,80 $/abonné.
+| Canal | Budget | Clients attribués | Clients incrémentaux | Rétention M3 | CAC incrémental |
+|---|---:|---:|---:|---:|---:|
+| Social payant | 15 000 $ | 150 | 30 | 40 % | 500 $ |
+| Recherche payante | 12 000 $ | 100 | 55 | 55 % | 218,18 $ |
+| Créateurs affiliés | 8 000 $ | 80 | 40 | 65 % | 200 $ |
+
+Sous hypothèse de churn mensuel constant déduit de la rétention M3 :
+- Social : churn ≈ 26,3 %, LTV ≈ 29,66 $, LTV/CAC ≈ 0,06.
+- Recherche : churn ≈ 18,1 %, LTV ≈ 43,06 $, LTV/CAC ≈ 0,20.
+- Créateurs : churn ≈ 13,4 %, LTV ≈ 58,14 $, LTV/CAC ≈ 0,29.
+
+Conclusion : les trois canaux détruisent de la valeur sous ces hypothèses. Ne pas accélérer l'acquisition ; améliorer activation, rétention et proposition de valeur, puis retester. Ce cas démontre qu'un canal au CAC relativement bas ne suffit pas si la durée de vie et la contribution sont insuffisantes.
+
+##### Transfert 2 — SaaS de conformité RH international
+
+Cas fictif : abonnement 99 $/mois ; contribution après coûts variables 70 %, soit 69,30 $/mois.
+| Canal | Budget | Clients attribués | Clients incrémentaux | Rétention M6 |
+|---|---:|---:|---:|---:|
+| Recherche payante | 18 000 $ | 90 | 45 | 80 % |
+| Webinaires | 12 000 $ | 48 | 36 | 90 % |
+| Affiliés | 10 000 $ | 50 | 20 | 95 % |
+
+Résultats calculés :
+- Recherche : CAC incrémental 400 $, payback 5,77 mois, LTV simplifiée 1 898 $, LTV/CAC 4,75.
+- Webinaires : CAC incrémental 333,33 $, payback 4,81 mois, LTV simplifiée 3 981 $, LTV/CAC 11,94.
+- Affiliés : CAC incrémental 500 $, payback 7,22 mois, LTV simplifiée 8 141 $, LTV/CAC 16,28.
+- Global : 40 000 $ de dépenses, 188 clients attribués (CAC attribué ≈ 212,77 $), 101 clients incrémentaux estimés (CAC incrémental ≈ 396,04 $), payback moyen ≈ 5,71 mois.
+
+Décision raisonnée : tester l'augmentation des webinaires en premier en raison du payback plus court et de la rétention élevée ; garder les affiliés comme piste de valeur à long terme mais surveiller la trésorerie et leur CAC marginal ; ne pas augmenter automatiquement le budget de recherche. Une décision ferme de réallocation exige les courbes de CAC marginal, la capacité des canaux, les intervalles de confiance et les cohortes observées.
+
+##### Évaluation renforcée de la leçon 09 — 2026-12-29
+
+Épreuve de transfert multi-étapes réalisée par l'IA : calculer CAC attribué et incrémental ; analyser un test témoin/exposé ; déduire churn et LTV de rétention par cohorte ; comparer payback et LTV/CAC ; tenir compte de la saturation et de la trésorerie ; transférer les méthodes à une application B2C et à un SaaS RH B2B.
+
+Grille d'autoévaluation :
+- Exactitude factuelle et calculs : 24/25.
+- Rappel et explication autonome : 18/20.
+- Application pratique et transferts : 23/25.
+- Raisonnement, arbitrages et limites : 18/20.
+- Sources et provenance : 9/10.
+- **Total : 92/100 (18,4/20).**
+
+Justification : les formules de CAC, payback, rétention et LTV ont été appliquées à trois contextes ; la différence attribution/causalité est explicitée ; les décisions tiennent compte de la qualité client, du délai de récupération et de la saturation. Points retirés : simulations et non campagnes réelles, hypothèses de churn constant, absence d'intervalles de confiance calculés dans le cas pédagogique et absence d'examinateur indépendant.
+
+Décision : cible interne de 90/100 dépassée et plusieurs transferts distincts réalisés. **Leçon 09 déclarée maîtrisée au niveau de l'autoévaluation de l'IA.** Aucun examinateur externe n'était disponible dans les outils de cette session ; cette note n'est donc pas une certification indépendante. La validation commerciale réelle nécessitera des données de campagnes et cohortes observées.
+
+Amélioration de méthode proposée : dans les futures leçons marketing, commencer par un jeu de données imparfait et un contre-exemple adversarial, puis vérifier les calculs avec des formules reproductibles avant de rédiger les recommandations. Expérience méthodologique non encore mesurée ; ne pas la déclarer améliorée sans comparaison.
+
+Révision espacée : 2026-12-30, puis 2027-01-01, 2027-01-05 et 2027-01-29.
+
+Prochaine étape : proposer au directeur le choix d'une nouvelle discipline pour le bloc suivant, conformément à la règle d'alternance ; ne pas commencer automatiquement la leçon 10 de la même filière sans son accord.
+
+- 2026-12-29 — Approfondissement de la leçon 09 : CAC attribué vs incrémental, attribution, tests randomisés, cohortes, saturation, MMM ; deux transferts (B2C freemium et SaaS RH). Autoévaluation 92/100 ; maîtrise déclarée avec réserve sur l'absence d'examinateur externe.

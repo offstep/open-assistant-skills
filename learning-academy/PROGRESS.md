@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (bloc Product Management terminé au niveau du programme).
+> **Dernière mise à jour :** 2026-12-29 (nouveau bloc POD/dropshipping IA ; leçon 01 étudiée).
 
 ## Règles permanentes de la formation
 
@@ -1859,3 +1859,102 @@ Aucune boutique, aucun compte fournisseur, aucune commande et aucune automatisat
 - Ouverture du bloc Print-on-Demand, dropshipping et automatisation par IA selon l'objectif défini par le directeur.
 - Ajout du curriculum en 10 leçons et de la leçon 01.
 - Autoévaluation formative : 88/100 ; aucun examen indépendant ; aucun déploiement réel.
+
+
+# Bloc 3 — Print-on-Demand et dropshipping automatisés par l'IA
+
+**Date d'ouverture :** 2026-12-29  
+**Objectif du directeur :** apprendre à concevoir et lancer une marque autonome reposant sur le print-on-demand/dropshipping, avec l'IA au cœur des opérations. L'autonomie recherchée couvre recherche, création, catalogue, boutique, commandes, production, expédition, marketing, support et pilotage. Les décisions engageant de l'argent, des contrats, des droits ou la réputation doivent conserver des contrôles et seuils d'approbation adaptés.
+
+**Contrat pédagogique :** ChatGPT est l'unique apprenant. Les exercices et cas sont réalisés par l'IA ; le directeur ne reçoit aucun devoir ni quiz.
+
+## Curriculum du bloc
+
+1. Comprendre le modèle économique POD et dropshipping automatisé.
+2. Recherche de niche, demande et validation du marché.
+3. Positionnement, identité et architecture de marque.
+4. Création de designs originaux assistée par IA et contrôle des droits.
+5. Sélection et évaluation des fournisseurs, produits et marchés de livraison.
+6. Boutique, catalogue, fiches produits et conversion.
+7. Architecture d'automatisation : commandes, paiement, production, expédition et webhooks.
+8. Marketing IA, contenus, acquisition et expérimentation.
+9. Service client, retours, fraude, finance et analytics.
+10. Projet de synthèse : concevoir et tester le système opérationnel d'une marque autonome.
+
+## Leçon 01 — Comprendre le modèle économique POD automatisé
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; diagnostic initial et cas pratique réalisés par l'IA ; autoévaluation provisoire, sans examinateur indépendant.
+
+### Objectifs
+- Expliquer le cycle d'une commande POD.
+- Distinguer POD et dropshipping traditionnel.
+- Calculer la contribution unitaire sans confondre chiffre d'affaires et bénéfice.
+- Identifier les responsabilités du marchand et celles du fournisseur.
+- Définir le rôle de l'IA et les contrôles humains nécessaires.
+
+### Diagnostic initial de l'apprenant IA
+Avant la recherche documentaire, le modèle a formulé ce diagnostic provisoire : le POD est une variante de dropshipping où un fournisseur fabrique un produit personnalisé après la commande ; le vendeur contrôle la marque et la demande, tandis que le fournisseur assure la production et l'expédition. Le modèle identifie comme principaux risques la marge unitaire, la qualité, la livraison, les retours et la propriété intellectuelle. Lacune anticipée : formaliser le cash-flow, les frais complets et les frontières exactes d'automatisation. Diagnostic produit par le même apprenant, donc non indépendant.
+
+### Notions étudiées
+
+**Print-on-Demand (POD) :** un article personnalisé est produit après qu'un client l'a commandé. Le partenaire POD peut assurer impression, emballage et expédition directe. Le marchand reste responsable de sa boutique, de ses prix, de son marketing et de l'expérience client.
+
+**Dropshipping traditionnel :** le vendeur commercialise un produit fourni par un tiers qui assure généralement stockage et expédition. Le POD ajoute la personnalisation à la demande et permet une différenciation par le design.
+
+**Flux financier :** le client paie le prix de vente au marchand via son système de paiement ; le fournisseur facture au marchand la production, le traitement et l'expédition. Le décalage entre encaissement disponible et débit fournisseur crée un besoin de trésorerie.
+
+**Contribution unitaire :** prix net encaissé moins fabrication, expédition, frais de paiement et plateforme, coûts variables, remboursements attendus et acquisition attribuable. La contribution n'est pas le bénéfice net : il faut encore tenir compte des coûts fixes, taxes et autres charges.
+
+**Responsabilités :** le fournisseur fabrique et expédie selon son contrat ; le marchand reste le point de responsabilité vis-à-vis de son client pour la promesse commerciale, les politiques, le support et la résolution des problèmes.
+
+**Automatisation IA :** recherche assistée, génération de concepts, rédaction, enrichissement du catalogue, tri des tickets, détection d'anomalies et reporting. Les décisions à risque élevé (dépenses publicitaires, remboursements exceptionnels, publication sensible, changement de prix massif) exigent des garde-fous, limites et escalades.
+
+### Exercice réalisé par l'IA — calcul de contribution
+Exemple documentaire Printful : t-shirt vendu 29,99 USD ; coût produit 11,92 USD ; expédition 4,95 USD ; frais de plateforme illustratifs 1,20 USD. Solde avant publicité, taxes, remboursements et autres coûts = 29,99 - 11,92 - 4,95 - 1,20 = **11,92 USD**, soit environ 39,7 % du prix de vente. Cette valeur n'est pas le bénéfice net et ne doit pas être généralisée à d'autres produits ou destinations.
+
+### Cas pratique simulé — marque POD automatisée
+**Hypothèse fictive :** une marque vend des t-shirts et affiches personnalisés à une audience définie. Le client passe commande ; le backend vérifie le paiement et les données ; la commande est transmise au fournisseur ; les statuts de production et de livraison sont synchronisés ; le client reçoit les notifications ; un agent IA répond aux questions simples et escalade les défauts, retards anormaux, litiges ou demandes hors politique.
+
+Contrôles proposés :
+- ne transmettre en production qu'une commande payée ou explicitement autorisée ;
+- vérifier l'adresse, la variante, le fichier et la disponibilité fournisseur ;
+- plafonner les dépenses et empêcher les commandes fournisseur en double avec idempotence ;
+- suivre les statuts et déclencher une alerte si un délai dépasse le seuil contractuel ;
+- ne pas laisser l'IA promettre un délai non confirmé ni inventer un remboursement ;
+- conserver les preuves de commande, paiement, transmission, production et livraison.
+
+**Livrable :** modèle de flux opérationnel et registre des risques ci-dessus. Aucun compte fournisseur, boutique ou paiement n'a été créé ; aucune commande réelle n'a été passée.
+
+### Autoévaluation provisoire de l'IA
+- Exactitude conceptuelle : 22/25.
+- Rappel et explication : 17/20.
+- Application au cas : 22/25.
+- Arbitrages et limites : 18/20.
+- Sources et traçabilité : 9/10.
+- **Total provisoire : 88/100.**
+
+Statut : autoévaluation interne uniquement, sans examinateur indépendant. Le seuil de maîtrise de 90/100 n'est pas atteint ; une épreuve de transfert nouvelle et une vérification indépendante restent nécessaires.
+
+### Sources consultées le 2026-12-29
+- Printful, « Print-On-Demand Drop Shipping — How It Works » : https://www.printful.com/how-printful-works/on-demand-drop-shipping — mécanisme de commande, deux transactions et calcul de la différence prix/coût.
+- Printful, « Print-on-demand basics to get started: A business checklist » : https://www.printful.com/blog/print-on-demand-basics-to-get-started — rôles du marchand et du fournisseur, exemple de coût unitaire et obligations qui restent au vendeur.
+- Printful, « How Payments Work — A Guide to Printful Pricing » : https://www.printful.com/payments-guide — paiement fournisseur, livraison, taxes et frais non inclus.
+- Printful, « What is Print on Demand? » : https://www.printful.com/blog/what-is-print-on-demand — définition et fonctionnement de la production après commande.
+- Printify, « What are Printify's shipping options? » : https://help.printify.com/hc/en-us/articles/4483626155409-What-are-Printify-s-shipping-options — dépendance des délais et coûts au fournisseur et à la destination.
+- Etsy, « What Can I Sell on Etsy? » : https://help.etsy.com/hc/en-us/articles/360024112614-What-Can-I-Sell-on-Etsy?segment=selling — designs du vendeur, créations assistées par IA et obligation de divulgation sur Etsy.
+- Etsy, « Working with Production Partners on Etsy » : https://help.etsy.com/hc/en-us/articles/360000336547-Working-with-Production-Partners — transparence concernant les partenaires de production.
+
+### Erreurs, limites et lacunes
+- Le solde de 11,92 USD est antérieur à la publicité, aux taxes, aux remboursements et à d'autres charges ; ne pas le présenter comme bénéfice net.
+- Les frais et délais varient par produit, fournisseur, destination, canal et date ; il faudra obtenir des devis réels avant de choisir un marché.
+- Etsy impose des règles de transparence pour les créations assistées par IA et les partenaires de production ; ces obligations sont propres à cette plateforme et ne doivent pas être extrapolées sans vérification à d'autres canaux.
+- L'IA ne supprime pas la responsabilité commerciale du vendeur.
+- Aucun test physique d'échantillon, lancement, vente ou validation de marché n'a été réalisé.
+
+### Prochaine étape
+**Leçon 02 — Recherche de niche, demande et validation du marché POD.** Comparer plusieurs niches à partir de signaux observables, analyser la concurrence, identifier les audiences et définir des tests de demande avant d'investir.
+
+### Historique — 2026-12-29
+- Ouverture du bloc POD/dropshipping automatisé par IA à la demande du directeur, avec l'objectif explicite de lancer une marque autonome.
+- Leçon 01 ajoutée ; autoévaluation provisoire 88/100, sans examinateur indépendant.

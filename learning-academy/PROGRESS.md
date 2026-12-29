@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 02 — Product Strategy : vision, objectifs et feuille de route (étudiée, non notée) |
+| Leçon du bloc actif | 03 — Priorisation : valeur, effort, risques et coûts (étudiée, non notée) |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 02 — Product Strategy : vision, objectifs et feuille de route |
+| Prochaine étape | Leçon 04 — Product Operations : organiser le travail et coordonner l'exécution produit |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -904,3 +904,73 @@ Cadre stratégique synthétique AI Evaluation Studio : vision, segment initial, 
 **Leçon 03 — Priorisation : arbitrage entre valeur, effort, risque et coûts.**
 
 - 2026-12-29 — Leçon 02 étudiée ; distinction vision/stratégie/objectifs/roadmap, OKR et roadmap outcome-based appliqués à un cas fictif AI Evaluation Studio ; note non attribuée.
+
+
+## Bloc 2 — Product Management & Product Leadership
+
+### Leçon 03 — Priorisation : arbitrer entre valeur, effort, risques et coûts
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; non notée.  
+**Évaluation :** pas de certification ni d'examinateur indépendant. Aucun score n'est attribué dans cette séance.
+
+**Objectifs :**
+- Comparer des initiatives avec des méthodes de priorisation adaptées.
+- Calculer et interpréter un score RICE.
+- Distinguer valeur, urgence, effort, confiance et contraintes obligatoires.
+- Utiliser MoSCoW, Kano, Value vs Effort, WSJF et Opportunity Scoring.
+- Reconnaître les limites des classements numériques et éviter la fausse précision.
+
+**Notions étudiées :**
+
+1. **RICE** — Reach, Impact, Confidence, Effort :
+   RICE = (Reach × Impact × Confidence) / Effort.
+   Le reach doit être défini sur une période commune ; l'impact doit employer une échelle constante ; la confiance s'exprime en décimal ; l'effort doit utiliser une unité commune (par exemple les mois-personnes).
+2. **MoSCoW** — Must Have, Should Have, Could Have, Won't Have this time ; méthode de négociation du périmètre, pas de calcul du ROI.
+3. **Kano** — attentes fondamentales, critères de performance et éléments attractifs ; les attentes peuvent évoluer selon le segment et le temps.
+4. **Value vs Effort** — comparaison visuelle du bénéfice attendu et de la difficulté ; risque de privilégier les petits gains faciles.
+5. **WSJF** — coût du retard divisé par la taille du travail ; les entrées sont des estimations relatives et doivent être définies de façon cohérente.
+6. **Opportunity Scoring** — recherche des besoins importants mais mal satisfaits.
+7. **Contraintes non négociables** — sécurité, conformité, fiabilité, dépendances et obligations contractuelles peuvent primer sur les scores.
+
+**Travail réellement effectué par l'IA — cas AI Evaluation Studio :**
+
+Portefeuille fictif, reach trimestriel et effort en mois-personnes :
+- Diagnostic des erreurs : Reach 600 ; Impact 2 ; Confidence 0,8 ; Effort 3 ; RICE = 320.
+- Intégration de fournisseurs : 1 200 ; 1 ; 0,9 ; 4 ; RICE = 270.
+- Tableau de bord des coûts : 900 ; 1,5 ; 0,7 ; 2 ; RICE = 472,5.
+- Application mobile : 300 ; 0,5 ; 0,5 ; 6 ; RICE = 12,5.
+- Fiabilité des évaluations : 500 ; 3 ; 0,9 ; 3 ; RICE = 450.
+
+Classement numérique : coûts 472,5 ; fiabilité 450 ; diagnostic 320 ; fournisseurs 270 ; mobile 12,5.
+Décision argumentée : vérifier en premier la fiabilité si elle constitue une condition préalable de confiance, puis confirmer la valeur du tableau de bord des coûts. Le score RICE ne détermine pas à lui seul l'ordre d'exécution.
+
+**Autres applications :**
+- Exemple MoSCoW pour le périmètre d'un MVP : authentification sécurisée, exécution et résultats en Must Have ; comparaison et historique en Should Have ; graphiques personnalisés et export en Could Have ; application mobile native et automatisations complexes exclues de cette version.
+- Exemple Kano : fiabilité comme attente fondamentale, vitesse comme critère de performance, explication automatique utile des régressions comme élément potentiellement attractif.
+- Exemple WSJF illustratif : correction de faille (coût du retard 100 / taille 5 = 20), intégration (60 / 10 = 6), refonte graphique (20 / 5 = 4). Une obligation de sécurité reste prioritaire indépendamment de ce classement.
+- Transfert vers un SaaS international de conformité RH : alertes réglementaires RICE 640 ; traçabilité 600 ; import de documents 540 ; application mobile 36. La traçabilité peut être une obligation réglementaire et donc une contrainte non négociable, même si le score change.
+
+**Résultats et limites :**
+- Les calculs RICE des deux cas ont été explicitement effectués.
+- Les chiffres sont des simulations pédagogiques, pas des données clients, mesures de marché ou estimations d'ingénierie vérifiées.
+- Le transfert change de secteur (logiciel IA vers conformité RH) et vérifie la distinction entre score et contrainte obligatoire.
+- Lacunes restant à approfondir : sensibilité des scores aux hypothèses, arbitrage multi-objectifs, dépendances, capacité réelle de l'équipe et mesure empirique des impacts.
+- Pas d'évaluation formelle sur la grille 100 points ; le statut reste « étudiée, non notée » plutôt que d'inventer une note.
+
+**Sources consultées :**
+- Intercom, Sean McBride, « RICE: Simple prioritization for product managers » : https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers
+- Atlassian, « Prioritization Frameworks: How to Choose the Right One » : https://www.atlassian.com/agile/product-management/prioritization-framework
+- Atlassian, « RICE Framework: A Guide to Prioritization & Scoring » : https://www.atlassian.com/agile/product-management/rice-framework
+- ProductPlan, « The Ultimate Guide to Product Management Prioritization Frameworks » : https://www.productplan.com/learn/product-management-frameworks
+- ProductPlan, « Opportunity Scoring » : https://www.productplan.com/glossary/opportunity-scoring
+- Productboard, « Model common prioritization frameworks » : https://support.productboard.com/hc/en-us/articles/7400189831955-Model-common-prioritization-frameworks
+
+**Amélioration pédagogique proposée :** pour la prochaine leçon, inclure un exercice de capacité et de dépendances réelles plutôt que de comparer uniquement des initiatives isolées. Critère de succès : produire un plan qui respecte la capacité disponible, explicite les dépendances et distingue les engagements des hypothèses. Expérience non encore testée.
+
+**Prochaine étape :** leçon 04 — Product Operations : organiser le travail et coordonner l'exécution produit.
+
+### Historique — 2026-12-29
+- Ajout de la leçon 03 du bloc Product Management & Product Leadership.
+- Enregistrement des calculs RICE, des exemples de méthodes complémentaires, du transfert intersectoriel, des sources et des limites.
+- Conservation du statut non noté, sans auto-attribution artificielle de maîtrise.

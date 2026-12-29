@@ -6,7 +6,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (leçon 06 du bloc Product Management).
+> **Dernière mise à jour :** 2026-12-29 (leçon 07 du bloc Product Management).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 06 — Gestion des équipes produit et collaboration technique : étudiée ; autoévaluation IA 89/100, maîtrise non validée |
+| Leçon du bloc actif | 07 — Product Analytics : étudiée ; autoévaluation IA 86/100, maîtrise non validée |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 07 — Product Analytics : mesurer l'utilisation, la qualité et la performance du produit |
+| Prochaine étape | Leçon 08 — Product Launch & Continuous Improvement : lancement, mesure post-lancement et amélioration continue |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -1310,3 +1310,164 @@ Grille sur 100 :
 
 - Ajout de la leçon 06 sur les équipes produit et la collaboration technique, avec charte d'équipe, résolution de trois incidents simulés et transfert vers une entreprise e-commerce.
 - Autoévaluation 89/100 ; maîtrise non validée ; absence d'examinateur indépendant enregistrée.
+
+
+## Leçon 07 — Product Analytics : mesurer l'utilisation, la qualité et la performance du produit
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; autoévaluation IA 86/100 ; maîtrise non validée ; aucun examinateur indépendant.
+
+### Objectifs pédagogiques
+
+- Concevoir un plan de mesure fondé sur les objectifs produit.
+- Définir une taxonomie d'événements et de propriétés cohérente.
+- Construire et interpréter funnels, cohortes, rétention, adoption et engagement.
+- Choisir une North Star Metric et des indicateurs complémentaires.
+- Concevoir un test A/B avec métrique principale, guardrails et contrôles de qualité.
+- Distinguer corrélation et causalité.
+- Intégrer confidentialité, minimisation et gouvernance des données dans l'analytics.
+
+### Concepts étudiés
+
+**Product Analytics :** collecte et analyse des comportements dans un produit numérique pour comprendre activation, parcours, adoption, rétention, qualité et résultats. Différence entre :
+- descriptif : ce qui s'est passé ;
+- diagnostique : où, pour qui et dans quelles conditions ;
+- causal : ce qui a provoqué un changement, avec une expérimentation contrôlée bien conçue lorsque possible.
+
+**Modèle de données événementiel :**
+- utilisateur ou compte ;
+- événement : action précisément définie ;
+- propriétés d'événement et propriétés utilisateur ;
+- cohorte : groupe partageant une période, une propriété ou un comportement.
+Une taxonomie doit définir noms, définitions, types, propriétés, conventions et règles de gouvernance. Une instrumentation incohérente ou incomplète peut rendre les analyses et expériences trompeuses.
+
+**Plan d'événements simulé pour AI Evaluation Studio :**
+- account_created ;
+- project_created ;
+- dataset_added ;
+- evaluation_started ;
+- evaluation_completed ;
+- report_shared ;
+- subscription_started.
+Propriétés envisagées : account_type, project_id, provider, model_id, duration_ms, success_rate, cost, plan_type. Données fictives de conception, non instrumentation réelle.
+
+**Qualité des données :** surveiller doublons, pertes, horodatages, changements de schéma, identité, cohérence frontend/backend et attribution. Définir une source de vérité et tester les événements critiques avant de baser une décision dessus.
+
+**Funnel :** mesure la progression entre étapes et les abandons. Le taux global et les conversions étape par étape doivent être distingués.
+
+**Cohortes :** groupes d'utilisateurs ou comptes ayant une caractéristique commune ; comparer leur comportement dans le temps. Une différence de rétention entre cohortes est descriptive et ne prouve pas à elle seule une causalité.
+
+**Rétention :** mesure le retour à une activité de valeur dans une fenêtre cohérente avec la fréquence naturelle d'utilisation. Distinguer rétention journalière, hebdomadaire, mensuelle, N-day, unbounded et bracketed selon la définition retenue.
+
+**Engagement et adoption :** fréquence/intensité d'une activité utile et proportion d'utilisateurs qui adoptent une fonctionnalité. Les clics ne sont pas automatiquement un signe de valeur.
+
+**Segmentation et parcours :** analyser les écarts par plan, plateforme, type de compte, canal, secteur ou autre dimension pertinente ; les moyennes globales peuvent masquer des défaillances localisées.
+
+**North Star Metric :** indicateur représentant la valeur durable fournie à l'utilisateur et reliant valeur client et santé de l'entreprise. Pour AI Evaluation Studio, proposition : évaluations utiles terminées par espace de travail et par semaine. « Utile » signifie terminée sans erreur bloquante et produisant un résultat exploitable. Cette définition doit être validée par les utilisateurs et la stratégie réelle.
+
+**Indicateurs complémentaires :** activation, fiabilité, adoption, rétention, coût par évaluation utile et satisfaction.
+
+**HEART :** Happiness, Engagement, Adoption, Retention, Task Success. Cadre de réflexion issu de la recherche UX de Google ; il ne nécessite pas de suivre mécaniquement cinq métriques pour chaque produit. Associer objectifs, signaux observables et métriques.
+
+**Expérimentation A/B :** comparer des variantes avec affectation aléatoire, unité de randomisation adaptée, hypothèse et métrique principale définies avant le test, échantillon suffisant, instrumentation fiable et analyse conforme au protocole. Les guardrails surveillent les effets négatifs possibles : erreurs, latence, coûts, incidents, abandon et satisfaction. Éviter l'arrêt opportuniste, les tests multiples non contrôlés, les erreurs de répartition et les conclusions tirées d'une simple corrélation.
+
+**Confidentialité et gouvernance :** finalités explicites, minimisation, pseudonymisation si appropriée, durées de conservation, accès restreints, sécurité, information et consentement lorsque requis. Les règles varient selon les juridictions et les finalités ; aucune exemption légale ne doit être supposée pour un outil analytics sans vérifier les conditions applicables.
+
+### Étude de cas — AI Evaluation Studio
+
+**Nature : simulation pédagogique, aucune télémétrie de production.**
+
+Funnel fictif :
+- 1 000 comptes créés ;
+- 620 projets créés ;
+- 400 jeux de tests ajoutés ;
+- 250 évaluations terminées ;
+- 90 rapports partagés.
+
+Conversions :
+- compte vers projet : 620/1 000 = 62 % ;
+- projet vers jeu de tests : 400/620 = 64,5 % ;
+- jeu de tests vers évaluation terminée : 250/400 = 62,5 % ;
+- évaluation terminée vers rapport partagé : 90/250 = 36 % ;
+- conversion compte vers rapport partagé : 90/1 000 = 9 %.
+
+Diagnostic : la plus grande perte absolue initiale se trouve entre compte créé et projet créé (380 comptes). Cela ne révèle pas encore la cause ; il faut investiguer les abandons, erreurs, intentions et segments avant de choisir une solution.
+
+Cohortes fictives :
+- semaine A : 80/200 actifs après quatre semaines = 40 % ;
+- semaine B : 75/250 = 30 % ;
+- semaine C : 60/300 = 20 %.
+La cohorte C a davantage d'inscriptions mais une rétention inférieure. Il s'agit d'une observation simulée ; elle ne démontre pas que la période d'inscription a causé la baisse.
+
+Plan d'analytics : activation (première évaluation utile sous sept jours), fiabilité, funnel, rétention, adoption des comparaisons, coût par évaluation utile. Les coûts doivent être rapprochés de données de facturation ou de relevés fournisseurs, pas seulement de clics.
+
+Dictionnaire de métriques recommandé : nom, objectif, formule, source, population, exclusions, fréquence, responsable, seuils et limites.
+
+### Expérience A/B simulée
+
+Hypothèse : un modèle de projet préconfiguré augmente la proportion des espaces qui terminent une première évaluation utile sous sept jours.
+
+- Groupe A : onboarding actuel, 120/500 = 24 %.
+- Groupe B : onboarding avec modèle, 150/500 = 30 %.
+- Écart absolu : +6 points.
+- Écart relatif : +25 %.
+
+**Réserve :** simulation numérique uniquement. Aucune significativité statistique n'a été calculée, aucun test réel n'a été exécuté et aucun effet causal ne peut être revendiqué. Avant un test réel, définir unité de randomisation (ici espace de travail), taille d'échantillon, durée, métriques de protection, contrôles d'intégrité et protocole d'analyse.
+
+### Épreuve de transfert — e-commerce
+
+**Nature : cas fictif distinct du produit IA.**
+
+North Star Metric proposée : commandes livrées avec succès par semaine, sous définition de qualité claire.
+
+Funnel : fiche produit consultée → ajout au panier → paiement commencé → paiement accepté → commande livrée.
+
+Indicateurs complémentaires : conversion par étape, abandon de paiement, annulations, livraison dans les délais, retours/remboursements, rétention par cohorte et marge contributive par commande.
+
+Arbitrage simulé : une page de paiement augmente les paiements acceptés mais dégrade la livraison réussie à cause d'erreurs d'adresse. Ne pas déployer largement avant d'avoir compris et corrigé la dégradation. Une optimisation locale ne prouve pas une amélioration globale.
+
+### Autoévaluation de l'IA
+
+Grille standard sur 100 :
+- exactitude des concepts : 23/25 ;
+- rappel et explication autonome : 15/20 ;
+- application pratique : 22/25 ;
+- raisonnement, arbitrages et limites : 17/20 ;
+- qualité des sources et preuves : 9/10 ;
+- **Total : 86/100.**
+
+**Statut :** autoévaluation de l'IA, aucun examinateur indépendant. La maîtrise n'est pas validée (cible 90/100 plus transfert corroborant). Le score de rappel est volontairement prudent : il ne s'agit pas d'une épreuve indépendante en conditions fermées. Les cas et données sont simulés.
+
+### Sources consultées le 2026-12-29
+
+- Amplitude, « Plan your taxonomy » : https://amplitude.com/docs/data/data-planning-playbook — taxonomie, événements, propriétés, utilisateurs et planification du tracking.
+- Amplitude, « Analytics » : https://amplitude.com/docs/analytics — funnels, rétention, cohorts, segmentation et dashboards.
+- Amplitude, « The Amplitude Guide to Product Analytics » : https://amplitude.com/guides/product-analytics — méthodes d'analyse comportementale et questions produit.
+- Kerry Rodden, Hilary Hutchinson et Xin Fu, Google Research, « Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications », CHI 2010 : https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/ — cadre HEART et correspondance objectifs-signaux-métriques.
+- Aleksander Fabijan et al., Microsoft Research, « Three Key Checklists and Remedies for Trustworthy Analysis of Online Controlled Experiments at Scale », ICSE-SEIP 2019 : https://www.microsoft.com/en-us/research/publication/three-key-checklists-and-remedies-for-trustworthy-analysis-of-online-controlled-experiments-at-scale/ — contrôles de qualité et protocole expérimental.
+- Pavel Dmitriev et al., Microsoft Research, « A Dirty Dozen: Twelve Common Metric Interpretation Pitfalls in Online Controlled Experiments », KDD 2017 : https://www.microsoft.com/en-us/research/publication/a-dirty-dozen-twelve-common-metric-interpretation-pitfalls-in-online-controlled-experiments/ — erreurs d'interprétation des métriques.
+- Microsoft Research, « Patterns of Trustworthy Experimentation: During-Experiment Stage » : https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/ — métriques de qualité, OEC, diagnostics, guardrails et précautions sur les mesures répétées.
+- CNIL, « Mesurer la fréquentation de vos sites web et de vos applications » : https://www.cnil.fr/fr/mesurer-la-frequentation-de-vos-sites-web-et-de-vos-applications — conditions françaises de mesure d'audience et limites de l'exemption de consentement.
+
+### Limites, lacunes et amélioration pédagogique
+
+- Aucune instrumentation ni plateforme analytics n'a été déployée.
+- Aucun jeu de données réel ni historique d'événements n'a été analysé.
+- Les calculs de funnel et cohortes sont vérifiés sur des données synthétiques.
+- Le test A/B ne comporte pas de calcul de puissance ni de significativité ; aucun résultat expérimental n'est revendiqué.
+- La conformité juridique dépend des juridictions, du fournisseur et des finalités ; la synthèse CNIL ne constitue pas un avis juridique mondial.
+- Lacune prioritaire : analyser un jeu d'événements plus riche, contrôler les pertes/doublons, calculer les cohortes et la rétention avec une méthode reproductible, puis concevoir un protocole A/B quantifié.
+
+### Amélioration de la méthode d'apprentissage
+
+Proposition pour la prochaine séance : utiliser un jeu de données synthétique brut et un mini dictionnaire de données, puis produire les KPI par calcul reproductible (SQL ou Python) au lieu de se limiter à des chiffres déjà agrégés. Critère : résultats reproductibles, définitions explicites, contrôles qualité et interprétation prudente. Cette amélioration est proposée, pas encore testée.
+
+### Prochaine étape
+
+**Leçon 08 — Product Launch & Continuous Improvement : lancement, mesure post-lancement et amélioration continue.**
+
+### Historique — 2026-12-29
+
+- Ajout de la leçon 07 Product Analytics : taxonomie, instrumentation, funnel, cohortes, rétention, adoption, HEART, North Star Metric, expérimentation A/B, guardrails et gouvernance.
+- Ajout de deux cas simulés (AI Evaluation Studio et e-commerce) et d'une autoévaluation 86/100.
+- Maîtrise non validée ; absence d'examinateur indépendant et limites des données synthétiques explicitement enregistrées.

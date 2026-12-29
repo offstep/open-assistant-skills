@@ -27,7 +27,7 @@
 | Filière | Création de produits digitaux |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
-| Leçons à évaluer / notes manquantes | Leçon 05 ; leçon 09 validée par autoévaluation et transferts, sans examinateur externe |
+| Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
 | Prochaine étape | Consolider et faire évaluer indépendamment la leçon 09 — Marketing, acquisition et croissance |
 | Dernière session | 2026-12-29 |
@@ -616,3 +616,6 @@ Révision espacée : 2026-12-30, puis 2027-01-01, 2027-01-05 et 2027-01-29.
 Prochaine étape : proposer au directeur le choix d'une nouvelle discipline pour le bloc suivant, conformément à la règle d'alternance ; ne pas commencer automatiquement la leçon 10 de la même filière sans son accord.
 
 - 2026-12-29 — Approfondissement de la leçon 09 : CAC attribué vs incrémental, attribution, tests randomisés, cohortes, saturation, MMM ; deux transferts (B2C freemium et SaaS RH). Autoévaluation 92/100 ; maîtrise déclarée avec réserve sur l'absence d'examinateur externe.
+
+
+- 2026-12-29 — Correction du tableau de bord après validation renforcée de la leçon 09 : elle ne figure plus parmi les leçons à évaluer ; la seule note manquante est celle de la leçon 05. La réserve sur l'absence d'examinateur externe demeure.

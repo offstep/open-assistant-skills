@@ -45,13 +45,19 @@ test("montants, recherche, favoris", () => {
   assert.deepEqual(toggleFavorite(toggleFavorite([], 1), 1), []);
 });
 
-test("panier : option obligatoire, fusion, bornes, retrait", () => {
+test("panier : option obligatoire, fusion, bornes et retrait", () => {
   assert.throws(() => addItem([], product), /Taille/);
-  let cart = addItem(addItem([], product, { Taille: "S" }), product, { Taille: "S" });
-  assert.equal(cart.length, 1);
-  assert.equal(subtotal(cart), 200);
-  assert.equal(setQty(cart, cart[0].key, -5)[0].qty, 1);
-  assert.equal(removeItem(cart, cart[0].key).length, 0);
+  const first = addItem([], product, { Taille: "S" });
+  const merged = addItem(first, product, { Taille: "S" }, 2);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].qty, 3);
+  assert.equal(subtotal(merged), 300);
+  assert.throws(() => addItem([], product, { Taille: "S" }, 0), /quantité/i);
+  assert.throws(() => addItem([], product, { Taille: "S" }, -1), /quantité/i);
+  assert.throws(() => addItem([], product, { Taille: "S" }, 1.5), /quantité/i);
+  assert.throws(() => addItem([], product, { Taille: "S" }, 100), /quantité/i);
+  assert.equal(setQty(merged, merged[0].key, -5)[0].qty, 1);
+  assert.equal(removeItem(merged, merged[0].key).length, 0);
 });
 
 test("commande : aucun prix envoyé, paiement mobile à vérifier, retrait sans frais", () => {

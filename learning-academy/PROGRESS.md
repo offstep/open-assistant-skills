@@ -6,7 +6,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (leçon 05 du bloc Product Management).
+> **Dernière mise à jour :** 2026-12-29 (leçon 06 du bloc Product Management).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 05 — Agile, Scrum et Kanban : étudiée ; autoévaluation IA 88/100, maîtrise non validée |
+| Leçon du bloc actif | 06 — Gestion des équipes produit et collaboration technique : étudiée ; autoévaluation IA 89/100, maîtrise non validée |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 06 — Gestion des équipes produit et collaboration technique |
+| Prochaine étape | Leçon 07 — Product Analytics : mesurer l'utilisation, la qualité et la performance du produit |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -1168,3 +1168,145 @@ Grille standard sur 100 :
 
 - Ajout de la leçon 05 Agile, Scrum et Kanban, de la comparaison des cadres, des deux études de cas simulées et de l'autoévaluation 88/100.
 - Maîtrise non validée ; absence d'examinateur indépendant explicitement enregistrée.
+
+
+## Leçon 06 — Gestion des équipes produit et collaboration technique
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; autoévaluation IA 89/100 ; maîtrise non validée ; aucun examinateur indépendant.
+
+### Objectifs pédagogiques
+
+- Concevoir une équipe pluridisciplinaire orientée vers un résultat produit.
+- Clarifier les responsabilités du Product Manager, Product Designer, Tech Lead, développeurs, QA, Product Marketing et Customer Success.
+- Organiser la collaboration produit-design-ingénierie dès la découverte.
+- Résoudre les désaccords de priorisation, de qualité et de dette technique.
+- Documenter les décisions techniques structurantes.
+- Réduire les dépendances entre équipes sans imposer une architecture surdimensionnée.
+- Construire des pratiques de collaboration et des indicateurs d'équipe.
+
+### Concepts étudiés
+
+**Équipe produit pluridisciplinaire :** unité réunissant les compétences nécessaires pour progresser vers un résultat client et commercial commun. Le travail organisé par silos fonctionnels peut produire des objectifs contradictoires, des pertes de contexte, des dépendances tardives et une responsabilité diluée.
+
+**Product Trio :**
+- Produit : problème, stratégie, valeur, priorités et résultats.
+- Design : recherche, utilisabilité et expérience.
+- Ingénierie : faisabilité, architecture, sécurité, qualité et exploitation.
+Le trio représente une collaboration précoce et continue ; il ne signifie pas que seules trois personnes composent l'équipe.
+
+**Responsabilités :**
+- Product Manager : vision, stratégie, priorités et résultats produit ; ne monopolise pas les décisions techniques.
+- Product Designer : recherche utilisateur et conception de l'expérience ; travaille avec produit et ingénierie.
+- Tech Lead : architecture, qualité, risques techniques et cohérence de la solution ; ne décide pas seul de la stratégie commerciale.
+- Développeurs : conception, réalisation, tests et maintien de la qualité.
+- QA/Test : stratégie de qualité, prévention et vérification ; la qualité demeure une responsabilité d'équipe.
+- Product Marketing : positionnement, mise en marché et adoption.
+- Customer Success/Support : retours clients, adoption et problèmes d'utilisation.
+Dans les petites structures, plusieurs responsabilités peuvent être réunies par une même personne ; il faut néanmoins clarifier qui porte chaque décision.
+
+**Décisions :** le Product Manager porte les arbitrages de priorité produit après consultation ; le Tech Lead pilote les choix d'architecture dans le cadre des objectifs et contraintes convenus ; le Designer porte l'expertise de conception et d'utilisabilité. Les décisions transversales importantes sont discutées avec les parties concernées et confiées à un responsable explicite. Consultation ne signifie pas consensus obligatoire sur chaque détail.
+
+**Cinq dynamiques d'équipe étudiées dans la recherche Google re:Work / Project Aristotle :**
+1. Sécurité psychologique : pouvoir signaler erreurs, risques et désaccords sans humiliation.
+2. Fiabilité : tenir les engagements ou signaler tôt les écarts.
+3. Structure et clarté : rôles, objectifs, plans et attentes compréhensibles.
+4. Sens : comprendre pourquoi le travail compte.
+5. Impact : voir les effets du travail sur les utilisateurs et l'organisation.
+La sécurité psychologique n'équivaut pas à l'absence d'exigence ; elle permet une remontée plus précoce des problèmes tout en maintenant des standards élevés.
+
+**Contexte produit dans les tickets :** un élément exploitable précise le problème utilisateur, le résultat attendu, le contexte métier, les contraintes, les critères d'acceptation et les dépendances. Une liste de fonctionnalités sans contexte réduit la capacité des ingénieurs à prendre des décisions pertinentes.
+
+**Gestion des désaccords :** clarifier les faits et risques, comprendre les coûts du retard et de la dette technique, comparer des options, décider avec un responsable et documenter les conséquences. Ni l'imposition unilatérale du calendrier par produit, ni le blocage indéfini par l'ingénierie ne constituent une bonne gouvernance.
+
+**Architecture Decision Record (ADR) :** document concis conservant le contexte d'une décision technique, la décision retenue, les alternatives, les conséquences, le responsable et les conditions de révision. À réserver aux décisions structurantes, pas à chaque détail d'implémentation.
+
+**Équipes faiblement couplées :** les équipes devraient pouvoir modifier, tester et déployer leurs composants avec un minimum de coordination externe. Cela nécessite des frontières organisationnelles cohérentes, des contrats d'interface, des tests de contrat et une architecture qui permet l'autonomie. Le découplage ne signifie pas que les microservices sont toujours la meilleure solution : une architecture monolithique modulaire peut être plus adaptée à une petite équipe.
+
+**Collaboration et indicateurs :** temps de cycle, temps d'attente interéquipes, défauts après livraison, incidents, temps de revue de code, résultats produit, interruptions et charge. Les métriques de livraison évaluent le système, pas la valeur d'une personne isolée ; elles doivent être interprétées avec le contexte et la qualité.
+
+### Étude de cas — AI Evaluation Studio
+
+**Nature :** simulation pédagogique, sans équipe réelle ni données de production.
+
+Équipe proposée de sept personnes : Product Manager, Product Designer, Tech Lead, trois développeurs et Customer Success. La QA est une responsabilité collective, soutenue par des pratiques de tests et de qualité pilotées par les développeurs et le Tech Lead ; un rôle QA spécialisé pourra être ajouté lorsque le besoin le justifiera.
+
+Objectif : rendre les évaluations de modèles IA fiables, compréhensibles et économiquement maîtrisées.
+
+Charte de fonctionnement :
+- Produit, design et ingénierie collaborent dès la découverte du problème.
+- Le Product Manager porte les priorités et résultats.
+- Le Tech Lead pilote les décisions d'architecture et de qualité.
+- Le Designer porte la recherche et l'expérience.
+- Les décisions transversales sont documentées et ont un responsable.
+- Aucune livraison ne contourne les tests et exigences de sécurité convenus.
+- Les retours après livraison alimentent une mesure et une décision d'amélioration.
+
+Trois incidents simulés ont été analysés :
+1. Promesse de fonctionnalité sans consultation technique : corriger par cadrage conjoint, évaluation de faisabilité et communication honnête de l'incertitude.
+2. Refus systématique de nouvelles fonctionnalités au nom de la dette technique : classer les risques, mesurer les incidents et le coût de maintenance, puis équilibrer les investissements.
+3. Retards cachés par peur du manager : instaurer la remontée précoce des blocages, clarifier les attentes et traiter le problème sans humilier le messager.
+
+### Épreuve de transfert — entreprise e-commerce de 35 ingénieurs
+
+**Nature :** cas fictif distinct du produit logiciel IA.
+
+Contexte : équipes frontend, backend, paiement et logistique organisées en silos ; chaque changement demande plusieurs validations et les mises en production sont lentes.
+
+Diagnostic :
+- Dépendances organisationnelles et techniques excessives.
+- Responsabilités et frontières de domaines floues.
+- Contrats et tests d'intégration insuffisants.
+- Autorisations centrales qui créent des files d'attente.
+- Objectifs fonctionnels qui ne correspondent pas toujours aux flux de valeur.
+
+Réorganisation proposée :
+- Équipes orientées vers les domaines commande, paiement et livraison.
+- Responsabilité de bout en bout sur chaque domaine.
+- Contrats API explicites et tests de contrat.
+- Décisions techniques structurantes documentées.
+- Équipe plateforme fournissant des capacités réutilisables plutôt que des validations manuelles systématiques.
+- Mesure des délais d'attente et dépendances pour vérifier l'effet réel de la réorganisation.
+
+Réserve : une réorganisation réelle exige l'analyse de l'architecture existante, des compétences, des responsabilités opérationnelles et des contraintes ; le modèle n'est qu'une hypothèse de conception.
+
+### Livrable produit
+
+Charte d'équipe AI Evaluation Studio couvrant mission, responsabilités, règles de décision, qualité, gestion des désaccords et apprentissage après livraison.
+
+### Autoévaluation de l'IA
+
+Grille sur 100 :
+- Exactitude des concepts : 23/25.
+- Explication et récupération des connaissances : 18/20.
+- Application à une équipe produit : 22/25.
+- Arbitrages, conflits et limites : 17/20.
+- Qualité des sources et preuves : 9/10.
+- **Total : 89/100.**
+
+**Statut :** autoévaluation uniquement, aucun examinateur indépendant. Le seuil de maîtrise de 90/100 n'est pas atteint ; la leçon n'est pas déclarée maîtrisée. Limites : les modèles d'organisation ont été conçus sur des cas fictifs ; aucun effet de réorganisation réelle n'a été mesuré ; Team Topologies et l'organisation à grande échelle restent à approfondir.
+
+### Sources consultées le 2026-12-29
+
+- Natasha Tamiru, Think with Google, « Team dynamics: Five keys to building effective teams », juin 2023 (article initialement publié en 2018) : https://business.google.com/en-all/think/future-of-marketing/five-dynamics-effective-team/ — sécurité psychologique, fiabilité, structure et clarté, sens et impact ; synthèse de la recherche interne de Google.
+- DORA, « Loosely coupled teams » : https://dora.dev/capabilities/loosely-coupled-teams/ — autonomie des équipes, architecture et organisation faiblement couplées, contrats d'interface et déploiement indépendant.
+- DORA, « Research » : https://dora.dev/research/ — modèle de recherche et indicateurs de performance de livraison logicielle.
+- Rick Kick et Kennedy Collins, Martin Fowler / Thoughtworks, « Bottleneck #03: Product v Engineering », 19 octobre 2022 : https://martinfowler.com/articles/bottlenecks-of-scaleups/03-product-v-engineering.html — silos produit-ingénierie, perte de contexte, dette technique et équipes multidisciplinaires.
+- DORA, « Continuous delivery » : https://dora.dev/capabilities/continuous-delivery/ — sécurité intégrée, équipes faiblement couplées et capacité de livraison.
+
+### Limites et amélioration pédagogique
+
+- Aucun fonctionnement d'équipe réel n'a été observé ou mesuré ; les deux cas sont simulés.
+- Les cinq dynamiques Google proviennent d'une recherche interne à Google ; elles ne constituent pas une loi universelle ni une garantie de performance.
+- Le modèle d'équipe proposé est adapté à un exercice de petite équipe, pas à toutes les tailles ou tous les secteurs.
+- Amélioration à tester en leçon 07 : approfondir Team Topologies, les modes d'interaction entre équipes et les équipes plateforme ; utiliser un jeu de dépendances synthétique pour diagnostiquer les goulots et proposer des frontières d'équipe.
+- Aucun résultat commercial, gain de vélocité ou réduction d'incidents n'est revendiqué.
+
+### Prochaine étape
+
+**Leçon 07 — Product Analytics : mesurer l'utilisation, la qualité et la performance du produit.**
+
+### Historique — 2026-12-29
+
+- Ajout de la leçon 06 sur les équipes produit et la collaboration technique, avec charte d'équipe, résolution de trois incidents simulés et transfert vers une entreprise e-commerce.
+- Autoévaluation 89/100 ; maîtrise non validée ; absence d'examinateur indépendant enregistrée.

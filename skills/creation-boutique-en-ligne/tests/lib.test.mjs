@@ -6,7 +6,7 @@ import { money } from "../lib/shared/money.js";
 import { selectProducts } from "../lib/features/catalog.js";
 import { addItem, setQty, removeItem, subtotal } from "../lib/features/cart.js";
 import { buildOrderRequest, deliveryFee } from "../lib/features/checkout.js";
-import { toggleFavorite } from "../lib/features/favorites.js";
+import { toggleFavorite, readFavorites, saveFavorites } from "../lib/features/favorites.js";
 
 const evil = `"><img src=x onerror=alert(1)>`;
 const product = { id: "p", name: "Été", price: 100, options: [{ name: "Taille", values: ["S"] }] };
@@ -70,4 +70,17 @@ test("commande : aucun prix envoyé, paiement mobile à vérifier, retrait sans 
   assert.equal(request.paymentStatus, "to-verify");
   assert.equal(buildOrderRequest({ ...base, zoneId: "d", payment: "cod" }).ok, false);
   assert.equal(deliveryFee(zones, "r"), 0);
+});
+
+test("favoris : persistance, données invalides et stockage indisponible", () => {
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  assert.deepEqual(readFavorites(storage), []);
+  const favorites = toggleFavorite([], "p1");
+  assert.equal(saveFavorites(favorites, storage), true);
+  assert.deepEqual(readFavorites(storage), ["p1"]);
+  values.set("boutique:favorites", "{");
+  assert.deepEqual(readFavorites(storage), []);
+  assert.deepEqual(readFavorites(null), []);
+  assert.equal(saveFavorites(["p1"], null), false);
 });

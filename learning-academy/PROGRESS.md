@@ -5,7 +5,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-28.
+> **Dernière mise à jour :** 2026-12-29.
 
 ## Règles permanentes de la formation
 
@@ -25,14 +25,14 @@
 | Indicateur | État |
 |---|---|
 | Filière | Création de produits digitaux |
-| Leçons étudiées | 8 |
-| Leçons avec note déjà annoncée | 6 |
-| Leçons à évaluer / notes manquantes | Leçon 05 et leçon 08 |
-| Leçons terminées dans le programme | 8 étudiées ; leçon 08 validée par autoévaluation et épreuve de transfert, sans examinateur externe |
-| Prochaine leçon | 09 — Marketing, acquisition et croissance |
-| Dernière session | 2026-12-28 |
+| Leçons étudiées | 9 |
+| Leçons avec note annoncée ou autoévaluation | 8 |
+| Leçons à évaluer / notes manquantes | Leçon 05 ; leçon 09 à confirmer par transfert indépendant |
+| Leçons terminées dans le programme | 8 maîtrisées/étudiées selon preuves consignées ; leçon 09 étudiée, maîtrise non encore validée |
+| Prochaine étape | Consolider et faire évaluer indépendamment la leçon 09 — Marketing, acquisition et croissance |
+| Dernière session | 2026-12-29 |
 
-**Important sur le décompte :** huit leçons ont été abordées. La leçon 08 a été présentée, mais son étude de cas doit encore être vérifiée et son évaluation n'a pas été faite. La leçon 05 n'a pas de note chiffrée fiable dans l'historique disponible.
+**Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
 ## Progression détaillée
 
@@ -257,7 +257,7 @@ Scénario de doublement du coût IA :
 | 05 | — | Pas de note fiable enregistrée |
 | 06 | 17,7/20 | Note antérieure annoncée ; grille détaillée à retrouver ou refaire |
 | 07 | 18/20 | Note antérieure annoncée ; grille détaillée à retrouver ou refaire |
-| 08 | 17,8/20 (89/100) | Autoévaluation de l'IA ; pas d'examinateur indépendant ; sous le seuil de maîtrise 90/100 |
+| 08 | 18,6/20 (93/100) | Autoévaluation de l'IA après étude de cas et transfert ; aucun examinateur indépendant |
 
 Les notes antérieures sont conservées comme historique, mais ne doivent pas être présentées comme des examens indépendants ou des preuves de maîtrise si les grilles et productions correspondantes ne sont pas disponibles.
 
@@ -407,3 +407,96 @@ Décision pédagogique : seuil interne de 90/100 dépassé et exercice de transf
 Leçon 09 — Marketing, acquisition et stratégies de croissance : segmentation, positionnement, proposition de valeur, canaux d'acquisition, funnel, conversion, activation, rétention, referral, expérimentation et mesure CAC par canal. Approche mondiale et multisectorielle.
 
 - 2026-12-29 — Ajout du modèle financier sur 12 mois, analyse de cohortes, trois scénarios de résistance, exercice de transfert ReturnFlow et autoévaluation 93/100. Leçon 08 déclarée maîtrisée au niveau de l'autoévaluation de l'IA, avec réserve explicite sur l'absence d'examinateur externe.
+
+
+### Leçon 09 — Marketing, acquisition et stratégies de croissance
+
+**Statut :** étudiée le 2026-12-29 ; autoévaluation effectuée ; maîtrise non encore validée.
+
+Objectifs travaillés :
+- Construire segmentation, ciblage, positionnement et proposition de valeur.
+- Comparer les canaux d'acquisition mondiaux.
+- Comprendre le tunnel de conversion, activation, rétention et recommandation.
+- Distinguer Product-Led Growth, Sales-Led Growth et Community-Led Growth.
+- Mesurer CAC, conversion et contribution économique.
+- Comprendre attribution, tests d'incrémentalité et Marketing Mix Modeling.
+- Construire un plan d'acquisition et des expériences mesurables.
+
+Concepts :
+- Segmentation : regrouper des clients aux besoins distincts ; ciblage : prioriser les segments ; positionnement : définir la valeur distinctive perçue.
+- Canaux étudiés : SEO, outbound, contenu, communautés, événements, partenariats, recommandations et publicité payante.
+- Funnel : awareness, intérêt, considération, conversion, activation, rétention, referral.
+- Mesures : CTR, conversion landing page, inscription, activation, conversion payante, churn, CAC, LTV et referral.
+- PLG : le produit favorise découverte et conversion ; SLG : vente assistée par une équipe ; Community-Led : communauté comme vecteur d'adoption et de recommandation.
+- Attribution répartit le crédit entre interactions ; incrémentalité estime l'effet causal par comparaison avec un groupe témoin ; MMM mesure l'effet global des canaux à partir de données agrégées.
+- Les métriques de vanité (vues, likes, inscriptions non activées) ne prouvent pas une croissance rentable.
+
+Sources consultées le 2026-12-29 :
+- Google, « New updates to measurement suite in Google Ads », 10 septembre 2026 : https://blog.google/products/ads-commerce/data-strength-updates/ — données propriétaires, mesure causale, Meridian et mesure de l'impact.
+- Google, « Beyond the rearview: How marketing leaders close the MMM actionability gap », avril 2026 : https://business.google.com/us/think/measurement/marketing-mix-modeling-measurement-roi/ — utilisation du MMM et transformation des résultats en décisions.
+- Google, « Rethink ROI: When accuracy matters, integrated AI-backed tools measure up », juin 2025 : https://www.thinkwithgoogle.com/next/v2/article/measurement/rethink-roi-when-accuracy-matters-integrated-ai-backed-tools-measure-up/ — complémentarité MMM, incrémentalité et attribution.
+- Google Analytics Help, « How to attribute credit for key events » : https://support.google.com/analytics/answer/12958241?hl=en-gb — définition et rôle de l'attribution.
+- High Alpha, « 2025 SaaS Benchmarks Report » : https://cdn1.tenchat.ru/static/vbc-gostinder/2026-01-07/28a96819-eeb8-439d-a75f-170bc33e3994.pdf — canaux go-to-market selon les tranches d'ARR ; étude de référence, échantillon et méthodologie à examiner avant d'en généraliser les résultats.
+- McKinsey, « The surprising economics of B2B growth », rapport Global B2B Pulse 2026 : https://www.mckinsey.com/ — enquête auprès d'environ 4 000 décideurs dans 13 pays ; les acheteurs utilisent en moyenne dix canaux. Cette observation soutient l'importance de la cohérence omnicanale, pas l'obligation pour une startup d'investir dans dix canaux.
+
+#### Étude de cas AI Evaluation Studio
+
+Segment initial retenu : startups développant des applications et agents IA utilisant plusieurs modèles. Problèmes : régressions de qualité, comparaisons de modèles, coûts et latence.
+
+Positionnement proposé : « Détectez les régressions de qualité de vos agents IA, comparez les modèles et contrôlez leurs coûts avant qu'ils ne dégradent votre produit. » Cette formulation est une hypothèse marketing à valider auprès de prospects, pas une proposition déjà testée.
+
+Plan de 90 jours :
+- J1–30 : landing page, démonstration, documentation, premiers contacts ciblés ; comprendre objections et qualité des essais.
+- J31–60 : contenu technique, études de cas, intégrations et partenariats ; améliorer activation et conversion.
+- J61–90 : concentrer les efforts sur les canaux ayant prouvé leur efficacité ; optimiser recommandations et campagnes.
+
+Canaux prioritaires proposés : outbound ciblé, tutoriels et démonstrations techniques, SEO sur des problèmes précis, intégrations et communautés spécialisées.
+
+Simulation de funnel mensuel (hypothèses, pas résultats observés) :
+- 10 000 visites qualifiées.
+- 3 % d'inscriptions = 300.
+- 40 % d'activation = 120.
+- 20 % des activés deviennent payants = 24.
+- ARPA supposé : 149 $ ; MRR de nouveaux clients = 3 576 $.
+- Dépenses marketing supposées : 6 000 $ ; CAC marketing = 250 $.
+- Contribution mensuelle supposée : 109 $/client ; payback CAC ≈ 2,29 mois.
+- Limite : salaires commerciaux, création de contenu, outils et autres frais non inclus ; ce calcul ne constitue pas une rentabilité complète.
+
+Expériences proposées :
+1. Tester une promesse axée sur la fiabilité contre une promesse axée sur les fonctionnalités ; mesurer les inscriptions qualifiées.
+2. Tester une démonstration vidéo ; mesurer l'activation.
+3. Tester l'outbound startups IA contre développeurs généralistes ; mesurer les clients acquis et le CAC par segment.
+4. Tester un essai gratuit ; mesurer la conversion payante et la rétention.
+5. Tester un programme de recommandation ; mesurer les clients référés et leur qualité.
+
+#### Épreuve de transfert — application B2C freemium
+
+Cas fictif : application mondiale de productivité pour indépendants, abonnement 8 $/mois, marge contributive 80 %.
+- 15 000 visiteurs ; 5 % d'inscription = 750.
+- Activation 30 % = 225.
+- Conversion payante de 8 % des activés = 18 clients.
+- Dépenses d'acquisition 2 700 $ ; CAC marketing = 150 $.
+- Contribution par client = 8 × 80 % = 6,40 $/mois.
+- Payback = 150 / 6,40 = 23,44 mois.
+
+Diagnostic : économie d'acquisition non viable dans ces hypothèses. Pistes : améliorer conversion payante et rétention, tester canaux organiques, accroître valeur perçue et mesurer CAC par canal. Cette conclusion distingue croissance des inscriptions et croissance rentable.
+
+#### Autoévaluation de la leçon 09 — 2026-12-29
+
+Grille d'autoévaluation de l'IA :
+- Exactitude et définitions : 23/25.
+- Rappel et explication : 17/20.
+- Application au cas SaaS B2B : 23/25.
+- Raisonnement, arbitrages et limites : 18/20.
+- Sources et traitement des preuves : 8/10.
+- **Total : 89/100 (17,8/20).**
+
+Forces démontrées : structuration du positionnement, sélection raisonnée de canaux, construction de funnel, calcul du CAC/payback et diagnostic d'un cas B2C où l'acquisition détruit la rentabilité.
+
+Lacunes : pas de données de campagne réelles ; aucune expérience effectivement exécutée ; besoin de mieux modéliser les délais de conversion, attribution multi-touch, biais de sélection, effets incrémentaux, rétention par canal et coûts commerciaux complets. Les benchmarks de canaux varient selon secteur, taille et géographie.
+
+Décision : leçon étudiée et autoévaluée à 89/100, mais **pas encore maîtrisée**. Le seuil cible de 90/100 n'est pas atteint et aucune évaluation indépendante n'a été réalisée. Une nouvelle épreuve de transfert et, si disponible, un examinateur indépendant sont requis avant de déclarer la maîtrise.
+
+Prochaine action : approfondir les modèles de croissance, le calcul du CAC par canal et l'incrémentalité ; puis effectuer une épreuve de transfert plus difficile.
+
+- 2026-12-29 — Leçon 09 étudiée ; plan GTM AI Evaluation Studio, simulation de funnel, expériences marketing et transfert B2C freemium réalisés. Autoévaluation 89/100 ; maîtrise non déclarée.

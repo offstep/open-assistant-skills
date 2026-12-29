@@ -5,15 +5,15 @@ import { money } from "./shared/money.js";
 import { selectProducts } from "./features/catalog.js";
 import { addItem, setQty, removeItem, subtotal } from "./features/cart.js";
 import { buildOrderRequest, deliveryFee } from "./features/checkout.js";
-import { toggleFavorite } from "./features/favorites.js";
+import { toggleFavorite, readFavorites, saveFavorites } from "./features/favorites.js";
 
 export function mount(root, config, data, adapter) {
   const mods = new Map(config.modules.map((m) => [m.id, m]));
   const has = (id) => mods.has(id);
   const v = (id) => mods.get(id)?.variant;
   const cur = config.currency;
-  const readFavorites = () => { try { const value = JSON.parse(localStorage.getItem("boutique:favorites") || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
-  const st = { page: "home", id: "", cart: [], favs: readFavorites(), choices: {}, error: "", query: "", category: "", sort: "", done: "" };
+  const favStorage = typeof localStorage === "undefined" ? null : localStorage;
+  const st = { page: "home", id: "", cart: [], favs: readFavorites(favStorage), choices: {}, error: "", query: "", category: "", sort: "", done: "" };
   const byId = (id) => data.products.find((p) => String(p.id) === id);
 
   const home = {
@@ -73,7 +73,7 @@ export function mount(root, config, data, adapter) {
     else if (action === "cart") go("cart");
     else if (action === "checkout") go("checkout");
     else if (action === "choose") { st.choices = { ...st.choices, [option]: value }; st.error = ""; draw(); }
-    else if (action === "fav") { st.favs = toggleFavorite(st.favs, byId(id).id); try { localStorage.setItem("boutique:favorites", JSON.stringify(st.favs)); } catch {} draw(); }
+    else if (action === "fav") { st.favs = toggleFavorite(st.favs, byId(id).id); saveFavorites(st.favs, favStorage); draw(); }
     else if (action === "add") { try { st.cart = addItem(st.cart, byId(id), st.choices); go("cart"); } catch (err) { st.error = err.message; draw(); } }
     else if (action === "qty") { const l = st.cart[i]; st.cart = setQty(st.cart, l.key, l.qty + Number(d)); draw(); }
     else if (action === "remove") { st.cart = removeItem(st.cart, st.cart[i].key); draw(); }

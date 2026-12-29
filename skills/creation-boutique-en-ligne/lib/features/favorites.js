@@ -10,8 +10,9 @@ export function readFavorites(storage, key = "boutique:favorites") {
 }
 
 export function saveFavorites(list, storage, key = "boutique:favorites") {
+  if (!storage || typeof storage.setItem !== "function") return false;
   try {
-    storage?.setItem(key, JSON.stringify(list));
+    storage.setItem(key, JSON.stringify(list));
     return true;
   } catch {
     return false;

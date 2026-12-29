@@ -2,7 +2,7 @@
   "id": "payment-mobile-money",
   "layer": "features",
   "name": "Paiement Mobile Money manuel",
-  "description": "Référence ou capture ; validation humaine.",
+  "description": "Référence de transaction ; validation humaine. Le téléversement de capture nécessite un adaptateur serveur spécifique.",
   "maturity": "implemented",
   "stacks": [
     "any"

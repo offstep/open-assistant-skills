@@ -6,7 +6,7 @@ import { money } from "../lib/shared/money.js";
 import { selectProducts } from "../lib/features/catalog.js";
 import { addItem, setQty, removeItem, subtotal } from "../lib/features/cart.js";
 import { buildOrderRequest, deliveryFee } from "../lib/features/checkout.js";
-import { toggleFavorite } from "../lib/features/favorites.js";
+import { toggleFavorite, readFavorites, saveFavorites } from "../lib/features/favorites.js";
 
 const evil = `"><img src=x onerror=alert(1)>`;
 const product = { id: "p", name: "Été", price: 100, options: [{ name: "Taille", values: ["S"] }] };
@@ -45,13 +45,19 @@ test("montants, recherche, favoris", () => {
   assert.deepEqual(toggleFavorite(toggleFavorite([], 1), 1), []);
 });
 
-test("panier : option obligatoire, fusion, bornes, retrait", () => {
+test("panier : option obligatoire, fusion, bornes et retrait", () => {
   assert.throws(() => addItem([], product), /Taille/);
-  let cart = addItem(addItem([], product, { Taille: "S" }), product, { Taille: "S" });
-  assert.equal(cart.length, 1);
-  assert.equal(subtotal(cart), 200);
-  assert.equal(setQty(cart, cart[0].key, -5)[0].qty, 1);
-  assert.equal(removeItem(cart, cart[0].key).length, 0);
+  const first = addItem([], product, { Taille: "S" });
+  const merged = addItem(first, product, { Taille: "S" }, 2);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].qty, 3);
+  assert.equal(subtotal(merged), 300);
+  assert.throws(() => addItem([], product, { Taille: "S" }, 0), /quantité/i);
+  assert.throws(() => addItem([], product, { Taille: "S" }, -1), /quantité/i);
+  assert.throws(() => addItem([], product, { Taille: "S" }, 1.5), /quantité/i);
+  assert.throws(() => addItem([], product, { Taille: "S" }, 100), /quantité/i);
+  assert.equal(setQty(merged, merged[0].key, -5)[0].qty, 1);
+  assert.equal(removeItem(merged, merged[0].key).length, 0);
 });
 
 test("commande : aucun prix envoyé, paiement mobile à vérifier, retrait sans frais", () => {
@@ -64,4 +70,17 @@ test("commande : aucun prix envoyé, paiement mobile à vérifier, retrait sans 
   assert.equal(request.paymentStatus, "to-verify");
   assert.equal(buildOrderRequest({ ...base, zoneId: "d", payment: "cod" }).ok, false);
   assert.equal(deliveryFee(zones, "r"), 0);
+});
+
+test("favoris : persistance, données invalides et stockage indisponible", () => {
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  assert.deepEqual(readFavorites(storage), []);
+  const favorites = toggleFavorite([], "p1");
+  assert.equal(saveFavorites(favorites, storage), true);
+  assert.deepEqual(readFavorites(storage), ["p1"]);
+  values.set("boutique:favorites", "{");
+  assert.deepEqual(readFavorites(storage), []);
+  assert.deepEqual(readFavorites(null), []);
+  assert.equal(saveFavorites(["p1"], null), false);
 });

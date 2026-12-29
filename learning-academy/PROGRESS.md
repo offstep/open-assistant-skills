@@ -6,7 +6,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (leçon 04 du bloc Product Management).
+> **Dernière mise à jour :** 2026-12-29 (leçon 05 du bloc Product Management).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 04 — Product Operations : organisation et coordination de l'exécution (étudiée, non notée) |
+| Leçon du bloc actif | 05 — Agile, Scrum et Kanban : étudiée ; autoévaluation IA 88/100, maîtrise non validée |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 05 — Agile, Scrum et Kanban : organiser les cycles de livraison et le flux de travail |
+| Prochaine étape | Leçon 06 — Gestion des équipes produit et collaboration technique |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -1042,3 +1042,129 @@ Plan de deux semaines :
 - Enregistrement des quatre piliers, du modèle opérationnel, des rituels, indicateurs et du cas de capacité.
 - Correction explicite de l'interprétation de la marge de capacité afin d'éviter de compter deux fois les 20 % d'overhead.
 - Statut conservé comme étudié, non noté.
+
+
+## Leçon 05 — Agile, Scrum et Kanban : organiser les cycles de livraison et le flux de travail
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; autoévaluation IA 88/100 ; maîtrise non validée ; aucun examinateur indépendant.
+
+### Objectifs pédagogiques
+
+- Distinguer Agile, Scrum, Kanban et les outils de gestion.
+- Expliquer les responsabilités, événements, artefacts et engagements de Scrum.
+- Définir un système Kanban avec workflow, limites WIP, politiques explicites et prévision SLE.
+- Comparer Scrum, Kanban et les approches hybrides selon le contexte.
+- Choisir et justifier un système de travail pour un cas produit inédit.
+
+### Concepts étudiés
+
+**Agile :** ensemble de valeurs et principes favorisant la collaboration, la livraison régulière de valeur, l'adaptation et l'amélioration continue. Agile n'est ni un outil ni une méthode unique. Le Manifeste Agile privilégie les individus et interactions, le logiciel fonctionnel, la collaboration client et l'adaptation au changement, sans déclarer inutiles les processus, la documentation, les contrats ou les plans.
+
+**Scrum :** cadre empirique pour développer et maintenir des produits complexes. Le Scrum Guide 2020 définit :
+- Trois responsabilités : Product Owner (maximiser la valeur et gérer efficacement le Product Backlog), Scrum Master (établir l'efficacité de Scrum) et Developers (créer un Increment utilisable).
+- Cinq événements : Sprint, Sprint Planning, Daily Scrum, Sprint Review et Sprint Retrospective. Le Sprint dure un mois ou moins ; le Daily Scrum est un événement de 15 minutes au maximum pour les Developers.
+- Trois artefacts et leurs engagements : Product Backlog / Product Goal ; Sprint Backlog / Sprint Goal ; Increment / Definition of Done.
+- Les Sprints sont des cycles à durée fixe. L'équipe inspecte et adapte son travail ; elle ne doit pas compromettre le Sprint Goal ni réduire la qualité.
+
+**Kanban :** stratégie d'optimisation du flux de valeur. Le Kanban Guide de mai 2025 définit trois pratiques : visualiser le workflow, gérer activement les éléments de travail et améliorer le système. Une Definition of Workflow minimale précise les unités de valeur, points de démarrage et de fin, états, contrôle du WIP, politiques explicites et Service Level Expectation (SLE).
+
+Mesures de flux :
+- WIP : travail commencé mais non terminé.
+- Cycle Time : temps écoulé entre le démarrage et la fin selon les points définis.
+- Throughput : nombre d'éléments terminés par période.
+- Work Item Age : âge des éléments toujours en cours.
+- SLE : prévision probabiliste basée sur les temps historiques (exemple illustratif : 85 % des éléments terminés en huit jours ou moins), pas une garantie.
+
+Les limites WIP régulent la surcharge et incitent à terminer ou débloquer le travail existant avant d'en commencer davantage. Les classes de service peuvent distinguer travail standard, échéance fixe, urgence exceptionnelle (expedite) et travail préventif/intangible. Les urgences doivent rester rares et explicites.
+
+**Comparaison et choix :**
+- Scrum convient notamment à une équipe produit relativement stable qui bénéficie d'un objectif commun, de cycles de livraison et d'inspections régulières.
+- Kanban convient notamment aux flux continus, demandes imprévisibles, incidents et maintenance.
+- Une approche hybride peut conserver des événements Scrum et ajouter des pratiques de flux Kanban, à condition de ne pas rendre les règles ou responsabilités incohérentes.
+- Les outils (Jira, Linear, Trello, etc.) ne rendent pas automatiquement une équipe Agile.
+- Le nombre de tickets fermés, les story points ou la vélocité ne sont pas à eux seuls des mesures de valeur client ou de performance individuelle.
+
+### Étude de cas — AI Evaluation Studio
+
+**Nature :** simulation pédagogique, sans équipe réelle ni données de production.
+
+Équipe fictive : trois développeurs, un Product Manager, un designer et un responsable technique. Demandes continues, incidents de mesure, intégrations fournisseurs et visibilité insuffisante sur les délais.
+
+Choix : Kanban avec limites WIP, car les demandes et incidents arrivent de façon continue et imprévisible.
+
+Limites initiales hypothétiques :
+- Qualification : 4.
+- Prêt : 5.
+- Développement : 3.
+- Revue de code : 2.
+- Tests : 2.
+- Terminé : sans limite.
+
+Politiques proposées :
+1. Chaque élément possède un problème identifié et des critères d'acceptation.
+2. Les dépendances sont explicites avant le démarrage.
+3. Les blocages et éléments vieillissants sont visibles et traités.
+4. Une tâche n'est terminée qu'après revue, tests et Definition of Done.
+5. Une classe Expedite est réservée aux urgences exceptionnelles avec justification et responsable.
+6. Les limites sont recalibrées avec les données réelles de flux ; les valeurs initiales ne sont pas des normes universelles.
+
+Capacité simulée reprise de la leçon 04 : 180 heures théoriques, moins 20 % pour réunions, coordination et imprévus, soit 144 heures nettes. Travaux sélectionnés : fiabilité des évaluations 48 h ; diagnostic des erreurs 36 h (dépend de la fiabilité) ; préparation des données du tableau de coûts 24 h ; finalisation du tableau 16 h. Total 124 h, marge non affectée de 20 h. Cette simulation ne prouve pas la capacité réelle d'une équipe.
+
+### Épreuve de transfert — plateforme de paiement
+
+**Nature :** cas fictif, contexte différent du logiciel d'évaluation IA.
+
+Contraintes : faille de sécurité, incidents de transactions continus, nouveau moyen de paiement, mise à jour réglementaire à date fixe et améliorations du tableau de bord.
+
+Décision simulée : deux flux coordonnés.
+- Flux opérationnel Kanban pour incidents et corrections, avec limite WIP stricte et classe Expedite réservée aux incidents réellement critiques.
+- Flux produit planifié pour la mise à jour réglementaire et l'intégration du moyen de paiement, avec dépendances, capacité et jalons visibles ; des cycles courts d'inspection peuvent s'inspirer de Scrum.
+
+La faille est priorisée selon gravité et risque, pas par un score mécanique. La date réglementaire est une contrainte explicite. Le tableau de bord peut être différé si sa valeur est inférieure aux obligations critiques.
+
+### Récupération active des notions
+
+L'IA a restitué les distinctions suivantes sans reprendre mot pour mot les notes :
+- Scrum structure le travail en Sprints et événements d'inspection/adaptation.
+- Kanban optimise le flux grâce à la visualisation, au contrôle du WIP et à l'amélioration continue.
+- Agile est un ensemble de valeurs et principes, pas un outil.
+- Les métriques de flux ne prouvent pas, à elles seules, la valeur client.
+- Une équipe ne doit pas sacrifier la qualité pour augmenter le nombre d'éléments terminés.
+
+### Autoévaluation de l'IA
+
+Grille standard sur 100 :
+- Exactitude des concepts : 23/25.
+- Récupération et explication : 17/20.
+- Application pratique : 22/25.
+- Raisonnement, arbitrages et limites : 17/20.
+- Sources et preuves : 9/10.
+- **Total : 88/100.**
+
+**Statut :** autoévaluation uniquement, aucun examinateur indépendant. Le seuil de maîtrise de 90/100 n'est pas atteint ; la leçon n'est donc pas déclarée maîtrisée. La faiblesse principale est la calibration quantitative des limites WIP et des prévisions de flux à partir de données historiques réelles. Les cas et valeurs sont simulés.
+
+### Sources consultées le 2026-12-29
+
+- Agile Manifesto, « Principles behind the Agile Manifesto » : https://agilemanifesto.org/principles.html — principes de livraison de valeur, adaptation, qualité et amélioration.
+- Ken Schwaber et Jeff Sutherland, « The Scrum Guide » (version officielle de novembre 2020) : https://scrumguides.org/scrum-guide.html — définition, responsabilités, événements, artefacts et engagements Scrum.
+- Scrum Guides, page de téléchargement et statut de la version officielle : https://scrumguides.org/download.html
+- Kanban Guides, « The Kanban Guide » (mai 2025) : https://kanbanguides.org/the-kanban-guide/2025.5/ — définition du système Kanban, workflow, WIP, politiques et SLE.
+- Kanban Guides, « Open Guide to Kanban — In the Context of Knowledge Work » : https://kanbanguides.org/open-guide-to-kanban/2025.7/ — gestion active du flux, éléments vieillissants et blocages.
+
+### Limites, lacunes et amélioration pédagogique
+
+- Aucun système Scrum ou Kanban n'a été déployé sur une équipe réelle dans cette leçon.
+- Les limites WIP sont des hypothèses de départ ; elles doivent être calibrées avec le cycle time, le throughput, l'âge des éléments et les blocages observés.
+- Le cas ne comporte pas de série historique de temps de cycle ; aucun SLE empirique ne peut donc être calculé.
+- Prochaine amélioration : utiliser un jeu de données synthétique de flux, calculer les mesures, détecter les goulots et tester l'effet d'une limite WIP. Critère de réussite : calculs cohérents, hypothèses explicites et distinction entre prévision et garantie.
+- Revue recommandée : rappel actif et nouveau transfert lors de la prochaine séance, sans présenter l'autoévaluation comme certification externe.
+
+### Prochaine étape
+
+**Leçon 06 — Gestion des équipes produit et collaboration technique**, selon le programme du bloc.
+
+### Historique — 2026-12-29
+
+- Ajout de la leçon 05 Agile, Scrum et Kanban, de la comparaison des cadres, des deux études de cas simulées et de l'autoévaluation 88/100.
+- Maîtrise non validée ; absence d'examinateur indépendant explicitement enregistrée.

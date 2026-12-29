@@ -6,7 +6,7 @@
 > **Objectif :** devenir compétent dans la conception, la validation, le développement, la commercialisation et la rentabilisation de produits digitaux, puis produire des résultats commerciaux concrets.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (leçon 02 du bloc Product Management).
+> **Dernière mise à jour :** 2026-12-29 (leçon 04 du bloc Product Management).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Product Management & Product Leadership |
-| Leçon du bloc actif | 03 — Priorisation : valeur, effort, risques et coûts (étudiée, non notée) |
+| Leçon du bloc actif | 04 — Product Operations : organisation et coordination de l'exécution (étudiée, non notée) |
 | Leçons étudiées | 9 |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 04 — Product Operations : organiser le travail et coordonner l'exécution produit |
+| Prochaine étape | Leçon 05 — Agile, Scrum et Kanban : organiser les cycles de livraison et le flux de travail |
 | Dernière session | 2026-12-29 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -974,3 +974,71 @@ Décision argumentée : vérifier en premier la fiabilité si elle constitue une
 - Ajout de la leçon 03 du bloc Product Management & Product Leadership.
 - Enregistrement des calculs RICE, des exemples de méthodes complémentaires, du transfert intersectoriel, des sources et des limites.
 - Conservation du statut non noté, sans auto-attribution artificielle de maîtrise.
+
+
+### Leçon 04 — Product Operations : organiser le travail et coordonner l'exécution
+
+**Date :** 2026-12-29  
+**Statut :** étudiée ; non notée.  
+**Évaluation :** exercices appliqués réalisés par l'IA ; aucune certification ni évaluation indépendante. Aucun score de maîtrise n'est attribué dans cette séance.
+
+**Objectifs :**
+- Définir Product Operations et distinguer cette fonction de Product Management et Project Management.
+- Comprendre les quatre piliers : processus, données, outils et coordination transversale.
+- Concevoir un flux opérationnel de l'entrée d'une demande à la livraison et à l'apprentissage.
+- Organiser les dépendances, responsabilités, rituels et documents.
+- Planifier le travail en respectant la capacité réelle de l'équipe.
+
+**Notions étudiées :**
+1. Product Ops fournit l'infrastructure opérationnelle permettant aux équipes produit de travailler de manière cohérente et efficace ; elle ne remplace pas la responsabilité du Product Manager concernant la vision, la stratégie et les priorités.
+2. Quatre piliers : optimisation des processus ; données et analyses ; outils et infrastructure ; alignement et coordination transversale.
+3. Flux opérationnel : feedback/incidents/données/objectifs → qualification → décision/priorité/responsable/critères → conception/développement/tests → livraison/mesure/apprentissage.
+4. Gestion des dépendances : prérequis, propriétaire, disponibilité attendue, critères de validation et blocages.
+5. Rituels : revue hebdomadaire des priorités, synchronisation selon besoin, revue de livraison toutes les deux semaines, revue mensuelle des métriques, revue stratégique trimestrielle. Fréquences indicatives, adaptables.
+6. Indicateurs : flux (cycle time, WIP, attente), qualité (défauts et incidents), prévisibilité, impact produit (activation/rétention/satisfaction) et efficacité opérationnelle.
+7. Documentation centrale : stratégie, roadmap, journal des décisions, dictionnaire des métriques, notes de version et registre des risques.
+
+**Travail réellement effectué par l'IA — exercice de capacité :**
+
+Hypothèses pédagogiques : 3 développeurs, 10 jours ouvrés, 6 heures concentrées par personne et par jour. Capacité théorique = 3 × 10 × 6 = 180 heures. Après déduction de 20 % pour réunions, coordination et imprévus : capacité planifiable nette = 144 heures.
+
+Portefeuille fictif :
+- Fiabilité des évaluations : 48 h, sans dépendance.
+- Diagnostic des erreurs : 36 h, dépend de la fiabilité.
+- Tableau de bord des coûts : 40 h au total, dont 24 h de préparation des données et 16 h de réalisation du tableau de bord.
+- Intégration fournisseur : 44 h, dépend d'un adaptateur API.
+
+Plan de deux semaines :
+- Semaine 1 : 48 h fiabilité + 24 h préparation des données.
+- Semaine 2 : 36 h diagnostic + 16 h finalisation du tableau de bord.
+- Total planifié : 124 h.
+- Marge restante sur la capacité nette de 144 h : 20 h.
+- L'intégration fournisseur (44 h) est reportée, car la capacité ne permet pas de tout intégrer et elle n'est pas la priorité de ce cycle.
+
+**Correction de calcul consignée :** une première formulation pouvait laisser croire qu'une réserve additionnelle de 24 h était à déduire après le calcul de 144 h. C'était une double comptabilisation : les 20 % ont déjà été déduits des 180 h pour obtenir les 144 h nettes. Les 20 h non planifiées sont donc une marge supplémentaire, pas une deuxième réserve obligatoire. Le plan consomme bien 124 h sur 144 h.
+
+**Livrable :** modèle opérationnel pédagogique AI Evaluation Studio avec rôles (Product Manager, Product Ops, Tech Lead, Designer, développeurs, Customer Success), flux de travail, règles d'entrée en développement, dépendances, rituels, documentation et indicateurs.
+
+**Résultats et limites :**
+- Le plan respecte la capacité nette calculée et explicite les dépendances.
+- Les charges et effectifs sont fictifs ; aucune vélocité historique, congé, compétence individuelle, dette technique ou incertitude d'estimation n'a été mesurée.
+- Les rituels proposés sont indicatifs, pas une prescription universelle.
+- Le modèle d'organisation n'a pas été déployé en entreprise.
+- Aucun score ni maîtrise n'est revendiqué sans évaluation structurée et transfert suffisamment probant.
+
+**Sources consultées :**
+- Atlassian, « Product Operations Guide: How to Scale Your Product Team » : https://www.atlassian.com/agile/product-management/product-operations
+- Pragmatic Institute, « Ultimate Guide to Product Operations » : https://www.pragmaticinstitute.com/resources/articles/product/ultimate-guide-to-product-operations/
+- Airtable, « What is product operations? Role, skills, and trends », 29 septembre 2025 : https://www.airtable.com/articles/product-operations-guide
+- Amplitude, « What Is Product Operations and Why Do You Need It? » : https://www.amplitude.com/blog/product-operations
+- Aha!, « What is product operations, and how does it work? », mis à jour mai 2025 : https://www.aha.io/roadmapping/guide/product-management/what-is-product-operations
+
+**Amélioration pédagogique :** prochaine leçon, appliquer un système de flux avec limites de travail en cours, classes de service, rôles et événements de planification, puis comparer les mécanismes Scrum et Kanban. Critère : expliquer les compromis et choisir un cadre adapté à un contexte inédit. Proposition non encore testée.
+
+**Prochaine étape :** leçon 05 — Agile, Scrum et Kanban : organiser les cycles de livraison et le flux de travail.
+
+### Historique — 2026-12-29
+- Ajout de la leçon 04 Product Operations.
+- Enregistrement des quatre piliers, du modèle opérationnel, des rituels, indicateurs et du cas de capacité.
+- Correction explicite de l'interprétation de la marge de capacité afin d'éviter de compter deux fois les 20 % d'overhead.
+- Statut conservé comme étudié, non noté.

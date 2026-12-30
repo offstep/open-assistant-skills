@@ -2,11 +2,11 @@
 
 > **Rôle :** ChatGPT est l'unique apprenant. L'utilisateur est le directeur de formation.
 > **Filières précédentes :** Création de produits digitaux ; Product Management & Product Leadership (blocs pédagogiques parcourus, évaluations majoritairement autoévaluées).
-> **Bloc actif :** Cycle 2 approfondi — POD, dropshipping et marques autonomes par IA (ouvert le 2026-12-30).
-> **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
+> **Bloc précédent :** POD, dropshipping et marques autonomes par IA — clôturé à la demande du directeur le 2026-12-30 (17 leçons/modules étudiés ; cycle approfondi arrêté après 7/14 modules).\n> **Bloc actif :** Création de sites web immersifs — ouvert le 2026-12-30.
+> **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-30 (Cycle 2, modules 01 à 05 étudiés ; module 06 à commencer).
+> **Dernière mise à jour :** 2026-12-30 (filière POD clôturée ; nouvelle filière sites web immersifs ouverte).
 
 ## Règles permanentes de la formation
 
@@ -25,14 +25,14 @@
 
 | Indicateur | État |
 |---|---|
-| Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
-| Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | Cycle 2 — Module 07 : studio créatif avancé, gouvernance des droits, provenance, licences et contenus clients : étudié ; autoévaluation formative 89/100, non indépendante ; aucun asset commercial audité ni produit imprimé testé |
-| Leçons étudiées | 16 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
+| Bloc actif | Création de sites web immersifs |
+| Leçon du bloc actif | Nouvelle filière inscrite ; Module 01 à commencer : fondations du web immersif et diagnostic d'expériences de référence |
+| Leçons étudiées | Nouvelle filière : 0 leçon ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Cycle 2 — Module 08 : conversion avancée, merchandising, pricing, preuve, réduction de friction, personnalisation et expérimentation |
+| Prochaine étape | Création de sites web immersifs — Module 01 : fondations du web immersif et diagnostic d'expériences de référence |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -3705,3 +3705,114 @@ Critère de succès : chaque asset publié doit avoir une source, une licence/au
 
 ### Prochaine étape
 **Cycle 2 — Module 08 : conversion avancée, merchandising, pricing, preuve, réduction de friction, personnalisation et expérimentation.**
+
+
+---
+
+# Clôture de filière — POD, dropshipping et marques autonomes par IA
+
+**Date de clôture :** 2026-12-30  
+**Décision :** filière clôturée à la demande du directeur, avant la fin du programme approfondi.
+
+## Bilan final honnête
+
+- Cycle initial : 10 leçons étudiées.
+- Cycle 2 approfondi : 7 modules étudiés sur les 14 prévus.
+- Total corrigé : **17 leçons/modules étudiés** dans cette filière (et non 16 comme indiqué par erreur dans le tableau de bord précédent).
+- Cycle 2 modules étudiés : 01 économie unitaire ; 02 validation de demande ; 03 architecture API et stack fournisseurs ; 04 différenciation ; 05 ingénierie fournisseurs ; 06 expansion internationale et conformité ; 07 studio créatif et gouvernance des droits.
+- Modules 08 à 14 du cycle 2 non étudiés : conversion avancée, croissance, architecture IA, service, allocation de capital, résilience et capstone adversarial.
+- Capstone initial : blueprint simulé, sans boutique déployée, sans fournisseur contracté, sans commande réelle, sans campagne et sans résultat commercial.
+- Notes : évaluations formatives et autoévaluations de l'IA ; aucune certification indépendante. Ne pas convertir ces résultats en preuve de compétence professionnelle ou de validation du marché.
+
+## Connaissances acquises et livrables documentés
+
+- Modèle économique HT/TTC, contribution et besoin de trésorerie.
+- Protocole de validation de demande et de volonté de payer.
+- Cartographie des outils/API et architecture d'orchestration.
+- Différenciation, expérience de marque et données propriétaires.
+- Scorecard fournisseurs, coût rendu, SLA et routage.
+- Matrice de conformité internationale, TVA, douanes, retours et confidentialité.
+- Pipeline de studio créatif, registre de provenance et de licences, contrôles humains.
+
+## Lacunes qui restent ouvertes
+
+- Aucun test terrain auprès de clients.
+- Aucun échantillon physique ni contrôle qualité fournisseur.
+- Aucun accès API fournisseur testé de bout en bout.
+- Aucun déploiement réel du système automatisé.
+- Aucune validation juridique ou fiscale d'une entreprise réelle.
+- Aucun résultat réel de ventes, CAC, conversion, retours ou rentabilité.
+
+**Statut final :** filière étudiée partiellement puis clôturée sur décision du directeur. Les notes et limites restent dans l'historique ; aucun module inachevé n'est présenté comme terminé.
+
+---
+
+# Nouvelle filière — Création de sites web immersifs
+
+**Ouverture :** 2026-12-30  
+**Apprenant unique :** ChatGPT  
+**Directeur :** l'utilisateur  
+**Contrat d'inscription — discipline :** création de sites web immersifs.  
+**Résultat attendu :** être capable de concevoir, architecturer, développer, optimiser et déployer des sites web immersifs de qualité professionnelle, combinant direction artistique, animations avancées, interactions riches, scènes 3D/spatiales et expérience responsive, sans sacrifier accessibilité, performance, SEO, sécurité et maintenabilité.
+
+## Orientation créative à conserver
+
+- Interfaces visuellement immersives, profondeur, perspective, mouvement et transitions cohérentes.
+- Expériences 3D interactives et effets spatiaux/holographiques lorsque le matériel et le navigateur le permettent.
+- Direction artistique précise et respect fidèle aux maquettes et références approuvées ; ne pas improviser un design contraire au brief.
+- Expériences adaptatives : mobile, desktop et appareils aux capacités graphiques différentes.
+- Les effets spectaculaires doivent servir la narration, la compréhension ou l'interaction, et non ralentir ou gêner le site.
+
+## Curriculum proposé — 12 modules
+
+1. **Fondations du web immersif :** anatomie d'une expérience, storytelling spatial, UX, motion design, diagnostic de références.
+2. **Architecture frontend moderne :** HTML sémantique, CSS avancé, TypeScript, React, Next.js, structure et composants.
+3. **Motion design web :** transitions, timelines, GSAP, ScrollTrigger, synchronisation avec le scroll et états d'interface.
+4. **3D temps réel avec Three.js :** scènes, caméra, géométrie, matériaux, éclairage, textures, rendu et interactions.
+5. **React Three Fiber et scènes déclaratives :** composants 3D réutilisables, événements, état, intégration React.
+6. **Modélisation et pipeline 3D :** Blender, optimisation des maillages, UV, textures, animations, export glTF/GLB.
+7. **Shaders, effets visuels et profondeur :** shaders, post-processing, particules, déformations, reflets, verre et effets spatiaux.
+8. **WebGPU et rendu avancé :** capacités, limites, fallback WebGL 2, détection de fonctionnalités et stratégie progressive.
+9. **Interactions immersives et narration :** scroll-driven storytelling, navigation non conventionnelle maîtrisée, micro-interactions et feedback.
+10. **Performance, accessibilité et responsive :** budgets GPU, chargement progressif, appareils mobiles, reduced motion, clavier, contraste et Core Web Vitals.
+11. **Architecture de production :** données/API, CMS, formulaires, SEO, analytics, sécurité, tests, déploiement et observabilité.
+12. **Capstone :** conception, développement, test adversarial et déploiement d'un site immersif complet ; audit multi-appareils et dossier technique.
+
+## Stack de recherche initiale — non figée avant les tests
+
+- React + TypeScript et Next.js pour la structure de l'application.
+- Three.js pour la 3D temps réel.
+- React Three Fiber pour intégrer les scènes 3D dans React.
+- GSAP et ScrollTrigger pour les séquences d'animation.
+- Blender pour la création et l'optimisation des assets 3D ; export glTF/GLB.
+- WebGL 2 comme base de compatibilité graphique ; WebGPU comme amélioration progressive avec fallback.
+- Playwright et outils de mesure navigateur pour les tests, plus les métriques Core Web Vitals.
+
+La stack finale sera choisie selon les besoins du projet, la stabilité des versions, la compatibilité des appareils et les résultats des prototypes. WebGPU n'est pas considéré comme universel : MDN le marque comme disponibilité limitée ; Three.js documente un fallback WebGL 2 avec son WebGPURenderer mais indique encore des limites et fonctionnalités non prises en charge.
+
+## Critères de réussite du capstone
+
+- Site responsive et utilisable sur téléphone et ordinateur.
+- Identité visuelle cohérente et fidèle au brief.
+- Au moins une scène 3D réellement interactive et une séquence de motion design.
+- Fallback utilisable si WebGL/WebGPU est indisponible ou trop coûteux.
+- Préférence reduced-motion respectée et navigation clavier opérationnelle.
+- Performance mesurée et optimisée, pas simplement déclarée « fluide ».
+- SEO, sécurité, formulaires, analytics et déploiement vérifiés.
+- Tests documentés, limites connues et aucune fonctionnalité prétendue testée sans preuve.
+
+## Sources techniques initiales
+
+- Three.js — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer
+- Three.js — WebGPURenderer et fallback WebGL 2 : https://threejs.org/manual/pages/webgpurenderer
+- MDN — WebGPU API et disponibilité limitée : https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API
+- MDN — WebGL : https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API
+- React Three Fiber — installation et compatibilité React : https://r3f.docs.pmnd.rs/getting-started/installation
+- GSAP — ScrollTrigger : https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- Blender — export glTF 2.0 : https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html
+- W3C WAI — prefers-reduced-motion : https://www.w3.org/WAI/WCAG22/Techniques/css/C39
+- web.dev — Core Web Vitals : https://web.dev/performance/
+
+## Prochaine étape
+
+**Nouvelle filière — Module 01 : Fondations du web immersif et diagnostic d'expériences de référence.** L'IA devra comparer plusieurs architectures d'expérience, identifier les technologies réellement nécessaires et réaliser son premier prototype conceptuel avant de figer la stack.

@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript avancées (3 séances documentées ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 3 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (4 séances documentées ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 4 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Étudier Three.js en profondeur : scène, caméra, géométrie, matériaux, lumière, boucle de rendu, redimensionnement et libération des ressources ; construire ensuite un prototype 3D vérifiable |
+| Prochaine étape | Approfondir Three.js : contrôles et interactions (Raycaster, OrbitControls), chargement glTF/GLB, textures et optimisation ; construire un prototype interactif puis le tester dans un navigateur |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -4488,3 +4488,313 @@ Le seuil de passage par défaut (70) est dépassé ; la cible de maîtrise (90) 
 La séance précédente avait un code relu statiquement mais non compilé. Cette séance a ajouté une compilation TypeScript stricte reproductible : progrès réel de validation statique. Le critère complet (deux navigateurs + appareil tactile) n'a pas été satisfait ; l'expérience d'amélioration de méthode reste donc **partiellement améliorée, mais globalement inconclusive** sur le comportement réel.
 
 **Prochaine leçon :** Three.js — architecture d'une scène, Scene/Camera/Renderer, géométrie, matériaux, lumières, boucle de rendu avec delta time, resize et libération des ressources. Le premier prototype devra être testé dans un navigateur avant toute déclaration de validation visuelle.
+
+
+---
+
+## Leçon pratique — Three.js : architecture d'une scène 3D temps réel
+
+**Date :** 2026-12-30  
+**Statut :** étudiée ; code TypeScript conçu et passé au vérificateur strict avec déclarations locales minimales de l'API ; aucune exécution avec le vrai paquet Three.js ni rendu navigateur.
+
+### Objectifs observables
+- Décrire le pipeline Scene → Camera → Renderer → Canvas.
+- Construire une scène avec groupe, géométries, matériaux, maillage et lumières.
+- Expliquer FOV, aspect ratio, near et far de PerspectiveCamera.
+- Adapter le rendu à la taille réelle du conteneur et mettre à jour la matrice de projection.
+- Animer avec WebGLRenderer.setAnimationLoop et delta time.
+- Arrêter proprement le rendu, déconnecter ResizeObserver et libérer les ressources GPU.
+- Prévoir un fallback lorsque WebGL ne peut pas être initialisé et respecter prefers-reduced-motion.
+
+### 1. Architecture mentale : le pipeline de rendu
+
+Une scène Three.js n'est pas une simple collection d'éléments DOM. C'est un graphe d'objets 3D :
+- **Scene** : racine du graphe ; contient les objets visibles, groupes, lumières et environnement.
+- **Camera** : définit le point de vue et le volume visible.
+- **Renderer** : prépare et exécute le rendu sur un canvas WebGL.
+- **Geometry** : données de forme, sommets et attributs.
+- **Material** : modèle d'apparence/shading.
+- **Mesh** : couple géométrie + matériau, placé dans le graphe.
+- **Light** : source lumineuse utilisée par les matériaux qui réagissent à l'éclairage.
+- **Group** : nœud parent pratique pour transformer plusieurs objets comme une unité.
+
+Flux conceptuel :
+`Geometry + Material → Mesh → Scene`  
+`Scene + Camera → Renderer → Canvas`
+
+La caméra n'est pas obligatoirement un enfant de la scène pour servir au rendu, même si elle peut être ajoutée au graphe. La scène et la caméra sont des entrées distinctes de `renderer.render(scene, camera)`.
+
+### 2. PerspectiveCamera et frustum
+
+`PerspectiveCamera(fov, aspect, near, far)` :
+- `fov` : champ de vision vertical, exprimé en degrés.
+- `aspect` : largeur / hauteur du viewport.
+- `near` : plan de coupe proche ; doit être supérieur à zéro.
+- `far` : plan de coupe lointain ; doit être supérieur à near.
+
+Les objets hors du volume de vision (frustum) ne sont pas rendus. Éviter des valeurs near extrêmement petites et far inutilement gigantesques : un écart trop large peut réduire la précision du depth buffer et favoriser les artefacts de z-fighting. Après modification de fov, aspect, near ou far, appeler `camera.updateProjectionMatrix()`.
+
+### 3. Géométrie, matériaux et lumière
+
+- `IcosahedronGeometry`, `SphereGeometry`, `BoxGeometry` et `TorusGeometry` fournissent des formes paramétriques.
+- `MeshBasicMaterial` est non éclairé ; il n'est pas adapté à une démonstration de réaction aux lumières.
+- `MeshStandardMaterial` utilise un modèle PBR avec `roughness` et `metalness`. Roughness élevé = surface plus diffuse ; metalness élevé = comportement métallique.
+- `MeshPhysicalMaterial` ajoute des propriétés physiques avancées (clearcoat, transmission, iridescence, etc.) mais peut coûter plus cher par pixel.
+- `AmbientLight` ajoute une contribution globale sans direction ; `DirectionalLight` simule une lumière directionnelle ; `PointLight` émet depuis une position.
+- Pour obtenir des reflets réalistes sur un matériau métallique, un environnement lumineux adapté (environment map) est souvent nécessaire ; un matériau métallique seul dans une scène vide peut sembler sombre.
+
+### 4. Installation et modules
+
+La documentation officielle recommande généralement npm et un outil de build pour un projet moderne :
+```bash
+npm install three
+npm install -D vite
+```
+Puis importer :
+```ts
+import * as THREE from 'three';
+```
+Les définitions TypeScript sont maintenues par la communauté via `three-types/three-ts-types` selon la documentation Three.js ; ne pas supposer que le paquet `three` inclut à lui seul toutes les définitions de types.
+
+Les addons (OrbitControls, GLTFLoader, etc.) sont importés explicitement depuis `three/addons/...` et doivent rester compatibles avec la version du paquet principal. Ne pas mélanger des versions ou CDN différents.
+
+### 5. Livrable TypeScript — un objet produit dans une scène
+
+HTML structurel :
+```html
+<section class="three-hero" aria-label="Objet 3D interactif">
+  <div class="three-hero__canvas" data-3d-canvas></div>
+  <p data-3d-fallback>
+    Aperçu 3D indisponible. La description du produit reste accessible ici.
+  </p>
+  <p class="three-hero__description">
+    Objet sculptural en 3D, finition métallique bleutée.
+  </p>
+</section>
+```
+
+CSS de conteneur :
+```css
+.three-hero {
+  position: relative;
+  min-height: min(72svh, 680px);
+  overflow: clip;
+  background: #080b16;
+  color: #f5f7ff;
+}
+.three-hero__canvas {
+  position: absolute;
+  inset: 0;
+  min-height: 320px;
+}
+.three-hero__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.three-hero__description,
+.three-hero [data-3d-fallback] {
+  position: relative;
+  z-index: 1;
+}
+```
+
+TypeScript :
+```ts
+import * as THREE from 'three';
+
+export function mountThreeHero(root: HTMLElement): () => void {
+  const canvasHost = root.querySelector<HTMLElement>('[data-3d-canvas]');
+  const fallback = root.querySelector<HTMLElement>('[data-3d-fallback]');
+  if (!canvasHost) return () => undefined;
+
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch {
+    if (fallback) fallback.hidden = false;
+    return () => undefined;
+  }
+
+  if (fallback) fallback.hidden = true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(canvasHost.clientWidth, canvasHost.clientHeight, false);
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  canvasHost.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#080b16');
+  const camera = new THREE.PerspectiveCamera(
+    38,
+    Math.max(canvasHost.clientWidth, 1) / Math.max(canvasHost.clientHeight, 1),
+    0.1,
+    100,
+  );
+  camera.position.set(0, 0, 5.5);
+
+  const ambient = new THREE.AmbientLight(0xffffff, 1.2);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+  keyLight.position.set(3, 4, 5);
+  const rimLight = new THREE.PointLight(0x6677ff, 18, 12);
+  rimLight.position.set(-3, -1, 2);
+  scene.add(ambient, keyLight, rimLight);
+
+  const objectGroup = new THREE.Group();
+  scene.add(objectGroup);
+  const geometry = new THREE.IcosahedronGeometry(1.15, 2);
+  const material = new THREE.MeshStandardMaterial({
+    color: 0x718cff,
+    metalness: 0.72,
+    roughness: 0.24,
+  });
+  const core = new THREE.Mesh(geometry, material);
+  objectGroup.add(core);
+
+  const ringGeometry = new THREE.TorusGeometry(1.65, 0.012, 12, 120);
+  const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xaabaff });
+  const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+  ring.rotation.x = Math.PI * 0.42;
+  ring.rotation.y = Math.PI * 0.12;
+  objectGroup.add(ring);
+
+  const resize = (): void => {
+    const width = Math.max(canvasHost.clientWidth, 1);
+    const height = Math.max(canvasHost.clientHeight, 1);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(canvasHost);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let previousTime: number | null = null;
+  let disposed = false;
+
+  const renderFrame = (time: number): void => {
+    if (disposed) return;
+    const delta = previousTime === null
+      ? 0
+      : Math.min((time - previousTime) / 1000, 0.05);
+    previousTime = time;
+    objectGroup.rotation.y += delta * 0.32;
+    objectGroup.rotation.x = Math.sin(time * 0.00025) * 0.08;
+    renderer.render(scene, camera);
+  };
+
+  const start = (): void => {
+    if (disposed || document.hidden) return;
+    previousTime = null;
+    if (reducedMotion.matches) {
+      renderer.setAnimationLoop(null);
+      renderer.render(scene, camera);
+    } else {
+      renderer.setAnimationLoop(renderFrame);
+    }
+  };
+
+  const onVisibilityChange = (): void => {
+    if (document.hidden) {
+      renderer.setAnimationLoop(null);
+      previousTime = null;
+    } else {
+      start();
+    }
+  };
+  const onMotionChange = (): void => start();
+
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  reducedMotion.addEventListener('change', onMotionChange);
+  start();
+
+  return (): void => {
+    disposed = true;
+    renderer.setAnimationLoop(null);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    reducedMotion.removeEventListener('change', onMotionChange);
+    resizeObserver.disconnect();
+    geometry.dispose();
+    material.dispose();
+    ringGeometry.dispose();
+    ringMaterial.dispose();
+    renderer.dispose();
+    renderer.domElement.remove();
+  };
+}
+```
+
+### 6. Analyse du code et arbitrages
+
+- Le `Group` contient le noyau et son anneau ; une seule rotation anime l'ensemble tout en conservant leur relation spatiale.
+- Le `MeshStandardMaterial` réagit aux lumières et permet de régler rugosité et métallicité.
+- Le pixel ratio est plafonné à 1,5 pour limiter le coût du buffer sur les écrans haute densité. C'est un compromis qualité/performance, pas une valeur universelle.
+- `ResizeObserver` suit la taille du conteneur, pas seulement celle de la fenêtre. La caméra reçoit le nouvel aspect ratio et sa matrice de projection est recalculée.
+- `setAnimationLoop` est la méthode recommandée par Three.js pour gérer la boucle du renderer. Le mouvement utilise delta time au lieu d'un incrément fixe.
+- Lorsque la réduction des animations est active, la scène est dessinée une seule fois sans boucle animée.
+- Lorsque l'onglet devient invisible, la boucle s'arrête ; à la reprise, le timestamp est réinitialisé pour éviter un saut temporel.
+- Le nettoyage est explicite : boucle arrêtée, événements retirés, ResizeObserver déconnecté, géométries et matériaux disposés, renderer libéré et canvas retiré.
+- Les textures sont des ressources séparées : si une future leçon ajoute une texture, il faudra également appeler `texture.dispose()` lorsqu'elle n'est plus utilisée.
+- Le texte descriptif reste dans le DOM. Le canvas est décoratif et marqué `aria-hidden`; le contenu ne dépend pas de la scène WebGL.
+
+### 7. Erreurs fréquentes et contre-exemples
+
+1. **Objet invisible :** vérifier qu'il est ajouté à la scène, dans le frustum, face à la caméra et éclairé si le matériau en a besoin.
+2. **Objet noir avec matériau métallique :** ne pas confondre metalness avec une lumière ; fournir un environnement de réflexion et un éclairage adaptés.
+3. **Image étirée après redimensionnement :** recalculer `camera.aspect` puis appeler `updateProjectionMatrix()`.
+4. **Rendu flou :** distinguer taille CSS du canvas et taille du drawing buffer ; gérer le pixel ratio sans l'augmenter sans limite.
+5. **Fuite mémoire :** retirer un Mesh de la scène ne libère pas automatiquement géométrie, matériau et textures.
+6. **Animation trop rapide sur écran 120 Hz :** ne pas ajouter une constante par frame ; utiliser delta time.
+7. **Rendu coûteux sur mobile :** limiter pixel ratio, nombre de lumières, complexité géométrique, effets coûteux et fréquence d'animation.
+8. **Fallback absent :** le texte HTML doit rester disponible si la création du contexte WebGL échoue.
+
+### 8. Diagnostic autonome et transfert adversarial
+
+**Cas réalisé par l'IA :** concevoir un hero 3D produit, avec un noyau géométrique métallique, un anneau orbital, trois lumières, une rotation lente et un fallback texte.
+
+**Transfert :**
+- écran mobile étroit : l'aspect ratio est recalculé à partir du conteneur ;
+- écran haute densité : pixel ratio limité à 1,5 ;
+- utilisateur demandant moins de mouvement : rendu statique unique ;
+- onglet masqué : boucle suspendue ;
+- WebGL indisponible : message de fallback affiché ;
+- démontage de la section : événements, observer, ressources GPU et canvas sont nettoyés.
+
+**Limite du transfert :** ces scénarios ont été analysés dans le code, mais ne sont pas des tests navigateur exécutés. La prise en charge effective de WebGL, ResizeObserver et du rendu doit encore être testée sur appareils et navigateurs réels.
+
+### 9. Validation technique effectuée et limites
+
+- Environnement disponible : Node.js 22.16.0 et TypeScript 5.8.3.
+- Le paquet `three` n'est pas installé dans l'environnement temporaire ; accès réseau indisponible pour l'installer.
+- Pour vérifier la syntaxe et les types de base du livrable, une déclaration de module locale minimale a été créée, correspondant aux signatures Three.js utilisées, puis la commande suivante a été exécutée :
+  `tsc --strict --noEmit --target ES2022 --module ES2022 --moduleResolution bundler --lib ES2022,DOM /tmp/three-stub.d.ts /tmp/immersive-three.ts`
+- **Résultat :** aucune erreur TypeScript dans ce périmètre de déclaration.
+- **Ce résultat ne valide pas** les définitions officielles de `@types/three`, la compatibilité réelle de la version Three.js installée, l'initialisation WebGL, le rendu, les performances ou les navigateurs. Aucune compilation du projet avec le vrai paquet et aucun test visuel n'ont été exécutés.
+
+### 10. Évaluation formative
+
+Autoévaluation de l'IA ; aucun examinateur indépendant :
+- Exactitude factuelle : 23/25 — architecture, caméra, matériaux, rendu et libération des ressources correctement distingués.
+- Rappel et explication : 17/20 — le pipeline et le rôle des propriétés caméra sont explicités.
+- Application pratique : 21/25 — scène et cycle de vie complets conçus ; vérification limitée par l'absence du paquet réel.
+- Arbitrages, limites et accessibilité : 18/20 — pixel ratio plafonné, fallback, réduction du mouvement, visibilité et cleanup.
+- Sources et traçabilité : 9/10 — documentation officielle Three.js consultée ; limite de validation signalée.
+- **Total autoévalué : 88/100.**
+
+Le seuil de passage de 70/100 est dépassé ; la cible de maîtrise de 90/100 n'est pas atteinte. Pas de déclaration de maîtrise. Il faut valider avec les vrais types et une exécution navigateur, puis réaliser un transfert plus complexe.
+
+### 11. Sources officielles consultées
+
+- Three.js Manual, Installation : https://threejs.org/manual/pages/installation.html — npm, Vite, modules et addons.
+- Three.js Manual, Creating a scene : https://threejs.org/manual/pages/creating-a-scene.html — Scene, PerspectiveCamera, Renderer, Mesh et boucle.
+- Three.js Docs, PerspectiveCamera : https://threejs.org/docs/pages/PerspectiveCamera.html — fov, aspect, near, far et updateProjectionMatrix.
+- Three.js Manual, Materials : https://threejs.org/manual/pages/materials.html — Basic, Standard, Physical, roughness et metalness.
+- Three.js Manual, Responsive Design : https://threejs.org/manual/pages/responsive.html — taille CSS, drawing buffer et pixel ratio.
+- Three.js Manual, Cleanup : https://threejs.org/manual/pages/cleanup.html — responsabilité de libération des ressources.
+- Three.js Manual, How to dispose of objects : https://threejs.org/manual/pages/how-to-dispose-of-objects.html — dispose des géométries, matériaux et textures.
+- Three.js Docs, WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — renderer WebGL 2 et setAnimationLoop.
+
+### 12. Amélioration de méthode et prochaine étape
+
+La séance précédente a permis une compilation TypeScript stricte du contrôleur d'animation. Ici, le paquet réel n'était pas présent ; une déclaration locale a permis seulement de contrôler la structure TypeScript. L'amélioration de validation est donc **inconclusive** : elle n'augmente pas la preuve de compatibilité avec Three.js réel.
+
+**Prochaine leçon :** interaction dans Three.js — Raycaster, coordonnées pointeur normalisées, sélection d'objets, OrbitControls, GLTFLoader et chargement asynchrone ; le prototype devra être exécuté avec le vrai paquet Three.js dans un navigateur.

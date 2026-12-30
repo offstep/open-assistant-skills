@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Nouvelle filière inscrite ; Module 01 à commencer : fondations du web immersif et diagnostic d'expériences de référence |
-| Leçons étudiées | Nouvelle filière : 0 leçon ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire engagé ; première séance : cartographie des langages et technologies des sections 3D/effets visuels (Module 01 en cours, non terminé) |
+| Leçons étudiées | Nouvelle filière : 1 séance technique documentée (cartographie des langages 3D ; Module 01 toujours en cours) ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Création de sites web immersifs — Module 01 : fondations du web immersif et diagnostic d'expériences de référence |
+| Prochaine étape | Étudier en profondeur CSS 3D et JavaScript/TypeScript pour construire une section 3D interactive, puis passer à Three.js et aux shaders GLSL |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -3816,3 +3816,85 @@ La stack finale sera choisie selon les besoins du projet, la stabilité des vers
 ## Prochaine étape
 
 **Nouvelle filière — Module 01 : Fondations du web immersif et diagnostic d'expériences de référence.** L'IA devra comparer plusieurs architectures d'expérience, identifier les technologies réellement nécessaires et réaliser son premier prototype conceptuel avant de figer la stack.
+
+
+---
+
+## Parcours prioritaire — Langages pour les sections 3D et les effets visuels web
+
+**Date :** 2026-12-30  
+**Statut :** première séance de cadrage technique étudiée ; aucune maîtrise déclarée.
+
+### Objectif
+Identifier les langages réellement nécessaires pour créer des sections 3D dans un site web : profondeur CSS, animations interactives, objets 3D temps réel, matériaux personnalisés, effets GPU et pipeline d'assets.
+
+### Cartographie vérifiée des langages
+
+| Langage | Rôle dans une expérience 3D web | Priorité |
+|---|---|---|
+| HTML | Structure de la page, canvas, sections, commandes et contenu accessible autour de la scène | Essentiel |
+| CSS | Perspective, couches, cartes 3D, transformations, transitions, composition et responsive | Essentiel |
+| JavaScript | Logique interactive, événements, animation, chargement des modèles et pilotage de la scène | Essentiel |
+| TypeScript | Typage de la logique JavaScript, des composants et des scènes ; réduit les erreurs d'intégration | Très élevée |
+| GLSL | Shaders exécutés sur le GPU pour vertex/fragment effects : déformation, bruit, gradients, distorsions, hologrammes, dissolutions | Élevée |
+| WGSL | Langage de shaders de WebGPU, statiquement typé, pour les pipelines de rendu et de calcul GPU | Avancée |
+| TSL (Three.js Shading Language) | API/langage de shading par nœuds exprimé en JavaScript ; Three.js peut le transpiler vers WGSL ou GLSL selon le backend | Avancée |
+| Python | Automatisation de Blender, génération/traitement d'assets et tâches de pipeline 3D ; pas le langage principal d'exécution du site | Complémentaire |
+
+### Distinctions fondamentales
+- **Three.js n'est pas un langage** : c'est une bibliothèque JavaScript qui simplifie la création de scènes 3D et le rendu.
+- **React Three Fiber n'est pas un langage** : c'est une couche React déclarative pour construire des scènes Three.js.
+- **WebGL et WebGPU ne sont pas des langages** : ce sont des API graphiques qui donnent accès au GPU.
+- **GSAP n'est pas un langage** : c'est une bibliothèque d'animation.
+- **GLSL et WGSL sont des langages de shaders**, exécutés sur le GPU et non comme la logique principale de l'interface.
+- **CSS 3D et la vraie 3D WebGL/WebGPU ne sont pas équivalents** : CSS transforme des éléments DOM en espace 3D visuel ; Three.js/WebGL/WebGPU rendent une scène géométrique, avec caméra, matériaux, lumière et profondeur.
+
+### Architecture technique cible d'une section 3D
+1. HTML : structure de section, titres, texte, commandes et conteneur canvas.
+2. CSS : layout, perspective DOM, overlay, responsive, états de chargement et fallback.
+3. TypeScript/JavaScript : état, événements, pointer/touch, chargement asynchrone, synchronisation du scroll et cycle de vie.
+4. Three.js ou React Three Fiber : scène, caméra, géométrie, matériaux, textures, lumières et rendu.
+5. GLSL (backend WebGL) ou WGSL (backend WebGPU) : effets GPU personnalisés si les matériaux standards ne suffisent pas.
+6. Blender/Python : création, optimisation et export des modèles glTF/GLB.
+
+### Ordre d'apprentissage retenu
+1. HTML/CSS 3D : perspective, transform, translate3d, rotateX/Y/Z, preserve-3d, backface-visibility.
+2. JavaScript puis TypeScript : interaction, animation, événements, état et chargement des assets.
+3. Three.js : scène, caméra, géométrie, matériaux, lumière, textures et animation.
+4. GLSL : vertex shader, fragment shader, uniforms, varyings, coordonnées UV, bruit et effets procéduraux.
+5. React Three Fiber : intégration propre des scènes dans React/Next.js.
+6. WGSL, WebGPU et TSL : voie avancée, après compréhension des fondations WebGL et shaders.
+7. Python/Blender et glTF : pipeline de création, optimisation et livraison des assets.
+
+### Diagnostic et étude de cas effectués par l'IA
+**Brief fictif :** créer une section d'accueil immersive pour présenter un objet produit au centre de l'écran, avec rotation au pointeur, profondeur, halo lumineux, particules légères et transition au scroll.
+
+**Choix technique :**
+- Le texte, les boutons et la structure restent en HTML pour l'accessibilité et le SEO.
+- CSS construit la composition, les overlays et les effets de perspective légers.
+- TypeScript gère les interactions, le mouvement amorti et le cycle de vie.
+- Three.js/R3F rend le modèle 3D et gère caméra, matériaux, éclairage et textures.
+- GLSL ajoute un halo/déformation personnalisée seulement si un matériau standard ne suffit pas.
+- Le rendu WebGPU/WGSL est une amélioration progressive ; un chemin WebGL 2 ou une image/vidéo de remplacement doit rester disponible selon le support réel.
+- Les particules doivent être plafonnées sur mobile ; les mouvements doivent respecter prefers-reduced-motion ; le modèle doit être chargé progressivement.
+
+**Conclusion du diagnostic :** commencer par apprendre GLSL avant HTML/CSS/JavaScript serait un mauvais ordre pédagogique. La base d'une section 3D web est le trio HTML + CSS + JavaScript/TypeScript ; les shaders viennent ensuite pour personnaliser le rendu GPU.
+
+### Sources officielles consultées
+- MDN, Getting started with WebGL : https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial/Getting_started_with_WebGL — décrit la combinaison JavaScript + shaders GLSL et le rôle de WebGL.
+- MDN, CSS transforms : https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transforms — transformations 2D/3D, perspective et espace de coordonnées.
+- MDN, transform-style : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style — distinction flat/preserve-3d.
+- MDN, translate3d : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/translate3d — déplacement sur les axes X/Y/Z.
+- Three.js, documentation : https://threejs.org/docs/ — API de scènes, renderers, matériaux et post-processing.
+- Three.js, WebGPURenderer : https://threejs.org/manual/pages/webgpurenderer — fallback WebGL 2 et TSL.
+- Three.js, ShaderMaterial : https://threejs.org/docs/pages/ShaderMaterial — shaders GLSL personnalisés pour WebGLRenderer.
+- W3C, WebGPU Shading Language (WGSL) : https://www.w3.org/TR/WGSL/ — spécification du langage de shaders WebGPU.
+
+### Évaluation et limites
+- Travail effectué : cartographie, distinction langage/API/bibliothèque, architecture cible et choix d'ordre d'apprentissage.
+- Aucun projet de code n'a encore été compilé ou testé dans un navigateur ; aucune note de maîtrise n'est attribuée.
+- Prochaine évaluation pratique : réaliser une section DOM en CSS 3D pilotée par TypeScript, puis comparer ce résultat à une scène Three.js.
+- Risques à approfondir : ordre des transformations, gestion des événements tactiles, fuites mémoire dans le cycle de vie des scènes, coût GPU, fallback, accessibilité et performance sur appareils modestes.
+
+### Prochaine étape
+**Leçon technique suivante : CSS 3D + JavaScript/TypeScript — construire une section interactive en profondeur, maîtriser perspective, axes, transformations, événements et animation.**

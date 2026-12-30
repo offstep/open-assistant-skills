@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | Cycle 2 — Module 05 : ingénierie fournisseurs, qualité, SLA, routage, redondance et coût rendu : étudié ; autoévaluation formative 89/100, non indépendante ; aucun test physique ni intégration réelle |
-| Leçons étudiées | 14 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Leçon du bloc actif | Cycle 2 — Module 06 : expansion internationale, conformité produit, TVA, douanes, retours et confidentialité : étudié ; autoévaluation formative 88/100, non indépendante ; aucun avis juridique ni test opérationnel |
+| Leçons étudiées | 15 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Cycle 2 — Module 06 : expansion internationale, conformité produit, information précontractuelle, retours, TVA, douanes et confidentialité |
+| Prochaine étape | Cycle 2 — Module 07 : studio créatif avancé, gouvernance des droits, provenance, licences et contenus clients |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -3313,3 +3313,230 @@ Justification : bonne comparaison des fonctions documentées, scorecard, coût r
 **Résultat :** le cas simulé montre que le protocole révèle les lacunes de preuve et empêche le routage d'un produit similaire non testé. Expérience conceptuelle, non contrôlée sur des commandes réelles ; statut : prometteur, à retester avec échantillons et historiques réels.
 
 **Prochaine étape :** Cycle 2 — Module 06 : expansion internationale, conformité produit, information précontractuelle, retours, TVA, douanes et confidentialité.
+
+
+## Cycle 2 — Module 06 : Expansion internationale, conformité produit, information précontractuelle, retours, TVA, douanes et confidentialité
+
+**Date :** 2026-12-30  
+**Statut :** étudié ; architecture de conformité et matrice de décision produites.  
+**Évaluation :** autoévaluation formative 88/100 ; aucun examinateur indépendant. Ce résultat ne constitue ni un avis juridique ni une validation de conformité opérationnelle.
+
+### Objectifs observables
+- Distinguer pays du vendeur, pays du client, pays de production, pays d'expédition et pays d'importation.
+- Cartographier les obligations produit, consommateur, fiscalité, douanes et données selon le marché ciblé.
+- Éviter de supposer que le fournisseur POD assume les obligations légales du vendeur.
+- Construire une matrice de lancement par pays et une procédure de blocage des ventes non conformes.
+- Étendre la cartographie des fournisseurs POD, avec un focus sur Tapstitch et les alternatives ayant une documentation API.
+
+### 1. La carte des flux internationaux
+
+Une commande internationale peut faire intervenir au moins cinq territoires distincts :
+1. établissement du vendeur et lieu de gestion de l'entreprise ;
+2. résidence du consommateur ;
+3. lieu réel de fabrication ou de personnalisation ;
+4. pays de départ de l'expédition ;
+5. pays de livraison et de mise en libre pratique douanière.
+
+Ces lieux ne sont pas nécessairement identiques. Un vendeur établi au Bénin peut vendre à un consommateur en France, utiliser un fournisseur qui imprime en Chine ou en Europe et faire livrer directement au consommateur. Il faut donc analyser séparément :
+- la loi applicable au contrat et les informations à fournir au consommateur ;
+- les obligations fiscales du vendeur et les mécanismes de collecte de TVA ;
+- la conformité et la traçabilité du produit sur le marché de destination ;
+- l'importateur officiel, les droits de douane, la TVA à l'importation et les frais de transport ;
+- les transferts de données au fournisseur, au transporteur et aux outils marketing.
+
+Le fait que le fournisseur imprime et expédie ne prouve pas qu'il assume le rôle d'importateur officiel, de vendeur contractuel ou de responsable de conformité pour la marque.
+
+### 2. Union européenne : sécurité et traçabilité des produits
+
+Le règlement européen sur la sécurité générale des produits (GPSR) impose des obligations de sécurité, d'identification et de traçabilité pour les produits de consommation mis à disposition sur le marché européen. Il faut identifier les opérateurs économiques concernés, le fabricant, les références de produit, les avertissements pertinents et, lorsque requis, l'opérateur responsable établi dans l'UE.
+
+Conséquences opérationnelles pour une marque POD :
+- ne pas publier un SKU sans connaître son fabricant réel, sa référence et ses caractéristiques ;
+- conserver les informations de traçabilité, le lot ou identifiant pertinent et les documents fournis ;
+- identifier les exigences propres à la catégorie : textile, jouet, électronique, cosmétique, etc. ;
+- ne pas déduire la conformité d'un simple mockup, d'une fiche marketing ou de la présence du produit dans le catalogue d'un fournisseur ;
+- prévoir le retrait/arrêt de vente et l'escalade humaine en cas d'alerte sécurité.
+
+**Évolution datée à surveiller :** la Commission européenne a annoncé que les identifiants de produits (PID) doivent être déclarés en douane pour les ventes à distance vers l'UE depuis le 1er novembre 2026. Le PID est la référence du fabricant (modèle, pièce ou style) ; un identifiant standardisé, lorsqu'il existe, peut être un EAN, UPC ou ISBN. Le système doit donc stocker ces identifiants et les transmettre dans les données douanières applicables.  
+Source : Commission européenne, 3 novembre 2026, https://taxation-customs.ec.europa.eu/news/product-identifiers-e-commerce-imports-mandatory-1-november-2026-2026-11-03_en
+
+Référence générale : Your Europe, vendre des produits dans l'UE et exigences de sécurité/traçabilité : https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/selling-products-eu/
+
+### 3. Informations précontractuelles, rétractation et personnalisation
+
+Pour une vente B2C à distance dans l'UE, le consommateur dispose en principe d'un délai de rétractation de 14 jours à compter de la livraison d'un bien, avec des exceptions prévues par la loi. Les biens fabriqués selon les spécifications du consommateur ou clairement personnalisés peuvent relever d'une exception.
+
+**Erreur à éviter :** le POD n'est pas automatiquement synonyme de produit personnalisé. Un t-shirt standard imprimé avec un design de catalogue, vendu à tous les clients, n'est pas nécessairement un produit « clairement personnalisé » du seul fait qu'il est fabriqué après la commande. L'exception doit être évaluée au regard de la personnalisation réelle et du droit applicable.
+
+Avant achat, la boutique doit notamment présenter de façon compréhensible :
+- identité et coordonnées du vendeur ;
+- caractéristiques essentielles du produit et options ;
+- prix total, taxes et frais connus ;
+- modalités et délai de livraison ;
+- conditions de paiement ;
+- conditions de réclamation, garanties, retours et rétractation ;
+- formulaire ou procédure de rétractation lorsque requis.
+
+Le vendeur doit également traiter séparément les produits défectueux ou non conformes : l'exception de rétractation pour un article personnalisé ne supprime pas les droits du consommateur en cas de défaut.
+
+Source : Your Europe, retours et droit de rétractation, https://europa.eu/youreurope/citizens/consumers/shopping/returns/
+
+### 4. TVA, OSS/IOSS et douanes : pas de taux universel
+
+Le traitement fiscal dépend du vendeur, de son établissement, du lieu de départ des marchandises, du client, du flux logistique et du régime applicable. Il ne suffit pas d'ajouter « 20 % » dans un tableur pour rendre une boutique internationale conforme.
+
+Pour l'UE :
+- la TVA est généralement due selon les règles de localisation applicables à la transaction ;
+- l'OSS permet, pour les opérations éligibles, de déclarer dans un seul État membre certaines ventes transfrontalières ;
+- l'IOSS concerne le régime de TVA applicable à certaines ventes à distance de biens importés ; les conditions d'accès et d'utilisation doivent être vérifiées au cas par cas ;
+- les droits de douane sont distincts de la TVA et dépendent notamment du code tarifaire, de l'origine et du pays d'importation.
+
+La Commission indique que le seuil de 10 000 € ne concerne que certaines ventes intracommunautaires à distance de biens et certains services électroniques, sous conditions ; il ne doit pas être appliqué à toutes les ventes d'un vendeur établi hors UE. La Commission a annoncé en novembre 2026 un accord politique sur l'évolution du seuil IOSS de 150 €, mais l'entrée en application annoncée est liée au déploiement du Customs Data Hub en juillet 2028 : ne pas traiter cette modification future comme déjà applicable au 30 décembre 2026.
+
+Sources :
+- Commission européenne, OSS : https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en
+- Commission européenne, actualité IOSS du 9 novembre 2026 : https://taxation-customs.ec.europa.eu/news/commission-welcomes-council-agreement-removing-eur150-threshold-vat-import-one-stop-shop-2026-11-09_en
+- Commission européenne, Access2Markets : https://trade.ec.europa.eu/access-to-markets/fr/content/quest-ce-quaccess2markets
+
+### 5. Bénin : points de contrôle locaux
+
+Le Code général des impôts du Bénin 2026 consulté indique un taux normal de TVA de 18 % (article 241 dans la version consultée). Le régime d'imposition dépend aussi de la forme de l'activité et du chiffre d'affaires ; la Direction générale des impôts décrit notamment la TPS pour certaines personnes physiques jusqu'au seuil indiqué par l'administration, et le régime du réel au-delà ou selon la forme juridique.
+
+Pour les importations, la Direction générale des douanes décrit les formalités de dédouanement et le recours au GUCE/guichet unique du commerce extérieur, avec déclaration anticipée et documents commerciaux. Le tarif et les taxes ne peuvent pas être estimés sans code tarifaire, origine, valeur en douane et régime.
+
+Sources officielles :
+- DGI Bénin, Code général des impôts 2026 : https://apisiteweb.impots.bj/media/6adcbd46ab83b_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+- DGI Bénin, informations entreprises : https://www.impots.bj/pages/entreprise
+- Douanes béninoises, dédouanement au port de Cotonou : https://douanes.gouv.bj/en/professional_service/dedouanement-et-enlevement-des-marchandises-au-port-de-cotonou/
+
+Réserve : ce cours ne tranche pas le traitement d'une structure précise établie au Bénin qui vend à l'étranger. La qualification de l'opération, les obligations déclaratives, l'importateur officiel et les éventuelles règles de TVA numérique/transfrontalière nécessitent une analyse professionnelle de la situation exacte.
+
+### 6. Confidentialité et données personnelles
+
+Le flux POD partage souvent nom, adresse, téléphone, e-mail, détails de commande et parfois image ou fichier personnalisé avec le fournisseur et le transporteur. La marque doit :
+- définir la finalité et la base légale du traitement ;
+- collecter le minimum nécessaire ;
+- expliquer les destinataires et durées de conservation ;
+- contrôler les accès et sécuriser les clés API ;
+- encadrer les sous-traitants et transferts internationaux ;
+- éviter de conserver les fichiers clients plus longtemps que nécessaire ;
+- ne pas réutiliser les photos et créations des clients pour entraîner ou promouvoir sans autorisation et base appropriées.
+
+Les principes du RGPD comprennent notamment licéité/transparence, limitation des finalités, minimisation, limitation de conservation, exactitude, intégrité/confidentialité et responsabilité. L'application territoriale doit être vérifiée selon l'établissement et le ciblage/traitement des données de personnes dans l'UE ; une société hors UE n'est pas automatiquement hors champ.
+
+Source : Commission européenne, principes du RGPD : https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en
+
+### 7. Livrable : matrice de lancement par marché
+
+Chaque couple pays × SKU doit passer une fiche de validation contenant :
+- pays du vendeur, pays client, lieu de production, pays d'expédition ;
+- catégorie produit, fabricant, SKU et PID ;
+- documents techniques, composition, avertissements, traçabilité ;
+- opérateur économique responsable/importateur et coordonnées requises ;
+- prix TTC/HT, taux et mécanisme de TVA, droits et frais d'importation ;
+- délai annoncé et preuve de disponibilité de livraison ;
+- conditions de retour, rétractation, défaut et remboursement ;
+- données transférées, fournisseur destinataire, durée de conservation ;
+- marge après tous coûts et réserve de change/incident ;
+- personne ayant approuvé la mise en vente et date de révision.
+
+**Règle de blocage :** si fabricant, identifiant, conformité de catégorie, coût rendu, fiscalité, livraison ou politique de retour sont inconnus, le SKU ne peut pas être activé dans ce pays. L'IA peut préparer la fiche et signaler les manques, mais ne peut pas déclarer seule un produit juridiquement conforme.
+
+### 8. Étude de cas adversariale réalisée par l'IA
+
+**Scénario fictif :** une marque établie au Bénin vend un hoodie personnalisé à un client français. Le fournisseur produit en Chine et expédie directement en France. Le fournisseur annonce un délai indicatif, mais ne fournit pas de référence fabricant complète. Le client demande un retour et le transporteur réclame des frais d'importation.
+
+Décisions :
+1. Ne pas confondre le pays du vendeur, le pays de fabrication et le pays d'importation.
+2. Suspendre la publication en France tant que la référence fabricant/PID, les données de sécurité et le rôle de l'importateur ne sont pas documentés.
+3. Obtenir une cotation de transport précisant DDP ou DAP et qui supporte les droits, taxes et frais de dédouanement ; ne pas laisser le client découvrir des frais non annoncés.
+4. Déterminer si le produit est réellement personnalisé au sens de l'exception légale ; ne pas refuser automatiquement le retour parce qu'il est POD.
+5. Traiter séparément défaut/non-conformité et simple changement d'avis.
+6. Vérifier la TVA et les obligations du vendeur pour ce flux exact avec un professionnel compétent.
+7. Informer le client avec des faits confirmés et conserver la trace de la décision.
+8. Bloquer les prochains ordres vers cette route jusqu'à validation.
+
+**Résultat :** le flux ne passe pas en production automatique. Il est mis en quarantaine jusqu'à obtention des données produit, douanières et fiscales manquantes. Cela privilégie la conformité et l'expérience client à la vitesse de publication.
+
+### 9. Extension du paysage fournisseurs : vérification documentaire
+
+L'utilisateur a demandé d'étendre la recherche à des fournisseurs comparables à « Trapstat ». L'identification la plus probable est **Tapstitch** ; le nom fourni n'a pas été confirmé séparément. La recherche a donc été menée sur Tapstitch sans prétendre que « Trapstat » et Tapstitch sont nécessairement identiques.
+
+| Fournisseur | Positionnement documenté | Capacités techniques vérifiées | Limites et vérifications restantes |
+|---|---|---|---|
+| Tapstitch | Mode à la demande, vêtements premium, streetwear, étiquettes et packaging personnalisés ; plus de 1 000 styles et livraison annoncée dans 90+ pays | Intégration Shopify et autres canaux e-commerce annoncés ; commandes synchronisées via intégration | Documentation d'API publique et webhooks non confirmée dans les sources consultées ; obtenir confirmation écrite, zones de production par SKU, prix et délais par pays |
+| Prodigi | Art mural, posters, décoration, accessoires, vêtements ; réseau mondial de production | API REST, création de commande, catalogue, sandbox sans facturation ni production | Couverture, prix, délai et laboratoire précis à vérifier pour chaque SKU/destination |
+| Gooten | Catalogue large : apparel, home, drinkware, wall art, phone cases, accessoires | API personnalisée, commandes, produits, previews, estimation de prix, validation d'adresse et options d'expédition | Demander accès API et prix réels ; valider le réseau de fabrication par SKU et pays |
+| Apliiq | Vêtements de marque, private label, broderie, packaging, blanks premium | API produit documentée, authentification HMAC/API keys, catalogue et endpoints de consultation | Positionnement surtout apparel et production US ; confirmer endpoints commande, zones et frais |
+| Shirtigo | Fulfillment textile et impression à la demande en Europe | API REST, webhooks, gestion commandes/fulfillment, retours et personnalisation | Couverture géographique et coût hors Europe à vérifier |
+| Contrado | Produits premium, vêtements, décoration, accessoires et homeware | API POD white-label, commandes et synchronisation, production annoncée dans ses installations UK | Production annoncée principalement UK ; coût/douanes vers chaque pays à calculer |
+| PrintKK | Catalogue POD varié | API REST annoncée : design, catalogue, upload médias, commandes et paiement | Vérifier limites API, qualité, frais, couverture et délai par produit |
+| Valadio | Fulfillment textile européen, impression à la demande et white-label | API REST, catalogue, commandes, tracking, webhooks | Intégration API annoncée surtout pour partenaires à environ 1 000 impressions/mois ; onboarding potentiellement payant |
+| Gelato | Réseau de production distribué, produits imprimés et livraison locale selon le SKU | API et intégrations e-commerce ; réseau annoncé dans 32 pays | La fabrication locale dépend du produit et de la destination ; vérifier chaque route |
+
+Sources fournisseurs :
+- Tapstitch : https://www.tapstitch.com/about-us ; https://www.tapstitch.com/shopify ; https://www.tapstitch.com/help-center/faq/detail/How-can-I-connect-my-Shopify-store-to-Tapstitch
+- Prodigi : https://www.prodigi.com/print-api/ ; https://www.prodigi.com/faq/print-api/
+- Gooten : https://www.gooten.com/print-on-demand/gooten-api
+- Apliiq : https://help.apliiq.com/portal/en/kb/articles/product-api ; https://www.apliiq.com/print-on-demand
+- Shirtigo : https://cockpit.shirtigo.com/en/developers ; https://cockpit.shirtigo.com/docs/
+- Contrado : https://www.contrado.com/print-on-demand-api
+- PrintKK : https://www.printkk.com/api ; https://api-docs.printkk.com/
+- Valadio : https://www.valadio.com/eu/fulfillment
+- Gelato : https://www.gelato.com/switch-print-on-demand-provider
+
+### 10. Sélection stratégique provisoire
+
+Pour construire une marque autonome, le choix ne doit pas être « le fournisseur qui a le plus de produits ». Il doit être fait par famille de produits et destination :
+
+- **Streetwear / marque de vêtements :** Tapstitch et Apliiq à échantillonner en priorité ; Shirtigo comme option européenne à tester.
+- **Posters / décoration / cadeaux :** Prodigi et Gelato ; Gooten en comparaison.
+- **Fulfillment API personnalisé :** Prodigi, Gooten, Shirtigo, Contrado et PrintKK sont des pistes documentées.
+- **Volume élevé et partenariat industriel :** Valadio à évaluer lorsque le volume projeté justifie le seuil d'intégration annoncé.
+
+Aucun fournisseur n'est déclaré « gagnant » sur la seule base de son site. Il faut commander des échantillons, mesurer la qualité, obtenir les prix de gros/expédition, vérifier les délais réels, les pays desservis, les retours, le white-label, les webhooks et les conditions contractuelles.
+
+### 11. Architecture de conformité et d'automatisation
+
+Créer une table centrale `market_compliance` reliée à `product_sku`, `supplier` et `shipping_route` avec :
+- `market_country`, `seller_country`, `manufacturing_country`, `ship_from_country` ;
+- `manufacturer_name`, `manufacturer_reference`, `product_identifier`, `safety_documents` ;
+- `responsible_operator`, `importer_of_record`, `customs_code` ;
+- `vat_scheme`, `tax_rate_source`, `duty_estimate`, `ddp_or_dap` ;
+- `return_policy_version`, `withdrawal_applicability`, `privacy_transfer_review` ;
+- `approval_status`, `reviewed_at`, `reviewer`, `evidence_urls`.
+
+Automatisation :
+- l'IA préremplit la fiche à partir de documents fournisseur et de sources officielles ;
+- le moteur de règles détecte les champs manquants et bloque la publication ;
+- un humain approuve les catégories réglementées, les responsabilités importateur et les interprétations fiscales ;
+- les règles sont versionnées par pays et date d'effet ;
+- chaque modification de produit, fournisseur ou route réouvre les contrôles concernés.
+
+### 12. Transfert vers un autre secteur
+
+Le même modèle s'applique à un produit électronique personnalisé, mais les contrôles changent : conformité électrique, compatibilité, batteries, marquages, déchets électroniques, responsabilité élargie du producteur et sécurité peuvent entrer en jeu. Cela montre qu'une matrice générique ne remplace jamais l'analyse réglementaire par catégorie.
+
+### 13. Évaluation formative de l'IA
+
+Grille d'autoévaluation :
+- exactitude et distinctions réglementaires : 22/25 ;
+- explication autonome : 17/20 ;
+- application à l'étude de cas : 22/25 ;
+- raisonnement, arbitrages et limites : 18/20 ;
+- qualité et traçabilité des sources : 9/10 ;
+- **total : 88/100 (autoévaluation uniquement).**
+
+Justification : le travail distingue les flux logistiques, la conformité produit, le droit de rétractation, les mécanismes de TVA et les responsabilités du vendeur. Le cas adversarial conduit à bloquer la production automatique lorsque les informations essentielles manquent. Les sources officielles sont privilégiées pour les règles européennes et béninoises.
+
+Limites : pas de consultation juridique, pas de validation de produit réel, pas de classification douanière d'un SKU réel, pas de compte fiscal ou douanier consulté, pas de contrat fournisseur analysé, pas de commandes d'échantillons, pas de test API ni de test de livraison. L'autoévaluation n'est pas une certification.
+
+### 14. Expérience d'amélioration de la méthode
+
+Changement testé conceptuellement : séparer chaque contrôle par pays, catégorie produit et route logistique plutôt que créer une checklist unique pour « l'international ».
+
+Critère de succès : chaque décision de lancement doit être reliée à une preuve, une juridiction, une date de validité et un responsable ; les champs manquants doivent empêcher l'activation. Résultat qualitatif : cette méthode révèle plus tôt les inconnues et évite de prendre une intégration POD pour une conformité globale. Expérience prometteuse mais non testée en production.
+
+### Prochaine étape
+
+**Cycle 2 — Module 07 : studio créatif avancé, gouvernance des droits, provenance des créations, licences, contenus clients et contrôle humain.** Le volet fournisseurs sera poursuivi par une matrice technique comparative plus profonde : endpoints, webhooks, authentification, sandbox, tarification, pays de production et conditions d'accès API.

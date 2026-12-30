@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | Cycle 2 — Module 04 : différenciation défendable et expérience de marque : étudié ; autoévaluation 89/100, non indépendante ; aucune validation terrain |
-| Leçons étudiées | 13 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Leçon du bloc actif | Cycle 2 — Module 05 : ingénierie fournisseurs, qualité, SLA, routage, redondance et coût rendu : étudié ; autoévaluation formative 89/100, non indépendante ; aucun test physique ni intégration réelle |
+| Leçons étudiées | 14 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Cycle 2 — Module 05 : ingénierie fournisseurs, qualité, SLA, capacité, routage, redondance et coût rendu |
+| Prochaine étape | Cycle 2 — Module 06 : expansion internationale, conformité produit, information précontractuelle, retours, TVA, douanes et confidentialité |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.

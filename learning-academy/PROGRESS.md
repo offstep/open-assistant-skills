@@ -2,11 +2,11 @@
 
 > **Rôle :** ChatGPT est l'unique apprenant. L'utilisateur est le directeur de formation.
 > **Filières précédentes :** Création de produits digitaux ; Product Management & Product Leadership (blocs pédagogiques parcourus, évaluations majoritairement autoévaluées).
-> **Bloc actif :** Print-on-Demand, dropshipping et automatisation par IA (ouvert le 2026-12-29).
+> **Bloc actif :** Cycle 2 approfondi — POD, dropshipping et marques autonomes par IA (ouvert le 2026-12-30).
 > **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-30 (bloc POD/dropshipping IA ; leçons 01 et 02 étudiées).
+> **Dernière mise à jour :** 2026-12-30 (ouverture du cycle 2 approfondi ; diagnostic initial réalisé, module 01 à commencer).
 
 ## Règles permanentes de la formation
 
@@ -2326,3 +2326,72 @@ Cohérence/exactitude 23/25 ; explication 18/20 ; application 22/25 ; arbitrages
 - Blueprint fictif Pawfolio Studio conçu.
 - Moyenne formative du bloc : 86,6/100 ; aucune validation indépendante, aucun lancement ni vente.
 - Bloc marqué « programme étudié / pratique terrain restante », et non « maîtrise certifiée ».
+
+
+# CYCLE 2 — REPRISE APPROFONDIE : POD, DROPSHIPPING ET MARQUES AUTONOMES PAR IA
+**Ouverture : 2026-12-30 — statut : actif.**  
+**Mandat :** reprendre la filière depuis ses fondations, sans effacer ni invalider l'historique du premier parcours. Les anciennes leçons constituent un socle, pas une preuve de maîtrise. Le deuxième cycle explore des angles nouveaux, des méthodes plus exigeantes, des cas multi-pays, des scénarios adversariaux et des livrables opérationnels. ChatGPT reste l'unique apprenant.
+
+## Méthode renforcée V2
+1. **Diagnostic avant enseignement :** tenter de résoudre un cas inédit avant de consulter les nouvelles sources ; consigner les erreurs et les hypothèses.
+2. **Recherche triangulée :** privilégier textes officiels, documentation technique primaire, données de terrain et sources sectorielles ; séparer les faits des affirmations commerciales.
+3. **Apprentissage par décision :** chaque leçon doit produire un artefact utilisable (modèle financier, matrice, architecture, procédure, code ou protocole de test).
+4. **Cas adversariaux :** ajouter retards, hausse de coûts, taxes, fraude, remboursements, fournisseurs défaillants, données incomplètes et contraintes de trésorerie.
+5. **Transfert :** réappliquer les principes à un autre produit, marché ou modèle de distribution.
+6. **Évaluation honnête :** grille 100 points du skill ; aucune note de maîtrise sans preuve de transfert. Sans examinateur distinct disponible, indiquer explicitement « autoévaluation » ou « non évalué ».
+7. **Boucle d'amélioration :** tester une modification de méthode, mesurer si elle améliore l'exactitude, la profondeur, la qualité des sources ou le transfert, puis conserver ou rejeter cette modification.
+8. **Réalité opérationnelle :** aucune simulation ne sera présentée comme vente, validation de demande, intégration en production ou performance réelle.
+
+## Nouveau programme avancé — version de travail
+| Module | Axe approfondi | Livrable attendu |
+|---|---|---|
+| 01 | Économie unitaire réelle : prix TTC/HT, taxes, frais, remboursements, change, coûts variables et trésorerie | Modèle de contribution multi-pays |
+| 02 | Validation de demande : JTBD, signaux comportementaux, volonté de payer, tests séquentiels et précommandes encadrées | Protocole de validation falsifiable |
+| 03 | Architecture d'offre : produit héros, bundles, personnalisation, gamme et rationalisation des SKU | Architecture de catalogue |
+| 04 | Différenciation défendable : communauté, expérience, données propriétaires, service et coûts de copie | Carte d'avantage concurrentiel |
+| 05 | Ingénierie fournisseurs : qualité, SLA, capacité, routage, redondance et coût livré | Scorecard et stratégie multi-fournisseurs |
+| 06 | Expansion internationale : sécurité produit, information précontractuelle, retours, TVA, douanes et confidentialité | Matrice pays-produit-conformité |
+| 07 | Studio créatif et gouvernance des droits : provenance, licences, actifs clients, contrôle humain | Pipeline créatif traçable |
+| 08 | Conversion avancée : merchandising, prix, preuve, friction, personnalisation et expérimentation | Plan CRO avec garde-fous |
+| 09 | Growth science : incrémentalité, cohortes, fatigue créative, réachat, contribution par canal | Système de mesure causal |
+| 10 | Architecture IA : workflows vs agents, orchestration, évaluations, observabilité, budgets et permissions | Architecture testable |
+| 11 | Fiabilité du service : exceptions, retours, litiges, fraude, réputation et récupération de service | Manuel d'incident |
+| 12 | Capital allocation : cash conversion cycle, besoin en fonds de roulement, seuils d'arrêt et d'expansion | Modèle de décision scale/hold/kill |
+| 13 | Résilience : cyber, dépendance plateforme, panne fournisseur, continuité et reprise | Plan de continuité |
+| 14 | Capstone adversarial multi-pays | Système complet défendu sur scénarios inconnus |
+
+Ce programme est évolutif : il pourra être étendu si les recherches révèlent des compétences manquantes. Il ne constitue pas une promesse de maîtrise automatique.
+
+## Diagnostic initial V2 — 2026-12-30
+**Statut :** tentative autonome du modèle, avant nouvelle leçon ; aucun examinateur indépendant ; note non attribuée.
+
+### Cas inédit
+Une marque vend une affiche personnalisée à 39 € TTC à des consommateurs en France. Pour le scénario pédagogique seulement, on suppose un taux de TVA de 20 %. Coûts hypothétiques par commande : impression 14 €, livraison 5 €, frais de paiement 1,50 €, provision incidents/remboursements 1,50 €, acquisition 8 €. Les coûts sont traités ici comme coûts économiques nets pour simplifier ; leur traitement réel dépend de la facture, du droit à déduction et de la juridiction.
+
+### Tentative et correction
+- Chiffre encaissé TTC : 39 €.
+- Base hors TVA à 20 % : 39 / 1,20 = 32,50 €.
+- TVA incluse dans le prix : 6,50 €.
+- Coûts opérationnels et acquisition du scénario : 14 + 5 + 1,50 + 1,50 + 8 = 30 €.
+- Contribution après acquisition, avant frais fixes et autres coûts omis : 32,50 − 30 = **2,50 €**, soit 6,41 % du prix TTC.
+
+**Erreur conceptuelle mise en évidence :** le premier capstone affichait 39 € comme prix HT dans son calcul, alors qu'un prix consommateur peut être TTC selon le marché et le mode de présentation. Si 39 € est TTC dans cet exemple, la contribution précédemment calculée à 9 € surestime la contribution de 6,50 €. Si 39 € est réellement HT, le calcul précédent peut être cohérent sous ses autres hypothèses. Le statut HT/TTC doit donc être explicite dans chaque modèle.
+
+### Stress test
+- Si le CAC monte de 8 € à 12 €, la contribution tombe de 2,50 € à −1,50 €.
+- Si impression et livraison augmentent ensemble de 3 €, elle tombe à −0,50 €.
+- Si les deux chocs se produisent, elle tombe à −4,50 €.
+- Avec 50 commandes similaires, les coûts fournisseur impression + livraison représentent 50 × 19 € = **950 €** à financer selon les délais de prélèvement et de versement. Le chiffre d'affaires encaissé ne doit pas être confondu avec la trésorerie libre : la TVA collectée, les remboursements, les frais et les décalages de paiement doivent être provisionnés.
+
+### Conclusion diagnostique
+La principale faiblesse détectée dans le premier cycle est le risque de mélanger prix TTC et HT, contribution et bénéfice, rentabilité et trésorerie. Le deuxième cycle commencera donc par une modélisation plus rigoureuse, avant d'approfondir l'acquisition ou l'automatisation. Aucun résultat commercial n'est déduit de cette simulation.
+
+## Première recherche du cycle V2 — repères documentaires
+- Commission européenne, « VAT for businesses » : https://taxation-customs.ec.europa.eu/taxation/vat/vat-businesses_en — la TVA est calculée sur le prix de vente, les taux varient selon les États et les entreprises éligibles peuvent déduire la TVA payée selon les règles applicables.
+- Commission européenne, « The One Stop Shop » : https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en — mécanismes OSS/IOSS et ventes B2C transfrontalières dans l'UE ; l'applicabilité dépend du flux et de l'établissement.
+- Shopify Dev, « Idempotent requests » : https://shopify.dev/docs/api/usage/idempotent-requests — répétition sûre de requêtes et prévention d'effets dupliqués.
+- Shopify Dev, « Verify webhook deliveries » : https://shopify.dev/docs/apps/build/webhooks/verify-deliveries — vérification des livraisons, déduplication et traitement idempotent.
+- Commission européenne, « E-commerce, distance and off-premises selling » : https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/ — obligations de vente à distance et sécurité des produits pour les ventes B2C dans l'UE.
+- Shopify Enterprise, « A Practical 7-Step Guide to Ecommerce Data Integration (2026) » : https://www.shopify.com/enterprise/blog/ecommerce-data-integration — observabilité et rapprochement des systèmes ; source commerciale à traiter comme guide fournisseur, pas comme norme indépendante.
+
+**Prochaine étape :** Module 01 — reconstruire un modèle économique complet qui sépare ventes TTC/HT, taxes collectées, coûts directs, contribution, frais fixes, trésorerie et besoin en fonds de roulement, puis le tester sur plusieurs pays et chocs de coûts.

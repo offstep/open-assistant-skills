@@ -27,8 +27,8 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (5 séances documentées, dont une reprise évaluative ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 5 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (6 séances documentées, dont deux reprises évaluatives ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 6 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
@@ -4887,3 +4887,91 @@ La prochaine tentative devra combler les lacunes de preuve, pas répéter la mê
 7. faire examiner le résultat par un évaluateur réellement indépendant si le runtime en fournit un ; sinon conserver explicitement le statut d'autoévaluation.
 
 **Prochaine étape pédagogique :** valider l'intégration Three.js réelle et les tests navigateur ; ensuite seulement avancer vers Raycaster, OrbitControls et GLTFLoader. La cible de 97/100 reste active.
+
+
+---
+
+## Deuxième reprise évaluative — Three.js : robustesse du cycle de vie (objectif directeur : 97/100)
+
+**Date :** 2026-12-30  
+**Motif :** nouvelle demande du directeur de recommencer, avec objectif explicite de 97/100. Cette tentative utilise un cas et une batterie de tests différents ; elle ne réutilise pas seulement le même questionnaire.  
+**Statut :** épreuve technique et tests simulés exécutés ; objectif de 97 non atteint ; maîtrise non déclarée.
+
+### 1. Diagnostic du plateau après 94/100
+
+Le principal verrou n'est plus la compréhension du pipeline de rendu. C'est la preuve d'intégration : l'absence du vrai paquet Three.js et d'un navigateur WebGL fonctionnel empêche de démontrer la compatibilité réelle du code avec l'API et le GPU. Répéter une autoévaluation théorique ne résoudrait pas ce verrou. La stratégie a donc été changée vers une épreuve de robustesse du cycle de vie, avec injections de panne.
+
+### 2. Nouvelle épreuve pratique
+
+Cas inédit : un composant 3D doit rester sûr lorsque plusieurs événements et défaillances se produisent pendant sa durée de vie :
+- échec du constructeur WebGL ;
+- exception pendant la création des matériaux après allocation du renderer et de géométries ;
+- redimensionnement du conteneur et plafonnement du pixel ratio ;
+- passage de l'onglet en arrière-plan puis retour ;
+- activation dynamique de prefers-reduced-motion ;
+- perte du contexte WebGL et stratégie explicite de fallback ;
+- appels répétés à dispose ;
+- plusieurs instances montées indépendamment.
+
+### 3. Travail réalisé et preuves
+
+Le contrôleur TypeScript précédent a été réutilisé comme objet d'audit, puis soumis à une nouvelle suite Node.js avec un faux module Three.js et des objets DOM simulés.
+
+Résultats :
+1. **Compilation TypeScript stricte : PASS** — TypeScript 5.8.3, options strictes, ES2022 et DOM ; déclaration locale minimale du module three.
+2. **Sept suites de tests simulés : PASS**
+   - dimensions et pixel ratio plafonné ;
+   - suspension/reprise avec visibilité et reduced motion ;
+   - démontage idempotent et suppression des écouteurs ;
+   - rollback des ressources après exception pendant l'initialisation ;
+   - fallback si le constructeur du renderer échoue ;
+   - perte du contexte, preventDefault et maintien du fallback après restauration ;
+   - indépendance de deux instances montées simultanément.
+
+Ces tests sont reproductibles dans l'environnement temporaire utilisé pendant cette séance. Ils testent les branches de contrôle et le cycle de vie de l'intégration simulée ; ils ne prouvent pas le comportement de Three.js réel.
+
+### 4. Tests navigateur tentés mais non validés
+
+- npm install three@latest a été tenté dans un répertoire isolé ; l'opération a expiré après 30 secondes. Le paquet réel n'a donc pas été installé.
+- Un test WebGL2 autonome a été tenté avec Chromium headless et SwiftShader. Le processus GPU a échoué à initialiser EGL/XCB (EGL_NOT_INITIALIZED, xcb_connect() failed) et la commande a expiré.
+- **Résultat navigateur : non validé**, pas PASS. Aucun rendu Three.js réel, aucune perte de contexte GPU réelle et aucune mesure de performance n'ont été obtenus.
+
+Cette distinction est essentielle : les tests Node simulés sont utiles pour la logique de cycle de vie, mais ne peuvent pas remplacer le navigateur, le moteur WebGL ni les types officiels du paquet.
+
+### 5. Évaluation formative de cette tentative
+
+Autoévaluation de l'IA ; aucun examinateur indépendant disponible. La difficulté a été augmentée avec des pannes injectées, plusieurs instances et des chemins de nettoyage partiel.
+
+| Critère | Note | Justification |
+|---|---:|---|
+| Exactitude factuelle | 24/25 | Les limites de WebGL, du cycle de vie, du nettoyage et du contexte perdu sont correctement distinguées ; l'API réelle n'a pas été intégrée. |
+| Rappel et explication autonome | 19/20 | Le raisonnement sur les transitions d'état, les pannes partielles et l'isolation des instances est cohérent ; quelques détails restent à confirmer sur l'implémentation Three.js réelle. |
+| Application pratique | 24/25 | Compilation stricte et sept suites simulées réussies, incluant l'échec d'initialisation ; absence de test réel GPU/navigateur. |
+| Raisonnement, arbitrages et limites | 19/20 | La stratégie de fallback est conservatrice, les limites sont signalées et les tests échoués ne sont pas maquillés en réussites. |
+| Sources et traitement des preuves | 9/10 | Documentation officielle Three.js, MDN et Khronos utilisée ; validation du paquet réel manquante. |
+| **Total** | **95/100** | **Autoévaluation formative, non indépendante.** |
+
+Comparaison des tentatives : 88/100 (première évaluation), 94/100 (première reprise), **95/100 (deuxième reprise)**. La progression de cette séance repose sur une couverture accrue des pannes et sept tests simulés, pas sur un simple changement de barème. L'objectif directeur de **97/100 reste non atteint**.
+
+### 6. Sources officielles consultées
+
+- Three.js Docs — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — WebGL 2, setAnimationLoop, dispose et fonctions de contexte.
+- Three.js Manual — Cleanup : https://threejs.org/manual/pages/cleanup.html — libération explicite des géométries, matériaux et textures.
+- Three.js Manual — Responsive Design : https://threejs.org/manual/pages/responsive.html — dimensions CSS, drawing buffer et coût du pixel ratio.
+- Three.js Manual — Creating a scene : https://threejs.org/manual/pages/creating-a-scene.html — pipeline de rendu et boucle.
+- MDN — WEBGL_lose_context : https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context — simulation de perte/restauration du contexte.
+- MDN — webglcontextlost : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event — événement de perte.
+- MDN — webglcontextrestored : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event — nécessité de recréer les ressources GPU après restauration.
+
+### 7. Remédiation requise pour viser 97/100
+
+Le prochain effort doit résoudre le verrou d'environnement, pas répéter une troisième autoévaluation similaire :
+1. obtenir un environnement où le paquet officiel Three.js peut être installé ou fourni localement ;
+2. compiler contre les définitions de types réellement utilisées par la version installée ;
+3. lancer le hero dans un navigateur avec WebGL2 réellement disponible ;
+4. utiliser WEBGL_lose_context ou renderer.forceContextLoss()/forceContextRestore() pour vérifier le chemin réel ;
+5. vérifier le rendu, le redimensionnement, la réduction de mouvement et le démontage ;
+6. mesurer les appels de rendu, triangles et ressources avec renderer.info et inspecter les performances sur un appareil modeste ;
+7. demander une revue indépendante si un examinateur distinct est disponible ; sinon garder la note clairement qualifiée d'autoévaluation.
+
+**Prochaine action :** obtenir un environnement d'exécution Three.js réel et compléter les tests navigateur. Le cours reste sur Three.js ; ne pas passer à Raycaster/OrbitControls tant que ce socle n'a pas été validé.

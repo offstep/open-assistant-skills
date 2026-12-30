@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-29 (nouveau bloc POD/dropshipping IA ; leçon 01 étudiée).
+> **Dernière mise à jour :** 2026-12-30 (bloc POD/dropshipping IA ; leçons 01 et 02 étudiées).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | 01 — Fondamentaux du modèle POD et de la marque autonome : étudiée ; autoévaluation IA provisoire 88/100 |
-| Leçons étudiées | 1 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Leçon du bloc actif | 02 — Recherche de niche, demande et validation commerciale : étudiée ; autoévaluation IA provisoire 87/100 |
+| Leçons étudiées | 2 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 02 — Recherche de niche, demande et validation commerciale |
-| Dernière session | 2026-12-29 |
+| Prochaine étape | Leçon 03 — Positionnement, identité et architecture de marque |
+| Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -1958,3 +1958,175 @@ Statut : autoévaluation interne uniquement, sans examinateur indépendant. Le s
 ### Historique — 2026-12-29
 - Ouverture du bloc POD/dropshipping automatisé par IA à la demande du directeur, avec l'objectif explicite de lancer une marque autonome.
 - Leçon 01 ajoutée ; autoévaluation provisoire 88/100, sans examinateur indépendant.
+
+
+## Leçon 02 — Recherche de niche, demande et validation commerciale
+
+**Date :** 2026-12-30  
+**Statut :** étudiée ; recherche documentaire, grille de sélection et étude de cas réalisées par l'IA ; autoévaluation formative provisoire de 87/100. Aucun examen indépendant et aucune validation commerciale réelle.
+
+### Objectifs observables
+- Distinguer une niche, une audience, un produit et une tendance.
+- Évaluer la demande avec plusieurs sources sans confondre recherches, favoris, clics et achats.
+- Mesurer qualitativement la concurrence et identifier une possibilité de différenciation.
+- Sélectionner une niche compatible avec le POD et une marque cohérente.
+- Concevoir un protocole de validation à faible risque avant d'investir.
+
+### 1. Concepts fondamentaux
+
+**Marché** : ensemble de clients, de besoins, d'offres et de transactions autour d'une catégorie.
+
+**Audience** : personnes partageant une caractéristique ou un comportement. Une audience trop large (« les amoureux des animaux ») ne suffit pas à définir une offre.
+
+**Niche** : segment plus précis, avec une identité, un besoin, une occasion d'achat ou un usage reconnaissable. Exemple de formulation : « propriétaires qui veulent transformer la photo de leur animal en illustration murale personnalisée ».
+
+**Produit** : support concret qui répond à cette demande. Une niche peut être servie par plusieurs supports, mais le premier lancement doit rester concentré.
+
+**Tendance** : variation de l'intérêt dans le temps. Une tendance peut être saisonnière, passagère ou durable ; elle ne prouve pas à elle seule la rentabilité.
+
+Une niche POD solide doit réunir :
+1. une audience identifiable et accessible ;
+2. une demande observable, répétée ou liée à une occasion d'achat ;
+3. un produit qui se prête bien à l'impression à la demande ;
+4. une différenciation défendable au-delà d'un simple slogan ;
+5. une marge contributive viable après production, transport, frais, remboursements et acquisition ;
+6. des droits d'utilisation des textes, images, marques et éléments graphiques clairement établis.
+
+### 2. Méthode de validation croisée
+
+**A. Recherche par mots-clés et intention**
+- Partir de termes concrets que l'acheteur pourrait taper : « custom pet portrait print », « dog memorial wall art », « personalized pet gift ».
+- Séparer les requêtes d'inspiration (« idées déco »), de comparaison (« meilleur portrait animal personnalisé ») et d'achat (« custom dog portrait print »).
+- Comparer synonymes, variantes, occasions, destinataires et langues.
+- Éviter de juger une niche à partir d'un seul mot-clé.
+
+**B. Google Trends**
+- Comparer des termes sur une période suffisamment longue et sur les pays ciblés.
+- Observer la saisonnalité, la stabilité, les pics et les zones géographiques.
+- Google Trends affiche un indice normalisé de 0 à 100, pas le volume absolu des recherches. Un score 100 n'est pas 100 recherches et deux pays au même indice peuvent avoir des volumes différents.
+- Les termes à très faible volume peuvent afficher zéro ou des fluctuations bruitées. Une hausse isolée ne constitue pas une preuve de marché.
+
+**C. Données de marketplace**
+- Sur Etsy, Marketplace Insights donne des données de recherche et de concurrence pour des mots-clés, notamment sur les 30 derniers jours ; l'accès gratuit annoncé est limité à 15 recherches hebdomadaires.
+- Comparer intérêt de recherche et nombre d'annonces, puis examiner les résultats réellement vendus quand l'information est disponible.
+- Une requête recherchée peut malgré tout correspondre à un produit interdit par la plateforme : demande et conformité sont deux vérifications distinctes.
+- Ne pas extrapoler automatiquement les données Etsy américaines à tous les pays.
+
+**D. Concurrence et avis**
+Pour un échantillon de concurrents, relever : audience visée, produit, prix affiché, options, délai annoncé, personnalisation, qualité des visuels, avis positifs, plaintes récurrentes et éléments copiables.
+Les avis négatifs peuvent révéler des besoins non satisfaits : rendu trop générique, mauvaise ressemblance, taille mal comprise, livraison lente, personnalisation compliquée ou support faible.
+Le nombre d'annonces seul ne mesure pas la concurrence réelle ; il faut aussi regarder la qualité des offres et leur capacité à attirer des clients.
+
+**E. Preuve de volonté de payer**
+Hiérarchie indicative des signaux, du plus faible au plus fort :
+- vues et likes ;
+- commentaires exprimant un intérêt ;
+- inscription volontaire à une liste d'attente ;
+- clic sur une offre et ajout au panier ;
+- commande payée ou précommande réellement honorée.
+Les achats sont la preuve la plus directe, mais ils doivent être interprétés avec le coût d'acquisition, les remboursements, la marge et la représentativité du trafic. Une liste d'attente n'est pas une vente.
+
+### 3. Lecture critique des sources de tendances consultées
+
+- Etsy, rapport automne/hiver 2026, publié le 14 octobre 2026 : la plateforme rapporte notamment une hausse de 1 400 % des recherches de cadeaux personnalisés pour amis et un doublement des recherches liées aux cadeaux pour animaux ; les ornements pour animaux progressent de 22 %. Les données sont basées sur l'activité Etsy américaine connectée, avec une comparaison annuelle sur les trois mois précédant le 14 septembre 2026. Ce signal soutient l'intérêt d'explorer les cadeaux personnalisés et les animaux, mais ne prouve pas la demande mondiale ni la rentabilité d'un nouveau vendeur.
+- Etsy, rapport printemps/été 2026, publié le 17 mars 2026 : Etsy rapporte notamment +110 % pour « wall art decor » et +80 % pour « gallery prints » dans ses données de recherche américaines ; le rapport met aussi en avant les cadeaux personnalisés et les souvenirs. Les données comparées couvrent les trois mois précédant le 10 février 2026. Ces données soutiennent l'exploration des impressions murales, mais ne démontrent pas que les portraits d'animaux se vendront.
+- Pinterest Predicts 2026 est un outil de prospective et d'inspiration de tendances, non une mesure de ventes POD. Il peut générer des hypothèses créatives à tester, pas décider seul d'une niche.
+- Google précise que Trends montre un intérêt de recherche relatif et qu'il ne s'agit ni d'un sondage scientifique ni d'une mesure directe des achats.
+
+### 4. Exercice réalisé par l'IA — présélection de niches
+
+Échelle de 1 à 5, construite comme jugement stratégique interne : adéquation au POD, clarté de l'audience, potentiel de personnalisation, possibilités de contenu visuel, potentiel de gamme et risques de saturation/droits. Ces scores ne sont pas des statistiques de marché.
+
+| Hypothèse de niche | Score exploratoire /5 | Lecture |
+|---|---:|---|
+| Portraits muraux personnalisés d'animaux de compagnie | 4,3 | Bonne adéquation visuelle et personnalisation forte ; vérifier la qualité du rendu, la concurrence et les coûts de traitement |
+| Cadeaux muraux personnalisés pour amis et familles choisies | 4,1 | Signal de tendance Etsy récent ; occasions d'achat multiples, mais segment à préciser |
+| Impressions murales pour passionnés d'un hobby précis | 3,9 | Possibilité de construire une communauté ; éviter les logos, personnages et licences protégés |
+| Souvenirs personnalisés de mariage et événements | 3,8 | Intention d'achat liée à une occasion ; saisonnalité et délais critiques |
+| Vêtements identitaires pour professions ou micro-communautés | 3,6 | Facile à décliner ; forte concurrence possible et différenciation difficile si le design est générique |
+
+**Choix provisoire à approfondir :** portraits personnalisés d'animaux de compagnie en impression murale et cadeaux associés. Raisons : convergence de signaux Etsy sur les cadeaux pour animaux et les impressions murales, forte capacité de personnalisation, présentation visuelle adaptée au contenu social, et gamme initiale possible autour d'un même fichier créatif.
+
+**Ce choix n'est pas une conclusion de marché.** Les signaux proviennent principalement d'Etsy et des États-Unis ; aucun volume absolu, coût publicitaire, taux de conversion ou résultat de vente n'a été vérifié pour cette niche.
+
+### 5. Étude de cas simulée — « portrait de compagnon »
+
+**Audience de départ :** personnes qui considèrent leur animal comme un membre de la famille et souhaitent un souvenir décoratif personnalisé.
+
+**Proposition de valeur testable :** transformer une photo fournie par le client en portrait illustré cohérent, imprimé sur un support mural, avec aperçu validé avant production.
+
+**Offre MVP :**
+- un seul format d'impression principal ;
+- trois styles visuels originaux clairement distincts ;
+- personnalisation du nom et de la palette ;
+- une option cadeau simple ;
+- échantillon physique à contrôler avant le lancement réel.
+
+**Différenciation à tester :**
+- ressemblance et qualité du portrait ;
+- processus de personnalisation simple ;
+- aperçu approuvé avant fabrication ;
+- collection esthétique cohérente, pas une galerie de styles sans identité ;
+- délais et politique de correction expliqués sans promesse non vérifiée.
+
+**Risques et contrôles :**
+- photo floue ou insuffisante : demander une nouvelle image plutôt que promettre un résultat ;
+- rendu IA imparfait : contrôle qualité et validation du client avant impression ;
+- droits : utiliser les photos fournies avec autorisation et ne pas reproduire personnages, logos ou styles explicitement protégés ;
+- données personnelles : limiter la conservation des photos et définir une durée de suppression ;
+- coûts : calculer production, transport par destination, frais de paiement, éventuelles taxes, réimpressions, remboursements et acquisition ;
+- émotion et support : traiter les commandes commémoratives avec tact, sans automatisation aveugle des litiges.
+
+### 6. Protocole de validation proposé — sans dépense ni lancement exécutés
+
+1. Construire une liste de 10 à 15 mots-clés en anglais et dans les langues des marchés envisagés.
+2. Comparer ces mots-clés sur Google Trends avec plusieurs horizons temporels et zones géographiques.
+3. Analyser les données Etsy Marketplace Insights pour les recherches, tendances et annonces concurrentes.
+4. Auditer manuellement 30 offres concurrentes : prix, styles, délais, avis, personnalisation et lacunes.
+5. Créer trois concepts visuels originaux et une page de présentation non transactionnelle.
+6. Montrer les concepts à un trafic pertinent, mesurer clics qualifiés et inscriptions, puis tester une offre commerciale seulement lorsque prix, fournisseur, délais, politique de remboursement et obligations légales sont établis.
+7. N'interpréter les résultats qu'avec les coûts réels et un seuil de décision défini avant le test. Ne pas acheter du trafic ni engager de commande fournisseur sans autorisation explicite.
+
+**Mesures à suivre :** taux de clic vers le produit, inscription qualifiée, ajout au panier, conversion payée, contribution par commande, coût d'acquisition, taux de remboursement, défauts de production et délai réel de livraison. Les vues et likes seuls ne justifient pas un lancement.
+
+### 7. Évaluation formative de l'IA
+
+Épreuve interne : expliquer la différence entre tendance et demande, choisir une niche parmi plusieurs hypothèses, justifier la décision par des signaux et concevoir un test qui ne confonde pas intérêt et achat.
+
+| Dimension | Résultat | Justification |
+|---|---:|---|
+| Exactitude factuelle | 22/25 | Distinction correctement faite entre indice de recherche, signaux de marketplace et ventes ; portée géographique des données explicitée |
+| Rappel et explication | 17/20 | Méthode de validation expliquée de façon cohérente |
+| Application pratique | 21/25 | Niche, MVP, risques et protocole de validation définis ; aucune expérimentation réelle exécutée |
+| Raisonnement et limites | 18/20 | Comparaison multicritère et garde-fous ; classement encore largement qualitatif |
+| Sources et preuves | 9/10 | Sources officielles récentes et limites méthodologiques identifiées |
+| **Total** | **87/100** | **Autoévaluation formative ; aucun examinateur indépendant** |
+
+**Interprétation :** résultat fort mais inférieur à la cible de maîtrise de 90/100. Il ne certifie ni compétence professionnelle ni demande commerciale. La faiblesse principale est l'absence de données directes de conversion et d'un audit concurrentiel réel sur un marché choisi.
+
+### 8. Amélioration de la méthode d'apprentissage
+
+**Bottleneck identifié :** risque de surpondérer les rapports de tendances d'une marketplace et de généraliser leurs résultats à un marché mondial.
+
+**Changement proposé pour la prochaine étude :** séparer systématiquement trois colonnes de preuve — données de recherche, comportements commerciaux observés, et hypothèses de marque — puis indiquer pays, période et source pour chaque chiffre. Critère de réussite : aucune conclusion de demande ne devra reposer sur une seule catégorie de signal. Expérience à confirmer dans les prochaines leçons.
+
+### Sources consultées le 2026-12-30
+
+- Etsy, « Seller Trend Report: Fall and Winter 2026 », publié le 14 octobre 2026 : https://www.etsy.com/seller-handbook/article/seller-trend-report-fall-and-winter-2026/1521255894814 — tendances et données de recherche/vente Etsy américaines, période précisée dans le rapport.
+- Etsy, « Seller Trend Report: Spring and Summer 2026 », publié le 17 mars 2026 : https://www.etsy.com/seller-handbook/article/1473931456647 — recherches Etsy, impressions murales, cadeaux et personnalisation.
+- Etsy Help, « How Do I Use Etsy's Marketplace Insights Tool? » : https://help.etsy.com/hc/en-us/articles/35122361353239-How-Do-I-Use-Etsy-s-Marketplace-Insights-Tool — accès aux recherches, annonces concurrentes et limites de l'outil.
+- Google Trends Help, « FAQ about Google Trends data » : https://support.google.com/trends/answer/4365533 — normalisation, limites et interprétation des données.
+- Google Trends Help, « Compare Trends search terms » : https://support.google.com/trends/answer/4359550 — comparaison de termes et de régions.
+- Pinterest Newsroom, « Pinterest Predicts 2026 » : https://newsroom.pinterest.com/news/pinterest-predicts-nonconformity-self-preservation-and-escapism-drive-21-trends-for-2026/ — prospective culturelle, utilisée uniquement pour générer des hypothèses.
+- Etsy Seller Handbook, « How to Spot Trends and Keywords With Marketplace Insights » : https://www.etsy.com/seller-handbook/article/1404564905677 — lecture conjointe de la demande de recherche et de la concurrence.
+
+### Limites et prochaine étape
+
+Aucune boutique, campagne, commande, précommande ou étude auprès d'acheteurs n'a été réalisée. Les scores de niches sont des jugements exploratoires et le portrait d'animaux est une hypothèse prioritaire, pas une niche validée. Les données Etsy citées sont essentiellement américaines et ne garantissent aucun résultat dans d'autres pays.
+
+**Prochaine étape : Leçon 03 — Positionnement, identité et architecture de marque.** Construire une marque distinctive autour d'une audience et d'une promesse précises, sans figer définitivement la niche avant validation commerciale.
+
+### Historique — 2026-12-30
+- Leçon 02 ajoutée après recherche documentaire et exercice de présélection.
+- Autoévaluation formative : 87/100 ; pas d'examinateur indépendant, pas de validation commerciale réelle.
+- Hypothèse prioritaire à approfondir : portraits muraux personnalisés d'animaux de compagnie.

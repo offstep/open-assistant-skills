@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + leçon pratique CSS 3D/TypeScript (2 séances documentées ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 2 séances techniques documentées (langages 3D ; carte CSS 3D/TypeScript) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript avancées (3 séances documentées ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 3 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Approfondir JavaScript/TypeScript pour les animations interactives (interpolation, easing, boucle d'animation et cycle de vie), puis prototype et validation navigateur |
+| Prochaine étape | Étudier Three.js en profondeur : scène, caméra, géométrie, matériaux, lumière, boucle de rendu, redimensionnement et libération des ressources ; construire ensuite un prototype 3D vérifiable |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -4188,3 +4188,303 @@ La première séance était une cartographie conceptuelle. Cette séance ajoute 
 
 ### Prochaine étape
 **Leçon suivante :** approfondir JavaScript/TypeScript pour les animations interactives (interpolation, easing, boucle d'animation, gestion du cycle de vie), puis créer et valider un premier prototype de scène 3D avant Three.js.
+
+
+---
+
+## Leçon pratique — JavaScript/TypeScript avancés pour les animations interactives 3D
+
+**Date :** 2026-12-30  
+**Statut :** étudiée ; exemple TypeScript compilé avec vérification stricte ; aucun test navigateur réel effectué.
+
+### Objectifs observables
+- Expliquer pourquoi une animation doit utiliser le temps écoulé plutôt qu'un incrément fixe par frame.
+- Distinguer interpolation linéaire (lerp), amortissement exponentiel et courbes d'easing.
+- Construire une boucle `requestAnimationFrame` robuste avec delta time, bornage des grands écarts et arrêt/reprise.
+- Piloter une scène DOM 3D avec des valeurs cibles de pointeur et un mouvement autonome doux.
+- Gérer la préférence `prefers-reduced-motion`, l'onglet masqué et le nettoyage complet des événements et de la frame.
+- Compiler le livrable sous TypeScript strict.
+
+### 1. Le temps : la base d'une animation stable
+
+Une animation naïve comme `x += 2` à chaque frame dépend de la fréquence de rafraîchissement. À 60 Hz, elle avance deux fois moins vite qu'à 120 Hz. Le navigateur peut aussi ralentir ou suspendre les callbacks quand l'onglet est masqué.
+
+La bonne approche mesure le temps :
+- `requestAnimationFrame(callback)` est une demande ponctuelle : pour continuer, le callback doit demander la frame suivante.
+- Le callback reçoit un timestamp haute résolution.
+- `deltaTime = (timestamp - previousTimestamp) / 1000` exprime le temps écoulé en secondes.
+- Un déplacement ou une vitesse doit être multiplié par deltaTime.
+- Après une longue interruption, on borne deltaTime (par exemple 50 ms) pour éviter un saut visuel massif.
+- À la reprise d'un onglet masqué, on réinitialise le timestamp précédent pour ne pas intégrer le temps passé en arrière-plan.
+
+MDN confirme que `requestAnimationFrame` est ponctuel, généralement synchronisé avec la fréquence d'affichage, suspendu dans la plupart des navigateurs en arrière-plan et que le timestamp doit servir au calcul de progression. Sources : MDN requestAnimationFrame (voir liens ci-dessous).
+
+### 2. Interpolation et amortissement
+
+**Lerp (Linear Interpolation)** :
+`lerp(a, b, t) = a + (b - a) × t`
+
+- `a` : valeur actuelle.
+- `b` : cible.
+- `t` : proportion de rapprochement, généralement entre 0 et 1.
+- Un `t` fixe par frame n'est pas indépendant du taux de rafraîchissement.
+
+Pour lisser une valeur avec une constante temporelle, utiliser un coefficient dépendant du delta :
+`alpha = 1 - exp(-lambda × deltaTime)`
+puis `current = lerp(current, target, alpha)`.
+
+Cette forme d'amortissement exponentiel conserve un comportement comparable à 60 Hz et 120 Hz. `lambda` règle la vitesse de convergence : plus il est élevé, plus la valeur rejoint rapidement la cible.
+
+### 3. Easing : donner une intention au mouvement
+
+L'easing transforme une progression normalisée en progression perceptuelle. Il convient aux transitions finies, comme l'apparition d'un objet, l'ouverture d'un panneau ou une transition de caméra.
+
+Exemple `easeOutCubic` :
+`easeOutCubic(t) = 1 - (1 - clamp(t, 0, 1))^3`.
+
+- Début rapide, ralentissement progressif à l'approche de la fin.
+- `easeIn` : accélération depuis le repos.
+- `easeOut` : décélération vers le repos.
+- `easeInOut` : accélération puis décélération.
+
+Ne pas confondre easing et amortissement : l'easing mappe une progression finie (0 à 1) ; l'amortissement rapproche continuellement un état d'une cible qui peut changer à tout moment.
+
+### 4. Livrable TypeScript — contrôleur de mouvement immersif
+
+Le contrôleur ci-dessous :
+- lit le pointeur sur une section et convertit sa position en inclinaison bornée ;
+- ignore les pointeurs tactiles pour ne pas intercepter le défilement ;
+- interpole les angles avec amortissement exponentiel ;
+- ajoute une légère oscillation verticale calculée à partir du temps ;
+- limite le delta time à 50 ms ;
+- arrête les frames quand l'onglet est masqué ou quand la réduction des animations est activée ;
+- expose une fonction de nettoyage pour le démontage du composant.
+
+HTML minimal attendu :
+```html
+<section class="immersive-hero" data-motion-root>
+  <div class="hero-object" data-3d-object aria-hidden="true"></div>
+  <h1>Beyond the surface</h1>
+</section>
+```
+
+CSS de base :
+```css
+.immersive-hero {
+  perspective: 1000px;
+  perspective-origin: 50% 45%;
+}
+.hero-object {
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --float-y: 0px;
+  transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y))
+             translateY(var(--float-y));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-object { transform: none; will-change: auto; }
+}
+```
+
+Code TypeScript :
+```ts
+type MotionOptions = {
+  maxTilt?: number;
+  damping?: number;
+  floatAmplitude?: number;
+  floatPeriodMs?: number;
+};
+
+const clamp = (value: number, min: number, max: number): number =>
+  Math.min(max, Math.max(min, value));
+
+const lerp = (from: number, to: number, amount: number): number =>
+  from + (to - from) * amount;
+
+const easeOutCubic = (t: number): number =>
+  1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+export function attachImmersiveMotion(
+  root: HTMLElement,
+  options: MotionOptions = {},
+): () => void {
+  const object = root.querySelector<HTMLElement>("[data-3d-object]");
+  if (!object) return () => undefined;
+
+  const maxTilt = options.maxTilt ?? 7;
+  const damping = options.damping ?? 10;
+  const floatAmplitude = options.floatAmplitude ?? 5;
+  const floatPeriodMs = options.floatPeriodMs ?? 4200;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let frameId: number | null = null;
+  let previousTime: number | null = null;
+  let elapsed = 0;
+  let disposed = false;
+
+  const renderStatic = (): void => {
+    object.style.setProperty("--rotate-x", "0deg");
+    object.style.setProperty("--rotate-y", "0deg");
+    object.style.setProperty("--float-y", "0px");
+  };
+
+  const schedule = (): void => {
+    if (!disposed && !document.hidden && !reducedMotion.matches && frameId === null) {
+      frameId = window.requestAnimationFrame(tick);
+    }
+  };
+
+  const tick = (timestamp: number): void => {
+    frameId = null;
+    if (disposed || document.hidden || reducedMotion.matches) return;
+
+    const rawDelta = previousTime === null ? 0 : (timestamp - previousTime) / 1000;
+    const delta = clamp(rawDelta, 0, 0.05);
+    previousTime = timestamp;
+    elapsed += delta;
+
+    // Amortissement exponentiel : stable malgré les variations de fréquence d'écran.
+    const blend = 1 - Math.exp(-damping * delta);
+    currentX = lerp(currentX, targetX, blend);
+    currentY = lerp(currentY, targetY, blend);
+
+    const phase = (elapsed * 1000 / floatPeriodMs) * Math.PI * 2;
+    const floatY = Math.sin(phase) * floatAmplitude;
+
+    object.style.setProperty("--rotate-x", `${currentX.toFixed(3)}deg`);
+    object.style.setProperty("--rotate-y", `${currentY.toFixed(3)}deg`);
+    object.style.setProperty("--float-y", `${floatY.toFixed(3)}px`);
+
+    schedule();
+  };
+
+  const onPointerMove = (event: PointerEvent): void => {
+    if (event.pointerType === "touch" || reducedMotion.matches) return;
+    const bounds = root.getBoundingClientRect();
+    if (bounds.width === 0 || bounds.height === 0) return;
+    const nx = clamp(((event.clientX - bounds.left) / bounds.width) * 2 - 1, -1, 1);
+    const ny = clamp(((event.clientY - bounds.top) / bounds.height) * 2 - 1, -1, 1);
+    targetY = nx * maxTilt;
+    targetX = -ny * maxTilt;
+    schedule();
+  };
+
+  const onPointerLeave = (): void => {
+    targetX = 0;
+    targetY = 0;
+    schedule();
+  };
+
+  const onVisibilityChange = (): void => {
+    if (document.hidden) {
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      frameId = null;
+      previousTime = null;
+    } else {
+      previousTime = null;
+      schedule();
+    }
+  };
+
+  const onMotionPreferenceChange = (): void => {
+    if (reducedMotion.matches) {
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      frameId = null;
+      previousTime = null;
+      renderStatic();
+    } else {
+      schedule();
+    }
+  };
+
+  root.addEventListener("pointermove", onPointerMove, { passive: true });
+  root.addEventListener("pointerleave", onPointerLeave, { passive: true });
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  reducedMotion.addEventListener("change", onMotionPreferenceChange);
+
+  if (reducedMotion.matches) renderStatic();
+  else schedule();
+
+  return (): void => {
+    disposed = true;
+    if (frameId !== null) window.cancelAnimationFrame(frameId);
+    frameId = null;
+    root.removeEventListener("pointermove", onPointerMove);
+    root.removeEventListener("pointerleave", onPointerLeave);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    reducedMotion.removeEventListener("change", onMotionPreferenceChange);
+  };
+}
+
+// Progression d'une animation d'introduction bornée entre 0 et 1.
+export function introProgress(elapsedMs: number, durationMs: number): number {
+  if (durationMs <= 0) return 1;
+  return easeOutCubic(elapsedMs / durationMs);
+}
+```
+
+Utilisation : appeler `attachImmersiveMotion(root)` après le montage DOM, puis appeler la fonction retournée au démontage. Dans React, placer l'installation dans un `useEffect` et retourner le nettoyage. Ne pas installer des écouteurs à chaque rendu.
+
+### 5. Cycle de vie et décisions de production
+
+- **Un seul RAF en attente :** `frameId === null` empêche de créer plusieurs boucles concurrentes.
+- **Onglet masqué :** annuler la frame et remettre `previousTime` à `null`; reprendre proprement au retour.
+- **Réduction des animations :** annuler la boucle et rendre un état statique compréhensible.
+- **Démontage :** annuler le RAF et retirer exactement les mêmes références de fonctions utilisées pour les écouteurs.
+- **Animation finie :** pour une séquence ponctuelle, préférer CSS ou Web Animations API quand cela suffit ; WAAPI fournit `play`, `pause`, `cancel`, `finish` et `playState`.
+- **Mise à jour GPU :** dans Three.js, le même principe temporel s'applique, mais il faudra aussi disposer géométries, matériaux, textures et autres ressources au bon moment.
+- **Performance :** éviter les lectures répétées de layout dans la boucle ; lire les dimensions dans l'événement d'entrée ou au redimensionnement, puis n'écrire que les propriétés nécessaires. Le présent exemple lit le rectangle sur pointermove, pas dans chaque frame.
+
+### 6. Diagnostic et cas de transfert réalisés par l'IA
+
+**Cas principal :** section de produit 3D avec inclinaison contrôlée par pointeur, oscillation autonome, retour doux au repos et compatibilité avec les préférences d'accessibilité.
+
+**Cas adversarial :**
+- écran 120 Hz : le mouvement ne dépend pas d'un incrément fixe par frame ;
+- onglet masqué pendant plusieurs secondes : la frame est annulée et le delta est réinitialisé ;
+- téléphone tactile : les événements tactiles ne pilotent pas l'inclinaison et le scroll reste disponible ;
+- utilisateur qui active la réduction des animations pendant la session : la boucle s'arrête et l'objet revient à un état neutre ;
+- composant démonté : événements et frame en attente sont supprimés.
+
+**Revue statique du code :** les états sont typés, les valeurs de pointeur sont bornées, le delta est en secondes, l'amortissement dépend du delta, et le nettoyage est idempotent du point de vue de l'annulation de frame. Le contrôleur conserve une boucle continue tant que la page est visible et que les animations sont autorisées, car l'oscillation flottante est permanente ; pour une scène sans mouvement autonome, il faudrait arrêter la boucle lorsque l'état rejoint sa cible.
+
+### 7. Validation technique réellement effectuée
+
+Commande exécutée dans un environnement local temporaire :
+`tsc --strict --noEmit --target ES2022 --module ES2022 --lib ES2022,DOM /tmp/immersive-motion.ts`
+
+**Résultat :** compilation TypeScript réussie, sans diagnostic. TypeScript 5.8.3.  
+**Non effectué :** aucun rendu navigateur, test Playwright, test mobile réel, benchmark GPU ou mesure de fluidité. La compilation prouve la cohérence statique TypeScript dans cette configuration, pas le comportement visuel ni la compatibilité runtime de tous les navigateurs.
+
+### 8. Évaluation formative
+
+Autoévaluation de l'IA, sans examinateur indépendant :
+- Exactitude factuelle : 23/25 — les principes RAF, delta time, lerp, amortissement et cycle de vie sont correctement distingués.
+- Rappel et explication : 17/20 — distinction easing/amortissement et rôle du timestamp explicités.
+- Application pratique : 22/25 — contrôleur complet, options, états, écouteurs, arrêt et nettoyage ; absence de test navigateur.
+- Arbitrages et limites : 17/20 — prise en compte du tactile, des onglets cachés, de reduced motion et de la charge ; la boucle continue pourrait être évitée pour une scène statique.
+- Sources et traçabilité : 9/10 — documentation officielle consultée et compilation reproductible.
+- **Total autoévalué : 88/100.**
+
+Le seuil de passage par défaut (70) est dépassé ; la cible de maîtrise (90) ne l'est pas. Aucune maîtrise n'est déclarée. Un examen de transfert indépendant serait nécessaire pour valider ce niveau.
+
+### 9. Sources officielles consultées
+
+- MDN, `Window.requestAnimationFrame()` : https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame — callback ponctuel, timestamp, fréquence d'affichage et suspension en arrière-plan.
+- MDN, `Using the Web Animations API` : https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API — animations, événements et promesse `finished`.
+- MDN, `Animation` : https://developer.mozilla.org/en-US/docs/Web/API/Animation — cycle de vie, méthodes et états.
+- MDN, `Animation.cancel()` : https://developer.mozilla.org/en-US/docs/Web/API/Animation/cancel — annulation et remise à zéro de l'état temporel.
+- TypeScript Handbook, `The Basics` : https://www.typescriptlang.org/docs/handbook/2/basic-types.html — strictness, `noImplicitAny` et `strictNullChecks`.
+- W3C WAI, technique CSS C39 : https://www.w3.org/WAI/WCAG22/Techniques/css/C39 — respect de `prefers-reduced-motion`.
+
+### 10. Bilan de méthode et prochaine étape
+
+La séance précédente avait un code relu statiquement mais non compilé. Cette séance a ajouté une compilation TypeScript stricte reproductible : progrès réel de validation statique. Le critère complet (deux navigateurs + appareil tactile) n'a pas été satisfait ; l'expérience d'amélioration de méthode reste donc **partiellement améliorée, mais globalement inconclusive** sur le comportement réel.
+
+**Prochaine leçon :** Three.js — architecture d'une scène, Scene/Camera/Renderer, géométrie, matériaux, lumières, boucle de rendu avec delta time, resize et libération des ressources. Le premier prototype devra être testé dans un navigateur avant toute déclaration de validation visuelle.

@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-30 (Cycle 2, module 01 étudié ; module 02 à commencer).
+> **Dernière mise à jour :** 2026-12-30 (Cycle 2, modules 01 et 02 étudiés ; module 03 à commencer).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | Cycle 2 — Module 01 : économie unitaire, taxes et trésorerie : étudié ; autoévaluation formative 90/100, non indépendante |
-| Leçons étudiées | 10 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Leçon du bloc actif | Cycle 2 — Module 02 : validation de demande et volonté de payer : étudié ; autoévaluation formative 91/100, non indépendante |
+| Leçons étudiées | 11 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Cycle 2 — Module 02 : validation de demande et volonté de payer |
+| Prochaine étape | Cycle 2 — Module 03 : architecture d'offre, produit héros, bundles, personnalisation et rationalisation des SKU |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -2524,3 +2524,286 @@ Grille standard du skill :
 **Résultat qualitatif :** ce contrôle a révélé immédiatement l'erreur de 6,50 € du capstone initial et a empêché de confondre la contribution avec la trésorerie disponible. Expérience encourageante mais non comparative sur un grand échantillon ; statut : **prometteur, à retester**.
 
 **Prochaine étape :** Module 02 — validation de demande et volonté de payer, avec protocole falsifiable, signaux comportementaux et précommandes encadrées.
+
+
+## Cycle 2 — Module 02 : Validation de demande et volonté de payer — 2026-12-30
+
+**Statut :** étudié ; protocole falsifiable conçu et cas adversarial simulé par l'IA. Aucune enquête réelle, aucun trafic, aucune précommande ni vente n'ont été réalisés. Évaluation formative autoévaluée, sans examinateur indépendant.
+
+### 1. Diagnostic autonome avant enseignement
+
+**Cas :** lancer Pawfolio Studio, affiche personnalisée de portrait d'animal, en POD.
+
+**Tentative initiale de l'IA :** définir « propriétaires d'animaux » comme segment, interpréter des likes et commentaires positifs comme intérêt, publier plusieurs créations, puis lancer des publicités et mesurer les clics.
+
+**Critique du diagnostic :**
+- « Propriétaires d'animaux » est une population trop large : elle ne définit ni situation d'achat, ni déclencheur, ni budget, ni canal.
+- Les likes et compliments sont des signaux faibles et facilement influencés par la créativité, la distribution et les biais de sélection.
+- Un clic n'établit ni l'intention d'achat, ni la volonté de payer, ni la rentabilité.
+- Lancer des publicités avant de définir les seuils, le coût par visite qualifiée, le prix testé et la contribution par commande rend l'expérience difficile à interpréter.
+- Il manque une hypothèse falsifiable et un critère d'arrêt.
+
+**Lacune détectée :** confondre intérêt déclaré, engagement numérique, demande solvable et économie viable.
+
+### 2. Principes fondamentaux
+
+#### 2.1 Demande = situation + solution + arbitrage + action
+
+Une hypothèse de demande exploitable doit préciser :
+1. **Qui** rencontre le problème ou souhaite le résultat ?
+2. **Dans quelle situation** et à quelle fréquence ?
+3. **Quel résultat** cherche-t-il réellement ?
+4. **Quelle solution de remplacement** utilise-t-il aujourd'hui ?
+5. **Quel coût ou compromis** accepte-t-il déjà ?
+6. **Quel événement déclenche** l'achat ?
+7. **Qui décide et paie** ?
+8. **Quelle action observable** démontrerait une demande ?
+
+Pour Pawfolio, « les gens aiment les animaux » n'est pas un segment. Hypothèses plus précises à comparer :
+- acheteurs de cadeaux personnalisés à l'occasion d'un anniversaire ou d'une adoption ;
+- propriétaires qui veulent conserver un souvenir d'un animal vivant ;
+- personnes qui commémorent un animal décédé ;
+- acheteurs de décoration intérieure recherchant une pièce personnalisée.
+
+Ces segments ne sont pas déclarés validés. Ils peuvent avoir des déclencheurs, sensibilités au prix, attentes de qualité et exigences émotionnelles très différentes.
+
+#### 2.2 JTBD — Jobs To Be Done
+
+Le JTBD décrit le progrès que la personne veut accomplir, pas une catégorie démographique.
+
+Formulation utile :
+« Quand [situation], je veux [progrès recherché], afin de [résultat]. »
+
+Exemple hypothétique :
+« Quand je cherche un cadeau mémorable pour une personne qui vient d'adopter un animal, je veux transformer une photo importante en objet décoratif personnel, afin d'offrir un souvenir qui ne ressemble pas à un cadeau générique. »
+
+Il faut distinguer :
+- job fonctionnel : obtenir une affiche imprimée et livrée ;
+- job émotionnel : exprimer l'attachement, préserver un souvenir ;
+- job social : offrir un cadeau qui montre une attention personnelle.
+
+Le job doit être vérifié par des histoires d'achat réelles, pas seulement par une phrase bien écrite.
+
+#### 2.3 Échelle de force des preuves
+
+Du plus faible au plus fort, à interpréter dans son contexte :
+
+| Signal | Ce qu'il prouve | Ce qu'il ne prouve pas |
+|---|---|---|
+| Like, commentaire positif | Réaction à un contenu | Intention d'achat |
+| Réponse « j'aime l'idée » | Intérêt déclaré | Budget ou action |
+| Clic vers la page | Curiosité / pertinence possible | Achat |
+| Inscription qualifiée | Volonté de poursuivre | Volonté de payer |
+| Demande de devis / choix d'options | Effort et intérêt plus concrets | Transaction |
+| Ajout au panier / début checkout | Intention plus forte | Paiement final |
+| Dépôt ou précommande payée | Engagement financier | Demande répétable ou rentabilité |
+| Achat livré sans remboursement | Transaction réelle | Rétention ou économie durable |
+| Réachat / recommandation mesurée | Valeur durable possible | Généralisation à tout le marché |
+
+La progression est une heuristique, pas une loi universelle. Les frictions, la confiance, le prix et le contexte changent la valeur de chaque signal.
+
+Strategyzer recommande de questionner les faits passés (« quand avez-vous acheté pour la dernière fois ? ») plutôt que les intentions hypothétiques, puis de compléter les entretiens par des expériences qui observent des actions. L'USAID distingue entretiens, choix discrets et évaluations de volonté de payer, tout en signalant que les choix déclarés ne sont pas équivalents à l'adoption réelle.
+
+### 3. Recherche qualitative : comprendre avant de vendre
+
+#### Questions utiles d'entretien
+
+- Racontez-moi le dernier cadeau personnalisé que vous avez acheté.
+- Pour qui était-il et à quelle occasion ?
+- Qu'avez-vous comparé avant de choisir ?
+- Combien avez-vous réellement payé, livraison comprise ?
+- Qu'est-ce qui vous a presque fait renoncer ?
+- Comment avez-vous jugé la qualité et la fiabilité du vendeur ?
+- Avez-vous déjà acheté un portrait, une affiche ou un objet lié à un animal ?
+- Qu'avez-vous fait la dernière fois que vous avez voulu conserver un souvenir de votre animal ?
+- Quel produit avez-vous finalement choisi et pourquoi ?
+
+À éviter :
+- « Achèteriez-vous Pawfolio ? »
+- « Trouvez-vous notre idée géniale ? »
+- « Combien seriez-vous prêt à payer ? » sans ancrage comportemental.
+- Montrer le concept avant de comprendre la solution actuelle, ce qui biaise les réponses.
+
+#### Échantillonnage exploratoire
+
+Pour une première exploration, recruter par segment et non uniquement parmi ses amis ou abonnés. Un petit lot de 12 à 20 entretiens peut faire émerger des motifs et des contradictions ; il ne fournit pas une estimation statistiquement représentative du marché. Arrêter ou prolonger selon la saturation des motifs, la diversité des profils et les nouvelles informations, pas selon un chiffre magique.
+
+Consigner les verbatims avec consentement, distinguer citations exactes et interprétations, et supprimer les données personnelles non nécessaires.
+
+### 4. Mesurer la volonté de payer
+
+Aucune méthode déclarative ne remplace les transactions, mais plusieurs méthodes permettent de réduire l'incertitude avant de vendre.
+
+- **Historique d'achat :** prix réellement payé pour une alternative comparable. Bon ancrage, mais le produit n'est pas identique.
+- **Gabor-Granger :** présenter des prix successifs et mesurer l'intention déclarée d'achat à chaque niveau. Utile pour explorer une courbe de demande, sensible au biais hypothétique et à l'ordre des questions.
+- **Van Westendorp :** demander à quel prix le produit paraît trop bon marché, bon marché, cher et trop cher. Utile pour explorer les perceptions de prix, mais ne donne pas automatiquement un prix optimal ni une demande réelle.
+- **Conjoint / choix discrets :** faire arbitrer plusieurs combinaisons d'attributs et de prix. Permet d'estimer les compromis relatifs ; un choix expérimental reste distinct d'un achat.
+- **Test de prix en situation :** présenter une offre réelle et comparer le comportement à prix différents avec affectation aléatoire et conditions identiques.
+- **Précommande / achat :** preuve plus forte si le client connaît le produit, le prix total, les délais, les conditions d'annulation et la politique de remboursement.
+
+Une étude publiée sur le Van Westendorp compare cette mesure hypothétique à des méthodes de volonté de payer incitatives et souligne ses biais potentiels, même si elle trouve une capacité prédictive utile dans le contexte étudié. Conclusion : l'utiliser comme instrument exploratoire, pas comme vérité tarifaire.
+
+### 5. Protocole falsifiable pour Pawfolio Studio
+
+**Hypothèse principale H1 :** parmi un segment défini d'acheteurs de cadeaux personnalisés pour propriétaires d'animaux, une offre d'affiche personnalisée avec qualité, délai et prix clairement affichés déclenche une proportion mesurable d'achats réels à une contribution positive.
+
+**Hypothèses secondaires :**
+- H2 : le segment « cadeau à occasion précise » convertit mieux que le segment « décoration personnelle ».
+- H3 : la personnalisation et la qualité d'impression sont des critères de décision plus importants que le nombre de styles graphiques.
+- H4 : le prix TTC acceptable doit laisser une contribution positive après coûts directs, incidents et acquisition.
+
+#### Étape A — Préparer une offre testable
+
+Avant tout trafic :
+- définir un seul segment et un seul job principal par page ;
+- disposer d'une maquette honnête, sans présenter un rendu simulé comme une photo réelle du produit ;
+- obtenir un échantillon physique ou afficher clairement que les visuels sont des simulations ;
+- vérifier le coût livré, la qualité, les pays desservis, le délai et les limites de personnalisation ;
+- fixer prix total, livraison, devise, conditions et politique de remboursement ;
+- calculer la contribution maximale disponible pour l'acquisition ;
+- instrumenter les événements : visite qualifiée, vue produit, choix de personnalisation, ajout panier, checkout, paiement, annulation, remboursement et livraison.
+
+#### Étape B — Découverte qualitative
+
+Plan exploratoire proposé :
+- 15 entretiens au départ, répartis entre au moins trois segments ;
+- ne pas présenter la marque dans les premières questions ;
+- relever les achats passés, prix, alternatives, déclencheurs et objections ;
+- classer chaque observation comme fait passé, déclaration, interprétation ou hypothèse.
+
+**Règle de décision interne proposée :** si moins de 5 personnes sur 15 décrivent un épisode récent et concret correspondant au job, ne pas investir dans une boutique complète ; reformuler le segment ou le problème et refaire la découverte. Ce seuil est une règle de gestion expérimentale, pas une norme scientifique.
+
+#### Étape C — Test comportemental de page
+
+Plan de test initial, à ajuster après le pilote :
+- obtenir 300 visites qualifiées au total, provenant d'au moins deux sources d'acquisition ;
+- séparer les segments avec des pages ou paramètres de campagne distincts ;
+- afficher le prix total et les délais avant l'action principale ;
+- mesurer le taux d'inscription qualifiée, l'ajout panier et le checkout ;
+- filtrer bots, trafic interne, doublons évidents et visiteurs hors zone de livraison ;
+- analyser les résultats par canal, segment et appareil.
+
+**Seuils exploratoires proposés :**
+- moins de 3 % d'inscriptions qualifiées après 300 visites : signal faible, arrêter cette proposition ou réviser fortement ;
+- 3 à 7 % : incertain, approfondir les objections et répéter avec une nouvelle cohorte ;
+- plus de 7 % : signal encourageant, mais pas validation d'achat ; passer à une offre transactionnelle encadrée.
+
+Ces seuils sont des garde-fous internes inventés pour ce protocole. Ils ne sont ni des benchmarks sectoriels ni une garantie de significativité statistique. Le trafic doit être réellement qualifié ; 300 visiteurs mal ciblés n'apprennent presque rien.
+
+#### Étape D — Test de prix
+
+Comparer, par exemple, 39 € TTC et 45 € TTC, uniquement après avoir vérifié le coût livré et le cadre légal du marché. Affecter les visiteurs éligibles aléatoirement, conserver le même visuel, les mêmes délais, le même canal et les mêmes conditions. Ne pas montrer deux prix différents à une même personne sans cohérence ou explication.
+
+Mesurer :
+- conversion en paiement, pas seulement clic ;
+- contribution avant acquisition par commande ;
+- coût d'acquisition par acheteur ;
+- contribution par visiteur qualifié ;
+- annulations et remboursements ;
+- motifs d'abandon et réclamations.
+
+Exemple de logique : un prix plus élevé peut convertir moins mais produire davantage de contribution par visiteur. Le gagnant n'est donc pas nécessairement le prix qui maximise le taux de conversion. Avec de petits échantillons, déclarer le résultat « directionnel » et non concluant ; calculer l'incertitude et prolonger le test si nécessaire.
+
+#### Étape E — Précommande responsable
+
+Une précommande n'est pas un simple bouton factice. Avant d'encaisser :
+- avoir une base raisonnable de pouvoir honorer la commande ;
+- afficher clairement qu'il s'agit d'une précommande, le prix total et une date ou fenêtre de livraison réaliste ;
+- expliquer les conditions de retard, d'annulation et de remboursement ;
+- vérifier les règles de protection du consommateur du pays ciblé ;
+- protéger les photos personnelles et limiter leur conservation ;
+- ne jamais utiliser de faux compteurs, faux avis, fausse rareté ou faux témoignages.
+
+Pour les ventes en ligne aux États-Unis, la FTC indique qu'un vendeur doit avoir une base raisonnable pour expédier dans le délai annoncé ; en cas de retard, il doit obtenir l'accord du client ou rembourser la commande non expédiée. Cette règle est américaine et ne doit pas être extrapolée à tous les pays. Les règles européennes, britanniques, canadiennes et autres doivent être vérifiées séparément avant commercialisation.
+
+### 6. Cas adversarial simulé — résultats fictifs
+
+**Données simulées uniquement :** 300 visites qualifiées, 18 inscriptions qualifiées (6 %), 9 ajouts panier (3 %), 4 checkouts initiés (1,33 %), 2 paiements (0,67 %), 1 annulation ultérieure.
+
+**Lecture correcte :**
+- 6 % d'inscription se situe dans la zone « incertaine » du protocole proposé, pas dans la zone de validation.
+- Deux paiements sont un signal plus fort que 18 inscriptions, mais l'échantillon est trop petit pour conclure à une demande reproductible.
+- Une annulation sur deux achats est un signal d'alerte, mais n'est pas une estimation stable du taux d'annulation.
+- Il faut comprendre le canal, la provenance, le motif d'achat, le prix, le délai, le motif d'annulation et le profil des acheteurs.
+- Il serait incorrect d'annoncer « 0,67 % de conversion validée » comme un taux fiable ou d'extrapoler les ventes.
+
+**Décision :** ne pas lancer à grande échelle. Continuer une itération limitée, rechercher les raisons d'abandon et d'annulation, vérifier le produit physique et répéter le test sur une cohorte distincte.
+
+### 7. Lien avec le module 01 : la demande doit être économiquement viable
+
+Le test doit être relié au modèle de contribution, et pas seulement au nombre de ventes.
+
+Pour l'exemple pédagogique précédent :
+- 39 € TTC avec hypothèse de TVA de 20 % donne 32,50 € HT ;
+- coûts avant acquisition : 22 € ;
+- contribution avant acquisition : 10,50 € ;
+- à 8 € de CAC, contribution après acquisition : 2,50 €.
+
+Un test peut donc prouver que des personnes achètent sans prouver que le modèle est viable. Le prix, le CAC, les remboursements, le coût fournisseur, le taux de conversion et la trésorerie doivent être évalués ensemble. Si la contribution après acquisition est négative, augmenter le volume accélère la perte.
+
+### 8. Artefact livré : fiche de validation à réutiliser
+
+Pour chaque hypothèse, conserver :
+- ID et date ;
+- segment, situation et JTBD ;
+- problème / solution de remplacement ;
+- hypothèse falsifiable ;
+- population éligible et canal ;
+- méthode, taille de l'échantillon et durée ;
+- prix total et conditions visibles ;
+- métrique primaire et garde-fous ;
+- seuil de succès, d'échec et d'incertitude définis avant le test ;
+- résultats bruts et exclusions ;
+- interprétation et limites ;
+- décision : continuer, modifier, arrêter ;
+- prochaine expérience.
+
+**Règle de gouvernance IA :** l'IA peut rechercher, segmenter, produire des variantes créatives, analyser les événements et recommander un test. Elle ne doit pas inventer des avis, manipuler les résultats, masquer les conditions, encaisser des précommandes non autorisées ou modifier les prix en production sans limites et validation explicites.
+
+### 9. Transfert conceptuel
+
+Transfert du POD vers une marque de coques de téléphone personnalisées :
+- job possible : protéger un téléphone tout en exprimant une identité visuelle ;
+- alternatives : coques génériques, marques premium, personnalisation locale ;
+- déclencheur : achat d'un nouveau téléphone, cadeau, remplacement d'une coque abîmée ;
+- preuves à rechercher : achats passés, prix réellement payés, compatibilité des modèles, retours pour défaut/ajustement, engagement sur un design et achats payés ;
+- nouveaux risques : compatibilité par modèle, qualité de protection, jaunissement, précision des découpes, sécurité des matériaux, coûts de retours.
+
+Le protocole est transférable, mais les segments, coûts, attributs, preuves et seuils doivent être reconstruits. Le transfert reste conceptuel et n'est pas une validation de marché pour les coques.
+
+### 10. Autoévaluation formative de l'IA
+
+Grille standard :
+- exactitude factuelle et distinction des niveaux de preuve : 23/25 ;
+- rappel et explication autonome : 18/20 ;
+- application pratique et protocole : 23/25 ;
+- raisonnement, limites et risques : 18/20 ;
+- qualité des sources et traçabilité : 9/10 ;
+- **total autoévalué : 91/100.**
+
+**Statut de preuve :** autoévaluation uniquement, aucun examinateur indépendant. Le protocole est un livrable conceptuel ; aucune donnée client, campagne, transaction ou précommande réelle n'a été collectée. Le seuil de 90 est atteint sur cette tentative, mais le module ne sera pas déclaré maîtrisé sans épreuve de transfert indépendante ou corroborante et confrontation à des données réelles.
+
+### 11. Lacunes et corrections à retenir
+
+- Le diagnostic initial était trop rapide et confondait likes/clics avec demande : corrigé par une échelle de preuves et des tests comportementaux.
+- Les seuils proposés sont des règles expérimentales internes ; ils doivent être recalibrés selon le canal, la catégorie, le prix, le pays et la taille d'échantillon.
+- Un petit nombre de précommandes ne prouve pas la répétabilité, la rétention ou la rentabilité.
+- Les études déclaratives de prix sont exposées au biais hypothétique ; préférer des tests réels lorsque le cadre légal et opérationnel est prêt.
+- Les précommandes créent des obligations de livraison et de remboursement ; elles ne sont pas un outil anodin de collecte d'intentions.
+- La prochaine amélioration de méthode sera de pré-enregistrer les hypothèses, métriques, seuils et exclusions avant chaque test, afin de réduire le biais de confirmation et le déplacement opportuniste des critères.
+
+### Sources consultées le 2026-12-30
+
+- Alex Osterwalder, Strategyzer, « Don't Believe Your Customers! », 15 janvier 2015 : https://www.strategyzer.com/library/dont-believe-your-customers — préférer les faits passés et les comportements observés aux intentions déclarées.
+- Kurt Bostelaar, Strategyzer, « How to Capture Customer Jobs, Pains, & Gains That Aren't Subjective », 25 juillet 2016 : https://www.strategyzer.com/library/how-to-capture-customer-jobs-pains-gains-that-arent-subjective — entretiens non biaisés, landing pages et expériences comportementales.
+- USAID, « Discerning Demand Publication Supplemental », 2023 : https://www.usaid.gov/sites/default/files/2023-08/Discerning%20Demand%20Publication%20Supplemental.pdf — comparaison des méthodes qualitatives, choix discrets et volonté de payer ; limites des choix hypothétiques.
+- Dennis Kloss et Roland Kunter, « The Van Westendorp Price-Sensitivity Meter as a Direct Measure of Willingness-to-Pay », European Journal of Management, 2016 : https://iabe.org/iabe-doi/article.aspx?DOI=EJM-16-2.4 — comparaison critique des mesures déclaratives de prix.
+- U.S. Federal Trade Commission, « Mail, Internet, or Telephone Order Merchandise Rule », 16 CFR Part 435 : https://www.ftc.gov/legal-library/browse/rules/mail-internet-or-telephone-order-merchandise-rule — délais annoncés, consentement en cas de retard et remboursement pour ventes concernées aux États-Unis.
+
+### Expérience d'amélioration de méthode
+
+**Changement testé :** exiger avant chaque expérience une fiche pré-enregistrée avec hypothèse, segment, métrique primaire, garde-fous, seuils, exclusions et décision prévue.
+
+**Résultat qualitatif :** le cas simulé montre que cette discipline évite de requalifier deux achats comme validation et force une décision « poursuivre sans scaler ». L'expérience n'est pas contrôlée sur des données réelles ; statut : prometteur, à retester.
+
+**Prochaine étape :** Cycle 2 — Module 03 : architecture d'offre, produit héros, bundles, personnalisation, gamme et rationalisation des SKU.

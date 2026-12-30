@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-30 (ouverture du cycle 2 approfondi ; diagnostic initial réalisé, module 01 à commencer).
+> **Dernière mise à jour :** 2026-12-30 (Cycle 2, module 01 étudié ; module 02 à commencer).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | 10 — Projet de synthèse : marque autonome POD : étudiée ; autoévaluation IA provisoire 88/100 |
+| Leçon du bloc actif | Cycle 2 — Module 01 : économie unitaire, taxes et trésorerie : étudié ; autoévaluation formative 90/100, non indépendante |
 | Leçons étudiées | 10 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Bloc 3 parcouru (10 leçons) ; validation terrain et examen indépendant restent à réaliser |
+| Prochaine étape | Cycle 2 — Module 02 : validation de demande et volonté de payer |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -2395,3 +2395,132 @@ La principale faiblesse détectée dans le premier cycle est le risque de mélan
 - Shopify Enterprise, « A Practical 7-Step Guide to Ecommerce Data Integration (2026) » : https://www.shopify.com/enterprise/blog/ecommerce-data-integration — observabilité et rapprochement des systèmes ; source commerciale à traiter comme guide fournisseur, pas comme norme indépendante.
 
 **Prochaine étape :** Module 01 — reconstruire un modèle économique complet qui sépare ventes TTC/HT, taxes collectées, coûts directs, contribution, frais fixes, trésorerie et besoin en fonds de roulement, puis le tester sur plusieurs pays et chocs de coûts.
+
+
+## Cycle 2 — Module 01 : Économie unitaire, taxes et trésorerie — 2026-12-30
+
+**Statut :** étudié ; modèle et stress tests réalisés par l'IA. Évaluation formative autoévaluée, sans examinateur indépendant. Les chiffres sont pédagogiques, pas des résultats de marché.
+
+### Objectifs observables
+- Séparer prix TTC, base HT, taxe collectée, ventes nettes et cash disponible.
+- Construire une contribution unitaire avec les coûts directs, frais de paiement, incidents et CAC.
+- Déterminer le seuil de rentabilité selon la contribution et les frais fixes.
+- Distinguer rentabilité comptable et besoin de financement lié au délai de versement.
+- Tester les effets du CAC, du coût livré, du taux de change et des délais de paiement.
+
+### Concepts et formules
+
+Pour un prix TTC P et un taux de taxe t, lorsque le prix est effectivement TTC et que la taxe est applicable :
+- Base HT = P / (1 + t).
+- Taxe incluse = P − HT.
+- Contribution avant acquisition = HT − production − livraison − frais de paiement − coût attendu des incidents.
+- Contribution après acquisition = contribution avant acquisition − CAC.
+- Résultat opérationnel simplifié = commandes × contribution après acquisition − frais fixes.
+- Seuil de rentabilité en commandes = frais fixes / contribution positive par commande ; cette formule ne s'applique pas si la contribution est nulle ou négative.
+
+Une provision d'incidents ne doit pas être choisie arbitrairement dans une entreprise réelle : elle peut être estimée par probabilité d'incident × perte moyenne non récupérable, complétée par les frais de gestion et de paiement pertinents. Les coûts et taxes récupérables/non récupérables doivent être traités séparément selon la juridiction et les pièces justificatives.
+
+### Cas reconstruit : Pawfolio Studio (hypothèses pédagogiques)
+
+Prix client : 39 € TTC. Hypothèse de taux : 20 %. Base HT = 39 / 1,20 = 32,50 € ; taxe incluse = 6,50 €.
+
+| Poste par commande | Hypothèse |
+|---|---:|
+| Impression | 14,00 € |
+| Livraison | 5,00 € |
+| Frais de paiement | 1,50 € |
+| Provision incidents | 1,50 € |
+| CAC | 8,00 € |
+| Total des coûts modélisés | 30,00 € |
+| Contribution après acquisition | **2,50 €** |
+
+Contribution avant acquisition = 10,50 €. Contribution après CAC = 2,50 €, soit 7,69 % de la base HT. Ce montant n'est ni le bénéfice net ni le cash libre : frais fixes, salaires, impôts, coûts logiciels, change, coûts de service et éléments omis ne sont pas inclus.
+
+**Correction de méthode :** le capstone précédent avait calculé comme si 39 € était un prix HT. Si 39 € est TTC dans ce scénario, la contribution antérieure de 9 € était surestimée de 6,50 €. Si 39 € était réellement HT, l'ancien calcul était basé sur une autre convention. Toute feuille financière doit afficher explicitement la convention HT/TTC et la juridiction.
+
+### Sensibilité
+
+| Scénario | Contribution après CAC |
+|---|---:|
+| Base | +2,50 € |
+| CAC de 12 € au lieu de 8 € | −1,50 € |
+| Production + livraison augmentent de 3 € | −0,50 € |
+| Deux chocs combinés | −4,50 € |
+| Prix TTC à 42 €, autres hypothèses constantes | +5,00 € |
+
+Avec 1 500 € de frais fixes mensuels hypothétiques :
+- Contribution 2,50 € : seuil simplifié de 600 commandes/mois.
+- Contribution 5 € : seuil simplifié de 300 commandes/mois.
+- Contribution négative : aucun volume ne permet d'atteindre le seuil ; chaque commande aggrave le déficit contributif.
+
+À 39 € TTC, pour viser 5 € de contribution après CAC sous les hypothèses conservées, le prix TTC arithmétique devient 42 €. Cela ne prouve pas que le marché acceptera ce prix : élasticité, concurrence et conversion restent à tester.
+
+### Trésorerie et besoin en fonds de roulement
+
+Cas de stress : 50 commandes par jour, fournisseur payé immédiatement, CAC payé au fil des dépenses, fonds du processeur disponibles après un délai illustratif de 4 à 6 jours ouvrés (3 jours minimum de règlement France dans la documentation Shopify, puis 1 à 3 jours bancaires ; les délais réels dépendent du compte, du risque, du calendrier, des réserves et du prestataire).
+
+- Coût impression + livraison : 19 € par commande.
+- Décaissement fournisseur quotidien : 50 × 19 = 950 €.
+- CAC quotidien : 50 × 8 = 400 €.
+- Sorties fournisseur + acquisition : 1 350 €/jour.
+- Besoin de pont de trésorerie simplifié sur 4 à 6 jours : **5 400 à 8 100 €**, avant coussin de sécurité, taxes à réserver, remboursements, frais supplémentaires et autres décaissements.
+
+Rapprochement économique journalier pour 50 commandes :
+- Encaissements clients TTC : 1 950 €.
+- Taxe incluse à isoler : 325 €.
+- Ventes HT : 1 625 €.
+- Frais de paiement supposés : 75 €.
+- Production + livraison : 950 €.
+- Provision incidents : 75 €.
+- Acquisition : 400 €.
+- Contribution restante : 125 €.
+
+L'égalité 1 950 = 325 + 75 + 950 + 75 + 400 + 125 rapproche les flux de l'exemple. Elle ne signifie pas que toute cette somme est simultanément disponible : les dates de débit et de versement sont différentes. Les fonds en attente, réserves, remboursements et litiges peuvent réduire ou retarder les versements.
+
+### Change et coûts transfrontaliers
+
+Si les coûts fournisseur sont libellés dans une autre devise, le modèle doit convertir chaque coût au taux réellement appliqué et ajouter spread/frais. Stress test pédagogique : hausse adverse de 3 % sur le coût fournisseur de 19 € = 0,57 € de coût supplémentaire par commande ; contribution de base ramenée de 2,50 € à 1,93 €. Ce n'est pas une prévision de change, seulement un test de sensibilité. Le risque peut être réduit par devise de facturation cohérente, seuils de conversion, marge de sécurité et rapprochement par devise.
+
+### Règles de pilotage proposées
+
+1. Bloquer le lancement d'un SKU si le coût livré complet et la convention fiscale ne sont pas documentés.
+2. Définir un CAC maximum à partir de la contribution avant acquisition, puis garder une marge de sécurité ; ne pas déduire le CAC maximum d'un ROAS seul.
+3. Maintenir des réserves distinctes pour taxes, remboursements/incidents et dépenses fournisseurs.
+4. Calculer le cash runway et le besoin de financement par jour de commandes, en intégrant le délai de règlement réel et les réserves du processeur.
+5. Mettre en pause les campagnes si la contribution devient négative ou si la capacité de financement des commandes est insuffisante.
+6. Réconcilier commandes, paiements capturés, frais, versements, factures fournisseurs, remboursements et banque.
+7. Refaire les calculs par pays, canal, SKU et devise ; ne jamais appliquer un taux de taxe universel.
+
+### Exercice de transfert effectué par l'IA
+
+Le raisonnement a été transféré d'une affiche personnalisée vers un produit POD différent, sans supposer que les coûts, taux de retour ou taxes sont identiques. Le modèle reste identique en structure, mais les paramètres doivent être reconstruits : prix et taxe par destination, coût de fabrication, poids/transport, retours, frais, CAC, devises, délais et obligations de conformité. Une moyenne mondiale unique masquerait les risques.
+
+### Autoévaluation formative
+
+Grille standard du skill :
+- Exactitude factuelle et calculs : 23/25.
+- Rappel et explication autonome : 17/20.
+- Application pratique : 23/25.
+- Raisonnement, arbitrages et limites : 18/20.
+- Qualité des sources et traçabilité : 9/10.
+- **Total autoévalué : 90/100.**
+
+**Réserve obligatoire :** ce score est une autoévaluation de l'IA, pas une note indépendante. Le transfert a été réalisé sur un cas conceptuel, pas sur des données réelles. La maîtrise n'est pas certifiée par un examinateur externe. Le seuil de 90 est atteint à titre provisoire sur cette tentative, mais une seconde épreuve indépendante et des données réelles restent nécessaires avant de déclarer le module maîtrisé.
+
+### Erreurs et limites identifiées
+- Confusion HT/TTC dans le premier capstone : corrigée et documentée, sans effacer l'historique.
+- Provision incidents et frais de paiement : hypothèses fixes pour simplifier ; doivent être remplacées par des données observées et les tarifs contractuels.
+- TVA et obligations : ne peuvent pas être généralisées d'un pays à l'autre ; statut du vendeur, lieu d'établissement, flux des biens, importateur et règles de destination à vérifier.
+- Le besoin de trésorerie illustratif suppose des décaissements immédiats et des versements différés ; il doit être recalculé avec les vrais calendriers fournisseurs et PSP.
+
+### Sources consultées
+- Commission européenne, « Taxable amount » : https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/taxable-amount_en — base taxable et contrepartie.
+- Commission européenne / Access2Markets, « Value added tax in France » : https://trade.ec.europa.eu/access-to-markets/en/content/value-added-tax-1 — taux et cadre français, page mise à jour le 1 octobre 2026.
+- Shopify Help Center, « How Shopify Payments payout timing works » : https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing — délais de règlement, banque, réserves et facteurs de retard.
+- Shopify Help Center, « Viewing and exporting Shopify Payments payout details » : https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details — rapprochement des versements, frais, réserves, remboursements et ajustements.
+
+### Expérience d'amélioration de méthode
+**Changement testé :** avant de calculer une marge, imposer un « en-tête de convention » indiquant pays, devise, TTC/HT, taux et traitement fiscal des coûts, moment du débit fournisseur, délai de versement PSP, CAC et provision incidents.
+**Résultat qualitatif :** ce contrôle a révélé immédiatement l'erreur de 6,50 € du capstone initial et a empêché de confondre la contribution avec la trésorerie disponible. Expérience encourageante mais non comparative sur un grand échantillon ; statut : **prometteur, à retester**.
+
+**Prochaine étape :** Module 02 — validation de demande et volonté de payer, avec protocole falsifiable, signaux comportementaux et précommandes encadrées.

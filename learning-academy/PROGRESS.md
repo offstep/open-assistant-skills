@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire engagé ; première séance : cartographie des langages et technologies des sections 3D/effets visuels (Module 01 en cours, non terminé) |
-| Leçons étudiées | Nouvelle filière : 1 séance technique documentée (cartographie des langages 3D ; Module 01 toujours en cours) ; filière POD clôturée après 17 leçons/modules étudiés |
-| Leçons avec note annoncée ou autoévaluation | 9 |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + leçon pratique CSS 3D/TypeScript (2 séances documentées ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 2 séances techniques documentées (langages 3D ; carte CSS 3D/TypeScript) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Étudier en profondeur CSS 3D et JavaScript/TypeScript pour construire une section 3D interactive, puis passer à Three.js et aux shaders GLSL |
+| Prochaine étape | Approfondir JavaScript/TypeScript pour les animations interactives (interpolation, easing, boucle d'animation et cycle de vie), puis prototype et validation navigateur |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -3898,3 +3898,293 @@ Identifier les langages réellement nécessaires pour créer des sections 3D dan
 
 ### Prochaine étape
 **Leçon technique suivante : CSS 3D + JavaScript/TypeScript — construire une section interactive en profondeur, maîtriser perspective, axes, transformations, événements et animation.**
+
+
+---
+
+## Leçon pratique — CSS 3D + JavaScript/TypeScript : carte interactive en profondeur
+
+**Date :** 2026-12-30  
+**Statut :** leçon étudiée ; exemple de code conçu et relu statiquement ; compilation et test navigateur non exécutés.
+
+### Objectifs observables
+- Expliquer la différence entre la perspective d'un parent et la fonction perspective() d'une transformation.
+- Construire une scène DOM en 3D avec des couches indépendantes.
+- Convertir les coordonnées d'un pointeur en angles de rotation bornés.
+- Éviter de recalculer le style directement à chaque événement en regroupant les mises à jour avec requestAnimationFrame.
+- Nettoyer les écouteurs et respecter prefers-reduced-motion.
+- Identifier les pièges CSS qui aplatissent l'espace 3D.
+
+### 1. Géométrie et transformations
+- La propriété `perspective` appliquée au conteneur définit la distance du spectateur au plan z=0 ; plus la distance est petite, plus la perspective est marquée.
+- `perspective-origin` déplace le point de fuite.
+- `rotateX`, `rotateY`, `rotateZ` changent l'orientation autour des axes.
+- `translateZ` place une couche devant ou derrière le plan de référence.
+- `transform-style: preserve-3d` demande que les enfants restent positionnés dans le même espace 3D ; cette propriété n'est pas héritée.
+- `transform-origin` déplace le pivot de transformation.
+- `backface-visibility: hidden` évite de montrer le verso d'une couche lorsque cela est souhaité.
+- L'ordre des transformations compte : les rotations et translations successives ne sont pas interchangeables.
+
+### 2. Exemple complet HTML/CSS
+HTML :
+```html
+<section class="hero-3d" aria-labelledby="hero-title">
+  <div class="scene">
+    <article class="product-card" data-tilt>
+      <div class="product-card__glow" aria-hidden="true"></div>
+      <p class="product-card__eyebrow">SPATIAL OBJECT / 001</p>
+      <h2 id="hero-title">Beyond the surface.</h2>
+      <p class="product-card__description">
+        A digital object with depth, light and motion.
+      </p>
+      <div class="product-card__object" aria-hidden="true">
+        <div class="product-card__core"></div>
+        <div class="product-card__ring"></div>
+      </div>
+      <a class="product-card__link" href="#discover">Explore the object</a>
+    </article>
+  </div>
+</section>
+```
+
+CSS :
+```css
+.hero-3d {
+  min-height: 80svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 5rem);
+  background: #07090f;
+  color: #f5f7ff;
+}
+
+.scene {
+  width: min(100%, 46rem);
+  perspective: 1100px;
+  perspective-origin: 50% 45%;
+}
+
+.product-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  position: relative;
+  isolation: isolate;
+  min-height: 31rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  overflow: clip;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 2rem;
+  background: linear-gradient(145deg, #171d2c, #090c14 70%);
+  transform: rotateX(var(--rx)) rotateY(var(--ry))
+             translateY(var(--lift));
+  transform-style: preserve-3d;
+  transition: transform 160ms ease-out;
+  will-change: transform;
+}
+
+.product-card__eyebrow,
+.product-card h2,
+.product-card__description,
+.product-card__link {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(35px);
+}
+
+.product-card h2 {
+  max-width: 12ch;
+  margin: 1.5rem 0 0.75rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 0.98;
+}
+
+.product-card__description {
+  max-width: 34ch;
+  color: #b9c2d5;
+}
+
+.product-card__object {
+  position: absolute;
+  width: 13rem;
+  height: 13rem;
+  right: 8%;
+  top: 30%;
+  transform: translateZ(85px);
+  transform-style: preserve-3d;
+}
+
+.product-card__core {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #86b8ff 18%, #5844b8 48%, #101426 75%);
+  box-shadow: 0 0 55px rgb(91 115 255 / 55%);
+}
+
+.product-card__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(173 205 255 / 70%);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-25deg) translateZ(18px);
+  box-shadow: 0 0 24px rgb(105 150 255 / 30%);
+}
+
+.product-card__glow {
+  position: absolute;
+  z-index: -1;
+  width: 20rem;
+  height: 20rem;
+  right: -5rem;
+  top: 5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(71 94 255 / 25%), transparent 68%);
+  transform: translateZ(5px);
+}
+
+.product-card__link {
+  display: inline-block;
+  margin-top: 2rem;
+  color: white;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    --lift: -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+    transform: none;
+  }
+}
+```
+
+**Note technique :** `overflow: clip` est utilisé ici plutôt que `overflow: hidden` afin d'éviter le comportement de regroupement qui peut aplatir un espace 3D. Le clipping doit néanmoins être vérifié dans les navigateurs cibles ; on peut déplacer le clipping vers un élément décoratif séparé si une scène plus complexe l'exige. Le contenu textuel reste dans le DOM, non peint dans un canvas.
+
+### 3. TypeScript : calculer l'inclinaison et limiter les mises à jour
+```ts
+const card = document.querySelector<HTMLElement>("[data-tilt]");
+
+if (card) {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  let frame = 0;
+  let nextX = 0;
+  let nextY = 0;
+
+  const render = () => {
+    frame = 0;
+    card.style.setProperty("--rx", `${nextX}deg`);
+    card.style.setProperty("--ry", `${nextY}deg`);
+  };
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (reducedMotion.matches || event.pointerType === "touch") return;
+
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+
+    // Coordonnées normalisées autour du centre : [-1, 1].
+    const normalizedX = (x - 0.5) * 2;
+    const normalizedY = (y - 0.5) * 2;
+
+    // Angles plafonnés pour éviter une inclinaison excessive.
+    nextY = Math.max(-8, Math.min(8, normalizedX * 8));
+    nextX = Math.max(-6, Math.min(6, -normalizedY * 6));
+
+    if (frame === 0) {
+      frame = window.requestAnimationFrame(render);
+    }
+  };
+
+  const reset = () => {
+    nextX = 0;
+    nextY = 0;
+    if (frame === 0) {
+      frame = window.requestAnimationFrame(render);
+    }
+  };
+
+  const onMotionPreferenceChange = () => {
+    if (reducedMotion.matches) reset();
+  };
+
+  card.addEventListener("pointermove", onPointerMove);
+  card.addEventListener("pointerleave", reset);
+  reducedMotion.addEventListener("change", onMotionPreferenceChange);
+
+  // Dans une application, appeler cette fonction au démontage du composant.
+  const cleanup = () => {
+    card.removeEventListener("pointermove", onPointerMove);
+    card.removeEventListener("pointerleave", reset);
+    reducedMotion.removeEventListener("change", onMotionPreferenceChange);
+    if (frame !== 0) window.cancelAnimationFrame(frame);
+  };
+}
+```
+
+Dans un composant React, `cleanup` doit être retourné par l'effet qui installe les écouteurs. Ne pas installer ces écouteurs à chaque rendu. Pour une page statique, le code doit être initialisé après que le DOM existe.
+
+### 4. Raisonnement TypeScript
+- `querySelector<HTMLElement>()` donne un type explicite et le contrôle `if (card)` traite le cas où l'élément n'existe pas.
+- `PointerEvent` unifie souris, stylet et tactile ; le code ignore le tactile pour éviter de détourner le geste de défilement.
+- `Math.max/min` borne les angles : l'interface reste contrôlable et ne tourne pas à 45 degrés après un mouvement brusque.
+- Les variables `nextX/nextY` stockent la dernière position ; une seule frame en attente évite d'empiler des callbacks.
+- `requestAnimationFrame` synchronise l'écriture visuelle avec le cycle de rendu du navigateur.
+- `prefers-reduced-motion` désactive le mouvement interactif ; le contenu reste accessible sans animation.
+- Le nettoyage des événements et de la frame évite les fuites lorsque le composant disparaît.
+
+### 5. Pièges et corrections
+1. **Carte qui semble plate :** vérifier la perspective du parent, `preserve-3d` sur chaque ancêtre nécessaire et les propriétés qui forcent l'aplatissement.
+2. **Effet inversé :** vérifier le signe des angles et le repère choisi ; CSS utilise des axes et un ordre de transformation précis.
+3. **Rotation saccadée :** regrouper les mises à jour avec requestAnimationFrame et limiter les lectures de layout.
+4. **Carte qui saute au départ :** initialiser les variables CSS à zéro et utiliser une transition courte pour le retour.
+5. **Mobile inconfortable :** ne pas dépendre du hover ; ignorer les mouvements tactiles non nécessaires et préserver le scroll.
+6. **Accessibilité oubliée :** le contenu et les liens restent en HTML, le focus clavier demeure visible, et le mouvement n'est jamais nécessaire pour comprendre l'information.
+7. **Propriété transform qui remplace une autre :** composer les transformations dans une seule déclaration ou utiliser des variables CSS, plutôt que plusieurs scripts qui écrasent `style.transform`.
+
+### 6. Diagnostic autonome et exercice de transfert
+**Tâche tentée par l'IA :** concevoir une carte produit interactive sans WebGL, qui reste utilisable au clavier, au tactile et avec réduction des animations.
+
+**Décisions prises :**
+- Les textes et le CTA restent en HTML.
+- Les éléments décoratifs sont marqués `aria-hidden`.
+- L'inclinaison est bornée à 8° horizontalement et 6° verticalement.
+- Le pointeur tactile n'entraîne pas la carte.
+- Le mouvement est annulé si la préférence système de réduction des animations est activée.
+- La scène n'utilise ni dépendance 3D ni shader ; elle convient à une profondeur DOM légère, pas à un objet géométrique complexe.
+
+**Transfert adversarial :** sur une page mobile basse puissance, le hover n'existe pas, le pointeur tactile est un geste de navigation et les animations peuvent être désactivées. La conception reste fonctionnelle car l'information est indépendante de l'effet, le mouvement tactile est ignoré et l'état de repos est complet.
+
+### 7. Évaluation formative
+Aucune compilation ni exécution navigateur n'a été effectuée dans cette séance. L'évaluation ci-dessous porte uniquement sur la conception et la revue statique, et ne certifie pas l'absence d'erreur d'exécution.
+
+- Exactitude des notions : 22/25.
+- Explication autonome : 16/20.
+- Application et conception de l'exemple : 20/25.
+- Arbitrages, accessibilité et limites : 17/20.
+- Sources et traçabilité : 9/10.
+- **Total formatif autoévalué : 84/100.**
+
+Faiblesses restantes : valider la compilation TypeScript avec `strict: true`, exécuter dans plusieurs navigateurs, contrôler les différences de perspective et mesurer la fluidité sur un téléphone modeste. Le seuil de maîtrise de 90/100 n'est pas atteint ; aucun examinateur indépendant n'a participé.
+
+### Sources officielles consultées
+- MDN, CSS transforms : https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transforms — repères, transformations 2D/3D et ordre des transformations.
+- MDN, perspective : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective — distance de perspective et point de fuite.
+- MDN, transform-style : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style — flat/preserve-3d et aplatissement.
+- MDN, perspective-origin : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective-origin — position du point de fuite.
+- TypeScript Handbook, Basic Types : https://www.typescriptlang.org/docs/handbook/2/basic-types.html — typage strict et valeurs null/undefined.
+- W3C WAI, reduced motion : https://www.w3.org/WAI/WCAG22/Techniques/css/C39 — prise en compte de prefers-reduced-motion.
+
+### Amélioration de méthode
+La première séance était une cartographie conceptuelle. Cette séance ajoute un livrable de code complet et un transfert adversarial dès le début du parcours. Critère futur : le code devra être compilé et exécuté dans au moins deux navigateurs et sur un appareil tactile avant toute déclaration de fonctionnalité validée. Résultat de cette expérimentation : inconclusif, car aucun environnement navigateur n'a été exécuté ici.
+
+### Prochaine étape
+**Leçon suivante :** approfondir JavaScript/TypeScript pour les animations interactives (interpolation, easing, boucle d'animation, gestion du cycle de vie), puis créer et valider un premier prototype de scène 3D avant Three.js.

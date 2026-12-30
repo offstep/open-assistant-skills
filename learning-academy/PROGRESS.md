@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (6 séances documentées, dont deux reprises évaluatives ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 6 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (7 séances documentées, dont deux reprises évaluatives et un diagnostic d'environnement ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 7 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js ; diagnostic d'intégration réelle) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Approfondir Three.js : contrôles et interactions (Raycaster, OrbitControls), chargement glTF/GLB, textures et optimisation ; construire un prototype interactif puis le tester dans un navigateur |
+| Prochaine étape | Débloquer l'accès réseau ou obtenir une archive/cache vérifiable du vrai paquet Three.js et de ses types ; compiler sans stub, puis exécuter et mesurer le prototype dans un navigateur WebGL2 réel. Ne pas avancer vers Raycaster/OrbitControls avant cette validation |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -4975,3 +4975,39 @@ Le prochain effort doit résoudre le verrou d'environnement, pas répéter une t
 7. demander une revue indépendante si un examinateur distinct est disponible ; sinon garder la note clairement qualifiée d'autoévaluation.
 
 **Prochaine action :** obtenir un environnement d'exécution Three.js réel et compléter les tests navigateur. Le cours reste sur Three.js ; ne pas passer à Raycaster/OrbitControls tant que ce socle n'a pas été validé.
+
+
+---
+
+## Diagnostic d'environnement — intégration réelle Three.js toujours bloquée
+
+**Date :** 2026-12-30  
+**Statut :** diagnostic effectué ; intégration du paquet réel non validée ; aucune nouvelle note attribuée.
+
+### Objectif
+Résoudre le verrou identifié après les deux reprises Three.js (95/100 autoévalué) : obtenir le vrai paquet `three` et ses types TypeScript, compiler sans déclaration fictive, puis exécuter une scène dans un navigateur disposant de WebGL2.
+
+### Vérifications effectuées
+- Relire le carnet et le skill de formation avant la reprise.
+- Vérifier l'environnement : Node.js v22.16.0, npm 10.9.2 et Chromium 144.0.7559.96 sont présents.
+- Chercher `three` dans le cache npm et dans les modules globaux : aucun paquet Three.js ni `@types/three` n'a été trouvé.
+- Créer un répertoire temporaire isolé `/tmp/three-validation` et tenter `npm install --no-audit --no-fund three@0.188.0 @types/three` : la commande a expiré.
+- Relancer une requête courte au registre npm : erreur DNS explicite `EAI_AGAIN` sur `registry.npmjs.org`; un test curl vers le tarball du registre échoue également à résoudre le nom d'hôte.
+- Consulter la documentation officielle actuelle : npm affiche Three.js 0.188.0 ; le manuel Three.js recommande l'installation via npm et un outil de build. Les définitions TypeScript sont maintenues séparément par `three-types/three-ts-types`. Le renderer WebGL actuel utilise WebGL 2 ; WebGL 1 n'est plus pris en charge depuis r163.
+
+### Conclusion technique
+Le blocage observé est un problème d'accès réseau/DNS à l'environnement, pas une erreur TypeScript ou une régression du code. Aucune compilation contre les types officiels n'a donc pu être exécutée. Aucun test de rendu navigateur n'a été tenté lors de cette séance, car le moteur Three.js réel demeure absent. Le précédent échec Chromium/EGL reste documenté dans la reprise précédente et ne doit pas être transformé en résultat positif.
+
+### Sources officielles consultées
+- Three.js Manual — Installation : https://threejs.org/manual/pages/installation.html — méthode npm recommandée, structure de projet et note sur les types TypeScript communautaires.
+- npm — paquet `three` : https://www.npmjs.com/package/three — version publiée observée : 0.188.0 au moment de la recherche.
+- Three.js Docs — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer — renderer basé sur WebGL 2 ; WebGL 1 non pris en charge depuis r163.
+- Dépôt des types TypeScript communautaires : https://github.com/three-types/three-ts-types.
+
+### Évaluation
+**Non évalué.** Cette séance est un diagnostic d'infrastructure et de disponibilité des dépendances, pas une épreuve de compétence. Les notes 88/100, 94/100 et 95/100 restent inchangées et explicitement autoévaluées. La cible 97/100 n'est pas atteinte.
+
+### Prochaine action
+Rétablir une résolution DNS/réseau vers le registre npm ou fournir un artefact local vérifiable (archive du paquet officiel et archive des types correspondants). Ensuite : vérifier versions et intégrité, installer hors stub, compiler en strict, démarrer une page servie localement, tester WebGL2 et perte/restauration de contexte, puis mesurer `renderer.info` et les performances. Ne pas avancer vers Raycaster, OrbitControls ou GLTFLoader avant cette validation.
+
+**Intégrité :** aucun fichier du projet applicatif ou autre fichier du dépôt n'a été modifié ; seul ce carnet de progression est autorisé.

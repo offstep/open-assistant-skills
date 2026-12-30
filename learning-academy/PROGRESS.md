@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-30 (Cycle 2, modules 01 à 04 étudiés ; module 05 à commencer).
+> **Dernière mise à jour :** 2026-12-30 (Cycle 2, modules 01 à 05 étudiés ; module 06 à commencer).
 
 ## Règles permanentes de la formation
 

@@ -27,8 +27,8 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (4 séances documentées ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 4 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (5 séances documentées, dont une reprise évaluative ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 5 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
@@ -4798,3 +4798,92 @@ Le seuil de passage de 70/100 est dépassé ; la cible de maîtrise de 90/100 n'
 La séance précédente a permis une compilation TypeScript stricte du contrôleur d'animation. Ici, le paquet réel n'était pas présent ; une déclaration locale a permis seulement de contrôler la structure TypeScript. L'amélioration de validation est donc **inconclusive** : elle n'augmente pas la preuve de compatibilité avec Three.js réel.
 
 **Prochaine leçon :** interaction dans Three.js — Raycaster, coordonnées pointeur normalisées, sélection d'objets, OrbitControls, GLTFLoader et chargement asynchrone ; le prototype devra être exécuté avec le vrai paquet Three.js dans un navigateur.
+
+
+---
+
+## Reprise évaluative — Three.js : architecture d'une scène 3D (objectif directeur : 97/100)
+
+**Date :** 2026-12-30  
+**Motif :** le directeur demande de recommencer l'évaluation et de viser 97/100. La note précédente de 88/100 est conservée dans l'historique ; elle n'est pas effacée ni remplacée.  
+**Statut :** reprise approfondie effectuée ; objectif de 97 non atteint à cette tentative ; aucune maîtrise déclarée.
+
+### 1. Nouvelle épreuve (cas inédit et plus exigeant)
+
+Concevoir le hero 3D d'une fiche produit immersive, sur téléphone et desktop, avec :
+- conteneur redimensionnable indépendamment de la fenêtre ;
+- rendu limité pour les GPU mobiles et les écrans à forte densité ;
+- animation dépendante du temps réel, pas du nombre de frames ;
+- respect dynamique de prefers-reduced-motion et suspension en arrière-plan ;
+- fallback DOM si le contexte WebGL échoue ou est perdu ;
+- nettoyage complet et idempotent au démontage ;
+- aucune dépendance du contenu éditorial à la scène 3D.
+
+### 2. Remédiation et corrections de conception
+
+La reprise a renforcé les points suivants :
+- séparation stricte du contenu HTML et de la scène WebGL ;
+- construction transactionnelle : si l'initialisation échoue après la création du renderer, le chemin d'erreur déclenche aussi le nettoyage ;
+- plafonnement du pixel ratio et préférence low-power comme compromis, non comme garantie de performance ;
+- ResizeObserver pour mesurer le conteneur réel, puis mise à jour de la taille du renderer, de camera.aspect et de updateProjectionMatrix ;
+- boucle Three.js pilotée par setAnimationLoop, delta borné et remise à zéro du timestamp après suspension ;
+- arrêt explicite lors de la perte du contexte WebGL ;
+- stratégie de récupération conservatrice : afficher le fallback et exiger un remontage propre plutôt que prétendre que toutes les ressources GPU sont restaurées automatiquement ;
+- libération des géométries, matériaux, renderer, observateur, écouteurs et canvas.
+
+Point technique important : après restauration d'un contexte WebGL, les ressources GPU antérieures ne sont plus valides ; une application qui choisit la récupération automatique doit reconstruire son état et ses ressources. Le prototype de cette reprise choisit délibérément le fallback + remontage, ce qui est plus simple et explicite.
+
+### 3. Livrable pratique et tests réellement exécutés
+
+Un nouveau contrôleur TypeScript temporaire a été conçu dans l'environnement de travail :
+- montage d'une scène avec groupe, icosaèdre PBR, anneau orbital et éclairages ;
+- état de cycle de vie centralisé ;
+- chemin de nettoyage idempotent ;
+- écouteurs pour visibilitychange, prefers-reduced-motion et événements de perte/restauration du contexte ;
+- fallback accessible dans le DOM.
+
+Vérifications exécutées :
+1. Compilation stricte TypeScript avec TypeScript 5.8.3, ES2022 et DOM, à l'aide d'une déclaration locale minimale de l'API Three.js : **aucun diagnostic**.
+2. Tests d'intégration simulés avec un faux module Three.js et des objets DOM simulés :
+   - montage, redimensionnement, visibilité et nettoyage : **PASS** ;
+   - changement de reduced motion : **PASS** ;
+   - perte du contexte, preventDefault et bascule vers fallback : **PASS**.
+
+**Limites non négociables :** le vrai paquet three n'est pas installé dans l'environnement ; aucun accès réseau n'a permis de l'installer. Les tests simulés ne valident ni les types officiels du paquet, ni le vrai rendu GPU, ni le comportement d'un navigateur, ni les performances sur un téléphone. Aucun test Playwright ou appareil réel n'a été effectué. Le résultat ne doit donc pas être présenté comme une validation de production.
+
+### 4. Évaluation formative de reprise
+
+Autoévaluation de l'IA, sans examinateur indépendant. Épreuve plus exigeante que la première, avec cas inédit, contraintes de cycle de vie et tests simulés.
+
+| Critère | Note | Justification |
+|---|---:|---|
+| Exactitude factuelle | 24/25 | Architecture Three.js, caméra, rendu, matériaux, cycle de vie et perte de contexte correctement distingués ; réserve sur l'absence du vrai paquet. |
+| Rappel et explication autonome | 19/20 | Explication cohérente des décisions et de leurs mécanismes ; quelques détails de l'API restent à vérifier contre les types officiels. |
+| Application pratique | 23/25 | Contrôleur complet, compilation stricte sur stub et trois groupes de tests simulés ; aucun rendu navigateur réel. |
+| Raisonnement, arbitrages et limites | 19/20 | Fallback explicite, stratégie de récupération prudente, budget GPU, accessibilité et nettoyage ; performance réelle non mesurée. |
+| Sources et traitement des preuves | 9/10 | Documentation officielle Three.js, MDN et spécification WebGL consultées ; validation runtime réelle encore absente. |
+| **Total** | **94/100** | **Autoévaluation formative ; non indépendante.** |
+
+Comparaison : 88/100 lors de la première séance, puis 94/100 à la reprise (+6 points). Le progrès est soutenu par un nouveau cas, un code plus défensif et des tests simulés. La cible personnalisée de **97/100** n'est pas atteinte. Aucun gonflement de note pour satisfaire l'objectif.
+
+### 5. Sources officielles consultées
+
+- Three.js Manual — Creating a scene : https://threejs.org/manual/pages/creating-a-scene.html — pipeline Scene/Camera/Renderer et boucle de rendu.
+- Three.js Docs — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — WebGL 2, setAnimationLoop, setSize, setPixelRatio et dispose.
+- Three.js Manual — Cleanup : https://threejs.org/manual/pages/cleanup.html — cycle de vie et libération des ressources.
+- MDN — webglcontextlost : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event — détection de perte du contexte.
+- MDN — webglcontextrestored : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event — invalidation des ressources GPU et nécessité de réinitialisation.
+- Khronos — WebGL Specification : https://registry.khronos.org/webgl/specs/latest/1.0/ — comportement normatif de perte et restauration du contexte.
+
+### 6. Plan obligatoire pour atteindre 97/100
+
+La prochaine tentative devra combler les lacunes de preuve, pas répéter la même épreuve :
+1. intégrer la version réelle de three et ses définitions TypeScript officielles ;
+2. compiler le projet sans stub ;
+3. exécuter dans un navigateur réel avec WebGL ;
+4. provoquer une perte/restauration de contexte avec WEBGL_lose_context et vérifier le fallback/remontage ;
+5. tester au moins deux navigateurs et une interaction sur écran tactile ;
+6. mesurer les performances et vérifier l'absence de fuite après montage/démontage répété ;
+7. faire examiner le résultat par un évaluateur réellement indépendant si le runtime en fournit un ; sinon conserver explicitement le statut d'autoévaluation.
+
+**Prochaine étape pédagogique :** valider l'intégration Three.js réelle et les tests navigateur ; ensuite seulement avancer vers Raycaster, OrbitControls et GLTFLoader. La cible de 97/100 reste active.

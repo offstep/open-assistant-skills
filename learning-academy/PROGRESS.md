@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, lancer et piloter une marque e-commerce différenciante dont la recherche, la création, la boutique, les opérations, le marketing, le support et l'analyse sont automatisés autant que raisonnablement possible par l'IA, avec contrôles humains sur les décisions à risque.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-30 (Cycle 2, modules 01 et 02 étudiés ; module 03 à commencer).
+> **Dernière mise à jour :** 2026-12-30 (Cycle 2, modules 01 à 03 étudiés ; module 04 à commencer).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | Cycle 2 — Module 02 : validation de demande et volonté de payer : étudié ; autoévaluation formative 91/100, non indépendante |
-| Leçons étudiées | 11 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Leçon du bloc actif | Cycle 2 — Module 03 : architecture d'offre et sélection d'une stack API : étudié ; épreuve documentaire autoévaluée 89/100, non indépendante ; intégrations réelles non testées |
+| Leçons étudiées | 12 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Cycle 2 — Module 03 : architecture d'offre, produit héros, bundles, personnalisation et rationalisation des SKU |
+| Prochaine étape | Cycle 2 — Module 04 : différenciation défendable, expérience de marque, communauté, données propriétaires et coûts de copie |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -2807,3 +2807,162 @@ Grille standard :
 **Résultat qualitatif :** le cas simulé montre que cette discipline évite de requalifier deux achats comme validation et force une décision « poursuivre sans scaler ». L'expérience n'est pas contrôlée sur des données réelles ; statut : prometteur, à retester.
 
 **Prochaine étape :** Cycle 2 — Module 03 : architecture d'offre, produit héros, bundles, personnalisation, gamme et rationalisation des SKU.
+
+
+## Cycle 2 — Module 03 : Architecture d'offre et épreuve de sélection d'une stack API pour créer une marque autonome — 2026-12-30
+
+**Statut :** étude avancée et conception d'architecture terminées ; épreuve documentaire réalisée par l'IA. Les API ont été recherchées dans les documentations officielles. Aucun compte n'a été créé, aucune clé API n'a été fournie, aucun appel de production, paiement, enregistrement de domaine, campagne publicitaire, commande ou intégration réelle n'a été exécuté. Autoévaluation, sans examinateur indépendant.
+
+### Mandat de l'épreuve donné par le directeur
+
+Rechercher des outils disposant d'API permettant de créer une marque et d'automatiser le maximum de son fonctionnement, de la stratégie de marque à la boutique, la création visuelle, la production, la livraison, le marketing et le service client. Concevoir une stack cohérente, pas une simple liste de logiciels.
+
+### 1. Diagnostic architectural de l'IA
+
+Architecture de départ retenue :
+- un modèle IA pour la recherche, la stratégie, la génération de contenus et la décision structurée ;
+- un moteur créatif pour les visuels ;
+- une plateforme de commerce pour les produits, commandes et clients ;
+- un fournisseur POD pour la production et l'expédition ;
+- un orchestrateur pour relier les systèmes et gérer les événements ;
+- des outils dédiés au CRM, au marketing, au support et au suivi ;
+- une couche de gouvernance pour les permissions, validations et limites financières.
+
+Point critique : « API disponible » ne signifie pas « tout est automatisable », ni « accès immédiat garanti », ni « service disponible dans tous les pays ». Il faut vérifier les scopes, plans, pays, quotas, coûts, approbations d'applications, restrictions de données et conditions contractuelles.
+
+### 2. Cartographie des outils vérifiés par documentation officielle
+
+| Étape | Outil candidat | Capacités API documentées | Limites / statut |
+|---|---|---|---|
+| Cerveau et orchestration IA | OpenAI API | Responses API, appels de fonctions, outils intégrés, entrées multimodales et sorties structurées JSON Schema | Les sorties doivent encore être validées par des règles métier ; erreurs, refus et sorties incomplètes à gérer |
+| Identité et créations visuelles | Adobe Firefly Services | API de génération, opérations composites, upscale et Custom Models pour variations alignées sur un style de marque | Accès, droits d'usage, crédits et conditions commerciales à vérifier avant choix final |
+| Création graphique | Canva REST API | Création de designs et API de génération de designs/images | Les APIs de génération consultées sont en preview ; les applications publiques utilisant les APIs preview ne passent pas la revue de publication et ne sont pas disponibles à tous les utilisateurs. Pas retenu comme dépendance centrale de production |
+| Boutique | Shopify GraphQL Admin API | Lire/écrire produits, clients, commandes, inventaire et autres ressources ; événements et webhooks | Nécessite une boutique, une application/autorisation et des scopes. Le paiement dépend des prestataires et pays disponibles |
+| POD principal candidat | Printful API | REST API : catalogue, produits/sync variants, création et confirmation de commandes, mockups et webhooks | La documentation signale des produits non pris en charge par API, dont les bijoux ; vérifier chaque catégorie, pays, tarifs et capacité |
+| POD alternatif | Printify API | API publique pour produits et commandes ; webhooks pour événements de commande, production, expédition et livraison | Token, scopes, limites d'utilisation et conditions API ; différences selon les marques et catalogues |
+| Orchestration | n8n | API REST publique pour gérer workflows/exécutions et intégrations ; webhooks, appels HTTP, clés et idempotence | API disponible en self-hosted, et sur certains plans Cloud ; pas pendant l'essai gratuit Cloud selon la documentation consultée |
+| CRM / lifecycle marketing | Klaviyo | API pour profils, événements, listes, catalogues et campagnes ; documentation OpenAPI | Nécessite compte, clé et permissions adaptées ; coûts et règles de consentement à contrôler |
+| Publicité | Meta Marketing API | Créer et gérer campagnes, ensembles, créations, audiences et consulter les insights ; Conversions API | App review, permissions, comptes publicitaires et politiques Meta ; dépenses réelles à bloquer derrière un plafond et une approbation |
+| Service client | Gorgias REST API | Lire/écrire les données du helpdesk ; HTTP integrations pour relier des API tierces | Nécessite compte et credentials ; les remboursements, gestes commerciaux et réponses sensibles doivent avoir des règles de validation |
+| Expédition / tracking | EasyPost | API d'expédition et de suivi ; événements webhook pour changements de tracking | Couverture transporteur, disponibilité par pays, prix et comptes transporteurs à confirmer |
+| Domaine | Cloudflare Registrar API | Recherche de domaines, vérification en temps réel du prix/disponibilité et enregistrement programmatique pour extensions prises en charge | API documentée avec restrictions d'extensions ; inscription payante et non remboursable une fois réussie ; coordonnées du titulaire et paiement requis |
+| Recherche de marque | WIPO Global Brand Database | Consultation publique des marques | Les conditions interdisent robots, recherches automatiques et téléchargements en masse. La vérification juridique ne peut donc pas être déléguée à un robot sur cette base |
+| Recherche de tendance | Google Trends API | API annoncée pour données de tendances sur cinq ans, périodes et géographies | Accès alpha réservé à un groupe limité de testeurs ; ne pas bâtir la stratégie sur une disponibilité non garantie |
+| SEO / mesure | Google Search Console API | Données Search Analytics, propriétés, sitemaps et inspection d'URL | Données de propriétés auxquelles le compte a accès ; ce n'est pas un outil de validation de demande avant lancement |
+
+### 3. Stack recommandée pour un premier système réel
+
+**Stack de référence, à valider lors d'une phase de test :**
+1. OpenAI API : stratégie de marque, recherche structurée, textes, segmentation, classification des incidents et appels d'outils.
+2. Adobe Firefly API : génération d'assets visuels et déclinaisons contrôlées par charte.
+3. Shopify : catalogue, pages, checkout, commandes et données clients.
+4. Printful : production POD et transmission des commandes au premier stade ; Printify conservé comme candidat de comparaison et éventuel fournisseur secondaire après tests de qualité, coûts et couverture.
+5. n8n self-hosted : orchestration, webhooks, tâches planifiées, reprises et journalisation.
+6. Klaviyo : consentements, segmentation et automatisations email/SMS selon le canal et le pays.
+7. Meta Marketing API : campagnes et mesure, avec plafonds stricts et validation humaine.
+8. Gorgias : support client et routage des tickets.
+9. EasyPost : tracking unifié lorsque le fournisseur logistique et le flux le permettent.
+10. Cloudflare Registrar : domaine seulement après vérification du nom, du prix, des coordonnées et approbation expresse.
+
+**Pourquoi cette composition :** chaque composant possède une responsabilité distincte et une API documentée. Shopify devient la source de vérité commerciale ; le fournisseur POD gère la fabrication ; n8n coordonne les événements sans devenir la base métier ; le modèle IA propose et classe, mais ne devient pas l'autorité financière ou juridique.
+
+### 4. Architecture événementielle cible
+
+Flux normal :
+1. Recherche de niche et analyse des preuves ; l'IA propose plusieurs segments et jobs-to-be-done.
+2. Validation humaine de la niche, du positionnement, du nom et des risques juridiques.
+3. Génération de la charte, des designs, descriptions et fiches produit ; contrôle des droits et validation des fichiers d'impression.
+4. Vérification des coûts livrés, marges, pays desservis, délais et taxes avant publication.
+5. Création des produits dans Shopify et synchronisation avec le fournisseur POD.
+6. Publication après feu vert ; les campagnes publicitaires ne démarrent qu'après définition du budget et des seuils.
+7. Shopify émet un événement de commande payée ; n8n vérifie la signature, l'identifiant unique et l'état de paiement.
+8. Le système crée la commande fournisseur en mode draft ou dans une file de validation, puis la confirme automatiquement uniquement si les contrôles sont satisfaits.
+9. Les événements de production, expédition et tracking mettent à jour la commande et déclenchent les notifications client.
+10. Klaviyo gère les communications autorisées ; Gorgias reçoit les exceptions ; les événements alimentent les analyses de contribution, annulation, remboursement et qualité.
+
+### 5. Garde-fous non négociables
+
+- **Pas de paiement irréversible sans approbation :** enregistrement de domaine, achats, campagnes, abonnements et tout débit fournisseur hors commandes autorisées.
+- **Pas de publicité sans plafond :** budget quotidien, budget total, seuil de perte, arrêt automatique et alerte.
+- **Pas de production sur commande non payée :** vérifier paiement capturé, risque fraude et idempotence avant soumission fournisseur.
+- **Pas de double commande :** clés d'idempotence, identifiants externes uniques, déduplication des webhooks et journal d'événements.
+- **Pas de publication juridique autonome :** nom, marque, claims, conditions, sécurité produit et fiscalité nécessitent revue adaptée au pays.
+- **Pas de faux avis ou de fausse preuve sociale.**
+- **Pas de décision automatique sur un remboursement exceptionnel, litige, fraude probable, plainte de sécurité ou demande juridique.**
+- **Pas d'entraînement sur les photos clients sans consentement explicite ;** minimisation et durée de conservation documentées.
+- **Secrets API** stockés dans un gestionnaire de credentials, scopes minimaux, rotation et journaux sans secrets.
+
+### 6. Cas adversarial de conception
+
+**Scénario simulé :** une commande Shopify reçoit deux fois le même webhook ; le premier appel Printful expire ; le client demande l'annulation ; la campagne Meta continue de dépenser ; le fournisseur annonce un retard.
+
+**Réponse de conception :**
+- enregistrer chaque événement dans un journal durable et dédupliquer par event ID ;
+- ne pas relancer aveuglément une création de commande ; vérifier via external_id et statut fournisseur avant retry ;
+- laisser la commande en attente tant que l'état de soumission est incertain ;
+- déclencher une tâche d'exception pour l'annulation et vérifier si la production est déjà engagée ;
+- suspendre les campagnes si le délai ou le coût fournisseur sort des seuils ;
+- notifier le client avec information vérifiée, sans promettre une date non confirmée ;
+- escalader au responsable humain si annulation, remboursement ou litige exige une décision.
+
+**Résultat :** le système est conçu pour privilégier la cohérence et la reprise contrôlée plutôt que l'automatisation aveugle. Aucun test réel n'a été exécuté.
+
+### 7. Architecture d'offre : produit héros et SKU
+
+L'architecture de marque doit commencer par un produit héros et non par un catalogue massif :
+- 1 produit héros avec un bénéfice et un job principal ;
+- 2 à 3 options de personnalisation qui modifient réellement la valeur ;
+- 1 à 2 bundles utiles, uniquement si la marge et le choix client le justifient ;
+- variantes limitées aux différences visibles ou nécessaires (format, matière, taille, couleur) ;
+- chaque SKU doit avoir son coût complet, délai, fournisseur, pays desservi, taux d'incident et contribution ;
+- éliminer les variantes qui fragmentent le stock de données sans répondre à un besoin distinct.
+
+Le catalogue ne doit pas être étendu par simple capacité de génération IA. Chaque nouveau SKU ajoute du travail de qualité, de support, de conformité, de synchronisation et de prévision.
+
+### 8. Limites majeures découvertes
+
+- **Marque déposée :** WIPO interdit l'automatisation robotisée de sa base ; l'IA peut préparer les recherches et détecter des risques, mais une recherche autorisée et un avis spécialisé restent nécessaires.
+- **Données de tendance :** Google Trends API est encore alpha à accès limité ; l'interface publique ne doit pas être traitée comme une API libre.
+- **Canva :** ses APIs de génération consultées sont en preview ; ne pas dépendre d'elles pour un pipeline critique de production publique.
+- **Domaines :** Cloudflare permet l'enregistrement par API sur certaines extensions, mais l'opération est payante et non remboursable ; confirmation humaine obligatoire.
+- **Plateformes publicitaires :** accès et permissions sont soumis à approbation ; la capacité technique à créer une campagne n'autorise pas à dépenser sans limite.
+- **POD :** disponibilité catalogue, qualité, délais et prix changent selon pays et fournisseur ; API documentée ne prouve pas qualité physique.
+- **Lancement légal :** aucune API unique ne crée une marque juridiquement conforme dans tous les pays ; constitution d'entreprise, fiscalité, protection du consommateur, sécurité produit, confidentialité et propriété intellectuelle restent juridictionnelles.
+
+### 9. Autoévaluation de l'épreuve
+
+Grille standard :
+- exactitude et fidélité aux documentations : 23/25 ;
+- explication et restitution autonome : 17/20 ;
+- application et architecture intégrée : 23/25 ;
+- risques, limites et arbitrages : 17/20 ;
+- qualité des sources et traçabilité : 9/10 ;
+- **total : 89/100, autoévaluation de l'IA.**
+
+**Pourquoi pas 90+ :** aucune authentification API n'a été testée ; aucune intégration de bout en bout, aucun test de charge, aucun test de retry en sandbox, aucune validation d'accès par pays ou de tarifs contractuels. L'architecture est plausible et sourcée, mais elle n'a pas encore été prouvée par exécution. Aucun examinateur distinct n'a évalué ce livrable.
+
+### Sources officielles consultées le 2026-12-30
+
+- OpenAI, Responses API : https://developers.openai.com/api/reference/responses/overview
+- OpenAI, Structured Outputs : https://developers.openai.com/api/docs/guides/structured-outputs
+- Adobe, Firefly Services API : https://developer.adobe.com/firefly-services/docs/firefly-api/
+- Canva, Generations API : https://www.canva.dev/docs/apps/rest-apis/reference/generations/
+- Shopify, APIs : https://shopify.dev/docs/api
+- Printful, API docs : https://developers.printful.com/docs/
+- Printify, API reference : https://developers.printify.com/
+- n8n, public REST API : https://docs.n8n.io/api/
+- Klaviyo, API quickstart : https://developers.klaviyo.com/en/docs/get_started
+- Meta, Marketing API : https://developers.facebook.com/documentation/ads-commerce/marketing-api
+- Gorgias, REST API credentials : https://docs.gorgias.com/en-US/rest-api-208286
+- EasyPost, Trackers : https://docs.easypost.com/docs/trackers
+- Cloudflare, Registrar API : https://developers.cloudflare.com/registrar/registrar-api/
+- WIPO, Global Brand Database FAQ : https://www.wipo.int/en/web/global-brand-database/faqs_branddb?doc-lang=EN
+- Google, Trends API alpha : https://developers.google.com/search/apis/trends
+
+### Expérience d'amélioration de méthode
+
+**Changement testé :** remplacer la simple liste d'outils par une matrice « capacité API / authentification / statut d'accès / limites / risques / responsabilité dans le flux ». 
+
+**Résultat :** la méthode révèle plusieurs faux raccourcis : API en preview, alpha fermé, interdiction d'automatisation, enregistrement payant irréversible et permissions publicitaires. Elle réduit le risque de recommander un outil qui paraît automatisable mais ne l'est pas en production. Statut : prometteur ; à retester sur des appels API sandbox.
+
+**Prochaine étape :** Cycle 2 — Module 04 : différenciation défendable, expérience de marque, communauté, données propriétaires et coûts de copie.

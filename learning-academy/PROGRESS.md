@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | 02 — Recherche de niche, demande et validation commerciale : étudiée ; autoévaluation IA provisoire 87/100 |
-| Leçons étudiées | 2 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Leçon du bloc actif | 10 — Projet de synthèse : marque autonome POD : étudiée ; autoévaluation IA provisoire 88/100 |
+| Leçons étudiées | 10 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Leçon 03 — Positionnement, identité et architecture de marque |
+| Prochaine étape | Bloc 3 parcouru (10 leçons) ; validation terrain et examen indépendant restent à réaliser |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -2130,3 +2130,199 @@ Aucune boutique, campagne, commande, précommande ou étude auprès d'acheteurs 
 - Leçon 02 ajoutée après recherche documentaire et exercice de présélection.
 - Autoévaluation formative : 87/100 ; pas d'examinateur indépendant, pas de validation commerciale réelle.
 - Hypothèse prioritaire à approfondir : portraits muraux personnalisés d'animaux de compagnie.
+
+# Suite du bloc 3 — Leçons 03 à 10 et projet de synthèse
+**Session :** 2026-12-30. **Statut :** les huit leçons restantes ont été étudiées par l'IA, avec cas et exercices simulés. Aucun compte, contrat, fournisseur, boutique, paiement, campagne ou commande réelle n'a été créé.
+
+## Leçon 03 — Positionnement, identité et architecture de marque
+
+**Objectifs :** formuler une promesse distinctive, séparer positionnement/identité/offre, organiser les collections et vérifier les risques de confusion.
+
+Le positionnement définit la place que la marque veut occuper dans l'esprit d'une audience face aux alternatives. Il doit préciser : pour qui, dans quelle situation, quel résultat, pourquoi la promesse est crédible et pourquoi choisir cette offre. La proposition de valeur relie public, besoin, solution, bénéfice différenciant et preuves. L'identité comprend nom, logo, palette, typographie, photographie, ton, service et expérience. L'architecture organise marque, collections, gammes et produits sans inventer une marque différente par SKU.
+
+**Cas conçu : Pawfolio Studio**, nom de travail fictif pour des portraits muraux personnalisés d'animaux. Audience : propriétaires et acheteurs de cadeaux. Promesse testable : « Une photo de votre compagnon transformée en souvenir mural personnalisé, avec aperçu à valider avant impression. » Piliers : émotion authentique, création personnalisée, rendu soigné, transparence. Collections : Classique, Minimaliste, Illustré. Preuves à construire : échantillons, exemples autorisés, délais observés et politique de correction.
+
+**Contrôle de marque :** rechercher nom exact et variantes phonétiques/visuelles, logos similaires, classes de produits/services et territoires ; vérifier domaines et identifiants sociaux ; consulter WIPO et les offices nationaux. Une recherche dans une base n'est pas une garantie juridique d'usage libre. Obtenir un avis spécialisé si un conflit apparaît.
+
+**Autoévaluation formative : 86/100** (exactitude 22/25, explication 17/20, application 21/25, arbitrage 17/20, sources 9/10). Limite : niche non validée et recherche juridique complète non effectuée. Aucun examinateur indépendant.
+
+## Leçon 04 — Designs originaux assistés par IA et contrôle des droits
+
+**Objectifs :** construire un pipeline créatif reproductible, produire des fichiers imprimables, contrôler provenance et licences, et réduire le risque de contrefaçon.
+
+Pipeline : brief (audience, émotion, usage, support et dimensions) → pistes créatives originales → sélection et retouche humaine → vérification composition/couleurs/artefacts → export selon spécifications du fournisseur → mockup fidèle → contrôle qualité → échantillon physique. Archiver brief, source, licence, outil, versions, modifications, approbation et produits associés.
+
+Règles : ne pas demander la copie d'un artiste ou d'une franchise ; éviter personnages, logos, célébrités, paroles et slogans protégés sans licence ; vérifier les licences commerciales des polices, textures, photos et cliparts ; ne pas réutiliser une photo client sans autorisation ; minimiser et supprimer les données personnelles selon une politique annoncée. Un prompt seul ne garantit pas des droits exclusifs. Selon le rapport 2025 du U.S. Copyright Office, dans le cadre américain, une contribution humaine expressive, une sélection, un arrangement ou une modification peuvent compter, tandis que le simple prompt ne suffit généralement pas à établir une paternité humaine. Ne pas extrapoler cette analyse à toutes les juridictions.
+
+**Exercice réalisé :** fiche de production pour portrait de chien à partir d'une photo autorisée. Contrôles d'entrée : netteté, consentement et provenance. Contrôles de sortie : ressemblance, anatomie, absence d'artefacts, dimensions et zones imprimables. Aperçu à valider avant fabrication ; blocage si provenance inconnue ou demande de reproduction illicite.
+
+**Autoévaluation formative : 85/100** (22/25, 17/20, 20/25, 17/20, 9/10). Limite : droits sur sorties IA variables selon pays ; avis juridique local nécessaire. Pas d'examinateur indépendant.
+
+## Leçon 05 — Fournisseurs, produits et marchés de livraison
+
+**Objectifs :** comparer modèles de fulfillment, choisir selon produit et destination, établir coûts complets et plan d'échantillonnage.
+
+Modèles étudiés : production interne ou intégrée (contrôle potentiellement plus direct) ; réseau de partenaires locaux (production proche, mais qualité variable selon partenaires) ; réseau de fournisseurs sélectionnables (choix et contrôle accrus à la charge du marchand) ; fabrication en stock/marque blanche (contrôle potentiel plus élevé mais capital, minimums et risque d'invendus).
+
+Matrice de sélection proposée : qualité/régularité 25 %, coût livré complet 20 %, pays et délais 15 %, intégration/API/webhooks 15 %, réimpressions et support 10 %, options de marque 10 %, transparence/résilience 5 %. Le prix du produit seul ne suffit pas : obtenir coût livré par variante et destination, taxes, délais de production et transport, politique de réimpression, responsabilité et conditions de suspension.
+
+Comparaison documentaire : Printful présente une part importante de production dans ses installations et un processus qualité documenté ; Gelato utilise un réseau de partenaires locaux et propose API/webhooks ; Printify donne accès à des fournisseurs sélectionnables et à des options de routage. Les pages des prestataires sont commerciales, non des audits indépendants.
+
+**Décision provisoire pour les impressions murales :** présélectionner Gelato et Printful à échantillonner ; conserver Printify comme alternative selon le fournisseur précis. Aucun vainqueur avant comparaison d'échantillons expédiés aux destinations visées : colorimétrie, papier, emballage, dommages, tracking, délai, coût et support.
+
+**Autoévaluation formative : 86/100** (22/25, 17/20, 22/25, 17/20, 8/10). Limite : aucun devis contractuel, échantillon ou délai réel observé. Pas d'examinateur indépendant.
+
+## Leçon 06 — Boutique, catalogue, fiches produits et conversion
+
+**Objectifs :** organiser une boutique mobile crédible, structurer la personnalisation, limiter les frictions et présenter les conditions honnêtement.
+
+Architecture minimale : accueil avec promesse et collection ; pages de collection ; fiche produit avec images fidèles, dimensions, matériaux, options, processus de personnalisation, délais et politique de correction ; téléversement photo sécurisé ; panier et paiement ; pages contact, FAQ, livraison, retours, confidentialité et conditions ; suivi post-achat.
+
+Une fiche produit doit répondre avant paiement : qu'est-ce qui est imprimé, sur quel support, quelle taille, quelle finition, comment personnaliser, quel coût livré, quels délais et quelles limites ? Afficher les coûts tôt, simplifier le checkout, autoriser l'achat invité si possible, concevoir d'abord pour mobile, assurer contraste et libellés accessibles. Ne jamais inventer avis, badges, stocks ou urgence.
+
+**Fiche modèle produite :** « Portrait personnalisé de votre compagnon » ; photo nette autorisée ; choix de style et format ; aperçu avant production ; différence possible entre couleurs écran et papier ; correction définie avant achat ; bouton « Personnaliser mon portrait ». Prototype rédactionnel, non publié et non validé par un fournisseur.
+
+**Autoévaluation formative : 88/100** (23/25, 18/20, 22/25, 17/20, 8/10). Limite : aucun test utilisateur ou conversion réel. Pas d'examinateur indépendant.
+
+## Leçon 07 — Automatisation : commandes, paiements, production, expédition et webhooks
+
+**Objectifs :** décrire le cycle événementiel, prévenir les doubles commandes, gérer les erreurs et concevoir une architecture observable.
+
+Architecture logique : storefront ; backend commerce ; orchestrateur avec files/reprises ; adaptateur fournisseur ; services IA ; stockage des commandes/événements/preuves ; monitoring et alertes.
+
+Workflow : commande créée → vérifier paiement capturé, risque, adresse, variante, fichier et destination → mettre en attente si doute → vérifier mapping SKU et coût → transmettre avec clé d'idempotence → enregistrer identifiant externe → recevoir statuts par webhook → authentifier, dédupliquer et traiter de façon asynchrone → mettre à jour l'état → notifier le client. Les erreurs vont dans une file d'échec avec retries bornés, backoff, alerte et reprise contrôlée.
+
+États métier : created, payment_pending, paid, validation_passed, submitted_to_supplier, in_production, shipped, delivered ; états exceptionnels : on_hold, payment_failed, supplier_rejected, production_delayed, address_issue, refund_pending, refunded, cancelled, disputed. Un événement tardif ne doit pas faire régresser silencieusement un état terminal.
+
+Contrôles : authentifier les webhooks ; ne pas supposer leur ordre ; clé d'idempotence et journal des événements ; vérifier le statut externe avant de renvoyer une commande après timeout ; rapprochement régulier entre boutique, paiements, factures et transport ; secrets hors frontend ; moindre privilège ; mode dégradé et bouton d'arrêt.
+
+**Exercice d'incidents :** webhook reçu deux fois → une seule mutation ; paiement autorisé mais non capturé → pas de production ; fournisseur en timeout → vérifier le statut avant retry ; fichier rejeté → file d'exception ; coût supérieur au seuil → suspendre et demander approbation.
+
+**Autoévaluation formative : 87/100** (23/25, 17/20, 22/25, 17/20, 8/10). Limite : architecture non implémentée ni testée en intégration/charge. Pas d'examinateur indépendant.
+
+## Leçon 08 — Marketing IA, contenu, acquisition et expérimentation
+
+**Objectifs :** bâtir acquisition et rétention, accélérer la production de contenu sans spam, mesurer contribution et incrémentalité.
+
+Parcours : découverte (SEO, contenu, communautés, collaborations, publicité testée) ; considération (démonstrations, exemples, objections, preuves) ; conversion (offre claire, coûts/délais transparents, checkout simple) ; rétention (suivi, conseils, nouvelles collections) ; recommandation volontaire.
+
+L'IA peut proposer angles éditoriaux, calendrier, variations, traductions, montages, réponses et analyses. Les budgets, affirmations publicitaires, promotions, partenariats, ciblages sensibles et publications à risque exigent des limites et validations. Interdits opérationnels : faux avis, faux influenceurs, fausses photos clients, fausse pénurie, claims environnementaux non prouvés et délais inventés.
+
+Mesures : CAC = dépenses d'acquisition / nouveaux clients selon définition constante ; ROAS = revenus attribués / dépenses, insuffisant pour juger la rentabilité ; contribution après marketing = ventes nettes moins produit, livraison, frais, remboursements attendus, acquisition et coûts variables ; conversion = commandes / sessions qualifiées ; cohortes et tests d'incrémentalité pour ne pas confondre attribution et causalité.
+
+**Calcul simulé :** prix HT 39 €, produit 14 €, livraison 5 €, frais 1,50 €, provision incidents 1,50 € → contribution avant marketing 17 €. Si CAC = 18 €, perte contributive de 1 € avant frais fixes et impôts. Montants hypothétiques, non des devis.
+
+**Test conçu, non exécuté :** comparer image produit seule à une séquence photo → aperçu → impression. Mesure : ajout au panier par session qualifiée ; garde-fous : conversion payée, remboursements, support et contribution par visiteur. Définir échantillon et durée avant test, arrêter si risque qualité ou dépense excessive.
+
+**Autoévaluation formative : 86/100** (22/25, 17/20, 21/25, 17/20, 9/10). Limite : aucune campagne, CAC ou incrémentalité réelle mesurés. Pas d'examinateur indépendant.
+
+## Leçon 09 — Support, retours, fraude, finance et analytics
+
+**Objectifs :** distinguer support automatisable et escalade, définir retours et litiges, suivre trésorerie et qualité.
+
+Niveaux de support : niveau 0 pour FAQ et tracking vérifié ; niveau 1 assisté pour collecte d'informations et diagnostic ; escalade obligatoire pour remboursement exceptionnel, chargeback, fraude, données personnelles, menace juridique, incident de sécurité, colis perdu ou situation émotionnelle sensible. L'IA ne doit pas inventer un statut, accuser sans preuve ou promettre un remboursement non autorisé.
+
+Politique de retours : distinguer défaut d'impression, dommage transport, erreur de personnalisation, erreur du marchand, changement d'avis, annulation et retard. Les droits impératifs des consommateurs prévalent sur les conditions commerciales. Certaines juridictions prévoient des exceptions pour les biens fabriqués selon les spécifications du client, mais elles ne sont ni universelles ni absolues : vérifier pays par pays.
+
+Fraude/litiges : contrôles proportionnés et non discriminatoires ; conserver description produit, preuve de commande/paiement, consentement, échanges, tracking et livraison ; respecter délais de contestation. Finance : suivre ventes brutes, remises, remboursements, ventes nettes, coûts produit/transport, frais, publicité, logiciels, support, réimpressions, taxes et trésorerie. Le compte de résultat n'est pas la trésorerie : le fournisseur peut débiter avant versement du processeur.
+
+Dashboard : contribution par SKU/pays/canal/cohorte ; CAC ; conversion ; panier moyen ; réachat ; défauts, réimpressions, remboursements et chargebacks ; délai médian et P90 ; tickets par commande ; échecs webhook et écarts de rapprochement.
+
+**Cas simulé :** tracking bloqué et retard fournisseur. Suspendre les promesses automatiques de date, identifier les commandes, demander confirmation, informer avec faits vérifiés, proposer options conformes et réduire ou suspendre les campagnes si la capacité de livraison est compromise.
+
+**Autoévaluation formative : 85/100** (22/25, 17/20, 20/25, 17/20, 9/10). Limites : fiscalité, confidentialité et droits consommateurs doivent être vérifiés par pays ; aucun incident réel géré. Pas d'examinateur indépendant.
+
+## Leçon 10 — Projet de synthèse : marque autonome POD
+
+### Projet fictif : Pawfolio Studio
+**Concept :** portraits muraux personnalisés d'animaux, créés à partir de photos autorisées. Nom non vérifié juridiquement, niche non validée.
+
+**Offre MVP :** une affiche, deux formats, trois styles originaux, aperçu client avant impression. Ne pas multiplier les SKU. Éviter les produits émotionnellement sensibles avant d'avoir conçu un support adapté.
+
+### Économie unitaire illustrative
+Prix HT 39 € ; impression 14 € ; livraison 5 € ; frais 1,50 € ; provision incidents 1,50 € ; CAC 8 €. Contribution après acquisition = 39 − 14 − 5 − 1,50 − 1,50 − 8 = **9 €**, soit 23,1 % du prix HT, avant frais fixes, salaires, impôts et charges omises. Si CAC passe à 15 €, contribution = 2 €. Si coûts variables augmentent de 3 €, contribution = 6 €. Hypothèses pédagogiques uniquement.
+
+### Parcours opérationnel
+Visite → fiche produit → photo et consentement → style → aperçu → approbation → paiement → contrôle risque → transmission fournisseur → production → expédition → tracking → livraison → avis authentique → analyse. Transmission seulement après paiement confirmé, fichier validé, destination et coût acceptés.
+
+### Fonctions IA (rôles logiques, pas obligatoirement agents distincts)
+1. Market Intelligence : recherche et sources.
+2. Brand & Creative : concepts, identité, provenance et fichiers.
+3. Merchandising : catalogue, variantes, prix et pages.
+4. Store Operations : commandes, paiements et synchronisation.
+5. Fulfillment Monitor : fournisseurs, délais et qualité.
+6. Growth : contenu, SEO, tests et analyses.
+7. Customer Care : réponses vérifiées et escalades.
+8. Finance & Analytics : contribution, trésorerie et rapprochement.
+Un orchestrateur central conserve journaux et responsabilités. Au démarrage, un système modulaire simple est préférable à une multitude d'agents coûteux.
+
+### Matrice d'autonomie
+- Recherche et synthèse : automatisées avec sources ; décision de niche revue.
+- Brouillons de design : automatisés ; droits, qualité et publication approuvés.
+- Publication catalogue : préparation automatique, validation avant mise en ligne.
+- Transmission fournisseur : après paiement et contrôles ; blocage si anomalie ou coût hors seuil.
+- Tracking : notifications automatiques uniquement depuis données réelles.
+- Publicité : analyse automatique, budget et augmentation approuvés.
+- Remboursements : préparation automatique ; exceptions soumises à approbation.
+- Support : cas simples automatisés, litiges et données sensibles escaladés.
+- Prix/promotions : simulation automatique, changement public approuvé.
+- Finance : calculs et alertes automatiques, rapprochement contrôlé.
+
+### Portes de lancement
+0. Recherche : audience, demande multi-sources, concurrence et hypothèses.
+1. Marque/droits : nom contrôlé, licences, identité et politique données.
+2. Produit : échantillons inspectés, images réelles, coûts et destinations.
+3. Boutique : checkout, taxes, livraison, confidentialité, retours et support.
+4. Automatisation : commandes test, webhooks répétés, idempotence, retries, annulation et remboursement en sandbox.
+5. Lancement limité : périmètre réduit, budget plafonné, surveillance et arrêt d'urgence.
+6. Croissance : uniquement après contribution positive observée, qualité et délais maîtrisés.
+
+**Ne pas lancer** si coût livré, droits, paiement, marchés, retours, qualité, trésorerie ou procédure d'arrêt restent inconnus. Ne pas augmenter les dépenses sur le seul ROAS.
+
+### Autoévaluation formative du capstone : 88/100
+Cohérence/exactitude 23/25 ; explication 18/20 ; application 22/25 ; arbitrages 17/20 ; sources 8/10. Le blueprint assemble stratégie, produit, opérations, marketing, finance et gouvernance ; il n'est ni un système construit ni un lancement réel. Aucun examinateur indépendant.
+
+## Bilan du bloc 3 — 2026-12-30
+
+| Leçon | Sujet | Autoévaluation |
+|---|---|---:|
+| 01 | Fondamentaux POD | 88/100 |
+| 02 | Recherche de niche | 87/100 |
+| 03 | Positionnement et marque | 86/100 |
+| 04 | Design IA et droits | 85/100 |
+| 05 | Fournisseurs et marchés | 86/100 |
+| 06 | Boutique et conversion | 88/100 |
+| 07 | Automatisation et webhooks | 87/100 |
+| 08 | Marketing et acquisition | 86/100 |
+| 09 | Support, finance et analytics | 85/100 |
+| 10 | Projet de synthèse | 88/100 |
+
+**Moyenne formative arithmétique : 86,6/100.** Il s'agit d'autoévaluations du même apprenant, non d'un examen indépendant ou d'une certification. Aucune leçon n'atteint la cible de maîtrise 90/100 avec épreuve de transfert corroborante.
+
+**Compétences conceptuelles couvertes :** modèle POD et contribution ; recherche de niche ; identité de marque ; design et droits ; sélection fournisseurs ; boutique et conversion ; orchestration événementielle ; marketing et incrémentalité ; support, litiges et trésorerie ; gouvernance et capstone.
+
+**Lacunes terrain :** aucune demande acheteur validée, aucun échantillon physique, aucune marque juridiquement vérifiée, aucune boutique ni intégration construite, aucune vente ou campagne, aucune mesure CAC/conversion/réachat, aucune revue fiscale par pays, aucune épreuve indépendante.
+
+**Conclusion honnête :** le programme de dix leçons est parcouru et le blueprint de marque autonome est conçu. Le bloc est terminé pédagogiquement au niveau du contenu, mais la maîtrise n'est pas certifiée et la marque n'est pas prête à être déclarée rentable ou opérationnelle. La prochaine phase est la validation terrain et l'examen indépendant, à conduire avec les autorisations, marchés, budget et comptes nécessaires.
+
+### Sources complémentaires consultées le 2026-12-30
+- WIPO, « Check Availability: Is Your Trademark Already Used by Others? » : https://www.wipo.int/en/web/madrid-system/check-availability — recherche de marques, territoires et classes, limites des bases.
+- WIPO, « Global Brand Database » : https://www.wipo.int/en/web/global-brand-database/index — marques internationales et collections nationales participantes.
+- U.S. Copyright Office, « Copyright and Artificial Intelligence, Part 2: Copyrightability » : https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf — contribution humaine aux œuvres assistées par IA dans le cadre américain.
+- Printful, « Gelato vs Printful » : https://www.printful.com/printful-vs-gelato — comparaison commerciale de production et qualité.
+- Gelato, « Integrate with Gelato » : https://www.gelato.com/integrations — API, intégrations et webhooks.
+- Printify, « Printify vs Printful » : https://printify.com/printify-vs-printful/ — réseaux de fournisseurs et critères de sélection.
+- Shopify, « Ecommerce UX: Design Strategies and Best Practices (2026) » : https://www.shopify.com/blog/ecommerce-ux — friction et checkout.
+- Shopify Help, « Order paid » : https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-paid — distinction paiement capturé et déclenchement workflow.
+- Shopify Help, « Creating webhooks » : https://help.shopify.com/en/manual/fulfillment/setup/notifications/webhooks — événements et échecs webhook.
+- Shopify Dev, « Create Flow action endpoints » : https://shopify.dev/docs/apps/build/flow/actions/endpoints — retries et identifiant d'action pour idempotence.
+- Stripe, « Dispute sample evidence packets » : https://docs.stripe.com/disputes/visual-evidence — preuves de paiement, communication, livraison et politiques.
+- FTC, « Final Rule Banning Fake Reviews and Testimonials » : https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials — faux avis et indicateurs sociaux.
+- FTC, « Advertising FAQs: A Guide for Small Business » : https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business — véracité des claims et témoignages.
+- OECD, « Consumption Tax Trends 2026 — Value-added taxes » : https://www.oecd.org/en/publications/consumption-tax-trends-2026_1597a636-en/full-report/value-added-taxes-main-design-features-and-trends_72c996c5.html — enjeux de TVA transfrontalière.
+
+### Historique — 2026-12-30
+- Leçons 03 à 10 ajoutées dans le même carnet en conservant l'historique.
+- Blueprint fictif Pawfolio Studio conçu.
+- Moyenne formative du bloc : 86,6/100 ; aucune validation indépendante, aucun lancement ni vente.
+- Bloc marqué « programme étudié / pratique terrain restante », et non « maîtrise certifiée ».

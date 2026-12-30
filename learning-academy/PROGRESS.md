@@ -3124,3 +3124,192 @@ Justification : bonne distinction entre ressources visibles et capacités accumu
 **Résultat qualitatif :** cette exigence transforme des affirmations vagues (« communauté forte », « qualité premium », « personnalisation unique ») en hypothèses vérifiables. Elle permet aussi de détecter les avantages qui ne sont pas encore démontrés. Expérience non contrôlée et uniquement conceptuelle ; statut : prometteur, à retester sur des données réelles.
 
 **Prochaine étape :** Cycle 2 — Module 05 : ingénierie fournisseurs, qualité, SLA, capacité, routage, redondance et coût rendu.
+
+
+## Cycle 2 — Module 05 : Ingénierie fournisseurs, qualité, SLA, capacité, routage, redondance et coût rendu — 2026-12-30
+
+**Statut :** étude documentaire, conception d'une politique fournisseurs, exercice adversarial et transfert conceptuel réalisés par l'IA. Autoévaluation formative uniquement ; aucun examinateur indépendant, aucun compte fournisseur créé, aucun échantillon commandé, aucun contrat négocié et aucun appel API réel exécuté.
+
+### Objectifs observables
+
+- Comparer des fournisseurs POD sur la base de leurs capacités documentées et de leurs limites.
+- Concevoir un protocole d'échantillonnage et de contrôle qualité.
+- Calculer un coût rendu et distinguer prix de production et coût économique complet.
+- Définir des indicateurs de fiabilité et des clauses SLA à négocier.
+- Concevoir un routage fournisseur soumis à des contraintes de compatibilité, qualité, délai et coût.
+- Construire une redondance réelle avec correspondance de SKU et règles d'exception.
+- Prévenir les doubles commandes, les substitutions non conformes et les productions non autorisées.
+
+### 1. Diagnostic initial de l'IA
+
+Tâche : choisir un fournisseur entre une offre moins chère mais moins prévisible, une offre plus chère avec délais observés meilleurs, et une plateforme qui route automatiquement vers des prestataires alternatifs.
+
+Réponse initiale : le prix unitaire n'est pas suffisant. Il faut calculer le coût rendu, tester la qualité, observer les délais et vérifier les règles de substitution. Le diagnostic identifie comme erreur critique le risque de confondre la redondance commerciale (avoir plusieurs comptes) avec la redondance opérationnelle (avoir des produits testés, mappings de variantes, coûts et procédures de bascule prêts).
+
+### 2. Comparaison documentaire des fournisseurs
+
+**Printful**
+- API REST documentée pour les produits, variantes, commandes, synchronisation et tarifs d'expédition.
+- Cycle de commande avec états distincts : draft, inreview, pending, failed et canceled.
+- Les tarifs d'expédition sont dynamiques et dépendent de la destination, des articles, de la quantité et des informations de commande ; les réutiliser sans recalcul peut produire un écart avec le tarif réel.
+- Les limites d'API sont documentées et les réponses de limitation comprennent un délai de reprise.
+- Les bijoux ne sont pas pris en charge par l'API produits mentionnée dans la documentation consultée.
+
+**Printify**
+- API documentée pour shops, catalogue, fournisseurs d'impression, produits, commandes, uploads, webhooks et personnalisation.
+- Le routage automatique peut réaffecter les commandes en cas de rupture, de fermeture temporaire ou de délais estimés nettement plus longs.
+- Les paramètres comprennent un coût additionnel maximal et l'autorisation de produits exacts ou similaires. La documentation indique que le SKU peut changer après routage et que la sélection des prestataires n'est pas entièrement manuelle dans cette fonction.
+- Les délais publiés sont généralement de 2 à 7 jours ouvrables, mais varient avec la saison, la disponibilité et la taille des commandes ; les dates affichées restent des estimations.
+- Les boutiques peuvent avoir l'approbation automatique activée par défaut ; la documentation recommande le mode manuel lorsque le marchand veut contrôler explicitement l'envoi en production.
+
+**Gelato**
+- API REST authentifiée connectant la boutique à un réseau de partenaires de production.
+- La société annonce une production dans 32 pays et une production localisée selon les produits et destinations.
+- La couverture réelle dépend du produit, du pays et des capacités disponibles ; les affirmations commerciales de qualité et de réseau ne remplacent pas des tests indépendants.
+- Gelato propose des échantillons ; la disponibilité, les tarifs et conditions exacts doivent être vérifiés au moment de l'essai.
+
+**Conclusion documentaire :** Printify présente une fonction de routage intégrée intéressante ; Printful documente des états de commande, tarifs dynamiques et limites API ; Gelato offre un réseau distribué présenté comme global. Aucun fournisseur n'est déclaré gagnant sans test physique, comparaison de coûts et validation par pays et SKU.
+
+### 3. Scorecard fournisseur
+
+Modèle de décision pédagogique sur 100 points :
+- Qualité physique et impression : 25.
+- Fiabilité des délais et capacité : 20.
+- Coût complet rendu : 20.
+- Couverture géographique et transport : 15.
+- API, webhooks et visibilité : 10.
+- Gestion des défauts et assistance : 10.
+
+La note doit être accompagnée du nombre d'échantillons, des destinations testées, de la période d'observation et du niveau de confiance. Une note obtenue avec un seul échantillon ne doit pas être considérée comme une preuve de régularité.
+
+### 4. Protocole de contrôle qualité proposé
+
+Pour chaque combinaison produit/fournisseur :
+1. Commander un échantillon physique, pas seulement examiner un mockup.
+2. Contrôler support, matériaux, dimensions, colorimétrie, finition et lisibilité.
+3. Examiner l'emballage et les risques de dommage pendant le transport.
+4. Recommander plusieurs commandes d'essai à différentes dates et destinations pour observer la variabilité.
+5. Enregistrer défauts, réimpressions, retards, réclamations et temps de réponse du support.
+6. Refaire les contrôles après changement de matière, d'usine ou de prestataire.
+7. Définir un seuil d'acceptation et une procédure de suspension.
+
+Un échantillon satisfaisant constitue un filtre initial et ne prouve pas une qualité constante.
+
+### 5. Modèle de coût rendu
+
+Formule pédagogique :
+C_rendu = production + transport + douane non récupérable + change/frais additionnels + coût attendu des incidents.
+
+Les taxes récupérables, taxes facturées au client, frais de paiement, coûts de traitement et frais non récurrents doivent être isolés pour éviter les doubles comptes.
+
+Simulation fictive :
+- Fournisseur A : production 12 €, transport 5 €, provision incidents 0,80 €, change/autres frais 0,20 € ; coût estimé 18 €.
+- Fournisseur B : production 10 €, transport 8 €, provision incidents 1,50 €, change/autres frais 0,50 € ; coût estimé 20 €.
+
+B est moins cher à la production mais plus cher dans le modèle rendu. Ces montants sont des hypothèses pédagogiques, pas des devis.
+
+### 6. SLA et indicateurs
+
+Indicateurs définis :
+- production dans le délai annoncé = commandes expédiées à temps / commandes éligibles ;
+- taux de défaut = commandes avec défaut confirmé / commandes livrées ;
+- taux de réimpression = commandes réimprimées / commandes produites ;
+- livraison à temps = commandes livrées avant date promise / commandes livrées ;
+- temps de résolution = temps entre ouverture et résolution d'un incident ;
+- taux d'incidents dépassant le délai interne.
+
+Les estimations de production ne sont pas des garanties. Les engagements contractuels à négocier incluent la définition des délais, les exclusions, les notifications de rupture/capacité, les délais de réponse, la preuve des défauts, la procédure de réimpression/remboursement et les responsabilités. Sans engagement contractuel, les seuils restent des objectifs internes.
+
+### 7. Politique de routage proposée
+
+Ordre de décision :
+1. Vérifier correspondance exacte du produit, variante, matière et fichier d'impression.
+2. Exclure les fournisseurs indisponibles, suspendus ou non validés pour la destination.
+3. Vérifier coût rendu et délai estimé.
+4. Exclure les candidats dépassant le coût maximal ou le délai promis.
+5. Classer les candidats restants selon qualité observée, fiabilité, délai et coût.
+6. Si aucun candidat n'est conforme, créer une exception humaine au lieu d'utiliser un substitut non validé.
+
+Règle premium : aucune substitution automatique par un produit « similaire » si la matière, le format, le rendu ou la qualité perçue peuvent changer. Une variante de remplacement doit être testée et approuvée au préalable.
+
+### 8. Architecture de données et intégration
+
+Entités proposées :
+- supplier_id ;
+- product_mapping (SKU boutique ↔ référence fournisseur) ;
+- destination_rules ;
+- quality_score avec date, taille d'échantillon et niveau de confiance ;
+- production_metrics ;
+- landed_cost ;
+- routing_status ;
+- order_external_id et journal d'événements.
+
+Flux cible : commande payée → orchestrateur → validation produit/adresse → moteur de règles → fournisseur → vérification de statut et tracking → mise à jour client ; tout écart est envoyé dans une file d'exception.
+
+Les reprises API doivent être idempotentes. Après un timeout, rechercher d'abord la commande via une référence externe avant de soumettre une seconde création. Respecter les limites et les en-têtes de temporisation du fournisseur. Vérifier les réglages d'approbation manuelle de Printify avant toute intégration de production.
+
+### 9. Épreuve adversariale simulée
+
+Scénario : 80 commandes en attente ; fournisseur principal en retard ; secondaire disponible mais coûtant 2,80 € de plus par commande ; 15 commandes incompatibles avec le secondaire ; une soumission a expiré sans réponse API.
+
+Décision :
+- suspendre les nouvelles commandes au fournisseur défaillant ;
+- vérifier l'état de la commande incertaine par identifiant externe avant tout retry ;
+- transférer les 65 commandes compatibles uniquement si le fournisseur secondaire a été validé et si coût/délai restent dans les limites ;
+- surcoût maximal simulé : 65 × 2,80 € = 182 € ;
+- mettre les 15 autres en exception sans substitution non testée ;
+- vérifier la contribution après surcoût ;
+- informer les clients uniquement à partir de délais confirmés ;
+- ne réactiver le fournisseur principal qu'après contrôle de sa capacité et de sa qualité.
+
+### 10. Transfert conceptuel vers les coques de téléphone
+
+Le raisonnement est transféré vers une catégorie différente :
+- compatibilité exacte par modèle de téléphone ;
+- tests physiques de résistance, ajustement, boutons, découpes et finition ;
+- risques de changement de matériau et de protection ;
+- correspondance SKU et routage par modèle ;
+- contrôle de la qualité de l'impression et de l'emballage ;
+- exclusion automatique d'un fournisseur si la compatibilité exacte n'est pas démontrée.
+
+La qualité de protection ne peut pas être inférée d'un mockup ou d'une fiche fournisseur ; des tests physiques adaptés sont indispensables.
+
+### 11. Autoévaluation formative
+
+Grille standard :
+- Exactitude factuelle et calculs : 23/25.
+- Rappel et explication autonome : 17/20.
+- Application et livrables : 23/25.
+- Raisonnement, arbitrages et limites : 17/20.
+- Sources et traçabilité : 9/10.
+- **Total : 89/100, autoévaluation de l'IA uniquement.**
+
+Justification : bonne comparaison des fonctions documentées, scorecard, coût rendu, protocole qualité, politique de routage et gestion du cas adversarial. Points non démontrés : absence de commandes d'échantillons, contrats, devis réels, données historiques, test de bascule API et validation de livraison par pays. Le module n'est pas déclaré maîtrisé ; aucun examinateur indépendant n'a participé.
+
+### 12. Erreurs et limites à retenir
+
+- Le prix catalogue du fournisseur n'est pas le coût rendu.
+- Une estimation de production n'est pas une garantie de livraison.
+- Une fonction de routage peut changer le SKU ou choisir un produit similaire ; cette possibilité doit être restreinte pour une marque premium.
+- Plusieurs comptes fournisseurs ne forment pas une redondance tant que les variantes, fichiers, échantillons, coûts et règles de remplacement ne sont pas validés.
+- Un timeout ne prouve pas que la commande n'a pas été créée ; une seconde soumission aveugle peut entraîner un doublon.
+- Les chiffres de la simulation ne sont ni des devis ni des données de performance réelles.
+
+### Sources consultées le 2026-12-30
+
+- Printful, API Documentation : https://developers.printful.com/docs/ — ressources REST, cycle de commande, tarifs d'expédition dynamiques et limites API.
+- Printify, API : https://printify.com/printify-api/ — catalogue, produits, commandes, webhooks et personnalisation.
+- Printify, « What is Order Routing, and how does it work? » : https://help.printify.com/hc/en-us/articles/4483625090321-What-is-Order-Routing-and-how-does-it-work — règles de routage, surcoût maximal, correspondance exacte/similaire et SKU.
+- Printify, « What are Printify’s production times like? » : https://help.printify.com/hc/en-us/articles/4483629751825-What-are-Printify-s-production-times-like — fenêtre indicative de production et limites des estimations.
+- Printify, API Reference : https://developers.printify.com/ — approbation des commandes, endpoints de production et webhooks.
+- Gelato, « Connect your business to Gelato » : https://www.gelato.com/gelato-platinum/integrate — réseau de partenaires, API authentifiée et échantillons.
+
+### Expérience d'amélioration de méthode
+
+**Changement :** associer à chaque score fournisseur une preuve, une taille d'échantillon, une date et un niveau de confiance ; distinguer les estimations fournisseur des mesures observées par la marque.
+
+**Critère de réussite :** empêcher qu'un score élevé basé sur une seule commande ou une promesse marketing soit traité comme une fiabilité démontrée.
+
+**Résultat :** le cas simulé montre que le protocole révèle les lacunes de preuve et empêche le routage d'un produit similaire non testé. Expérience conceptuelle, non contrôlée sur des commandes réelles ; statut : prometteur, à retester avec échantillons et historiques réels.
+
+**Prochaine étape :** Cycle 2 — Module 06 : expansion internationale, conformité produit, information précontractuelle, retours, TVA, douanes et confidentialité.

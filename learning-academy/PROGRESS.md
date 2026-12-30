@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | Création de produits digitaux — 9 leçons étudiées ; leçon 09 maîtrisée au niveau de l'autoévaluation IA |
 | Bloc actif | Print-on-Demand, dropshipping et automatisation par IA |
-| Leçon du bloc actif | Cycle 2 — Module 06 : expansion internationale, conformité produit, TVA, douanes, retours et confidentialité : étudié ; autoévaluation formative 88/100, non indépendante ; aucun avis juridique ni test opérationnel |
-| Leçons étudiées | 15 dans le bloc actif ; 18 dans les deux blocs précédents |
+| Leçon du bloc actif | Cycle 2 — Module 07 : studio créatif avancé, gouvernance des droits, provenance, licences et contenus clients : étudié ; autoévaluation formative 89/100, non indépendante ; aucun asset commercial audité ni produit imprimé testé |
+| Leçons étudiées | 16 dans le bloc actif ; 18 dans les deux blocs précédents |
 | Leçons avec note annoncée ou autoévaluation | 9 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Cycle 2 — Module 07 : studio créatif avancé, gouvernance des droits, provenance, licences et contenus clients |
+| Prochaine étape | Cycle 2 — Module 08 : conversion avancée, merchandising, pricing, preuve, réduction de friction, personnalisation et expérimentation |
 | Dernière session | 2026-12-30 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -3540,3 +3540,168 @@ Critère de succès : chaque décision de lancement doit être reliée à une pr
 ### Prochaine étape
 
 **Cycle 2 — Module 07 : studio créatif avancé, gouvernance des droits, provenance des créations, licences, contenus clients et contrôle humain.** Le volet fournisseurs sera poursuivi par une matrice technique comparative plus profonde : endpoints, webhooks, authentification, sandbox, tarification, pays de production et conditions d'accès API.
+
+
+## Cycle 2 — Module 07 : Studio créatif avancé, gouvernance des droits, provenance, licences et contenus clients
+
+**Date :** 2026-12-30  
+**Statut :** étudié ; pipeline créatif et registre de droits conçus.  
+**Évaluation :** autoévaluation formative 89/100 ; aucun examinateur indépendant. Aucun produit commercial réel n'a été publié ou validé juridiquement.
+
+### Diagnostic initial réalisé par l'IA
+Risques identifiés avant recherche :
+1. Confondre propriété contractuelle d'un résultat d'IA et protection par droit d'auteur.
+2. Réutiliser des éléments de bibliothèques graphiques sans licence adaptée à la revente sur produit.
+3. Produire une image proche d'une œuvre, d'un personnage, d'une marque ou d'un artiste existant.
+4. Envoyer un fichier non contrôlé techniquement ou juridiquement en production.
+L'étude a confirmé que ces risques doivent être traités séparément par un registre de provenance et un contrôle de publication.
+
+### Objectifs observables
+- Distinguer droit d'auteur, marque, dessin ou modèle, licence et droit à l'image/données personnelles.
+- Construire un flux de création assisté par IA avec traçabilité de chaque élément.
+- Définir une politique de prompts qui évite la copie de marques, personnages, œuvres et styles identifiables.
+- Contrôler les licences des polices, photos, textures, mockups et composants graphiques.
+- Concevoir une chaîne de contrôle technique avant publication POD.
+- Traiter les photos et créations transmises par les clients avec des droits et durées de conservation adaptés.
+
+### 1. Les protections à ne pas confondre
+- **Droit d'auteur :** protège une œuvre originale selon le droit applicable ; il ne protège pas une simple idée abstraite.
+- **Marque :** protège un signe distinctif associé à des produits ou services. L'OAPI accepte notamment signes verbaux, figuratifs, sonores et audiovisuels, sous réserve des critères légaux et d'une procédure de dépôt.
+- **Dessin ou modèle :** protège l'apparence d'un produit ou d'une partie de produit selon le régime concerné. Dans l'UE, nouveauté et caractère individuel sont des critères importants.
+- **Licence :** autorise certains usages d'un contenu selon des conditions, sans nécessairement transférer la propriété.
+- **Droits liés aux personnes et données :** une photo identifiable peut être une donnée personnelle ; les autorisations de l'auteur de la photo et les questions liées aux personnes représentées sont distinctes.
+
+### 2. Résultats générés par IA : règles et incertitudes
+**États-Unis :** le U.S. Copyright Office, dans son rapport Part 2 du 29 janvier 2025, conclut que le simple prompt ne suffit pas à établir une paternité humaine. Une contribution humaine créative suffisante, telle qu'une composition originale ou des modifications expressives, peut être protégée. L'assistance par IA ne disqualifie pas automatiquement une œuvre contenant une contribution humaine.
+
+**Union européenne :** l'IP Helpdesk de la Commission explique que la protection des résultats IA dépend d'un apport intellectuel humain suffisant et des choix créatifs, appréciés au cas par cas. Les conditions contractuelles de l'outil peuvent aussi affecter les droits d'exploitation.
+
+**OAPI/Bénin :** l'OAPI décrit le droit d'auteur comme protégeant les œuvres littéraires et artistiques originales dès leur création, sans formalité d'enregistrement constitutive. L'enregistrement d'une marque est une démarche distincte. Les conditions précises de protection des sorties IA ne sont pas uniformisées par ces pages générales ; ne pas extrapoler automatiquement la règle américaine ou européenne au droit OAPI.
+
+### 3. Outils créatifs et conditions d'utilisation
+- **Adobe Firefly :** Adobe déclare entraîner ses modèles sur des contenus sous licence et du domaine public, ne pas entraîner Firefly sur le contenu personnel des clients, et autoriser l'usage commercial des sorties des fonctionnalités sans label bêta. Les fonctionnalités bêta peuvent avoir des conditions d'indemnisation différentes ; la disponibilité commerciale ne garantit pas l'absence de tout risque juridique.
+- **Canva :** la licence du contenu Free/Pro limite notamment la revente d'éléments comme fichiers autonomes. Les licences sont attachées à la conception exportée et les éléments Pro ne peuvent pas être redistribués isolément. Canva indique que la propriété juridique des créations IA peut rester incertaine dans de nombreux pays.
+- **OpenAI :** les conditions attribuent à l'utilisateur, dans la mesure permise par la loi, les droits détenus par OpenAI sur les sorties ; l'utilisateur reste responsable des entrées qu'il fournit et doit évaluer les sorties. Des résultats similaires peuvent être obtenus par d'autres utilisateurs ; attribution contractuelle ne signifie donc pas exclusivité ni garantie de protection par droit d'auteur.
+- **WIPO Global Brand Database :** les conditions interdisent les requêtes automatiques, le scraping et les téléchargements en masse. Le contrôle de marque ne doit donc pas être confié à un robot qui interroge automatiquement cette base.
+
+Sources :
+- U.S. Copyright Office, 29 Jan 2025 : https://www.copyright.gov/newsnet/2025/1060.html
+- Commission européenne, IP Helpdesk, questions IA et PI : https://intellectual-property-helpdesk.ec.europa.eu/regional-ip-helpdesks/european-ip-helpdesk/europe-frequently-asked-questions_en
+- OAPI, droit d'auteur : https://oapi.int/en/literary-and-artistic-property/copyright/
+- OAPI, marques : https://oapi.int/en/protect-the-pi/brand/
+- EUIPO, conditions de protection des dessins : https://www.euipo.europa.eu/en/help-centre/design/faq-basic-questions
+- Adobe Firefly : https://www.adobe.com/ai/overview/firefly/gen-ai-commitments.html
+- Adobe, commercial use : https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html
+- Canva, licence : https://www.canva.com/policies/content-license-agreement/
+- Canva, vente de produits : https://www.canva.com/help/using-canva-to-create-products-for-sale/
+- OpenAI, conditions : https://platform.openai.com/policies/terms-of-use/
+- WIPO, Global Brand Database FAQ : https://www.wipo.int/en/web/global-brand-database/faqs_branddb?doc-lang=EN
+
+### 4. Politique de création originale
+Règles de prompts :
+- décrire des formes, matières, composition, émotion, palette, géométrie et références culturelles génériques ;
+- ne pas demander « dans le style de [artiste vivant] », ni reproduire un personnage, logo, mascotte, franchise, marque ou œuvre reconnaissable ;
+- ne pas utiliser un logo tiers comme référence de génération ;
+- conserver les prompts et les itérations qui ont produit le résultat final ;
+- effectuer une recherche de similarité visuelle et une revue humaine sur les éléments à risque ;
+- ne pas présenter une recherche de similarité comme une preuve juridique d'absence de contrefaçon.
+
+Une image générée à partir d'un prompt générique peut ressembler par hasard à une œuvre existante. Une vérification de similarité est donc un contrôle de risque, pas une garantie.
+
+### 5. Pipeline AI Creative Studio conçu
+1. **Brand strategist :** positionnement, cible, message, territoire visuel, palette et règles de ton.
+2. **Creative director :** propose plusieurs concepts distincts, sans imitation ciblée.
+3. **Rights checker :** identifie chaque élément, sa source, sa licence, ses restrictions et les autorisations manquantes.
+4. **Designer :** compose, corrige, vectorise et exporte les fichiers.
+5. **Quality inspector :** vérifie résolution, dimensions, transparence, lisibilité, marges, couleurs, rendu et gabarit du fournisseur.
+6. **Human approval :** valide les éléments juridiques ambigus, les visuels finaux et les produits à risque.
+7. **POD publisher :** crée mockup, SKU, variantes et fiche produit après validation.
+Les étapes créatives peuvent être automatisées ; la validation des droits incertains, des marques et des contenus clients reste escaladée.
+
+### 6. Registre de provenance et de droits — livrable
+Schéma proposé pour chaque asset :
+- `asset_id`, nom, version, empreinte de fichier ;
+- type : texte, illustration, photo, logo, police, texture, mockup ;
+- auteur/créateur connu et titulaire déclaré ;
+- origine : création interne, IA, bibliothèque, client, prestataire ;
+- outil et version, date, prompt et paramètres utiles ;
+- source URL ou référence contractuelle ;
+- licence, version, preuve d'achat/autorisation, territoire, durée ;
+- usage permis : publicité, boutique, impression POD, revente, modification ;
+- restrictions : usage éditorial, redistribution, nombre de designs, attribution ;
+- présence de personnes identifiables ou d'éléments tiers ;
+- niveau de risque, statut de contrôle, validateur et date ;
+- fichiers dérivés et produits/SKU qui utilisent cet asset.
+
+Statuts possibles : `draft`, `source_pending`, `rights_review`, `technical_review`, `approved`, `rejected`, `expired`, `withdrawn`.
+
+Règle : un asset sans source/licence ou autorisation suffisante ne peut pas être publié. Le système doit conserver les preuves et l'historique des changements.
+
+### 7. Photos et créations fournies par les clients
+Pour un produit personnalisé à partir d'une photo :
+- demander au client de confirmer qu'il possède les droits nécessaires ou l'autorisation du photographe ;
+- préciser la finalité : personnalisation, fabrication, livraison, service client ;
+- ne pas réutiliser la photo pour publicité, galerie publique ou entraînement IA sans autorisation distincte et base légale adaptée ;
+- limiter l'accès, chiffrer les transferts et définir une durée de conservation ;
+- supprimer les fichiers intermédiaires après la période nécessaire, en tenant compte des obligations de preuve et de litige ;
+- si une personne identifiable apparaît, examiner les droits et règles de protection des données du marché concerné.
+
+Le RGPD définit les données personnelles par référence à une personne identifiée ou identifiable et s'applique aussi à certains vendeurs hors UE lorsqu'ils proposent des biens ou services à des personnes dans l'UE. Les principes incluent licéité/transparence, limitation des finalités, minimisation et limitation de conservation. Une photo de visage n'est pas automatiquement une donnée biométrique spéciale : cela dépend notamment du traitement technique visant l'identification unique.
+
+Sources :
+- RGPD, articles 3 et 4 : https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
+- Commission européenne, principes : https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en
+- Commission européenne, bases légales : https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/legal-grounds-processing-data_en
+
+### 8. Précontrôle technique avant POD
+Le gabarit fournisseur et le produit choisi priment sur une valeur universelle. Le contrôle doit vérifier :
+- dimensions exactes de la zone imprimable ;
+- résolution effective à la taille finale, et non simplement les dimensions en pixels annoncées ;
+- fond transparent ou opaque selon le procédé ;
+- marges de sécurité, fond perdu et zones non imprimables ;
+- profil couleur et limites du procédé d'impression ;
+- épaisseur des traits, taille minimale du texte et contraste ;
+- cohérence entre mockup et fichier de production ;
+- nommage, version et association exacte au SKU/variant ;
+- aperçu à l'échelle réelle et, pour les produits premium, échantillon physique.
+
+Ne pas imposer automatiquement « 300 DPI » à tous les produits : la résolution nécessaire dépend du procédé, de la distance de visualisation et du cahier des charges du fournisseur.
+
+### 9. Étude de cas adversariale réalisée
+**Cas fictif :** une marque génère 500 motifs pour t-shirts. Un motif contient un personnage ressemblant à une mascotte connue ; une police provient d'une licence limitée ; un autre visuel est dérivé d'une photo trouvée sur un réseau social ; un client envoie une photo d'enfant pour personnalisation.
+
+Décisions :
+- bloquer le motif ressemblant à une mascotte et demander une refonte indépendante ;
+- bloquer la police tant que la licence n'autorise pas l'impression commerciale sur produits ;
+- rejeter la photo sociale faute d'autorisation de l'auteur et de droits nécessaires ;
+- traiter la photo d'enfant avec une procédure renforcée, vérifier l'autorité du demandeur, limiter la finalité, l'accès et la conservation ; ne pas la publier ni la réutiliser ;
+- auditer les 500 motifs via provenance et similarité, mais ne pas considérer un score automatique comme validation juridique ;
+- publier uniquement les assets approuvés et conserver les preuves de licence.
+
+Résultat : 4 classes de risque détectées, publication suspendue jusqu'à résolution ; aucun contenu litigieux n'est envoyé au fournisseur.
+
+### 10. Transfert vers un autre secteur
+Transfert conceptuel vers des coques de téléphone personnalisées :
+- l'illustration doit avoir une provenance propre ;
+- le gabarit dépend du modèle exact de coque et de sa zone d'impression ;
+- les logos et silhouettes de fabricants ou marques tiers exigent un examen spécifique ;
+- la compatibilité et la qualité physique doivent être testées séparément de la qualité graphique ;
+- les photos personnelles des clients suivent le même protocole de droits et de confidentialité.
+
+### 11. Autoévaluation formative
+- Exactitude des notions et distinctions : 23/25.
+- Rappel et explication autonome : 17/20.
+- Application pratique et pipeline : 23/25.
+- Raisonnement, arbitrages et limites : 17/20.
+- Sources et traçabilité : 9/10.
+- **Total : 89/100, autoévaluation de l'IA uniquement.**
+
+Limites : aucun juriste indépendant n'a validé la politique, aucune recherche d'antériorité de marque n'a été menée pour une marque réelle, aucun asset commercial n'a été produit et audité, aucune licence n'a été achetée, aucun produit imprimé n'a été échantillonné. Le résultat ne constitue pas une certification de maîtrise.
+
+### 12. Amélioration de méthode
+Changement testé conceptuellement : associer à chaque fichier un registre de provenance obligatoire au lieu d'une validation globale de collection.
+
+Critère de succès : chaque asset publié doit avoir une source, une licence/autorisation, un statut technique et un validateur. Les éléments inconnus doivent rester bloqués. Résultat qualitatif : cette méthode permet de localiser précisément un risque et de retirer uniquement les assets concernés plutôt que toute la collection. À tester sur une vraie bibliothèque avant de conclure à une amélioration opérationnelle.
+
+### Prochaine étape
+**Cycle 2 — Module 08 : conversion avancée, merchandising, pricing, preuve, réduction de friction, personnalisation et expérimentation.**

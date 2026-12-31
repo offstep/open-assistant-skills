@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (11 séances documentées ; import CDN r188, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 11 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (550 déclarations chargées, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (12 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 12 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (550 déclarations chargées, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Corriger le contrôleur TypeScript avant de le valider : l'audit du JavaScript émis a révélé une animation dépendante du framerate, aucune protection contre un mount répété, aucune gestion de rollback en cas d'échec partiel et un resize qui peut diviser par zéro. Le vrai JavaScript émis a maintenant été exécuté dans le navigateur distant avec Three.js r188 ; la perte/restauration WebGL2 a déclenché les événements et le rendu a repris, mais l'indicateur de pause de boucle du test était contradictoire. La tentative de compilation d'un contrôleur corrigé a expiré avant exécution et aucun artefact corrigé n'a été produit. Reprendre par petits lots : compiler le contrôleur corrigé avec les vraies déclarations @types/three@0.188.0, puis exécuter exactement son JS émis et retester les cas adversariaux. Ne pas commencer Raycaster/OrbitControls avant validation. |
-| Dernière session | 2026-12-31 — audit du JavaScript réellement émis et test WebGL2 de perte/restauration ; défauts du contrôleur identifiés |
+| Prochaine étape | Audit tactile/mobile du contrôleur et mesures de performance sur appareil modeste ; ensuite approfondir Raycaster, interactions de picking et contrôles de caméra, puis shaders/effets 3D. L'examen final devra produire un site web immersif complet pour le dépôt Open Agent Skills, avec conception, implémentation, tests, audit et déploiement ; cette réalisation reste à faire et n'est pas autorisée comme modification du dépôt avant la phase d'examen. |
+| Dernière session | 2026-12-31 — contrôleur Three.js corrigé : compilation stricte et tests adversariaux du JavaScript émis |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -5426,3 +5426,112 @@ Trouver un environnement avec npm et TypeScript disponibles ou récupérer les t
 6. Après validation du contrôleur, réaliser l'audit tactile/mobile et les mesures de performance avant d'avancer vers Raycaster et les contrôles de caméra.
 
 **Intégrité :** aucun dépôt applicatif, branche, pull request, déploiement ou fichier hors carnet n'a été modifié. Seul `learning-academy/PROGRESS.md` est autorisé et modifié.
+
+
+---
+
+## Séance technique — Contrôleur Three.js corrigé : compilation stricte et validation adversariale
+
+**Date :** 2026-12-31  
+**Statut :** contrôleur corrigé compilé contre les déclarations publiées de Three.js et JavaScript émis exécuté dans un navigateur distant isolé. Tests ciblés réussis ; quelques limites de fidélité et de couverture restent documentées. **Aucune note pédagogique attribuée.**
+
+### Objectifs
+- Corriger les défauts précédemment relevés dans le contrôleur de scène.
+- Garantir montage idempotent, rollback en cas d'échec, resize protégé, animation indépendante du framerate, pause/reprise et nettoyage.
+- Compiler en mode strict avec les déclarations réelles de `@types/three@0.188.0`, sans stub artisanal.
+- Exécuter le JavaScript émis exact avec Three.js r188 dans le navigateur distant.
+
+### Implémentation
+Classe `ImmersiveSceneController`, TypeScript :
+- `mount()` ignore les appels répétés après montage et encapsule l'initialisation dans `try/catch`, avec `rollback()` en cas d'échec.
+- Construit `WebGLRenderer`, scène, caméra perspective, géométrie, matériau et mesh.
+- Observe le conteneur avec `ResizeObserver`.
+- `resize()` borne largeur/hauteur à au moins 1 pixel, limite le DPR à 1,5, met à jour le buffer et la matrice de projection.
+- `renderFrame(time)` utilise le delta temporel en secondes, borne le delta à 50 ms et fait tourner le mesh à vitesse temporelle plutôt qu'à incrément fixe par frame.
+- La boucle suspend son activité quand le document est masqué, quand `prefers-reduced-motion` est activé ou quand le contexte WebGL est perdu.
+- En reduced-motion, un rendu statique est conservé sans rotation continue.
+- `webglcontextlost` appelle `preventDefault()`, annule la frame en attente et marque le contexte perdu.
+- `webglcontextrestored` recrée explicitement géométrie et matériau, les réassocie au mesh, redimensionne, réinitialise l'horloge et relance la boucle.
+- `dispose()` délègue à un rollback idempotent : annulation RAF, retrait des listeners, déconnexion de l'observer, disposal géométrie/matériau/renderer et retrait du canvas.
+
+### Compilation et déclarations
+- Playground TypeScript officiel : https://www.typescriptlang.org/play/
+- Compilateur : **TypeScript 6.0.3**.
+- Déclarations `@types/three` : **964 fichiers de déclaration chargés** selon l'inventaire du Playground.
+- Mode strict : activé.
+- Diagnostics : **0**.
+- Aucun stub de déclaration Three.js n'a été ajouté dans le code de la séance.
+- Le résultat confirme la résolution des API publiques employées par le contrôleur dans cet environnement. Il ne constitue pas une vérification indépendante de chaque déclaration interne de la bibliothèque ni une compilation locale de production.
+
+### Tests du JavaScript émis exact
+Le navigateur distant a importé le JavaScript émis depuis le Playground, en remplaçant uniquement l'import bare `three` par une URL CDN épinglée vers `three@0.188.0`.
+
+| Test | Résultat observé |
+|---|---|
+| Montage et création du canvas | PASS |
+| Double appel de mount, sans canvas dupliqué | PASS |
+| Resize à 500 × 400, aspect 1,25 | PASS |
+| Conteneur 0 × 0, aspect fini et buffer 1 × 1 | PASS |
+| DPR 1,0 conservé ; DPR 2,0 plafonné à 1,5 | PASS |
+| Reduced-motion, après exécution du callback RAF | PASS |
+| Visibilité hidden/visible, pause puis reprise | PASS |
+| Dispose deux fois, canvas retiré et ressources libérées | PASS |
+| Deux instances indépendantes | PASS |
+| Échec de `ResizeObserver.observe`, rollback puis retry du même contrôleur | PASS |
+| Delta temporel simulé à 30/60/120 Hz | PASS |
+| Delta de 100 ms plafonné à 50 ms | PASS |
+| Événement contextlost synthétique : `preventDefault` et arrêt RAF | PASS |
+| Événement contextrestored synthétique : nouvelle identité de géométrie et reprise RAF | PASS |
+
+Mesures du delta temporel :
+- 30 Hz, delta 33,33 ms : rotation 0,03333 rad.
+- 60 Hz, delta 16,67 ms : rotation 0,01667 rad.
+- 120 Hz, delta 8,33 ms : rotation 0,00833 rad.
+- Delta 100 ms : rotation plafonnée à 0,05 rad.
+
+**Précision sur le test reduced-motion :** une première assertion immédiate, avant que le callback RAF ait eu lieu, a lu `isPaused=false`. Après exécution du callback, `isPaused=true` et le test a passé. Cela montre que la pause est appliquée au prochain cycle de frame, et non synchroniquement à l'instant de changement de préférence.
+
+**Précision sur WebGL :** cette séance a validé les gestionnaires par dispatch d'événements dans le harnais. Elle ne constitue pas une nouvelle preuve de perte/restauration GPU réelle. Une séance antérieure avait observé une perte/restauration WebGL2 réelle avec Three.js r188, mais l'instrumentation de pause de boucle de ce test était contradictoire. Le comportement de pause pendant une véritable perte de contexte doit encore être confirmé dans un test instrumenté stable.
+
+### Réserves et lacunes
+1. Les essais sont exécutés dans un navigateur distant isolé, pas sur le téléphone du directeur ni sur une diversité d'appareils mobiles.
+2. Aucun benchmark de FPS, temps de frame, mémoire GPU, consommation énergétique ou Core Web Vitals n'a été effectué.
+3. Le test de perte/restauration de cette séance utilise des événements synthétiques ; il ne remplace pas une perte GPU réelle.
+4. Le contrôleur reste un prototype technique minimal (cube vert), pas une section de site immersive complète.
+5. La boucle attend le callback RAF pour refléter `isPaused` après une transition de visibilité/reduced-motion ; une optimisation pourrait calculer la condition de pause avant même de programmer une frame.
+6. Une tentative ultérieure d'optimiser ce détail a été bloquée lorsque la session du navigateur distant a été détruite. Aucune modification ou recompilation de cette optimisation n'est revendiquée.
+
+### Évaluation
+**Non évalué.** La compilation et les tests techniques constituent des preuves de fonctionnement ciblées, mais ne sont pas une épreuve complète de compétence ni une note indépendante. Aucune maîtrise globale de Three.js n'est revendiquée.
+
+### Prochaine étape
+- Audit tactile/mobile et mesure des performances sur appareil modeste ou émulateur crédible.
+- Approfondir Raycaster, picking, interaction avec objets et contrôles de caméra.
+- Construire ensuite une section produit 3D complète avec contenu DOM accessible, fallback, mouvement, scroll et assets optimisés.
+
+### Objectif d'examen final — nouveau contrat fixé par le directeur
+Après la formation, l'examen pratique final devra utiliser les connaissances acquises pour **concevoir et réaliser un site web immersif pour le dépôt Open Agent Skills** : https://github.com/offstep/open-assistant-skills.
+
+Le livrable attendu est un véritable site web, pas uniquement une maquette :
+- direction artistique et architecture de l'information adaptées au dépôt ;
+- présentation claire des skills, de leurs usages et de leur navigation ;
+- sections 3D et effets immersifs pertinents, sans sacrifier la lisibilité ;
+- animations et transitions maîtrisées, avec prise en charge de reduced-motion ;
+- responsive mobile/desktop, accessibilité clavier et fallback sans WebGL ;
+- performance, SEO, sécurité, maintenabilité et tests ;
+- déploiement et vérification du résultat.
+
+**Périmètre d'autorisation :** cet objectif d'examen ne donne pas, à lui seul, l'autorisation de modifier maintenant le dépôt, ses branches, ses workflows, ses pages ou ses déploiements. La réalisation du site interviendra à l'étape d'examen et les modifications externes seront limitées aux autorisations disponibles à ce moment-là. Aucun fichier applicatif du dépôt n'a été modifié pendant cette séance.
+
+### Sources
+- TypeScript Playground : https://www.typescriptlang.org/play/
+- Three.js r188 installation : https://threejs.org/manual/pages/installation.html
+- Three.js WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html
+- Three.js cleanup : https://threejs.org/manual/pages/cleanup.html
+- MDN ResizeObserver : https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
+- MDN requestAnimationFrame : https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
+- MDN prefers-reduced-motion : https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- MDN WebGL context loss : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event
+- MDN WebGL context restoration : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event
+
+**Intégrité :** seul `learning-academy/PROGRESS.md` est autorisé comme fichier persistant de formation. Aucun dépôt applicatif, branche, PR, release ou déploiement n'a été modifié.

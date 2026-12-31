@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (17 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 17 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (18 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader et InstancedMesh validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 18 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; comparaison réelle Points shader / InstancedMesh exécutée (1 200 particules, 1 draw call chacun, 0 erreur shader/WebGL) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | HologramShell compilé et rendu sur WebGL2 réel avec Three.js r188 ; pipeline EffectComposer + UnrealBloomPass + OutputPass validé. Prochaine étape : effets de profondeur, particules et shader de post-processing personnalisé, puis tests responsive/mobile, pipeline Blender → glTF/GLB et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Séance 17 : HologramShell et post-processing compilés/rendus sur WebGL2 réel avec Three.js r188 ; bloom vérifié |
+| Prochaine étape | HologramShell, bloom, particules Points et InstancedMesh validés sur WebGL2 réel avec Three.js r188. Prochaine étape : approfondir sprites, profondeur/occlusion, animation GPU/CPU et shader de post-processing personnalisé, puis tests responsive/mobile, pipeline Blender → glTF/GLB et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — Séance 18 : champ de particules Points animé par shader comparé à 1 200 instances sur WebGL2 réel ; 1 draw call par approche, 0 erreur shader/WebGL |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -6493,5 +6493,168 @@ Des échantillons de pixels ont été lus sur neuf coordonnées du framebuffer. 
 **Méthode :** le banc de test conserve désormais les retours à la ligne GLSL et vérifie le statut GPU via le callback de diagnostic, gl.getError(), les compteurs renderer.info et des échantillons du framebuffer. Le premier essai incorrect est conservé dans le récit pour assurer la traçabilité ; il n'est pas présenté comme un défaut du shader.
 
 **Prochaine étape :** effets de profondeur et particules (points, sprites, instancing, shader d'animation), puis shader de post-processing personnalisé, avec budgets de rendu mobile et tests de réduction de mouvement.
+
+**Intégrité :** seul learning-academy/PROGRESS.md est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.
+
+
+### Séance 18 — Profondeur, champs de particules et instancing Three.js (2026-12-31)
+
+**Objectifs observables**
+- Distinguer un nuage de points, des sprites et un ensemble d'objets instanciés.
+- Construire un champ déterministe à partir d'un BufferGeometry.
+- Animer les particules sur GPU via un uniform temporel dans un ShaderMaterial.
+- Comparer un objet Points et un InstancedMesh avec le même nombre d'éléments.
+- Expliquer le rôle du depthTest, depthWrite, blending, perspective, occlusion et frustum culling.
+- Établir des règles de réduction de charge adaptées au mobile sans inventer de seuil universel.
+
+#### 1. Modèles de représentation
+
+| Technique | Représentation | Cas d'usage | Limites |
+|---|---|---|---|
+| Points + BufferGeometry | Un sommet par particule, dessiné comme point rasterisé | poussière, étoiles, pluie stylisée, particules nombreuses et simples | taille/forme du point limitée par l'API GPU ; peu adapté aux silhouettes complexes |
+| Sprite | Plan 2D orienté vers la caméra | halo, flamme, particule texturée, billboard | transparence, tri et overdraw ; un sprite n'implique pas automatiquement un batch |
+| InstancedMesh | Plusieurs copies d'une même géométrie et d'un même matériau, avec matrices par instance | petits objets 3D répétés, débris, cubes, cristaux | géométrie plus coûteuse que des points ; les instances partagent géométrie/matériau |
+| Mesh individuel | Objet distinct | petit nombre d'objets interactifs différents | peut multiplier les objets et draw calls |
+
+Three.js décrit Points comme un objet qui dessine un point à chaque sommet d'une BufferGeometry ; PointsMaterial contrôle notamment la taille et l'atténuation par la distance. InstancedMesh sert à rendre beaucoup de copies d'une même géométrie avec moins de draw calls.
+
+#### 2. Géométrie et génération déterministe
+
+Un BufferGeometry contient les attributs GPU (positions, normales, UV, couleurs, etc.). Pour un champ statique, créer une Float32Array une seule fois, l'attacher comme attribut position, puis réutiliser le buffer. Une graine pseudo-aléatoire fixe permet de reproduire exactement le même nuage entre deux tests.
+
+Exemple de générateur reproductible :
+
+~~~ts
+export function makeParticlePositions(count: number, seed = 123456789): Float32Array {
+  let state = seed >>> 0;
+  const random = (): number => {
+    state = (1664525 * state + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (random() - 0.5) * 8;
+    positions[i * 3 + 1] = (random() - 0.5) * 5;
+    positions[i * 3 + 2] = (random() - 0.5) * 5;
+  }
+  return positions;
+}
+~~~
+
+Le buffer est créé au montage, pas dans la boucle de rendu. Pour un système statique dont les positions ne changent pas sur CPU, il n'est pas nécessaire de réécrire l'attribut à chaque frame.
+
+#### 3. Animation GPU par uniform
+
+Le test a utilisé un ShaderMaterial :
+- vertex shader : déplace chaque particule sur l'axe Y par une onde sinusoïdale calculée à partir de la position et de uTime ;
+- fragment shader : utilise gl_PointCoord pour découper le point en disque et adoucir son alpha ;
+- uTime est actualisé une fois par frame ;
+- aucune position individuelle n'est renvoyée au CPU à chaque frame.
+
+Extrait des shaders utilisés dans le banc de test :
+
+~~~glsl
+// Vertex shader
+uniform float uTime;
+void main() {
+  vec3 p = position;
+  p.y += 0.12 * sin(uTime + position.x * 1.7 + position.z);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_PointSize = 3.0 * (8.0 / max(1.0, -mv.z));
+  gl_Position = projectionMatrix * mv;
+}
+
+// Fragment shader
+void main() {
+  vec2 q = gl_PointCoord - 0.5;
+  float d = length(q);
+  if (d > 0.5) discard;
+  float alpha = 1.0 - smoothstep(0.25, 0.5, d);
+  gl_FragColor = vec4(0.1, 0.8, 1.0, alpha);
+}
+~~~
+
+Le facteur de taille est un choix visuel de démonstration, pas une formule de calibration universelle. En production, borner la taille de point et vérifier les limites matérielles ; si l'effet exige des textures ou des formes complexes, utiliser des sprites ou une géométrie instanciée.
+
+#### 4. Profondeur, transparence et occlusion
+
+- Perspective : les objets éloignés occupent généralement moins de pixels ; c'est un indice de profondeur.
+- Depth test : compare la profondeur du fragment au depth buffer. Le laisser activé permet aux objets opaques proches de masquer les particules derrière eux.
+- Depth write : écrit ou non la profondeur du matériau dans le buffer. Pour des particules transparentes, depthWrite=false peut éviter que chaque particule transparente bloque artificiellement les suivantes, mais cela peut accentuer le mélange incorrect et l'overdraw.
+- Blending : additive peut donner un aspect lumineux et réduire la sensibilité à l'ordre dans certains cas, mais ne supprime pas le coût des fragments superposés.
+- Occlusion : les objets opaques doivent continuer à masquer les particules qui se trouvent derrière eux. Désactiver depthTest pour rendre des particules « toujours au premier plan » détruit cette relation spatiale.
+- Frustum culling : Three.js exclut normalement les objets hors du volume de caméra lorsque frustumCulled est actif. Un champ unique qui couvre toute la scène peut rester considéré visible même si beaucoup de particules individuelles sont hors écran ; découper un grand monde en cellules peut améliorer le culling, au prix d'une gestion supplémentaire.
+
+Le réglage testé pour le nuage était transparent=true et depthWrite=false ; le depthTest est resté activé par défaut. Il s'agit d'un compromis adapté au rendu de points lumineux, pas d'une règle pour tous les effets.
+
+#### 5. Comparaison réelle sur navigateur WebGL2
+
+Banc de test exécuté dans un navigateur distant isolé, avec import épinglé de Three.js 0.188.0 (r188) depuis jsDelivr.
+
+Configuration :
+- viewport : 320 × 240 ;
+- DPR : 1 ;
+- champ déterministe : 1 200 positions ;
+- mêmes coordonnées de départ pour Points et InstancedMesh ;
+- Points : un BufferGeometry, un ShaderMaterial et un uniform uTime ;
+- InstancedMesh : 1 200 copies d'une IcosahedronGeometry avec un MeshBasicMaterial ;
+- compilation/rendu dans le même contexte WebGL2 ;
+- compteurs lus après un rendu de chaque objet.
+
+**Résultats observés :**
+
+| Mesure | Points + shader | InstancedMesh |
+|---|---:|---:|
+| Particules / instances | 1 200 | 1 200 |
+| Draw calls | 1 | 1 |
+| Triangles rapportés | 0 | 96 000 |
+| Géométries GPU déclarées | 1 | 2 |
+| Textures | 0 | 0 |
+
+État global :
+- Three.js revision : 188.
+- WebGL2 : true.
+- Erreurs de shader via renderer.debug.onShaderError : 0.
+- gl.getError() : 0 (NO_ERROR).
+- Uniform uTime modifié puis un nouveau rendu exécuté sans erreur.
+
+**Interprétation :** dans cette scène, les deux approches n'ont demandé qu'un draw call. Points n'a pas de triangles, car les points sont rasterisés à partir des sommets ; l'InstancedMesh a généré 96 000 triangles pour 1 200 petites icosphères. Ce résultat illustre la différence de charge géométrique, mais ne démontre pas que Points sera toujours plus rapide : la taille à l'écran, le shader fragmentaire, le blending, le nombre de pixels couverts et le GPU influencent fortement le coût.
+
+Ce test ne constitue pas un benchmark de FPS : aucun temps de frame médian/p95, aucune mesure thermique ou énergétique et aucun appareil mobile physique n'ont été testés. Le viewport est petit et le nombre de particules est un cas de démonstration, pas un plafond ou une recommandation universelle.
+
+#### 6. Règles d'optimisation retenues
+
+1. Préférer Points pour de nombreuses particules simples ; préférer InstancedMesh lorsque chaque particule doit avoir un vrai volume ou une géométrie reconnaissable.
+2. Préallouer les typed arrays et éviter les allocations temporaires dans la boucle de rendu.
+3. Déplacer l'animation simple sur GPU via uniforms et attributs lorsque cela réduit les transferts CPU→GPU.
+4. Ne pas confondre draw calls faibles et coût GPU faible : 1 draw call peut couvrir énormément de pixels et produire un overdraw élevé.
+5. Réduire le DPR, les particules visibles, la taille des sprites et les passes plein écran sur les appareils faibles ; choisir les niveaux à partir de mesures sur appareils cibles, pas d'un nombre magique.
+6. Utiliser frustum culling ; pour de vastes environnements, partitionner le champ en zones si les mesures montrent un bénéfice.
+7. Conserver une scène lisible et une alternative DOM/CSS si WebGL est indisponible ; les particules décoratives ne doivent jamais porter une information essentielle.
+8. Respecter prefers-reduced-motion : figer le temps ou afficher une version statique, et éviter les animations automatiques non nécessaires.
+
+#### 7. Évaluation
+
+**Non notée.** Le livrable a été exécuté sur un véritable contexte WebGL2 et les compteurs sont observés, mais le test est une comparaison technique ciblée, sans mesure de performance statistique, sans test mobile et sans examinateur indépendant. Aucun score de maîtrise n'est attribué.
+
+#### 8. Lacunes restantes et prochaine étape
+
+- Comparer PointsMaterial, sprites texturés et InstancedMesh avec des matériaux équivalents.
+- Examiner l'alpha sorting, le blending additif, le depthWrite/depthTest et l'overdraw sur plusieurs profondeurs.
+- Ajouter un niveau de détail adaptatif mesuré sur mobile réel ou sur un benchmark reproductible.
+- Étudier les shaders de post-processing personnalisés et TSL.
+- Poursuivre le pipeline Blender → glTF/GLB, puis terminer le parcours avant l'examen pratique Open Agent Skills.
+
+#### 9. Sources officielles consultées
+
+- Three.js — Primitives (Points et PointsMaterial) : https://threejs.org/manual/pages/primitives.html
+- Three.js — Points : https://threejs.org/docs/pages/Points.html
+- Three.js — PointsMaterial : https://threejs.org/docs/pages/PointsMaterial.html
+- Three.js — BufferGeometry : https://threejs.org/docs/pages/BufferGeometry.html
+- Three.js — InstancedMesh : https://threejs.org/docs/pages/InstancedMesh.html
+- Three.js — Material (depthTest, depthWrite, transparency, alphaHash) : https://threejs.org/docs/pages/Material.html
+- Three.js — Object3D (frustumCulled) : https://threejs.org/docs/pages/Object3D.html
+- Three.js — Frustum : https://threejs.org/docs/pages/Frustum.html
 
 **Intégrité :** seul learning-academy/PROGRESS.md est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.

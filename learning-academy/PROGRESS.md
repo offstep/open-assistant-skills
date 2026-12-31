@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (7 séances documentées, dont deux reprises évaluatives et un diagnostic d'environnement ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 7 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js ; diagnostic d'intégration réelle) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (8 séances documentées, dont deux reprises évaluatives, un diagnostic d'environnement et un approfondissement du graphe de scène ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 8 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js ; diagnostic d'intégration réelle ; graphe de scène et matrices) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Débloquer l'accès réseau ou obtenir une archive/cache vérifiable du vrai paquet Three.js et de ses types ; compiler sans stub, puis exécuter et mesurer le prototype dans un navigateur WebGL2 réel. Ne pas avancer vers Raycaster/OrbitControls avant cette validation |
-| Dernière session | 2026-12-30 |
+| Prochaine étape | Valider une intégration navigateur réelle par le chemin CDN documenté officiellement (version unique et import map), puis obtenir les types TypeScript officiels/communautaires cohérents ; si le runtime de test reste bloqué, conserver explicitement cette limite. Ne pas avancer vers Raycaster/OrbitControls avant une validation réelle |
+| Dernière session | 2026-12-31 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -5011,3 +5011,112 @@ Le blocage observé est un problème d'accès réseau/DNS à l'environnement, pa
 Rétablir une résolution DNS/réseau vers le registre npm ou fournir un artefact local vérifiable (archive du paquet officiel et archive des types correspondants). Ensuite : vérifier versions et intégrité, installer hors stub, compiler en strict, démarrer une page servie localement, tester WebGL2 et perte/restauration de contexte, puis mesurer `renderer.info` et les performances. Ne pas avancer vers Raycaster, OrbitControls ou GLTFLoader avant cette validation.
 
 **Intégrité :** aucun fichier du projet applicatif ou autre fichier du dépôt n'a été modifié ; seul ce carnet de progression est autorisé.
+
+
+---
+
+## Séance technique — Graphe de scène, espaces locaux et matrices de transformation Three.js
+
+**Date :** 2026-12-31  
+**Statut :** étude approfondie et exercice numérique effectués ; aucune intégration Three.js réelle ni test navigateur pendant cette séance.
+
+### Objectifs observables
+- Expliquer la différence entre espace local et espace monde.
+- Construire une hiérarchie de pivots pour une section produit 3D.
+- Calculer la position monde d'un enfant par composition de matrices.
+- Identifier les erreurs de hiérarchie et les pièges de mise à jour des matrices.
+
+### Recherche et notions établies
+1. **Scene graph :** structure arborescente de nœuds `Object3D`. Chaque enfant exprime sa transformation dans l'espace local de son parent. Le déplacement/rotation d'un parent affecte toute sa descendance.
+2. **Local vs world :** `object.matrix` représente la transformation locale ; `object.matrixWorld` représente la transformation composée dans l'espace monde. Pour un objet sans parent, les deux coïncident.
+3. **Composition :** la matrice monde d'un enfant se calcule par `parent.matrixWorld × child.matrix`. La multiplication n'est pas commutative : changer l'ordre des transformations change le résultat.
+4. **Transformation locale :** par défaut, Three.js compose position, quaternion/rotation et échelle avec `matrixAutoUpdate = true`. Si cette option est désactivée, l'application doit appeler `updateMatrix()` après modification des propriétés ou gérer la matrice directement.
+5. **Mise à jour monde :** `updateMatrixWorld()` recalcule la matrice monde de l'objet et de ses descendants ; `updateWorldMatrix()` permet de choisir la mise à jour des parents et/ou enfants.
+6. **Rotations :** l'API expose les angles Euler via `rotation`, mais les rotations d'Object3D sont stockées en quaternion. Les quaternions évitent les singularités de gimbal lock des angles Euler.
+7. **Hiérarchie et échelle :** placer un mesh sous un parent mis à l'échelle agrandit aussi sa distance locale et ses dimensions. Pour des pivots indépendants, créer des nœuds `Group`/`Object3D` dédiés plutôt que d'utiliser le mesh visible comme pivot.
+8. **Reparentage :** `add()` retire l'objet de son parent précédent. `attach()` vise à préserver sa transformation monde, mais la documentation signale une limite avec les hiérarchies ayant des échelles non uniformes.
+
+### Architecture pratique produite — hero produit immersif
+
+```text
+Scene
+├── Camera
+├── LightingRig
+└── ProductRoot                 // position dans le monde
+    ├── SpinPivot               // rotation orbitale lente Y
+    │   └── TiltPivot           // inclinaison X/Y pilotée par pointeur
+    │       └── ProductMesh     // géométrie et matériau
+    ├── HaloPivot               // animation indépendante du halo
+    │   └── HaloMesh
+    └── ParticlesGroup          // animation/visibilité indépendante
+```
+
+Cette hiérarchie sépare le placement du produit, sa rotation globale, son inclinaison d'interaction et les effets décoratifs. Elle évite qu'une rotation du mesh principal impose automatiquement la même animation au halo et aux particules.
+
+Extrait de construction (API Three.js documentée ; non exécuté dans le runtime) :
+
+```ts
+const productRoot = new THREE.Group();
+const spinPivot = new THREE.Group();
+const tiltPivot = new THREE.Group();
+const haloPivot = new THREE.Group();
+
+scene.add(productRoot);
+productRoot.add(spinPivot, haloPivot);
+spinPivot.add(tiltPivot);
+tiltPivot.add(productMesh);
+haloPivot.add(haloMesh);
+
+productRoot.position.set(0, 0, 0);
+spinPivot.rotation.y = elapsedSeconds * 0.18;
+tiltPivot.rotation.x = pointerY * 0.08;
+tiltPivot.rotation.y = pointerX * 0.10;
+haloPivot.rotation.z = elapsedSeconds * -0.12;
+```
+
+### Exercice pratique réalisé par l'apprenant — calcul de transformation
+
+**Cas :** un pivot racine est placé en `(3, 0, 0)` et tourné de 30° autour de Y. Son enfant est placé en `(0, 2, 0)` et incliné de 20° autour de X. Un repère enfant est placé en `(1, 0, 0)`. Les échelles sont unitaires.
+
+Matrice monde :
+`Mworld = T(3,0,0) · Ry(30°) · T(0,2,0) · Rx(20°) · T(1,0,0)`.
+
+Résultat calculé et contrôlé numériquement par multiplication de matrices 4×4 :
+- X monde ≈ 3.8660254
+- Y monde = 2
+- Z monde = −0.5
+
+Contrôle : la rotation X de 20° ne déplace pas le point local `(1,0,0)` sur son axe X ; la translation locale combinée vaut donc `(1,2,0)`, puis la rotation Y de 30° donne `(0.8660254,2,-0.5)`, ajoutée à la translation racine `(3,0,0)`.
+
+**Livrable :** hiérarchie de pivots et calcul de transformation documentés. Le calcul matriciel a été exécuté avec un script numérique indépendant de Three.js ; il ne prouve pas l'exécution de l'API Three.js.
+
+### Erreurs et limites
+- Ne pas confondre position locale avec position monde.
+- Ne pas inverser l'ordre de multiplication des matrices.
+- Ne pas désactiver `matrixAutoUpdate` sans prendre en charge les mises à jour manuelles.
+- Ne pas supposer que `attach()` préserve toutes les configurations de transformations ; l'échelle non uniforme est une limite documentée.
+- Aucun test de rendu, TypeScript contre les types réels, interaction ou performance n'a été réalisé. Le blocage réseau/DNS documenté à la séance précédente reste ouvert.
+
+### Autoévaluation formative (non indépendante)
+
+| Critère | Note | Justification |
+|---|---:|---|
+| Exactitude factuelle | 24/25 | Concepts locaux/monde, matrices, quaternions et API documentés correctement. |
+| Rappel et explication | 18/20 | Explication autonome cohérente et distinction des espaces maîtrisée dans le cas calculé. |
+| Application pratique | 22/25 | Architecture de pivots et calcul matriciel vérifié numériquement ; API non exécutée. |
+| Raisonnement et limites | 18/20 | Séparation des pivots, non-commutativité et cas d'échelle non uniforme identifiés. |
+| Sources et preuves | 9/10 | Sources primaires Three.js consultées ; validation réelle toujours manquante. |
+| **Total** | **91/100** | **Autoévaluation formative, sans examinateur indépendant.** |
+
+Cette note évalue uniquement le sujet « graphe de scène et transformations », pas la validation d'intégration du paquet Three.js. Elle ne remplace ni n'efface les scores précédents (88, 94 et 95/100) et ne démontre pas la maîtrise du Module 01.
+
+### Sources officielles consultées
+- Three.js Manual — Scene Graph : https://threejs.org/manual/pages/scenegraph.html — hiérarchie, espaces locaux, pivots et objets parent/enfant.
+- Three.js Manual — Matrix Transformations : https://threejs.org/manual/pages/matrix-transformations.html — matrices locales et monde, matrixAutoUpdate, quaternions et gimbal lock.
+- Three.js Docs — Object3D : https://threejs.org/docs/pages/Object3D.html — API add, attach, matrix, matrixWorld, updateMatrixWorld, updateWorldMatrix.
+- Three.js Manual — How to update Things : https://threejs.org/manual/pages/how-to-update-things.html — mise à jour des matrices et BufferGeometry.
+
+### Prochaine étape
+Reprendre le verrou d'intégration réelle en utilisant la seconde méthode explicitement documentée par Three.js : import map + CDN, en épinglant exactement la même version pour le cœur et les addons. Contrôler la disponibilité réelle de l'URL et l'exécution dans un navigateur ; ne pas confondre une page documentaire accessible avec un module chargé. Ensuite, récupérer des types compatibles et compiler strictement. Aucun passage à Raycaster/OrbitControls avant ces preuves.
+
+**Prochaine revue :** 2027-01-01 — rappel des matrices locales/mondes et transfert vers une hiérarchie de produit différente.

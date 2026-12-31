@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (20 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 20 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; tests réels : Points shader/InstancedMesh (1 200 particules, 1 draw call chacun), 300 Sprites (301 draw calls avec un mesh bloqueur), profondeur (occlusion vérifiée par lecture pixel), shader GLSL post-process personnalisé (1 draw call, 2 triangles), 0 erreur shader/WebGL ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (21 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 21 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; tests réels : Points shader/InstancedMesh (1 200 particules, 1 draw call chacun), 300 Sprites (301 draw calls avec un mesh bloqueur), profondeur (occlusion vérifiée par lecture pixel), shader GLSL post-process personnalisé (1 draw call, 2 triangles), 0 erreur shader/WebGL ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
 | Prochaine étape | HologramShell, bloom, particules Points, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés sur WebGL2 réel avec Three.js r188. Prochaine étape : étudier TSL (Three.js Shading Language), les nœuds de matériaux et le pipeline Blender → glTF/GLB ; poursuivre les tests responsive/mobile et l’accessibilité, puis capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Séance 20 : comparaison alphaTest/alphaHash/blending additif ; 300 sprites vs InstancedMesh vs Points sur WebGL2 réel ; instancing/Points = 1 draw call contre 300 sprites ; timings CPU trop petits/bruités pour conclure sur les performances GPU |
+| Dernière session | 2026-12-31 — Séance 21 : TSL MeshBasicNodeMaterial, dégradé animé position/temps et redimensionnement validés avec Three.js r188 ; WebGPU indisponible dans le navigateur distant, WebGPURenderer a utilisé WebGLBackend automatiquement ; 0 erreur shader/console |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -6914,5 +6914,103 @@ Bottleneck identifié : les premières séances comptaient draw calls et triangl
 Critère de succès futur : fournir des mesures répétées sur un appareil cible, sans présenter le temps CPU comme temps GPU. Résultat de cette séance : amélioration de la rigueur des limites ; expérimentation mobile physique encore non réalisée.
 
 #### Prochaine étape
-Étudier TSL (Three.js Shading Language) et le système de nœuds : construire un effet visuel sans GLSL manuel, comprendre le backend WebGPU/WebGL et les limites de compatibilité ; ensuite pipeline Blender → glTF/GLB, responsive/mobile/accessibilité, puis capstone Open Agent Skills.
+TSL étudié et validé sur Three.js r188 avec WebGPURenderer et backend WebGL de repli ; prochaine étape : approfondir graphes de nœuds, uniforms et effets procéduraux, puis Blender → glTF/GLB, responsive/mobile/accessibilité et capstone Open Agent Skills.
+
+
+
+### Séance 21 — TSL : matériaux nodaux et backend WebGPU/WebGL (2026-12-31)
+
+**Statut :** étude et intégration réelle validées dans un navigateur distant isolé avec Three.js r188. Le rendu TSL a fonctionné via le backend WebGL de repli ; WebGPU natif n'était pas disponible dans cet environnement. Pas de note attribuée : validation d'intégration ciblée, pas d'examen indépendant.
+
+#### Objectifs
+- Comprendre le modèle de graphe de nœuds TSL.
+- Construire un matériau animé sans écrire directement GLSL/WGSL.
+- Comprendre le rôle de WebGPURenderer et du backend de repli.
+- Distinguer disponibilité de l'API navigator.gpu et disponibilité réelle d'un adaptateur WebGPU.
+
+#### Recherche documentaire
+- Three.js, **TSL documentation** : https://threejs.org/docs/pages/TSL.html
+- Three.js, **WebGPURenderer manual** : https://threejs.org/manual/pages/webgpurenderer
+- Three.js, **Node Materials** : https://threejs.org/manual/pages/webgpurenderer.html
+- Three.js, **TSL examples** : https://threejs.org/examples/?q=tsl
+- Three.js, **WebGPU renderer API** : https://threejs.org/docs/pages/WebGPURenderer.html
+
+#### Concepts retenus
+- TSL exprime le calcul d'un shader sous forme de graphe de nœuds typés, construit en JavaScript.
+- Les fonctions telles que color(), mix(), sin(), positionLocal, uv(), time et uniform() construisent des opérations et des entrées du graphe ; elles ne calculent pas simplement une couleur CPU à chaque frame.
+- Les Node Materials (par exemple MeshBasicNodeMaterial) exposent des points d'entrée comme colorNode et positionNode.
+- Un uniform permet de transmettre un paramètre modifiable depuis JavaScript sans reconstruire le graphe à chaque changement de valeur.
+- WebGPURenderer est le renderer orienté vers TSL et le système nodal. Il peut utiliser WebGPU ou basculer sur un backend WebGL2 lorsque WebGPU n'est pas disponible.
+- La présence de navigator.gpu ne garantit pas qu'un adaptateur soit disponible : il faut vérifier requestAdapter() et gérer son absence.
+- WebGPU natif et backend WebGL de repli ne sont pas identiques en fonctionnalités et performances ; un test du fallback ne prouve pas le fonctionnement du backend WebGPU natif.
+- TSL est une abstraction de génération de shader, pas un remplacement de la compréhension des vertex/fragment stages, des espaces de coordonnées, des uniforms ou du coût GPU.
+
+#### Livrable pratique réalisé
+Matériau nodal d'une sphère :
+- import de THREE depuis three/webgpu et fonctions TSL depuis three/tsl ;
+- MeshBasicNodeMaterial ;
+- colorNode construit avec mix(color(cyan), color(violet), sin(time + positionLocal.y * 4) * 0.5 + 0.5) ;
+- géométrie sphérique au premier plan ;
+- plan d'arrière-plan avec dégradé piloté par UV ;
+- WebGPURenderer initialisé via await renderer.init() ;
+- rendu initial 320×240 puis redimensionnement 390×844, avec mise à jour du ratio caméra.
+
+#### Validation réelle
+Navigateur distant isolé, imports CDN épinglés à Three.js 0.188.0 :
+- THREE.REVISION = 188 ;
+- navigator.gpu présent ;
+- navigator.gpu.requestAdapter() a renvoyé null : aucun adaptateur WebGPU dans cet environnement ;
+- renderer utilisé : WebGPURenderer ;
+- backend effectivement sélectionné : WebGLBackend ;
+- rendu initial : 2 draw calls (sphère et fond) ;
+- après redimensionnement et second rendu : 2 draw calls supplémentaires (4 cumulés) ;
+- 0 erreur console ;
+- 0 erreur de compilation TSL rapportée ;
+- scène et dégradé TSL rendus avec succès sur le backend WebGL de repli.
+
+**Interprétation :** l'intégration TSL et la génération/rendu du matériau ont été validés sur le backend WebGL de WebGPURenderer. Le test ne valide pas le backend WebGPU natif, car requestAdapter() a renvoyé null. Il ne mesure pas non plus FPS, temps GPU, qualité sur appareil mobile ou compatibilité multi-navigateurs.
+
+#### Exemple pédagogique minimal
+
+~~~ts
+import * as THREE from 'three/webgpu';
+import { color, mix, sin, positionLocal, time } from 'three/tsl';
+
+const material = new THREE.MeshBasicNodeMaterial();
+
+material.colorNode = mix(
+  color('#00e5ff'),
+  color('#a855f7'),
+  sin(time.add(positionLocal.y.mul(4)))
+    .mul(0.5)
+    .add(0.5)
+);
+
+const geometry = new THREE.SphereGeometry(1, 64, 64);
+const sphere = new THREE.Mesh(geometry, material);
+scene.add(sphere);
+
+const renderer = new THREE.WebGPURenderer({ antialias: true });
+await renderer.init();
+renderer.setSize(width, height);
+renderer.render(scene, camera);
+~~~
+
+Cet exemple illustre la structure du graphe ; l'application complète doit aussi gérer le cycle de vie, ResizeObserver, les erreurs d'initialisation, le DPR, la réduction des animations, les ressources et le fallback de contenu.
+
+#### Limites et lacunes
+- Aucun adaptateur WebGPU natif dans le navigateur distant : backend WebGPU non testé.
+- Pas de benchmark de performances comparant TSL et ShaderMaterial GLSL.
+- Pas de test sur téléphone, Safari, Android ou GPU physique.
+- Pas d'examen indépendant.
+- Le lien Node Materials doit être conservé comme documentation générale ; l'API exacte doit toujours être vérifiée contre la version Three.js réellement utilisée.
+
+#### Évaluation
+**Non notée.** Preuve technique : compilation/rendu du matériau nodal et redimensionnement réussis sur WebGLBackend, sans erreur console/TSL. Le backend WebGPU natif n'a pas été accessible et ne peut donc pas être considéré comme validé.
+
+#### Amélioration de la méthode
+Le test confirme une règle de validation : ne pas conclure « WebGPU testé » sur la seule présence de navigator.gpu. Vérifier l'adaptateur réellement obtenu et consigner le backend effectif. Pour la prochaine séance, le protocole doit enregistrer séparément renderer, backend, adaptateur, capacités et erreurs.
+
+#### Prochaine étape
+Approfondir TSL : uniforms contrôlables, fonctions procédurales, positionNode, normalNode, texture nodes et effets de déformation ; tenter un backend WebGPU natif dans un environnement compatible. Puis pipeline Blender → glTF/GLB, responsive/mobile/accessibilité et capstone Open Agent Skills.
 

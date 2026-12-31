@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (9 séances documentées ; import CDN r188, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 10 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (550 déclarations chargées, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (11 séances documentées ; import CDN r188, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 11 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (550 déclarations chargées, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Consolider le cycle de vie en reprenant la perte/restauration du contexte dans un navigateur WebGL2 qui ne fait pas planter le processus GPU ; vérifier que le test runtime reproduit exactement la classe TypeScript compilée (le test JS actuel est une implémentation équivalente, pas le JS émis par le compilateur), puis effectuer un test tactile/mobile et un profil de performance. La compilation stricte avec les vraies déclarations @types/three@0.188.0 est désormais validée dans le Playground TypeScript (6.0.3, 550 fichiers de déclaration, 0 diagnostic, skipLibCheck=true). Ne pas commencer Raycaster/OrbitControls avant d'avoir fermé ces lacunes. |
-| Dernière session | 2026-12-31 — compilation stricte du contrôleur avec les vraies déclarations Three.js r188 et tests navigateur du cycle de vie |
+| Prochaine étape | Corriger le contrôleur TypeScript avant de le valider : l'audit du JavaScript émis a révélé une animation dépendante du framerate, aucune protection contre un mount répété, aucune gestion de rollback en cas d'échec partiel et un resize qui peut diviser par zéro. Le vrai JavaScript émis a maintenant été exécuté dans le navigateur distant avec Three.js r188 ; la perte/restauration WebGL2 a déclenché les événements et le rendu a repris, mais l'indicateur de pause de boucle du test était contradictoire. La tentative de compilation d'un contrôleur corrigé a expiré avant exécution et aucun artefact corrigé n'a été produit. Reprendre par petits lots : compiler le contrôleur corrigé avec les vraies déclarations @types/three@0.188.0, puis exécuter exactement son JS émis et retester les cas adversariaux. Ne pas commencer Raycaster/OrbitControls avant validation. |
+| Dernière session | 2026-12-31 — audit du JavaScript réellement émis et test WebGL2 de perte/restauration ; défauts du contrôleur identifiés |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -5358,3 +5358,71 @@ Trouver un environnement avec npm et TypeScript disponibles ou récupérer les t
 4. Après ces preuves, passer aux interactions de picking (Raycaster) et aux contrôles de caméra seulement comme sujet pédagogique suivant.
 
 **Intégrité :** aucun dépôt applicatif, branche, pull request, déploiement ou autre fichier n'a été modifié ; seul le carnet autorisé a été modifié.
+
+
+---
+
+## Séance technique — Audit du JavaScript émis et test réel de restauration WebGL2
+
+**Date :** 2026-12-31  
+**Statut :** le JavaScript réellement émis depuis TypeScript a été exécuté avec Three.js r188 dans un navigateur isolé ; événements de perte/restauration WebGL2 observés et rendu repris. Audit de robustesse : plusieurs défauts détectés. Contrôleur corrigé non encore compilé ; aucune note attribuée.
+
+### Objectifs
+- Vérifier que le test navigateur exécute le JavaScript réellement émis par TypeScript et non une réécriture manuelle.
+- Tester la restauration du contexte avec un vrai WebGL2.
+- Auditer le cycle de vie, le redimensionnement et la stabilité temporelle de l'animation.
+- Transformer les échecs et défauts en exigences de correction testables.
+
+### Artefact vérifié
+- Classe : `ImmersiveSceneController`.
+- JavaScript émis : 4 937 caractères.
+- SHA-256 de l'artefact émis : `b1cbbcbb61105927c52679f69108da96c9b24965f8e5498a4747e12c1b477d31`.
+- Import du module compilé depuis un Blob, avec modification limitée du spécificateur bare `three` vers l'URL CDN épinglée `three@0.188.0`. Les instructions du module restent le JS émis.
+- Environnement : Chrome 159 distant, Linux x86_64, ANGLE/Vulkan/SwiftShader, WebGL2 réel. Ce n'est pas le téléphone ni le navigateur local du directeur.
+
+### Test runtime du JS émis
+- Import du module compilé : PASS.
+- Montage et création WebGL2 : PASS.
+- ResizeObserver à 500 × 400, aspect caméra 1,25 : PASS.
+- DPR plafonné à 1,5 : PASS (mesure rapportée 1).
+- Reduced-motion contrôlé : pause et reprise rapportées PASS.
+- Visibilité hidden/visible contrôlée : pause et reprise rapportées PASS.
+- Dispose répété : PASS ; canvas retiré, renderer null, aucun second appel en erreur.
+- Deux instances : PASS ; renderers, canvas et scènes distincts.
+- Perte/restauration via l'extension réelle : les événements `webglcontextlost` et `webglcontextrestored` ont été observés ; `gl.isContextLost()` est passé à true puis false ; `renderer.info.render.calls` est passé de 1 avant perte à 1 après restauration ; la boucle a été rapportée comme reprise.
+- **Incohérence à conserver :** le rapport structuré du même test indique `loopPausedAfterLoss: false`, alors que le texte narratif dit que la boucle a été mise en pause. La preuve est suffisante pour dire que le contexte a été perdu puis restauré et qu'un rendu a eu lieu après, mais pas pour certifier que la boucle a été correctement arrêtée pendant toute la période de perte. Ce sous-test de pause reste à refaire avec une instrumentation qui enregistre chaque appel à `setAnimationLoop` et chaque frame.
+- Une première exécution de la suite avait échoué avec `THREE is not defined` dans le harnais de test ; la suite a ensuite été relancée avec import correct et le test montage/redimensionnement a passé.
+
+### Audit du code émis — défauts identifiés
+1. **Animation dépendante du framerate :** rotation fixe `+= 0.01` par frame ; la vitesse change selon 30/60/120 FPS. Remplacer par delta time en secondes, avec clamp de delta et remise à zéro après pause/reprise.
+2. **Dimensions nulles :** le code utilise directement `clientWidth/clientHeight`; une hauteur nulle donne un aspect non fini. Borner largeur et hauteur à au moins 1 pixel avant calcul.
+3. **Montage répété :** absence de garde `mounted`; deux appels à `mount()` peuvent créer plusieurs renderers/canvas et multiplier les listeners.
+4. **Échec partiel :** aucun rollback global si la construction du renderer, l'ajout DOM, l'observer ou les listeners échouent après allocation de ressources.
+5. **Restauration :** le gestionnaire émis appelle `syncLoop()` sans reconstruire explicitement les objets de scène. Three.js a rendu après restauration dans ce test, mais la politique de reconstruction des ressources applicatives doit être rendue explicite et testée ; le nouveau contrôleur prévoit une reconstruction contrôlée des géométries/matériaux.
+6. **Nettoyage :** idempotence, suppression des listeners, disposal géométrie/matériau/renderer et retrait du canvas ont passé les vérifications observées.
+
+### Tentative de correction
+- Une demande d'implémentation et de compilation d'un contrôleur corrigé a expiré côté navigateur distant (timeout).
+- L'inspection suivante a confirmé que `window.__correctedControllerTS` et `window.__correctedControllerJS` n'existent pas et que l'éditeur est revenu au code d'accueil.
+- Donc aucun nouveau contrôleur corrigé, aucune compilation, ni aucun test correspondant ne sont revendiqués. Le contrôleur précédent reste l'artefact audité et non accepté.
+
+### Sources consultées
+- Three.js — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — WebGL2, setAnimationLoop, dispose, forceContextLoss et forceContextRestore.
+- MDN — WEBGL_lose_context : https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context — mécanisme de perte/restauration simulée.
+- MDN — loseContext() : https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context/loseContext — perte du contexte et destruction des ressources GPU.
+- MDN — restoreContext() : https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context/restoreContext — le contexte n'est réutilisable qu'après l'événement de restauration.
+- MDN — webglcontextrestored : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event — les ressources GPU précédentes ne restent pas valides et doivent être réinitialisées.
+- TypeScript Playground : https://www.typescriptlang.org/play/ — compilation et émission JavaScript dans le navigateur.
+
+### Évaluation
+**Non évalué.** Cette séance est une revue technique d'un artefact et des tests runtime ; aucun examinateur indépendant n'a évalué la compétence globale. Aucune note n'est attribuée.
+
+### Prochaine action
+1. Produire un nouveau contrôleur TypeScript avec garde anti-double-mount, rollback transactionnel, resize protégé, delta time et gestion explicite de restauration.
+2. Compiler ce nouveau fichier en strict avec les vraies déclarations `@types/three@0.188.0` ; conserver diagnostics et hash du JS émis.
+3. Exécuter ce JS émis tel quel avec Three.js r188 dans le navigateur WebGL2.
+4. Instrumenter directement les appels `setAnimationLoop` et les frames pour vérifier que la boucle est arrêtée pendant la perte, puis reprise après restauration.
+5. Tester l'échec partiel de montage et le retry, les dimensions nulles, les mounts répétés, deux instances et le delta time.
+6. Après validation du contrôleur, réaliser l'audit tactile/mobile et les mesures de performance avant d'avancer vers Raycaster et les contrôles de caméra.
+
+**Intégrité :** aucun dépôt applicatif, branche, pull request, déploiement ou fichier hors carnet n'a été modifié. Seul `learning-academy/PROGRESS.md` est autorisé et modifié.

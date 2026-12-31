@@ -5200,3 +5200,84 @@ Résultat attendu lorsque le réseau sera disponible : révision `188`, export `
 - npm — @types/three : https://www.npmjs.com/package/@types/three?activeTab=versions — version 0.188.0 et tags de compatibilité TypeScript, dont TS 5.8.
 
 **Prochaine revue :** 2027-01-01 — reprendre les matrices locales/mondes, puis seulement après rétablissement réseau exécuter le test d'import réel.
+
+
+---
+
+## Séance technique — Intégration Three.js r188 réelle par CDN, rendu WebGL2 et perte/restauration du contexte
+
+**Date :** 2026-12-31  
+**Statut :** import du vrai module et addon, création du renderer, rendu, redimensionnement, nettoyage et cycle de perte/restauration du contexte validés dans un navigateur distant isolé. Compilation TypeScript avec les types réels non validée ; aucune note attribuée.
+
+### Objectifs observables
+- Sortir du test sur stub et charger réellement le paquet Three.js r188.
+- Vérifier la résolution des imports ES via une import map CDN cohérente.
+- Créer un renderer WebGL2, rendre une géométrie, redimensionner et libérer les ressources.
+- Simuler une perte/restauration du contexte GPU et vérifier un nouveau rendu.
+- Séparer les preuves navigateur des limites de compilation TypeScript et des tests non effectués.
+
+### Environnement et configuration
+- Navigateur : session distante isolée Firecrawl, page temporaire servie en HTTPS ; ce n'est ni le navigateur local de l'utilisateur ni le runtime local du conteneur.
+- CDN : jsDelivr.
+- Version épinglée : `three@0.188.0`.
+- Import map :
+  - `three` → `https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js`
+  - `three/addons/` → `https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/`
+- L'addon `OrbitControls` a été importé uniquement pour valider le préfixe d'addons ; son API n'a pas fait l'objet d'un cours.
+- Le manuel officiel Three.js recommande npm + bundler pour la plupart des projets, mais documente aussi le CDN/import map et impose de garder cœur et addons sur le même CDN et la même version.
+
+### Test réel 1 — import et pipeline de rendu
+Résultats du navigateur :
+- Import de `three` : **PASS**.
+- Import de `three/addons/controls/OrbitControls.js` : **PASS**.
+- `THREE.REVISION` : `188`.
+- `typeof OrbitControls` : `function`.
+- Construction de `WebGLRenderer` : **PASS**.
+- Création Scene, PerspectiveCamera, BoxGeometry, MeshBasicMaterial et Mesh : **PASS**.
+- Premier rendu : **PASS**.
+- `renderer.setSize(200, 200, false)`, mise à jour de l'aspect caméra et second rendu : **PASS**.
+- Libération geometry, material et renderer.dispose() : **PASS**.
+- Erreurs console/réseau signalées par le navigateur : aucune.
+
+### Test réel 2 — WebGL2 et cycle de contexte
+Résultats du navigateur distant :
+- `renderer.capabilities.isWebGL2` : `true`.
+- Après rendu du cube : `renderer.info.render.calls = 1`, `triangles = 12`.
+- Extension `WEBGL_lose_context` : disponible.
+- Événement `webglcontextlost` : capturé après perte simulée.
+- Événement `webglcontextrestored` : capturé après restauration.
+- Nouveau rendu après restauration : **PASS**.
+- Mesures après restauration : 1 appel, 12 triangles.
+- `renderer.dispose()` : **PASS**.
+- Aucune erreur remontée dans le résultat du test.
+
+**Interprétation :** c'est une première preuve d'intégration du vrai module Three.js r188 et d'un pipeline WebGL2 fonctionnel. Ce test est plus fort qu'un stub TypeScript ou une simulation DOM, mais il ne valide pas encore le contrôleur complet du hero, sa gestion des listeners, le ResizeObserver, les changements dynamiques de reduced-motion, la visibilité de l'onglet, plusieurs instances ou les performances sur un téléphone modeste.
+
+### Tentative TypeScript — bloquée par l'environnement
+- Tentative d'utiliser le runtime Node du navigateur distant pour installer `three@0.188.0`, `@types/three@0.188.0` et `typescript@5.8.3`, puis lancer `tsc --strict`.
+- Le premier script a rencontré une limite du runner Node concernant l'import dynamique.
+- La seconde tentative a confirmé que `npm` n'est pas installé dans l'environnement d'exécution Node distant (`/bin/sh: npm: not found`). Aucun résultat de compilation TypeScript réel n'est donc disponible.
+- Les tentatives locales précédentes demeurent bloquées par DNS. Aucun stub n'a été utilisé pour prétendre valider les types officiels.
+
+### Évaluation
+**Non évalué.** La séance fournit des preuves techniques réelles de chargement et rendu navigateur, mais n'est pas une épreuve complète de conception/implémentation TypeScript et aucun examinateur indépendant n'a noté le travail. Les notes antérieures (88, 94, 95/100 pour les reprises Three.js ; 91/100 pour le graphe de scène) sont conservées sans changement et restent des autoévaluations distinctes.
+
+### Limites restantes
+1. Compiler en strict contre les vrais paquets `three@0.188.0` et `@types/three@0.188.0`.
+2. Exécuter le contrôleur TypeScript complet, pas seulement un cube JavaScript.
+3. Tester ResizeObserver, DPR cap, prefers-reduced-motion dynamique, visibilitychange, nettoyage idempotent et instances indépendantes dans le navigateur réel.
+4. Vérifier la stratégie applicative après restauration : les ressources GPU personnalisées doivent être recréées si elles ne sont pas automatiquement récupérables.
+5. Mesurer les performances sur appareil modeste ; les 12 triangles d'un cube ne constituent pas un benchmark.
+6. Distinguer le CDN utile pour ce test d'une architecture de production où la disponibilité du fournisseur est une dépendance externe.
+
+### Sources consultées
+- Three.js Manual — Installation : https://threejs.org/manual/pages/installation.html — npm/bundler et CDN/import map, cohérence de version cœur/addons.
+- Three.js Docs — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — capacités WebGL2, rendu et dispose.
+- MDN — WEBGL_lose_context : https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context — simulation de perte/restauration.
+- MDN — webglcontextlost : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event.
+- MDN — webglcontextrestored : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event — restauration des ressources du contexte.
+
+### Prochaine action
+Trouver un environnement avec npm et TypeScript disponibles ou récupérer les tarballs exacts vérifiables, puis effectuer la compilation stricte contre les vrais types. Ensuite, porter le contrôleur Three.js TypeScript complet dans la page de test et vérifier ses comportements de cycle de vie. Ne pas commencer l'enseignement de Raycaster/OrbitControls avant cette validation.
+
+**Intégrité :** aucun fichier applicatif ni autre fichier du dépôt n'a été modifié ; seul le carnet de progression autorisé est mis à jour.

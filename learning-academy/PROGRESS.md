@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (19 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 19 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; tests réels : Points shader/InstancedMesh (1 200 particules, 1 draw call chacun), 300 Sprites (301 draw calls avec un mesh bloqueur), profondeur (occlusion vérifiée par lecture pixel), shader GLSL post-process personnalisé (1 draw call, 2 triangles), 0 erreur shader/WebGL ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (20 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 20 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; tests réels : Points shader/InstancedMesh (1 200 particules, 1 draw call chacun), 300 Sprites (301 draw calls avec un mesh bloqueur), profondeur (occlusion vérifiée par lecture pixel), shader GLSL post-process personnalisé (1 draw call, 2 triangles), 0 erreur shader/WebGL ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | HologramShell, bloom, particules Points, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés sur WebGL2 réel avec Three.js r188. Prochaine étape : comparer alphaTest/alphaHash/additive blending, particules instanciées/batchées, mesurer les coûts sur plusieurs tailles de viewport, puis TSL et pipeline Blender → glTF/GLB, tests responsive/mobile et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Séance 19 : 300 sprites, profondeur/occlusion et shader post-process GLSL validés sur WebGL2 réel ; pixel readback confirme l'occlusion, 0 erreur shader/WebGL |
+| Prochaine étape | HologramShell, bloom, particules Points, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés sur WebGL2 réel avec Three.js r188. Prochaine étape : étudier TSL (Three.js Shading Language), les nœuds de matériaux et le pipeline Blender → glTF/GLB ; poursuivre les tests responsive/mobile et l’accessibilité, puis capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — Séance 20 : comparaison alphaTest/alphaHash/blending additif ; 300 sprites vs InstancedMesh vs Points sur WebGL2 réel ; instancing/Points = 1 draw call contre 300 sprites ; timings CPU trop petits/bruités pour conclure sur les performances GPU |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -6830,3 +6830,89 @@ Important : ce test a implémenté manuellement un pipeline render-target + quad
 - Three.js — EffectComposer : https://threejs.org/docs/pages/EffectComposer
 
 **Intégrité :** seul learning-academy/PROGRESS.md est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.
+
+
+### Séance 20 — Transparence et optimisation de particules : alphaTest, alphaHash, blending additif et instancing (2026-12-31)
+
+**Statut :** étude et comparaison technique réalisées ; smoke tests WebGL2 réels avec Three.js r188 dans un navigateur distant isolé. Pas de note attribuée : l'épreuve est un benchmark exploratoire, pas un examen complet ni une mesure de performance matérielle.
+
+#### Objectifs
+- Distinguer les modes de transparence et savoir choisir selon l'effet recherché.
+- Comparer 300 objets Sprite individuels, une géométrie instanciée et un système Points.
+- Observer les draw calls, triangles, ressources et erreurs WebGL à plusieurs tailles de viewport.
+- Ne pas confondre temps CPU de soumission des commandes avec temps GPU ou fluidité réelle.
+
+#### Recherche documentaire
+- Three.js, **Material** — alphaTest, alphaHash, transparent, opacity, blending : https://threejs.org/docs/pages/Material.html
+- Three.js, **SpriteMaterial** — map, alphaMap, transparence par défaut et sizeAttenuation : https://threejs.org/docs/pages/SpriteMaterial.html
+- Three.js, **InstancedMesh** — géométrie/matériau partagés et transformations par instance pour réduire les draw calls : https://threejs.org/docs/pages/InstancedMesh.html
+- Three.js, **Transparency** — limites du tri transparent et compromis de rendu : https://threejs.org/manual/pages/transparency.html
+- Three.js, **WebGLRenderer** — diagnostics renderer.info : https://threejs.org/docs/pages/WebGLRenderer.html
+- Three.js, **Points** — rendu de nuages de points : https://threejs.org/docs/pages/Points.html
+
+#### Concepts retenus
+- **NormalBlending** : mélange alpha classique ; adapté aux fumées, halos doux et particules semi-transparentes, mais implique le traitement des objets transparents et des problèmes possibles de tri/overdraw.
+- **alphaTest** : rejette les fragments sous un seuil d'alpha. Utile pour feuilles, étoiles, sprites à silhouette nette ; les bords doux peuvent devenir crénelés. Il ne réalise pas un fondu progressif sous le seuil.
+- **alphaHash** : remplace le mélange classique par une décision de couverture pseudo-aléatoire selon l'opacité ; évite certains problèmes de tri, mais peut produire du grain/bruit. TAA peut réduire ce bruit, avec un coût supplémentaire.
+- **AdditiveBlending** : additionne l'énergie lumineuse apparente ; pertinent pour particules énergétiques, étincelles et halos, mais peut saturer et ne supprime pas le coût de l'overdraw.
+- **InstancedMesh** : une géométrie et un matériau partagés, avec des transformations/couleurs par instance ; plusieurs centaines d'objets identiques peuvent être soumis en un draw call. Il faut marquer les attributs d'instance à jour et tenir compte des limites de culling/bounds.
+- **Points** : très efficace pour des particules simples pilotées par vertex/fragment shader ; pas de triangles reportés dans renderer.info.render.triangles pour les points, mais le coût fragmentaire et l'overdraw subsistent.
+- Un draw call faible n'est pas synonyme d'un GPU peu chargé : résolution, taille des particules, shader, transparence, surimpression et pixels couverts comptent aussi.
+
+#### Exercice pratique réalisé
+Benchmark dans un navigateur distant isolé, avec import de Three.js r188 depuis le CDN officiel jsDelivr :
+- vérification WebGL2 : vraie ;
+- 300 particules déterministes ;
+- A : 300 objets Sprite partageant texture et matériau ;
+- B : un InstancedMesh basé sur des plans, avec shader/material partagé et transformations par instance ;
+- C : un objet Points avec 300 sommets ;
+- quatre variantes de matériau testées : NormalBlending, alphaTest 0.5, alphaHash et AdditiveBlending ;
+- viewports : 320×240 DPR 1 ; 390×844 DPR 1,5 ; 768×1024 DPR 1 ;
+- mesures : renderer.info.render.calls, triangles, geometries, textures, erreurs de shader et gl.getError() ; 120 frames après échauffement, temps CPU de soumission estimé via performance.now.
+
+#### Résultats observés
+À 320×240 DPR 1 :
+- Sprites : 300 draw calls, 600 triangles, 1 géométrie, 1 texture.
+- InstancedMesh : 1 draw call, 600 triangles, 2 géométries déclarées par renderer.info dans ce montage, 1 texture.
+- Points : 1 draw call, 0 triangle déclaré, 2 géométries rapportées, 1 texture.
+- Les quatre variantes de transparence n'ont pas changé le nombre de draw calls dans ce test.
+- 0 erreur shader, gl.getError() = 0.
+
+À 390×844 DPR 1,5 :
+- Sprites : 298 draw calls dans les résultats, les écarts à 300 étant cohérents avec le culling de certaines particules hors champ.
+- InstancedMesh : 1 draw call.
+- Points : 1 draw call.
+- 0 erreur shader et gl.getError() = 0.
+
+À 768×1024 DPR 1 :
+- Sprites : 300 draw calls.
+- InstancedMesh : 1 draw call.
+- Points : 1 draw call.
+- 0 erreur shader et gl.getError() = 0.
+
+**Interprétation prudente :** dans cette scène, le regroupement par instancing ou Points a réduit les draw calls de 300 à 1 (réduction de 99,67 %). Cela ne signifie pas une amélioration FPS de 99,67 % : les coûts GPU et CPU globaux ne sont pas mesurés par ce ratio.
+
+#### Limites du benchmark
+- Les temps CPU mesurés étaient très petits, parfois arrondis à 0,0 ms ; ils sont trop bruités et trop dépendants de l'environnement distant pour établir une comparaison fiable de latence ou de p95.
+- performance.now autour de renderer.render mesure surtout le temps de soumission côté CPU ; il ne mesure pas le temps GPU de façon fiable.
+- Le navigateur distant utilise une pile graphique virtualisée/isolée ; aucune mesure sur un téléphone physique, aucune mesure thermique/énergétique, aucune validation Safari/Android.
+- Le test mesure les statistiques de rendu et erreurs, pas la qualité visuelle comparative ni le bruit perceptuel de alphaHash.
+- Le test compare une géométrie plane instanciée, pas un billboard qui se réoriente dynamiquement vers la caméra à chaque mouvement. Pour une caméra mobile, il faut orienter les instances ou effectuer le billboarding dans le shader.
+- renderer.info.memory et renderer.info.render sont des indicateurs de diagnostic, pas une mesure complète de mémoire GPU ou de performance.
+- Le nombre de triangles de Points est nul dans ce compteur, mais le fragment shader peut tout de même couvrir beaucoup de pixels.
+- Aucun score n'est attribué ; pas d'examinateur indépendant.
+
+#### Décision technique provisoire
+- Particules simples et nombreuses : commencer par Points + shader.
+- Particules texturées nécessitant une forme/rotation/couleur par instance : tester InstancedMesh ou InstancedBufferGeometry.
+- Quelques éléments artistiques indépendants : Sprite reste simple et lisible, mais éviter des centaines d'objets séparés si un système groupé convient.
+- Silhouette dure : alphaTest ; transparence irrégulière avec problèmes de tri : évaluer alphaHash ; lumière/énergie : additive blending ; fumée/halo doux : blending alpha classique.
+- Faire le choix final avec une comparaison visuelle et des mesures sur appareils cibles ; aucun mode n'est universellement le plus rapide.
+
+#### Amélioration de la méthode d'apprentissage
+Bottleneck identifié : les premières séances comptaient draw calls et triangles, mais risquaient d'assimiler ces métriques à la performance perçue. Changement : séparer systématiquement (1) compteurs de soumission, (2) temps CPU, (3) temps GPU quand une extension/timer query fiable est disponible, (4) expérience sur appareil physique.
+Critère de succès futur : fournir des mesures répétées sur un appareil cible, sans présenter le temps CPU comme temps GPU. Résultat de cette séance : amélioration de la rigueur des limites ; expérimentation mobile physique encore non réalisée.
+
+#### Prochaine étape
+Étudier TSL (Three.js Shading Language) et le système de nœuds : construire un effet visuel sans GLSL manuel, comprendre le backend WebGPU/WebGL et les limites de compatibilité ; ensuite pipeline Blender → glTF/GLB, responsive/mobile/accessibilité, puis capstone Open Agent Skills.
+

@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (16 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 16 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (17 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 17 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Séance GLSL auditée et code TypeScript corrigé ; compilation TypeScript stricte validée avec stub, mais compilation GPU non obtenue (Chromium/EGL indisponible et CDN inaccessible). Prochaine étape : reprendre la compilation GLSL/WebGL2 dans un navigateur fonctionnel, puis profondeur/particules, pipeline d'assets et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — GLSL : shader holographique vertex/fragment, intégration ShaderMaterial, compilation TypeScript avec stub et tests numériques de bornes |
+| Prochaine étape | HologramShell compilé et rendu sur WebGL2 réel avec Three.js r188 ; pipeline EffectComposer + UnrealBloomPass + OutputPass validé. Prochaine étape : effets de profondeur, particules et shader de post-processing personnalisé, puis tests responsive/mobile, pipeline Blender → glTF/GLB et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — Séance 17 : HologramShell et post-processing compilés/rendus sur WebGL2 réel avec Three.js r188 ; bloom vérifié |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -6388,3 +6388,110 @@ En parallèle, le téléchargement du module Three.js r188 depuis jsDelivr a éc
 - Three.js — Post Processing : https://threejs.org/manual/pages/post-processing.html
 
 **Intégrité :** seul le carnet pédagogique autorisé est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.
+
+
+### Séance 17 — Validation réelle HologramShell et post-processing Three.js r188 (2026-12-31)
+
+**Objectifs observables**
+- Compiler et lier les vertex/fragment shaders HologramShell dans un navigateur WebGL2.
+- Rendre la coque holographique avec un mesh opaque de base.
+- Vérifier le pipeline réel EffectComposer → RenderPass → UnrealBloomPass → OutputPass.
+- Observer les erreurs GPU, les compteurs de rendu et la différence de sortie avec/sans bloom.
+
+#### 1. Environnement réel
+
+- Navigateur Chromium distant isolé piloté par agent-browser.
+- Import réel et épinglé : Three.js **0.188.0 (r188)** depuis jsDelivr.
+- Contexte graphique : WebGL2 disponible ; renderer déclaré par le navigateur : « WebKit WebGL ».
+- Viewport de test : 320 × 240 ; DPR 1 pour le test comparatif.
+- La session navigateur était isolée ; aucun cookie ni compte utilisateur n'a été utilisé.
+
+#### 2. Compilation et rendu du shader HologramShell
+
+Le code HologramShell de l'annexe a été chargé dans un ShaderMaterial réel avec :
+- une sphère opaque MeshStandardMaterial comme surface de base ;
+- une coque ShaderMaterial légèrement plus grande ;
+- déformation vertex à deux ondes ;
+- Fresnel, bandes cyan/violet, scanlines, alpha et uniforms ;
+- chunks tone mapping et colorspace.
+
+**Résultat mesuré après renderer.compile() et trois render() :**
+- Three.js revision : 188.
+- WebGL2 : true.
+- erreurs remontées par renderer.debug.onShaderError : 0.
+- programmes GPU présents : 2.
+- appels de rendu : 2.
+- triangles : 18 112.
+- gl.getError() : 0 (NO_ERROR).
+- canvas : 320 × 240.
+
+Une première tentative de banc de test avait aplati les retours à la ligne et placé les directives GLSL #include au milieu d'une ligne ; le compilateur a alors signalé un caractère # invalide. Le banc de test a été corrigé pour préserver les lignes des directives, puis le shader a compilé sans erreur. Cette première erreur provenait du banc de test, pas du code source correctement formaté.
+
+#### 3. Validation du post-processing
+
+Import réel des addons r188 :
+- EffectComposer
+- RenderPass
+- UnrealBloomPass
+- OutputPass
+
+Chaîne exécutée :
+`RenderPass(scene,camera) → UnrealBloomPass → OutputPass`
+
+Paramètres du test :
+- viewport 320 × 240 ;
+- strength 0.7 ;
+- radius 0.35 ;
+- threshold 0.85 ;
+- tone mapping ACES activé ;
+- `renderer.info.autoReset = false` pour agréger les compteurs entre les passes.
+
+**Comparaison mesurée sur une image :**
+
+| Mesure | Rendu direct | Avec bloom |
+|---|---:|---:|
+| Draw calls | 2 | 16 |
+| Triangles | 18 112 | 18 126 |
+| Erreurs shader | 0 | 0 |
+| Erreur WebGL | 0 | 0 |
+
+Des échantillons de pixels ont été lus sur neuf coordonnées du framebuffer. Les valeurs ont changé entre le rendu direct et le rendu post-traité, ce qui confirme que la chaîne a produit une sortie différente. Cette mesure n'est pas une évaluation esthétique ni une mesure de FPS.
+
+**Interprétation :** le pipeline de bloom ajoute ici 14 draw calls par rapport au rendu direct dans ce test précis. Cela illustre le coût structurel des passes ; ce nombre n'est pas un seuil universel et dépend de la résolution, des passes, des objets et de la version.
+
+#### 4. Connaissances consolidées
+
+- EffectComposer orchestre une chaîne ordonnée de passes ; la dernière passe activée est rendue à l'écran.
+- RenderPass produit l'image de la scène ; les effets suivants traitent le résultat précédent.
+- UnrealBloomPass extrait les hautes luminances au-dessus du threshold, les floute à plusieurs échelles puis les recombine.
+- OutputPass effectue la sortie colorimétrique et le tone mapping ; il se place généralement à la fin de la chaîne.
+- Pour agréger renderer.info sur plusieurs appels de rendu d'un composer, désactiver l'auto-reset puis appeler reset() avant la mesure.
+- Utiliser composer.render(deltaSeconds) au lieu de renderer.render(scene,camera) lorsque le pipeline post-processing est actif.
+- Au redimensionnement, mettre à jour caméra, renderer et composer ; le composer gère ses buffers internes et ses passes.
+- Les passes et le composer possèdent des ressources GPU ; appeler dispose() lorsque le pipeline n'est plus utilisé.
+
+#### 5. Limites et incertitudes
+
+- Test réel dans un navigateur distant WebGL2, mais pas sur le téléphone physique du directeur.
+- Un seul viewport fixe 320 × 240 ; aucune mesure de FPS, frame time p95, température, consommation ou mémoire GPU.
+- Une seule frame de comparaison bloom ; aucun benchmark statistique.
+- Les échantillons de pixels confirment une différence numérique, pas une appréciation visuelle experte.
+- Le test ne valide pas encore le comportement du contrôleur complet, ResizeObserver, reduced-motion, perte/restauration de contexte et multi-instance avec le bloom.
+- Le coût du bloom peut être sensiblement différent sur mobile ou à grande résolution.
+
+#### 6. Évaluation
+
+**Non notée.** L'exécution GPU réelle fournit une preuve d'intégration technique, mais le scénario reste ciblé et ne constitue pas une évaluation complète de transfert ou une revue indépendante. Aucun examinateur indépendant n'a été invoqué.
+
+#### 7. Sources officielles consultées
+
+- Three.js — EffectComposer : https://threejs.org/docs/pages/EffectComposer
+- Three.js — Post Processing : https://threejs.org/manual/pages/post-processing.html
+- Three.js — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer
+- Three.js — UnrealBloomPass : https://threejs.org/docs/pages/UnrealBloomPass
+
+**Méthode :** le banc de test conserve désormais les retours à la ligne GLSL et vérifie le statut GPU via le callback de diagnostic, gl.getError(), les compteurs renderer.info et des échantillons du framebuffer. Le premier essai incorrect est conservé dans le récit pour assurer la traçabilité ; il n'est pas présenté comme un défaut du shader.
+
+**Prochaine étape :** effets de profondeur et particules (points, sprites, instancing, shader d'animation), puis shader de post-processing personnalisé, avec budgets de rendu mobile et tests de réduction de mouvement.
+
+**Intégrité :** seul learning-academy/PROGRESS.md est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.

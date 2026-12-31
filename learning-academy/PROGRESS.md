@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (14 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 14 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (15 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 15 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Séance Raycaster/picking étudiée ; prochaine étape : shaders/effets 3D (GLSL, matériaux, post-processing, particules), puis pipeline d'assets et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Raycaster/picking : contrôleur de sélection compilé en strict et validé par harnais DOM synthétique |
+| Prochaine étape | Séance shaders GLSL étudiée ; prochaine étape : validation réelle du shader dans un navigateur, effets de profondeur/particules, puis pipeline d'assets et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — GLSL : shader holographique vertex/fragment, intégration ShaderMaterial, compilation TypeScript avec stub et tests numériques de bornes |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -6062,3 +6062,275 @@ export class ScenePicker {
   }
 }
 ~~~
+
+
+---
+
+## Séance technique — GLSL, ShaderMaterial, déformation de vertex, Fresnel et post-processing
+
+**Date :** 2026-12-31  
+**Statut :** étudiée ; livrable TypeScript/GLSL produit. Compilation TypeScript stricte réussie avec déclaration locale minimale pour Three.js. Tests numériques de bornes réussis sur 100 000 échantillons. **Pas de compilation GLSL par un vrai pilote GPU, pas de navigateur graphique, pas de mesure de performances. Pas de note attribuée.**
+
+### Objectifs
+- Expliquer la différence entre vertex shader et fragment shader.
+- Distinguer attribute, uniform et varying.
+- Transmettre UV, normales, direction caméra et temps entre les étapes GPU.
+- Déformer les sommets sans déplacer le CPU chaque frame.
+- Construire un effet holographique avec bandes, scanlines, Fresnel et transparence.
+- Relier les paramètres GLSL à Three.js par ShaderMaterial.uniforms.
+- Comprendre l'ordre d'un pipeline post-processing et le rôle du bloom.
+- Identifier les coûts GPU et les risques de compatibilité/couleur.
+
+### 1. Modèle mental GPU
+
+Pipeline simplifié :
+1. **Vertex shader** : exécuté pour chaque sommet ; lit les attributs (position, normale, UV), calcule la position clip et transmet des données interpolées.
+2. **Rasterisation** : transforme les triangles en fragments candidats.
+3. **Fragment shader** : exécuté pour chaque fragment couvert ; calcule couleur et alpha.
+4. **Tests et blending** : profondeur, stencil et mélange selon l'état de rendu.
+5. **Post-processing optionnel** : la scène rendue en texture passe par un ou plusieurs effets plein écran avant l'affichage.
+
+Vocabulaire :
+- **attribute** : donnée propre à chaque sommet, par exemple position, normal, uv.
+- **uniform** : valeur commune aux invocations d'un draw call, par exemple temps, amplitude, couleurs ou texture.
+- **varying** (GLSL ES 1.00) : donnée interpolée entre vertex et fragment shader.
+- **vec2, vec3, vec4** : vecteurs de 2, 3 ou 4 composantes ; float : scalaire.
+- **mix(a,b,t)** : interpolation ; clamp : borne ; smoothstep : transition lissée ; dot : produit scalaire ; normalize : vecteur unitaire.
+- sin, cos, pow, fract : fonctions mathématiques utiles pour motifs et animation.
+
+Three.js ShaderMaterial injecte plusieurs attributs/uniforms standards, notamment position, normal, uv, modelViewMatrix, projectionMatrix et normalMatrix. Ne pas les redéclarer arbitrairement comme des variables custom. ShaderMaterial est destiné à WebGLRenderer ; RawShaderMaterial est plus bas niveau et ne reçoit pas les mêmes déclarations automatiques. Source : https://threejs.org/docs/pages/ShaderMaterial
+
+### 2. Déformation de géométrie au vertex shader
+
+~~~glsl
+float wave = sin(position.y * uFrequency + uTime) * 0.5;
+vec3 displaced = position + normal * (wave * uAmplitude);
+vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
+gl_Position = projectionMatrix * mvPosition;
+~~~
+
+La déformation se fait côté GPU. La densité de géométrie compte : une sphère avec peu de segments ne peut pas produire une silhouette ondulée détaillée, quelle que soit la qualité du shader. La normale utilisée reste celle de la géométrie initiale ; pour une déformation forte, recalculer/approximer les normales ou utiliser une technique adaptée, sinon l'éclairage peut paraître incorrect.
+
+### 3. Fresnel et hologramme
+
+Effet Fresnel : les bords d'une surface paraissent plus lumineux lorsque la normale devient presque perpendiculaire à la direction caméra.
+
+~~~glsl
+float facing = clamp(dot(normalize(vViewNormal), normalize(vViewDirection)), 0.0, 1.0);
+float fresnel = pow(1.0 - facing, 2.4);
+~~~
+
+Combinaison :
+- bands : mélange de deux couleurs au moyen d'une onde lente ;
+- scan : fines lignes animées ;
+- fresnel : bord lumineux dépendant de la caméra ;
+- alpha : transparence limitée pour conserver la lisibilité ;
+- uGlow : intensité de couleur, potentiellement supérieure à 1.0 en espace linéaire pour contribuer au bloom selon le pipeline.
+
+### 4. Livrable — HologramShell
+
+Deux shaders et un wrapper TypeScript ont été écrits :
+- vertex shader : déformation composée de deux ondes, amplitude réglable, position en espace vue, normale transformée ;
+- fragment shader : Fresnel, bandes cyan/violet, scanlines, alpha borné, intensité lumineuse et chunks de tone mapping/espace couleur ;
+- createHologramMaterial() : uniforms, couleurs THREE.Color, transparence, depthWrite:false, FrontSide ;
+- updateHologramTime() : temps en secondes, figé à zéro si prefers-reduced-motion est actif.
+
+Paramètres initiaux :
+- uAmplitude = 0.035 unité locale ;
+- uFrequency = 5.5 ;
+- uGlow = 1.6 ;
+- couleurs cyan #00e5ff et violet #a855f7 ;
+- temps animé uniquement si le mouvement est autorisé.
+
+Le matériau est pensé comme une coque holographique au-dessus d'un mesh de base, légèrement agrandie pour éviter le z-fighting. depthWrite:false réduit certains conflits de transparence, mais ne résout pas tous les problèmes de tri des objets transparents.
+
+### 5. Intégration Three.js — post-processing
+
+~~~ts
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(width, height),
+  0.7,  // strength
+  0.35, // radius
+  0.85  // luminance threshold
+);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// Dans la boucle de rendu :
+composer.render(deltaSeconds);
+
+// Au redimensionnement :
+composer.setSize(width, height);
+~~~
+
+Le pipeline rend d'abord la scène vers une texture, puis applique les passes dans l'ordre. OutputPass est généralement placé à la fin pour la conversion de couleur et le tone mapping. UnrealBloomPass produit une chaîne de textures bloom multi-résolution ; il est plus coûteux qu'un BloomPass simple. Le tone mapping doit être activé pour UnrealBloomPass. Sources :
+- https://threejs.org/manual/pages/post-processing.html
+- https://threejs.org/docs/pages/UnrealBloomPass
+
+### 6. Gestion des couleurs — point critique
+
+Les couleurs écran sont normalement affichées en sRGB. Les calculs d'éclairage et de rendu doivent tenir compte des espaces linéaires. Les matériaux ShaderMaterial/RawShaderMaterial personnalisés doivent effectuer leur conversion de sortie ; pour ShaderMaterial, le chunk #include <colorspace_fragment> est généralement nécessaire. Si le tone mapping est utilisé, intégrer également #include <tonemapping_fragment>. OutputPass assure la conversion de sortie dans une chaîne de post-processing. Source : https://threejs.org/manual/pages/color-management.html
+
+Ne pas supposer qu'une valeur vec3(1.0) correspond toujours au même résultat visuel que la couleur CSS #ffffff si le pipeline d'espace couleur n'est pas cohérent.
+
+### 7. Performance et contraintes
+- Le fragment shader est exécuté par fragment couvert : un effet coûteux sur un objet occupant tout l'écran peut coûter davantage que le même effet sur un petit objet.
+- Réduire les opérations coûteuses répétées par fragment ; éviter les boucles dynamiques et fonctions transcendantes superflues dans les effets plein écran.
+- Limiter les passes post-processing ; chaque passe peut nécessiter des lectures/écritures de textures supplémentaires.
+- Bloom, transparence et overdraw peuvent augmenter le coût.
+- Réduire le DPR et/ou la résolution des passes sur mobile ; ne pas rendre systématiquement en pleine résolution native.
+- Garder un fallback DOM/CSS lisible si WebGL échoue ; les effets ne doivent pas porter le contenu essentiel.
+- Respecter prefers-reduced-motion : temps figé, animation suspendue ou version statique.
+- Les uniforms peuvent changer librement, mais modifier certaines caractéristiques structurelles d'un matériau après sa première compilation peut nécessiter material.needsUpdate = true et déclencher une recompilation potentiellement coûteuse. Source : https://threejs.org/manual/pages/how-to-update-things.html
+- Libérer géométries, matériaux, textures et passes inutilisés avec dispose(). Source : https://threejs.org/manual/pages/how-to-dispose-of-objects.html
+
+### 8. Exercice effectué — contrôle numérique
+
+La fonction d'onde est 0.55 * sin(A) + 0.45 * sin(B). Par inégalité triangulaire, sa valeur absolue ne peut dépasser 0.55 + 0.45 = 1. Avec amplitude 0.035, le déplacement local théorique reste donc dans ±0.035 unité le long de la normale.
+
+Échantillonnage numérique de 100 000 combinaisons :
+- maximum absolu observé de l'onde : 0.999999717 ;
+- amplitude maximale de déplacement : 0.035 (borne théorique) ;
+- alpha généré dans l'intervalle [0.12, 0.82] ;
+- aucune valeur alpha hors de l'intervalle prévu.
+
+Ce test valide les bornes de la formule, pas son rendu graphique ni ses performances GPU.
+
+### 9. Vérification du code
+
+Environnement :
+- Node.js 22.16.0.
+- TypeScript 5.8.3.
+- tsc --strict --noEmit --target ES2022 --module ES2022 --moduleResolution bundler --lib ES2022,DOM : 0 diagnostic avec un stub local minimal pour les signatures Three.js utilisées.
+- Les deux shaders sont inclus dans les chaînes TypeScript et le wrapper expose les uniforms utilisés.
+- glslangValidator indisponible ; pas de compilation GLSL native.
+- Pas de navigateur graphique réel ni de GPU ; aucun claim de shader compilé ou rendu validé.
+
+**Statut :** logique TypeScript et bornes mathématiques vérifiées ; compilation GPU et qualité visuelle encore à valider.
+
+### Évaluation
+
+**Non notée.** La séance est un apprentissage avec un livrable concret, mais l'absence de compilation GLSL et de rendu navigateur empêche une évaluation pratique fiable. Aucune maîtrise indépendante n'est revendiquée.
+
+### Lacunes et prochaine étape
+1. Valider les shaders sur Three.js r188 réel dans un navigateur WebGL2.
+2. Comparer le rendu avec et sans bloom, mesurer les draw calls et le coût de frame.
+3. Ajouter un effet de profondeur et des particules avec une option mobile réduite.
+4. Étudier les shaders de post-processing personnalisés et les matériaux nodaux/TSL.
+5. Continuer ensuite le pipeline d'assets Blender → glTF/GLB.
+
+### Sources consultées
+- Three.js — ShaderMaterial : https://threejs.org/docs/pages/ShaderMaterial
+- Three.js — Post Processing : https://threejs.org/manual/pages/post-processing.html
+- Three.js — UnrealBloomPass : https://threejs.org/docs/pages/UnrealBloomPass
+- Three.js — Three.js and Shadertoy : https://threejs.org/manual/pages/shadertoy.html
+- Three.js — Color Management : https://threejs.org/manual/pages/color-management.html
+- Three.js — How to update things : https://threejs.org/manual/pages/how-to-update-things.html
+- Three.js — How to dispose of objects : https://threejs.org/manual/pages/how-to-dispose-of-objects.html
+- Three.js — WebGLRenderer diagnostics : https://threejs.org/docs/pages/WebGLRenderer.html
+
+**Intégrité :** seul le carnet pédagogique autorisé est modifié ; aucun fichier applicatif, branche produit, PR, release ou déploiement.
+
+
+### Annexe — Code complet HologramShell (TypeScript + GLSL)
+
+~~~typescript
+import { Color, FrontSide, ShaderMaterial } from 'three';
+
+export const hologramVertexShader = \`
+uniform float uTime;
+uniform float uAmplitude;
+uniform float uFrequency;
+varying vec2 vUv;
+varying vec3 vViewNormal;
+varying vec3 vViewDirection;
+varying float vWave;
+
+void main() {
+  vUv = uv;
+  float wave = sin(position.y * uFrequency + uTime * 1.2) * 0.55
+             + sin(position.x * uFrequency * 0.7 - uTime) * 0.45;
+  vec3 displaced = position + normal * (wave * uAmplitude);
+  vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
+  vViewNormal = normalize(normalMatrix * normal);
+  vViewDirection = normalize(-mvPosition.xyz);
+  vWave = wave;
+  gl_Position = projectionMatrix * mvPosition;
+}
+\`;
+
+export const hologramFragmentShader = \`
+uniform float uTime;
+uniform float uGlow;
+uniform vec3 uColorA;
+uniform vec3 uColorB;
+varying vec2 vUv;
+varying vec3 vViewNormal;
+varying vec3 vViewDirection;
+varying float vWave;
+
+void main() {
+  float facing = clamp(dot(normalize(vViewNormal), normalize(vViewDirection)), 0.0, 1.0);
+  float fresnel = pow(1.0 - facing, 2.4);
+  float scan = smoothstep(0.94, 1.0, 0.5 + 0.5 * sin(vUv.y * 240.0 - uTime * 5.0));
+  float bands = 0.5 + 0.5 * sin(vUv.y * 28.0 - uTime * 1.8);
+  vec3 holo = mix(uColorA, uColorB, bands);
+  float alpha = clamp(0.12 + fresnel * 0.52 + scan * 0.18, 0.0, 0.82);
+  vec3 color = holo * (0.25 + fresnel * 1.3 + scan * 0.6) * uGlow * (0.92 + 0.08 * vWave);
+  gl_FragColor = vec4(color, alpha);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+\`;
+
+export function createHologramMaterial(): ShaderMaterial {
+  return new ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uAmplitude: { value: 0.035 },
+      uFrequency: { value: 5.5 },
+      uGlow: { value: 1.6 },
+      uColorA: { value: new Color('#00e5ff') },
+      uColorB: { value: new Color('#a855f7') },
+    },
+    vertexShader: hologramVertexShader,
+    fragmentShader: hologramFragmentShader,
+    transparent: true,
+    depthWrite: false,
+    side: FrontSide,
+    toneMapped: true,
+  });
+}
+
+export function updateHologramTime(
+  material: ShaderMaterial,
+  elapsedSeconds: number,
+  reducedMotion: boolean,
+): void {
+  material.uniforms.uTime.value = reducedMotion ? 0 : elapsedSeconds;
+}
+~~~
+
+### Exemple d'attachement à une sphère
+
+~~~ts
+const geometry = new THREE.SphereGeometry(1, 96, 64);
+const hologram = createHologramMaterial();
+const shell = new THREE.Mesh(geometry, hologram);
+shell.scale.setScalar(1.006); // coque très légèrement décalée
+scene.add(shell);
+
+// Dans la boucle de rendu, seulement si le mouvement est autorisé :
+updateHologramTime(hologram, elapsedSeconds, prefersReducedMotion);
+~~~
+
+Note : la coque doit être testée avec un mesh opaque sous-jacent et une caméra réelle. Le léger facteur d'échelle est un point de départ, pas une valeur universelle.

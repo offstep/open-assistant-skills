@@ -28,12 +28,12 @@
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
 | Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (9 séances documentées ; import CDN r188, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 9 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation TypeScript contre les vrais types encore non vérifiée ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçons étudiées | Nouvelle filière : 10 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (550 déclarations chargées, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Obtenir un environnement npm/TypeScript fonctionnel pour installer three@0.188.0 et @types/three@0.188.0, puis compiler en strict contre les vrais types. Étendre ensuite les tests navigateur au contrôleur complet (ResizeObserver, reduced motion, visibilité, nettoyage multi-instance). L'import, le rendu WebGL2 et la perte/restauration du contexte r188 sont déjà validés dans un navigateur distant isolé. Ne pas avancer vers Raycaster/OrbitControls comme sujet pédagogique avant validation TypeScript et cycle de vie complet |
-| Dernière session | 2026-12-31 — intégration navigateur Three.js r188 validée ; types TypeScript réels encore à vérifier |
+| Prochaine étape | Consolider le cycle de vie en reprenant la perte/restauration du contexte dans un navigateur WebGL2 qui ne fait pas planter le processus GPU ; vérifier que le test runtime reproduit exactement la classe TypeScript compilée (le test JS actuel est une implémentation équivalente, pas le JS émis par le compilateur), puis effectuer un test tactile/mobile et un profil de performance. La compilation stricte avec les vraies déclarations @types/three@0.188.0 est désormais validée dans le Playground TypeScript (6.0.3, 550 fichiers de déclaration, 0 diagnostic, skipLibCheck=true). Ne pas commencer Raycaster/OrbitControls avant d'avoir fermé ces lacunes. |
+| Dernière session | 2026-12-31 — compilation stricte du contrôleur avec les vraies déclarations Three.js r188 et tests navigateur du cycle de vie |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -5281,3 +5281,80 @@ Résultats du navigateur distant :
 Trouver un environnement avec npm et TypeScript disponibles ou récupérer les tarballs exacts vérifiables, puis effectuer la compilation stricte contre les vrais types. Ensuite, porter le contrôleur Three.js TypeScript complet dans la page de test et vérifier ses comportements de cycle de vie. Ne pas commencer l'enseignement de Raycaster/OrbitControls avant cette validation.
 
 **Intégrité :** aucun fichier applicatif ni autre fichier du dépôt n'a été modifié ; seul le carnet de progression autorisé est mis à jour.
+
+
+---
+
+## Séance technique — Compilation stricte avec les vrais types Three.js r188 et validation du cycle de vie
+
+**Date :** 2026-12-31  
+**Statut :** compilation stricte d'un contrôleur TypeScript avec le vrai paquet `@types/three@0.188.0` validée ; tests navigateur de cycle de vie partiellement validés. Pas de note pédagogique attribuée.
+
+### Objectifs observables
+- Échapper au blocage npm/DNS sans revenir aux stubs TypeScript.
+- Charger les déclarations publiées de `@types/three@0.188.0`.
+- Compiler en mode strict une classe de contrôleur de scène immersive utilisant les vraies API Three.js.
+- Tester dans un navigateur réel le redimensionnement, le DPR, reduced-motion, la visibilité, le nettoyage et l'isolation des instances.
+- Isoler explicitement les comportements non testés et les différences entre le code compilé et le code exécuté.
+
+### Sources et environnement
+- TypeScript Playground officiel : https://www.typescriptlang.org/play/ — compilateur exécuté dans un navigateur distant isolé.
+- Paquet npm `@types/three@0.188.0` : https://www.npmjs.com/package/@types/three — paquet publié ; tags de compatibilité TS 5.8 et TS 6.0 disponibles.
+- Inventaire et fichiers chargés depuis jsDelivr : https://data.jsdelivr.com/v1/package/npm/@types/three@0.188.0/flat et https://cdn.jsdelivr.net/npm/@types/three@0.188.0/.
+- Three.js WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — WebGL2, setAnimationLoop, render, dispose, forceContextLoss/forceContextRestore.
+- Three.js Installation : https://threejs.org/manual/pages/installation.html — versions cohérentes entre le cœur et les addons, npm/bundler et CDN/import map.
+- MDN WEBGL_lose_context : https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context.
+- MDN événements webglcontextlost/restored :
+  - https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event
+  - https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event
+
+### Méthode de compilation réelle
+- Le runtime Node distant n'avait pas npm ; le navigateur TypeScript Playground expose néanmoins son compilateur et un système de fichiers virtuel (VFS).
+- Récupération de l'inventaire jsDelivr de `@types/three@0.188.0`.
+- Chargement de **550 fichiers** : `index.d.ts`, `package.json`, les déclarations de `/src/` et `/build/` (les déclarations d'addons n'étaient pas nécessaires à ce test).
+- Les fichiers ont été montés sous `/node_modules/@types/three/` dans le VFS. Les bibliothèques standard TypeScript ont été chargées séparément par le mécanisme du Playground.
+- Aucun fichier de déclaration Three.js artisanal, stub ou déclaration ambiante de remplacement n'a été ajouté.
+- Options : `strict: true`, `skipLibCheck: true`, `target: ES2022`, `module: ESNext`, résolution de modules Node10, `typeRoots: ['/node_modules/@types']`.
+- Version du compilateur : **TypeScript 6.0.3**.
+- Premier test : imports et usages de Scene, PerspectiveCamera, WebGLRenderer, BoxGeometry, MeshBasicMaterial, Mesh, Group, Vector3 et Clock — **0 diagnostic**.
+- Second test : contrôleur complet avec Scene, PerspectiveCamera, WebGLRenderer, IcosahedronGeometry, MeshStandardMaterial, Mesh, Group, AmbientLight, DirectionalLight, ResizeObserver, MediaQueryList, visibilité, événements de contexte, animation et dispose — **0 diagnostic**.
+- **Interprétation :** preuve de compatibilité des signatures publiques utilisées avec les déclarations authentiques du paquet. `skipLibCheck=true` signifie que TypeScript n'a pas vérifié chaque déclaration interne de la bibliothèque ; il a néanmoins résolu les types utilisés par le code utilisateur. Le compilateur était TS 6.0.3, pas TS 5.8.3.
+
+### Test navigateur du cycle de vie
+- Three.js réel : `three@0.188.0`, import map CDN épinglée.
+- Navigateur distant isolé, contexte WebGL2 réel ; pas le téléphone ni le navigateur local du directeur.
+- Résultats rapportés :
+  1. Montage, canvas et renderer WebGL2 : **PASS**.
+  2. ResizeObserver après changement du conteneur à 500 × 400 ; buffer 500 × 400 et aspect caméra 1,25 : **PASS**.
+  3. DPR limité à 1,5 : **PASS** (le rapport indique une mesure de 1,0 ou 1,5 selon le device distant, pas une mesure unique conservée).
+  4. Reduced-motion activé/désactivé via une MediaQueryList contrôlée : pause/reprise : **PASS**.
+  5. Visibilité hidden/visible via visibilité contrôlée et événement : pause/reprise : **PASS**.
+  6. Perte/restauration via `WEBGL_lose_context` : **NON TESTABLE** ; le processus GPU ou l'onglet du navigateur headless s'est interrompu.
+  7. Double appel de dispose, canvas supprimé, observer déconnecté et listeners retirés : **PASS**.
+  8. Deux instances indépendantes ; disposer la première n'interrompt pas la seconde : **PASS**.
+- Résumé : 7 catégories passées sur 8 ; une non testable, non assimilée à un échec fonctionnel confirmé.
+- **Réserve de fidélité :** le contrôleur TypeScript compilé et la classe JavaScript testée au navigateur expriment le même cycle de vie, mais le test navigateur a utilisé une implémentation JS équivalente, pas le JavaScript émis depuis le fichier TypeScript compilé. Le test JS a également créé un canvas et un contexte WebGL2 explicites avant de les injecter dans le renderer ; le contrôleur TypeScript laisse Three.js créer son canvas. Ce n'est donc pas encore un test E2E exact du même artefact.
+- Le rapport ne fournit pas de mesure de FPS, mémoire GPU, temps de frame ou résultat sur appareil mobile.
+- Aucun test context loss/restoration réussi supplémentaire n'est revendiqué dans cette séance.
+
+### Corrections et limites identifiées
+- Le principal blocage de validation TypeScript est levé : les déclarations officielles du paquet sont chargées et le contrôleur passe en strict sans stub.
+- Le chemin d'import CDN est une voie de démonstration/validation, mais ne remplace pas le bundler recommandé pour la plupart des applications de production.
+- La restauration du contexte reste un risque à traiter : après restauration, les ressources GPU personnalisées doivent être recréées et le rendu vérifié. L'événement n'a pas pu être validé dans cette séance.
+- Le test runtime est proche du contrôleur, mais pas un test d'intégration du JS compilé exact ; corriger cette divergence avant de conclure à la validation complète.
+- La MediaQueryList et la visibilité ont été simulées/contrôlées ; le comportement sur OS réel et téléphone tactile reste à tester.
+- Aucun benchmark sur appareil modeste ; le plafond DPR 1,5 est une limite de départ à mesurer, pas une valeur optimale universelle.
+
+### Évaluation
+**Non évalué.** La compilation et les tests techniques sont des preuves de validation, mais aucun examinateur indépendant n'a évalué l'ensemble de la compétence. Aucune note n'est attribuée et aucune maîtrise du module n'est revendiquée.
+
+### Prochaine revue
+**2027-01-01** — reprendre le test du contexte perdu dans un environnement WebGL2 stable, exécuter le JavaScript réellement émis depuis le contrôleur TypeScript, puis tester tactile/mobile et profiler les frames et ressources.
+
+### Prochaine action
+1. Exporter le JavaScript émis depuis le même programme TypeScript compilé et l'exécuter avec Three.js r188 dans le navigateur distant.
+2. Séparer le test de perte/restauration du contexte du reste de la suite, avec un navigateur/GPU stable ; si le processus plante encore, documenter la limite et ne pas inférer le comportement.
+3. Effectuer un test touch-first sans hover, vérifier reduced-motion natif si disponible, et profiler le coût du rendu sur un appareil modeste ou un émulateur crédible.
+4. Après ces preuves, passer aux interactions de picking (Raycaster) et aux contrôles de caméra seulement comme sujet pédagogique suivant.
+
+**Intégrité :** aucun dépôt applicatif, branche, pull request, déploiement ou autre fichier n'a été modifié ; seul le carnet autorisé a été modifié.

@@ -5676,3 +5676,177 @@ Ne pas fixer un nombre universel de triangles ou de draw calls comme seuil mobil
 - TypeScript Playground : https://www.typescriptlang.org/play/
 
 **Intégrité :** seul `learning-academy/PROGRESS.md` est modifié dans le dépôt, conformément à l'autorisation permanente. Aucun fichier de l'application ou de site web n'a été modifié. L'examen final du site Open Agent Skills reste planifié, pas commencé.
+
+
+### Annexe — Source complète du contrôleur tactile TypeScript
+
+```typescript
+type PointerControllerCallback = (data: {
+  yaw: number;
+  pitch: number;
+  isDragging: boolean;
+}) => void;
+
+class ProductPointerController {
+  private element: HTMLElement;
+  private callback: PointerControllerCallback;
+  private activePointerId: number | null = null;
+  private isDragging = false;
+  private rafId: number | null = null;
+  private pendingX: number | null = null;
+  private pendingY: number | null = null;
+
+  constructor(element: HTMLElement, callback: PointerControllerCallback) {
+    this.element = element;
+    this.callback = callback;
+
+    this.element.addEventListener("pointerdown", this.handlePointerDown);
+    this.element.addEventListener("pointermove", this.handlePointerMove);
+    this.element.addEventListener("pointerup", this.handlePointerUp);
+    this.element.addEventListener("pointercancel", this.handlePointerCancel);
+    this.element.addEventListener("lostpointercapture", this.handleLostPointerCapture);
+    this.element.addEventListener("pointerleave", this.handlePointerLeave);
+  }
+
+  private handlePointerDown = (event: PointerEvent): void => {
+    if (!event.isPrimary) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (this.activePointerId !== null) return;
+
+    this.activePointerId = event.pointerId;
+    this.isDragging = true;
+
+    try {
+      this.element.setPointerCapture(event.pointerId);
+    } catch {
+      // La capture peut échouer si le pointeur ou l'élément n'est plus actif.
+    }
+
+    this.queueUpdate(event.clientX, event.clientY);
+  };
+
+  private handlePointerMove = (event: PointerEvent): void => {
+    if (this.isDragging) {
+      if (event.pointerId !== this.activePointerId) return;
+      this.queueUpdate(event.clientX, event.clientY);
+      return;
+    }
+
+    if (event.pointerType === "mouse") {
+      this.queueUpdate(event.clientX, event.clientY);
+    }
+  };
+
+  private handlePointerUp = (event: PointerEvent): void => {
+    if (event.pointerId !== this.activePointerId) return;
+    this.endDrag();
+  };
+
+  private handlePointerCancel = (event: PointerEvent): void => {
+    if (event.pointerId !== this.activePointerId) return;
+    this.endDrag();
+  };
+
+  private handleLostPointerCapture = (event: PointerEvent): void => {
+    if (event.pointerId !== this.activePointerId) return;
+    this.endDrag();
+  };
+
+  private handlePointerLeave = (event: PointerEvent): void => {
+    if (this.isDragging || event.pointerType !== "mouse") return;
+
+    const rect = this.element.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    this.queueUpdate(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2
+    );
+  };
+
+  private queueUpdate(clientX: number, clientY: number): void {
+    this.pendingX = clientX;
+    this.pendingY = clientY;
+
+    if (this.rafId === null) {
+      this.rafId = requestAnimationFrame(this.update);
+    }
+  }
+
+  private update = (): void => {
+    this.rafId = null;
+    if (this.pendingX === null || this.pendingY === null) return;
+
+    const rect = this.element.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    const relativeX = (this.pendingX - rect.left) / rect.width - 0.5;
+    const relativeY = (this.pendingY - rect.top) / rect.height - 0.5;
+
+    const yaw = Math.max(-0.25, Math.min(0.25, relativeX));
+    const pitch = Math.max(-0.25, Math.min(0.25, relativeY));
+
+    this.callback({ yaw, pitch, isDragging: this.isDragging });
+  };
+
+  private endDrag(): void {
+    if (this.activePointerId === null) return;
+
+    const pointerId = this.activePointerId;
+    this.activePointerId = null;
+    this.isDragging = false;
+
+    try {
+      if (this.element.hasPointerCapture(pointerId)) {
+        this.element.releasePointerCapture(pointerId);
+      }
+    } catch {
+      // La capture a pu être libérée automatiquement par le navigateur.
+    }
+
+    if (this.rafId === null) {
+      this.rafId = requestAnimationFrame(this.update);
+    }
+  }
+
+  public destroy(): void {
+    this.element.removeEventListener("pointerdown", this.handlePointerDown);
+    this.element.removeEventListener("pointermove", this.handlePointerMove);
+    this.element.removeEventListener("pointerup", this.handlePointerUp);
+    this.element.removeEventListener("pointercancel", this.handlePointerCancel);
+    this.element.removeEventListener("lostpointercapture", this.handleLostPointerCapture);
+    this.element.removeEventListener("pointerleave", this.handlePointerLeave);
+
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+
+    if (this.activePointerId !== null) {
+      const pointerId = this.activePointerId;
+      this.activePointerId = null;
+
+      try {
+        if (this.element.hasPointerCapture(pointerId)) {
+          this.element.releasePointerCapture(pointerId);
+        }
+      } catch {
+        // Nettoyage défensif.
+      }
+    }
+
+    this.isDragging = false;
+    this.pendingX = null;
+    this.pendingY = null;
+  }
+}
+```
+
+**CSS d'intégration :**
+```css
+.product-interaction {
+  touch-action: pan-y pinch-zoom;
+}
+```
+
+**Note d'intégrité :** cette annexe reprend la source effectivement compilée et testée dans le Playground. Les tests DOM synthétiques ne certifient pas le comportement tactile physique sur tous les navigateurs.

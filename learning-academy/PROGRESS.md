@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (8 séances documentées, dont deux reprises évaluatives, un diagnostic d'environnement et un approfondissement du graphe de scène ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 8 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js ; diagnostic d'intégration réelle ; graphe de scène et matrices) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (9 séances documentées, dont deux reprises évaluatives, un diagnostic d'environnement, un approfondissement du graphe de scène et un diagnostic CDN ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 9 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js ; diagnostic d'intégration réelle ; graphe de scène et matrices) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Valider une intégration navigateur réelle par le chemin CDN documenté officiellement (version unique et import map), puis obtenir les types TypeScript officiels/communautaires cohérents ; si le runtime de test reste bloqué, conserver explicitement cette limite. Ne pas avancer vers Raycaster/OrbitControls avant une validation réelle |
-| Dernière session | 2026-12-31 |
+| Prochaine étape | Rétablir la résolution DNS vers les CDN/registre npm, puis charger réellement Three.js r188 via import map et compiler contre three@0.188.0 + @types/three@0.188.0 (TypeScript 5.8) ; exécuter ensuite le test WebGL2 navigateur. Ne pas avancer vers Raycaster/OrbitControls avant validation réelle |
+| Dernière session | 2026-12-31 — test CDN r188 bloqué par DNS |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -5120,3 +5120,83 @@ Cette note évalue uniquement le sujet « graphe de scène et transformations »
 Reprendre le verrou d'intégration réelle en utilisant la seconde méthode explicitement documentée par Three.js : import map + CDN, en épinglant exactement la même version pour le cœur et les addons. Contrôler la disponibilité réelle de l'URL et l'exécution dans un navigateur ; ne pas confondre une page documentaire accessible avec un module chargé. Ensuite, récupérer des types compatibles et compiler strictement. Aucun passage à Raycaster/OrbitControls avant ces preuves.
 
 **Prochaine revue :** 2027-01-01 — rappel des matrices locales/mondes et transfert vers une hiérarchie de produit différente.
+
+
+---
+
+## Séance technique — Import map CDN, versionning et diagnostic de chargement Three.js r188
+
+**Date :** 2026-12-31  
+**Statut :** recherche de version et conception du test effectuées ; chargement réel du module bloqué par la résolution DNS de l'environnement ; aucune note attribuée.
+
+### Objectifs observables
+- Choisir une version Three.js immuable et cohérente pour un test reproductible.
+- Construire une import map qui résout le cœur et les addons vers le même CDN et la même version.
+- Distinguer une URL documentée ou indexée d'un module réellement téléchargé et exécuté.
+- Identifier une paire de définitions TypeScript versionnée avec le moteur.
+
+### Recherche et faits vérifiés
+1. La page officielle Three.js présente la version **r188** ; le registre npm expose le paquet **three@0.188.0** comme version `latest` au moment de cette séance.
+2. Le manuel officiel documente explicitement deux modes d'intégration : npm + outil de build (recommandé pour la plupart des projets) ou CDN + import map. Il précise que le cœur et les addons doivent provenir du **même CDN et de la même version**, faute de quoi des duplications ou incompatibilités peuvent apparaître.
+3. Le paquet `@types/three@0.188.0` est également publié. La page npm expose notamment un tag TypeScript 5.8 pour cette version ; cela donne une paire de versions cohérente à tester avec l'environnement TypeScript 5.8.3 déjà présent.
+4. Le CDN n'élimine pas le besoin d'un serveur HTTP local : les modules ES et les fonctionnalités du navigateur doivent être servis via une origine locale, pas simplement ouverts en `file://`.
+5. Le CDN est une voie de diagnostic/expérimentation utile, mais le manuel officiel avertit qu'une indisponibilité du fournisseur CDN peut casser le site en production. Pour un projet professionnel avec plusieurs dépendances, npm + build reste la voie recommandée.
+
+### Configuration reproductible préparée — non exécutée
+Version épinglée : `0.188.0`.
+
+Import map prévue :
+```html
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+  }
+}
+</script>
+```
+
+Test de chargement à placer dans un module de page servi localement :
+```js
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+console.info("Three.js revision:", THREE.REVISION);
+console.info("OrbitControls export:", typeof OrbitControls);
+```
+
+Résultat attendu lorsque le réseau sera disponible : révision `188`, export `OrbitControls` de type `function`, aucune erreur de résolution de module dans la console. Cet attendu est un critère de test, **pas un résultat obtenu**. L'addon est inclus uniquement pour vérifier le préfixe `three/addons/` ; aucun apprentissage OrbitControls n'est commencé.
+
+### Test réel effectué et résultat
+- Requête HTTP depuis l'environnement vers `https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js` : échec DNS, hôte `cdn.jsdelivr.net` non résolu ; code HTTP 000, aucun octet reçu.
+- Requête HTTP vers le même fichier via `unpkg.com` : échec DNS, hôte non résolu ; code HTTP 000.
+- Tentative de récupération des définitions depuis `raw.githubusercontent.com` : échec DNS également.
+- Une seconde tentative indépendante avec `requests` a reproduit les erreurs de résolution pour le cœur Three.js, l'addon et le fichier de types.
+- Le problème est donc toujours une absence de résolution DNS/réseau dans le runtime d'exécution. Les pages de documentation et les pages de métadonnées npm sont consultables via la recherche Web, mais cela ne télécharge ni n'exécute le module dans le navigateur de test.
+
+### Choix de version et compatibilité TypeScript
+- Moteur à tester : `three@0.188.0`.
+- Types à tester : `@types/three@0.188.0`.
+- Compilateur local constaté lors des séances précédentes : TypeScript 5.8.3.
+- Le registre publie un tag TS 5.8 pour `@types/three@0.188.0`. Cela justifie le choix de la paire, mais la compilation stricte réelle reste à effectuer après téléchargement.
+- Ne pas substituer un stub ambiant local à ces définitions dans le rapport de validation : un stub peut vérifier la syntaxe et quelques signatures inventées, pas la compatibilité réelle du paquet.
+
+### Évaluation
+**Non évalué.** La séance mesure la qualité du diagnostic d'intégration et la préparation du test, mais le chargement réel et l'exécution ne sont pas disponibles. Aucun score n'est ajouté et aucune progression de maîtrise n'est revendiquée.
+
+### Lacunes et prochaine action
+1. Restaurer l'accès DNS/réseau depuis le runtime, ou fournir un tarball npm vérifiable pour `three@0.188.0` et `@types/three@0.188.0`.
+2. Télécharger les paquets, vérifier leurs métadonnées et empreintes, puis installer les dépendances localement.
+3. Servir une page de test via HTTP local avec l'import map ci-dessus.
+4. Vérifier dans un navigateur réel : import du cœur, import de l'addon, `THREE.REVISION === "188"`, création du renderer WebGL2, rendu d'une géométrie, resize, réduction de mouvement, perte/restauration du contexte et nettoyage.
+5. Compiler séparément le code TypeScript contre les vrais types installés, en mode strict.
+6. Ne pas passer à Raycaster, OrbitControls en tant que sujet pédagogique, GLTFLoader ou aux shaders avant la validation effective du socle.
+
+### Sources consultées
+- Three.js Manual — Installation : https://threejs.org/manual/pages/installation.html — modes npm/CDN, import map, version unique, cohérence des addons et risques de disponibilité CDN.
+- Three.js — page officielle : https://threejs.org/ — version affichée r188.
+- npm — three : https://www.npmjs.com/package/three?activeTab=versions — version 0.188.0 publiée et tag latest.
+- npm — @types/three : https://www.npmjs.com/package/@types/three?activeTab=versions — version 0.188.0 et tags de compatibilité TypeScript, dont TS 5.8.
+
+**Prochaine revue :** 2027-01-01 — reprendre les matrices locales/mondes, puis seulement après rétablissement réseau exécuter le test d'import réel.

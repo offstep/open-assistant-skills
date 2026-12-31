@@ -32,7 +32,7 @@
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Séance Raycaster/picking étudiée ; prochaine étape : shaders/effets 3D, puis pipeline d'assets. Ensuite shaders/effets 3D, pipeline d'assets, puis capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Prochaine étape | Séance Raycaster/picking étudiée ; prochaine étape : shaders/effets 3D (GLSL, matériaux, post-processing, particules), puis pipeline d'assets et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
 | Dernière session | 2026-12-31 — Raycaster/picking : contrôleur de sélection compilé en strict et validé par harnais DOM synthétique |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.

@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (12 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 12 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (13 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 13 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Audit tactile/mobile du contrôleur et mesures de performance sur appareil modeste ; ensuite approfondir Raycaster, interactions de picking et contrôles de caméra, puis shaders/effets 3D. L'examen final devra produire un site web immersif complet pour le dépôt Open Agent Skills, avec conception, implémentation, tests, audit et déploiement ; cette réalisation reste à faire et n'est pas autorisée comme modification du dépôt avant la phase d'examen. |
-| Dernière session | 2026-12-31 — contrôleur Three.js corrigé : compilation stricte et tests adversariaux du JavaScript émis |
+| Prochaine étape | Étudier Raycaster, picking, couches d'interaction, occlusion et contrôles caméra ; construire un prototype de sélection 3D avec clavier/tactile et tests. Ensuite shaders/effets 3D, pipeline d'assets, puis capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — audit mobile/performance théorique et contrôleur Pointer Events tactile validé par compilation stricte et harnais DOM synthétique |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -5535,3 +5535,144 @@ Le livrable attendu est un véritable site web, pas uniquement une maquette :
 - MDN WebGL context restoration : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event
 
 **Intégrité :** seul `learning-academy/PROGRESS.md` est autorisé comme fichier persistant de formation. Aucun dépôt applicatif, branche, PR, release ou déploiement n'a été modifié.
+
+
+---
+
+## Séance technique — Interactions tactiles, robustesse Pointer Events et budget de rendu mobile
+
+**Date :** 2026-12-31  
+**Statut :** étudiée ; contrôleur TypeScript compilé en strict et exécuté dans un harnais DOM de navigateur avec PointerEvents synthétiques. Audit de pixels calculé mathématiquement. **Pas de test sur appareil mobile physique ni de benchmark GPU réel. Pas de note attribuée.**
+
+### Objectifs
+- Concevoir une interaction de scène 3D qui ne dépend pas du survol souris.
+- Prendre en charge souris, stylet et tactile avec une seule API.
+- Préserver le scroll vertical natif et gérer l'annulation de geste.
+- Éviter de recalculer à chaque événement pointermove.
+- Définir un budget de pixels réaliste pour les écrans à haute densité.
+- Identifier les métriques Three.js utiles sans confondre compteurs GPU et FPS.
+
+### Principes vérifiés dans les sources
+- Pointer Events unifie souris, stylet et tactile ; `pointerType` et `isPrimary` permettent de différencier les dispositifs et d'ignorer les pointeurs secondaires. MDN recommande de limiter le travail des gestionnaires et de viser des zones de contact suffisamment grandes. Source : https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events
+- `touch-action` annonce au navigateur les gestes qu'il peut gérer. Si le navigateur prend en charge un geste tactile, le flux peut être interrompu par `pointercancel`. Le choix doit donc être explicite et localisé. Source : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action
+- `touch-action: pan-y pinch-zoom` est un bon point de départ pour une zone de produit : le navigateur garde le défilement vertical et le zoom par pincement ; l'interaction horizontale personnalisée reste susceptible d'être annulée si le navigateur reprend le geste. Ne pas mettre `touch-action: none` sur une grande section de page sans nécessité forte.
+- Three.js recommande de dimensionner le canvas via CSS, d'utiliser la taille CSS réelle pour l'aspect caméra et de ne pas redimensionner le buffer inutilement. Source : https://threejs.org/manual/pages/responsive.html
+- `WebGLRenderer.info` expose notamment les appels de rendu, triangles et compteurs mémoire utiles au diagnostic ; ces nombres ne sont pas un score FPS. Source : https://threejs.org/docs/pages/WebGLRenderer.html
+
+### Budget de pixels — calcul effectué
+Formule :
+`pixels de dessin = largeur CSS × hauteur CSS × DPR²`.
+
+Cas illustratif : viewport de 390 × 844 pixels CSS. Les valeurs ci-dessous sont des calculs géométriques, pas des mesures de performances sur un téléphone.
+
+| DPR | Pixels par frame | Mégapixels/frame | Mégapixels/s à 60 FPS |
+|---:|---:|---:|---:|
+| 1,0 | 329 160 | 0,33 | 19,7 |
+| 1,5 | 740 610 | 0,74 | 44,4 |
+| 2,0 | 1 316 640 | 1,32 | 79,0 |
+| 3,0 | 2 962 440 | 2,96 | 177,7 |
+
+Passer de DPR 3 à 1,5 divise par quatre le nombre de pixels à traiter, à dimensions CSS égales. Ce n'est pas une garantie de quatre fois plus de FPS : les shaders, overdraw, transparences, textures, draw calls, CPU, mémoire et bande passante GPU influencent également le résultat.
+
+Budgets temporels de référence :
+- 60 FPS : environ 16,67 ms par frame.
+- 30 FPS : environ 33,33 ms par frame.
+Ces budgets sont des repères de conception, pas des résultats mesurés ni une promesse de fluidité.
+
+### Contrôleur TypeScript produit
+Le module `ProductPointerController` est autonome et n'utilise aucune dépendance externe. Il :
+- accepte le pointeur primaire seulement ;
+- ignore les boutons souris non principaux et les pointeurs secondaires ;
+- prend en charge le survol souris et le glissement tactile/stylet ;
+- capture le pointeur pendant le drag quand le navigateur l'autorise ;
+- gère `pointerup`, `pointercancel` et `lostpointercapture` ;
+- recentre la cible lors du départ du pointeur souris ;
+- normalise les coordonnées dans le rectangle de la cible ;
+- limite yaw/pitch à ±0,25 radian ;
+- coalesce les mouvements via un seul `requestAnimationFrame` et garde les dernières coordonnées numériques ;
+- retire les écouteurs et annule la frame en attente lors de `destroy()`.
+
+Extrait d'intégration CSS recommandé :
+```css
+.product-interaction {
+  touch-action: pan-y pinch-zoom;
+}
+```
+
+La classe complète compilée pendant la séance est résumée par les signatures et comportements suivants :
+- `constructor(element: HTMLElement, callback: (data: { yaw: number; pitch: number; isDragging: boolean }) => void)`
+- `handlePointerDown`: filtre `isPrimary`, bouton souris gauche, absence de pointeur déjà actif ; capture facultative.
+- `handlePointerMove`: suit le pointeur capturé ou le hover souris ; ne retient que `clientX/clientY`.
+- `queueUpdate` / `update`: une seule RAF, lecture du `getBoundingClientRect()`, garde sur dimensions nulles, normalisation et clamp.
+- `endDrag`: vide l'état actif puis libère la capture si elle existe.
+- `destroy`: retrait de tous les listeners, annulation RAF et libération défensive de la capture.
+
+**Compilation :**
+- TypeScript Playground officiel : https://www.typescriptlang.org/play/
+- TypeScript 6.0.3, mode `strict: true`.
+- Diagnostics : **0**.
+- Le module utilise uniquement les types DOM standard ; aucun type Three.js externe requis.
+
+### Tests exécutés — harnais DOM synthétique
+Le contrôleur exact a été exécuté dans un navigateur distant sur une cible simulée de 200 × 200 px, positionnée à (100, 50). Les événements PointerEvent étaient synthétiques ; ce n'est pas un essai sur écran tactile physique.
+
+| Cas | Résultat observé |
+|---|---|
+| Hover souris au centre | PASS — yaw 0, pitch 0 |
+| Drag tactile primaire du coin haut-gauche au coin bas-droit | PASS — yaw 0,25, pitch 0,25 |
+| Pointerdown secondaire | PASS — ignoré |
+| Pointermove d'un autre identifiant pendant le drag | PASS — ignoré |
+| pointercancel | PASS — état dragging terminé |
+| pointerleave souris | PASS — retour au centre |
+| Plusieurs pointermove avant une RAF | PASS — une callback, dernières coordonnées |
+| destroy appelé deux fois | PASS — pas d'exception |
+| Écouteurs retirés et absence de callback ultérieure | PASS |
+
+Calculs de normalisation indépendants :
+- Centre du rectangle → (0, 0).
+- Coin haut-gauche → (−0,25, −0,25).
+- Coin bas-droit → (+0,25, +0,25).
+- Coordonnées au-delà du rectangle → valeurs plafonnées à ±0,25.
+
+### Architecture d'interaction retenue
+- Souris : hover doux facultatif ; drag explicite pour faire tourner l'objet.
+- Tactile : pas d'hypothèse de hover ; drag horizontal dans la zone produit, scroll vertical conservé.
+- Stylet : même modèle Pointer Events.
+- Multi-touch : pointeurs non primaires ignorés dans ce contrôleur minimal ; le zoom/rotation multi-touch demanderait un contrôleur séparé.
+- Accessibilité : ne pas faire du drag le seul moyen d'action. Ajouter des boutons visibles « tourner à gauche/droite », une alternative clavier et un libellé accessible pour les commandes.
+- Mouvement : pas d'animation autonome dans le contrôleur ; respecter `prefers-reduced-motion` dans les transitions CSS et dans toute animation de scène associée.
+- `pointercancel` doit toujours libérer l'état d'interaction ; ne pas appeler `preventDefault()` systématiquement pour voler le scroll au navigateur.
+
+### Audit de performance à appliquer à une scène réelle
+Mesures à collecter sur appareil réel ou émulateur explicitement identifié :
+1. FPS et distribution du temps de frame (médiane, p95), pas seulement la moyenne.
+2. Draw calls et triangles via `renderer.info.render.calls` et `renderer.info.render.triangles`.
+3. Géométries et textures via `renderer.info.memory`.
+4. Résolution réelle du drawing buffer, DPR utilisé et dimensions CSS.
+5. Temps CPU des handlers et de la boucle, chargement/décodage des textures, mémoire et chauffe au fil du temps.
+6. Tests à 30/60 Hz si disponibles, viewport portrait/paysage, DPR élevés et throttling CPU/GPU.
+7. Comparaison avec fallback statique sans WebGL et avec reduced-motion.
+Ne pas fixer un nombre universel de triangles ou de draw calls comme seuil mobile : les limites dépendent du GPU, du shader, du matériau, du nombre de passes et du contenu.
+
+### Limites et erreurs encore ouvertes
+- Aucun téléphone physique n'a été testé.
+- Le harnais DOM utilise des événements synthétiques et une capture simulée ; il ne prouve pas la qualité du geste sur Safari iOS/Android ni le comportement réel du système de scroll.
+- Aucun FPS, p95 frame time, consommation mémoire GPU, chauffe ou consommation énergétique n'a été mesuré.
+- Le DPR 1,5 est un compromis initial du prototype, à adapter dynamiquement après mesure.
+- Le contrôleur ne fournit pas encore les boutons clavier accessibles ni le multi-touch.
+- `touch-action: pan-y pinch-zoom` est la recommandation d'intégration à vérifier sur navigateurs cibles ; le code TypeScript compile indépendamment de cette règle CSS.
+
+### Évaluation
+**Non noté.** Le compilateur strict et les tests synthétiques prouvent des propriétés ciblées, mais ne remplacent pas une validation physique mobile, un audit d'accessibilité ou un benchmark GPU. Aucune maîtrise mobile complète n'est revendiquée.
+
+### Prochaine étape
+Étudier Three.js Raycaster et les systèmes d'interaction : raycasting, coordonnées normalisées, couches, picking, occlusion, objets sélectionnables, hover vs click/tap, clavier, hit targets, et contrôles de caméra. Produire un prototype de scène interactive avec tests synthétiques et audit accessibilité. Continuer ensuite shaders/effets, assets, performance et examen final.
+
+### Sources
+- MDN — Pointer events : https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events
+- MDN — `touch-action` : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action
+- Three.js — Responsive Design : https://threejs.org/manual/pages/responsive.html
+- Three.js — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html
+- TypeScript Playground : https://www.typescriptlang.org/play/
+
+**Intégrité :** seul `learning-academy/PROGRESS.md` est modifié dans le dépôt, conformément à l'autorisation permanente. Aucun fichier de l'application ou de site web n'a été modifié. L'examen final du site Open Agent Skills reste planifié, pas commencé.

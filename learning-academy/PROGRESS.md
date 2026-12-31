@@ -5901,3 +5901,164 @@ Pas de vrai package Three.js ni de vrais triangles/rendu dans cette séance ; pa
 - W3C Keyboard 2.1.1 : https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
 
 **Intégrité :** aucun fichier applicatif, branche produit, PR, release ou déploiement modifié.
+
+
+### Annexe — Source complète du prototype ScenePicker
+
+Le code ci-dessous est le module compilé et exécuté dans le harnais synthétique décrit plus haut.
+
+~~~typescript
+import type { Camera, Object3D, Raycaster, Vector2 } from 'three';
+
+type PickerIntersection = { object: Object3D; distance: number };
+type PickerRaycaster = Pick<Raycaster, 'setFromCamera' | 'intersectObjects'>;
+type PickerHandlers = {
+  onSelect: (actionId: string | null) => void;
+  onHover?: (actionId: string | null) => void;
+};
+type PointerStart = { id: number; x: number; y: number };
+
+export class ScenePicker {
+  private readonly ndc = { x: 0, y: 0 } as Vector2;
+  private readonly actionables = new Map<string, Object3D>();
+  private pointerStart: PointerStart | null = null;
+  private hoverPoint: { x: number; y: number } | null = null;
+  private hoverFrame: number | null = null;
+  private hoveredId: string | null = null;
+  private destroyed = false;
+
+  constructor(
+    private readonly canvas: HTMLElement,
+    private readonly scene: Object3D,
+    private readonly camera: Camera,
+    private readonly pickRoots: Object3D[],
+    private readonly raycaster: PickerRaycaster,
+    private readonly handlers: PickerHandlers,
+    private readonly movementThreshold = 8,
+  ) {
+    this.indexActionables();
+    canvas.addEventListener('pointerdown', this.onPointerDown);
+    canvas.addEventListener('pointerup', this.onPointerUp);
+    canvas.addEventListener('pointercancel', this.onPointerCancel);
+    canvas.addEventListener('pointermove', this.onPointerMove);
+    canvas.addEventListener('pointerleave', this.onPointerLeave);
+  }
+
+  private indexActionables(): void {
+    const visit = (object: Object3D): void => {
+      const id = object.userData.actionId;
+      if (typeof id === 'string' && id.length > 0) this.actionables.set(id, object);
+      for (const child of object.children) visit(child);
+    };
+    for (const root of this.pickRoots) visit(root);
+  }
+
+  private getActionId(object: Object3D): string | null {
+    let current: Object3D | null = object;
+    while (current) {
+      const id = current.userData.actionId;
+      if (typeof id === 'string' && this.actionables.has(id)) return id;
+      current = current.parent;
+    }
+    return null;
+  }
+
+  private pick(clientX: number, clientY: number): string | null {
+    const rect = this.canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+
+    this.ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    this.ndc.y = 1 - ((clientY - rect.top) / rect.height) * 2;
+
+    this.scene.updateMatrixWorld(true);
+    this.camera.updateMatrixWorld(true);
+    this.raycaster.setFromCamera(this.ndc, this.camera);
+
+    const hits = this.raycaster.intersectObjects(this.pickRoots, true) as PickerIntersection[];
+    if (hits.length === 0) return null;
+    return this.getActionId(hits[0].object);
+  }
+
+  private onPointerDown = (event: PointerEvent): void => {
+    if (this.destroyed || !event.isPrimary) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (this.pointerStart) return;
+    this.pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    try { this.canvas.setPointerCapture(event.pointerId); } catch { /* optional */ }
+  };
+
+  private onPointerUp = (event: PointerEvent): void => {
+    const start = this.pointerStart;
+    if (!start || start.id !== event.pointerId) return;
+    this.pointerStart = null;
+    try {
+      if (this.canvas.hasPointerCapture(event.pointerId)) this.canvas.releasePointerCapture(event.pointerId);
+    } catch { /* browser may already have released it */ }
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > this.movementThreshold) return;
+    this.handlers.onSelect(this.pick(event.clientX, event.clientY));
+  };
+
+  private onPointerCancel = (event: PointerEvent): void => {
+    if (this.pointerStart?.id !== event.pointerId) return;
+    this.pointerStart = null;
+    try {
+      if (this.canvas.hasPointerCapture(event.pointerId)) this.canvas.releasePointerCapture(event.pointerId);
+    } catch { /* pointer capture may already be gone */ }
+  };
+
+  private onPointerMove = (event: PointerEvent): void => {
+    if (this.destroyed || event.pointerType !== 'mouse' || this.pointerStart) return;
+    this.hoverPoint = { x: event.clientX, y: event.clientY };
+    if (this.hoverFrame === null) this.hoverFrame = requestAnimationFrame(this.flushHover);
+  };
+
+  private flushHover = (): void => {
+    this.hoverFrame = null;
+    if (this.destroyed || !this.hoverPoint) return;
+    const point = this.hoverPoint;
+    this.hoverPoint = null;
+    const nextId = this.pick(point.x, point.y);
+    if (nextId === this.hoveredId) return;
+    this.hoveredId = nextId;
+    this.handlers.onHover?.(nextId);
+  };
+
+  private onPointerLeave = (event: PointerEvent): void => {
+    if (event.pointerType !== 'mouse' || this.pointerStart) return;
+    this.hoverPoint = null;
+    if (this.hoverFrame !== null) cancelAnimationFrame(this.hoverFrame);
+    this.hoverFrame = null;
+    if (this.hoveredId !== null) {
+      this.hoveredId = null;
+      this.handlers.onHover?.(null);
+    }
+  };
+
+  public selectById(actionId: string): void {
+    if (this.destroyed) return;
+    this.handlers.onSelect(this.actionables.has(actionId) ? actionId : null);
+  }
+
+  public destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.canvas.removeEventListener('pointerdown', this.onPointerDown);
+    this.canvas.removeEventListener('pointerup', this.onPointerUp);
+    this.canvas.removeEventListener('pointercancel', this.onPointerCancel);
+    this.canvas.removeEventListener('pointermove', this.onPointerMove);
+    this.canvas.removeEventListener('pointerleave', this.onPointerLeave);
+    if (this.hoverFrame !== null) cancelAnimationFrame(this.hoverFrame);
+    this.hoverFrame = null;
+    if (this.pointerStart) {
+      try {
+        if (this.canvas.hasPointerCapture(this.pointerStart.id)) {
+          this.canvas.releasePointerCapture(this.pointerStart.id);
+        }
+      } catch { /* defensive cleanup */ }
+    }
+    this.pointerStart = null;
+    this.hoverPoint = null;
+    this.actionables.clear();
+  }
+}
+~~~

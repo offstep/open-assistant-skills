@@ -5850,3 +5850,54 @@ class ProductPointerController {
 ```
 
 **Note d'intégrité :** cette annexe reprend la source effectivement compilée et testée dans le Playground. Les tests DOM synthétiques ne certifient pas le comportement tactile physique sur tous les navigateurs.
+
+
+---
+
+## Séance technique — Three.js Raycaster et picking accessible
+
+**Date :** 2026-12-31  
+**Statut :** étudiée ; prototype TypeScript compilé en strict avec déclarations locales minimales, puis exécuté dans un harnais DOM synthétique Node.js. Aucun test de rendu réel ni test tactile physique. Pas de note attribuée.
+
+### Objectifs et concepts
+- Convertir les coordonnées du pointeur en NDC : x et y entre -1 et +1. Le haut-gauche vaut (-1,+1), le centre (0,0), le bas-droite (+1,-1).
+- Construire le rayon avec Raycaster.setFromCamera(ndc, camera). Toujours normaliser par le rectangle du canvas, pas par la fenêtre entière si le canvas n'occupe pas tout l'écran.
+- Les intersections sont triées de la plus proche à la plus éloignée ; elles exposent notamment distance, point, face, uv et object.
+- intersectObjects(roots, true) parcourt les descendants. Limiter les racines testées pour contrôler le coût CPU.
+- Un mesh enfant peut hériter d'une action depuis un parent via userData.actionId.
+- Pour respecter l'occlusion, inclure dans les racines de picking les objets interactifs ET les obstacles visuels. La première intersection est décisive : si elle n'a pas d'action, elle bloque la sélection. Raycaster.layers filtre les objets testés ; un obstacle absent de la couche ne bloquera pas.
+- Hover souris coalescé avec requestAnimationFrame ; sélection clic/tap sur pointerdown/pointerup primaire avec seuil de déplacement de 8 px ; pointercancel annule et libère la capture.
+- Le canvas n'est jamais le seul moyen d'action : fournir des boutons HTML natifs avec libellés, focus visible et activation clavier. WCAG 2.1.1 demande l'accès clavier ; WCAG 2.2 SC 2.5.7 prévoit une alternative au glissement ; SC 2.5.8 définit une cible minimale de 24×24 CSS px sous conditions, tandis que 44×44 px est le critère renforcé AAA.
+
+### Livrable
+Création de ScenePicker : index des actionId, conversion NDC, mise à jour des matrices monde, Raycaster, sélection du premier hit, remontée des parents, hover souris sur RAF, clic/tap avec seuil, annulation, API selectById pour commandes HTML et destroy idempotent.
+
+Exemple de commandes sémantiques :
+~~~html
+<div class="scene-controls" aria-label="Objets de la scène">
+  <button type="button" data-object-id="orb">Sélectionner la sphère</button>
+  <button type="button" data-object-id="ring">Sélectionner l’anneau</button>
+</div>
+<p id="scene-status" aria-live="polite"></p>
+~~~
+
+Intégration tactile de départ : touch-action: pan-y pinch-zoom ; commandes avec une zone de confort de 44×44 CSS px et focus-visible.
+
+### Vérification
+- Node.js 22.16.0 ; TypeScript 5.8.3.
+- Compilation tsc --strict : 0 diagnostic, mais avec déclarations ambiantes locales minimales, pas les types officiels Three.js.
+- Harnais Node simulant canvas, caméra, scène, Raycaster et PointerEvents.
+- PASS : conversion NDC ; action sur parent ; obstacle plus proche bloque l'objet arrière ; glissement non interprété comme clic ; API selectById valide/invalide ; hover coalescé sur une RAF ; pointercancel libère la capture ; dimensions canvas nulles ; destroy appelé deux fois.
+- Une assertion flottante exacte a d'abord échoué à cause de l'arrondi binaire (-0.19999999999999996) ; remplacée par une comparaison avec tolérance. Le harnais final passe.
+
+### Limites et lacunes
+Pas de vrai package Three.js ni de vrais triangles/rendu dans cette séance ; pas de test navigateur, mobile physique, Safari/iOS, Android réel, WebXR, shader déformant, texture à trous alpha ou scène volumineuse. Le code est un prototype logique, pas une preuve de performance GPU ou d'accessibilité certifiée. Prochaine vérification : Three.js r188 réel, caméra perspective, meshes et occluders réels, puis contrôles caméra.
+
+### Sources
+- Three.js Raycaster API : https://threejs.org/docs/pages/Raycaster
+- Three.js Picking : https://threejs.org/manual/pages/picking.html
+- Three.js Object3D : https://threejs.org/docs/pages/Object3D.html
+- W3C WCAG 2.2 : https://www.w3.org/TR/WCAG22/
+- W3C Keyboard 2.1.1 : https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+
+**Intégrité :** aucun fichier applicatif, branche produit, PR, release ou déploiement modifié.

@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-30 (filière POD clôturée ; nouvelle filière sites web immersifs ouverte).
+> **Dernière mise à jour :** 2026-12-31 (filière POD clôturée ; progression sites web immersifs et intégration réelle Three.js r188 mise à jour).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (9 séances documentées, dont deux reprises évaluatives, un diagnostic d'environnement, un approfondissement du graphe de scène et un diagnostic CDN ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 9 séances techniques documentées (langages 3D ; CSS 3D/TypeScript ; animations JS/TS ; scène Three.js ; diagnostic d'intégration réelle ; graphe de scène et matrices) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (9 séances documentées ; import CDN r188, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 9 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation TypeScript contre les vrais types encore non vérifiée ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Rétablir la résolution DNS vers les CDN/registre npm, puis charger réellement Three.js r188 via import map et compiler contre three@0.188.0 + @types/three@0.188.0 (TypeScript 5.8) ; exécuter ensuite le test WebGL2 navigateur. Ne pas avancer vers Raycaster/OrbitControls avant validation réelle |
-| Dernière session | 2026-12-31 — test CDN r188 bloqué par DNS |
+| Prochaine étape | Obtenir un environnement npm/TypeScript fonctionnel pour installer three@0.188.0 et @types/three@0.188.0, puis compiler en strict contre les vrais types. Étendre ensuite les tests navigateur au contrôleur complet (ResizeObserver, reduced motion, visibilité, nettoyage multi-instance). L'import, le rendu WebGL2 et la perte/restauration du contexte r188 sont déjà validés dans un navigateur distant isolé. Ne pas avancer vers Raycaster/OrbitControls comme sujet pédagogique avant validation TypeScript et cycle de vie complet |
+| Dernière session | 2026-12-31 — intégration navigateur Three.js r188 validée ; types TypeScript réels encore à vérifier |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 

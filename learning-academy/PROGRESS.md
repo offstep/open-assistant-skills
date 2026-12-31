@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (15 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 15 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (16 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2 et perte/restauration du contexte validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 16 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Séance shaders GLSL étudiée ; prochaine étape : validation réelle du shader dans un navigateur, effets de profondeur/particules, puis pipeline d'assets et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Prochaine étape | Séance GLSL auditée et code TypeScript corrigé ; compilation TypeScript stricte validée avec stub, mais compilation GPU non obtenue (Chromium/EGL indisponible et CDN inaccessible). Prochaine étape : reprendre la compilation GLSL/WebGL2 dans un navigateur fonctionnel, puis profondeur/particules, pipeline d'assets et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
 | Dernière session | 2026-12-31 — GLSL : shader holographique vertex/fragment, intégration ShaderMaterial, compilation TypeScript avec stub et tests numériques de bornes |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -6246,7 +6246,7 @@ Environnement :
 ~~~typescript
 import { Color, FrontSide, ShaderMaterial } from 'three';
 
-export const hologramVertexShader = \`
+export const hologramVertexShader = `
 uniform float uTime;
 uniform float uAmplitude;
 uniform float uFrequency;
@@ -6266,9 +6266,9 @@ void main() {
   vWave = wave;
   gl_Position = projectionMatrix * mvPosition;
 }
-\`;
+`;
 
-export const hologramFragmentShader = \`
+export const hologramFragmentShader = `
 uniform float uTime;
 uniform float uGlow;
 uniform vec3 uColorA;
@@ -6290,7 +6290,7 @@ void main() {
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
-\`;
+`;
 
 export function createHologramMaterial(): ShaderMaterial {
   return new ShaderMaterial({
@@ -6334,3 +6334,57 @@ updateHologramTime(hologram, elapsedSeconds, prefersReducedMotion);
 ~~~
 
 Note : la coque doit être testée avec un mesh opaque sous-jacent et une caméra réelle. Le léger facteur d'échelle est un point de départ, pas une valeur universelle.
+
+
+### Séance 16 — Audit correctif du shader holographique et validation GPU bloquée (2026-12-31)
+
+**Objectif :** reprendre le livrable HologramShell de la séance précédente, vérifier le code réellement enregistré, corriger les défauts de source, puis tenter une compilation et un rendu WebGL2 réels.
+
+#### 1. Audit du code enregistré
+
+La lecture de l'annexe a révélé un défaut concret : les délimiteurs de template TypeScript étaient écrits avec un antislash avant les accents graves (`\``). Dans le fichier source, ces caractères étaient littéraux et rendaient les deux chaînes GLSL invalides en TypeScript. La version de l'annexe a été corrigée en retirant ces antislashs, sans changer les équations du shader.
+
+#### 2. Vérification TypeScript
+
+- Reconstitution du module complet HologramShell avec les chaînes GLSL corrigées.
+- Compilation exécutée avec TypeScript 5.8.3 en mode strict :
+  `tsc --strict --noEmit --target ES2022 --module ES2022 --moduleResolution bundler --lib ES2022,DOM /tmp/three.d.ts /tmp/hologram.ts`
+- Résultat : **0 diagnostic**.
+- Limite : `three.d.ts` est un stub local minimal ; ce résultat valide la syntaxe TypeScript et le contrat minimal utilisé, pas la compatibilité complète avec les déclarations officielles Three.js r188, ni la compilation GLSL.
+
+#### 3. Tentative de compilation GPU
+
+Un banc de test GLSL WebGL2 isolé a été préparé à partir des deux shaders. Le navigateur Chromium local est présent, mais le lancement headless avec ANGLE/SwiftShader n'a pas pu initialiser EGL : erreur XCB / EGL_NOT_INITIALIZED. Le processus a été arrêté après délai d'attente.
+
+En parallèle, le téléchargement du module Three.js r188 depuis jsDelivr a échoué à cause d'une résolution DNS indisponible (`Could not resolve host: cdn.jsdelivr.net`). Aucun navigateur distant contrôlable n'est exposé par les connecteurs disponibles dans cette session.
+
+**Résultat :** aucune compilation GLSL, aucun lien de programme GPU et aucun rendu WebGL2 ne sont déclarés réussis. Le test numérique antérieur reste uniquement une vérification mathématique des bornes ; il ne remplace pas une compilation GPU.
+
+#### 4. Revue technique et points de vigilance
+
+- `ShaderMaterial` est destiné à `WebGLRenderer`; Three.js documente le passage des uniforms et attributs intégrés. Les uniforms doivent correspondre exactement aux noms utilisés dans les shaders.
+- Les chunks `tonemapping_fragment` et `colorspace_fragment` sont conservés dans le fragment shader afin de respecter la chaîne de sortie Three.js lorsque `toneMapped: true`.
+- Le matériau transparent avec `depthWrite: false` est un choix de départ pour une coque holographique superposée à un mesh opaque ; il faut vérifier le tri, le rendu des faces et le halo sur une scène réelle.
+- La normale utilisée pour le Fresnel n'est pas recalculée à partir de la surface déformée. L'approximation est acceptable pour une petite amplitude initiale, mais un effet de déformation plus fort nécessitera une normale cohérente ou une approche différente.
+- La coque légèrement agrandie à 1.006 est une hypothèse de départ, pas une valeur universelle ; contrôler les intersections et artefacts visuels en situation réelle.
+- La formule de scanline et les valeurs d'alpha/intensité doivent être ajustées visuellement sur plusieurs tailles d'écran ; aucun jugement esthétique ou de performance n'est établi à ce stade.
+
+#### 5. Évaluation
+
+**Non notée.** L'audit a identifié et corrigé un défaut de code réel, et le TypeScript passe le contrôle strict avec stub. Mais l'objectif principal de la séance — compiler et rendre le shader sur un GPU WebGL2 — n'a pas pu être exécuté. Aucun score ne serait justifié.
+
+#### 6. Prochaine étape
+
+1. Obtenir un environnement de navigateur avec WebGL2 opérationnel et accès à Three.js r188 (ou un paquet local vérifié).
+2. Compiler les shaders et vérifier les logs vertex/fragment ainsi que le statut de link.
+3. Rendre la coque sur une sphère avec un mesh opaque sous-jacent ; inspecter transparence, Fresnel, scanlines, z-fighting et gestion colorimétrique.
+4. Comparer avec/sans post-processing bloom, puis mesurer le temps de frame et les compteurs renderer.info.
+5. Ensuite seulement, passer aux effets de profondeur, particules et pipeline Blender → glTF/GLB.
+
+**Sources consultées :**
+- Three.js — ShaderMaterial : https://threejs.org/docs/pages/ShaderMaterial
+- Three.js — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer
+- Three.js — Color Management : https://threejs.org/manual/pages/color-management.html
+- Three.js — Post Processing : https://threejs.org/manual/pages/post-processing.html
+
+**Intégrité :** seul le carnet pédagogique autorisé est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.

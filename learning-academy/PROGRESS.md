@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (21 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 21 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; tests réels : Points shader/InstancedMesh (1 200 particules, 1 draw call chacun), 300 Sprites (301 draw calls avec un mesh bloqueur), profondeur (occlusion vérifiée par lecture pixel), shader GLSL post-process personnalisé (1 draw call, 2 triangles), 0 erreur shader/WebGL ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (22 séances documentées ; TSL procédural avec uniformes, bruit et déformation de sommets validé sur Three.js r188/WebGL2 dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 22 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map ; contrôleur strictement typé contre les vrais types @types/three ; tests WebGL2 réels : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process personnalisé et TSL ; TSL `triNoise3D`, `uniform`, `positionNode` avec comparaison de pixels prouvant le changement de rendu après mise à jour des uniformes ; WebGPU natif non disponible dans le navigateur distant (WebGLBackend utilisé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | HologramShell, bloom, particules Points, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés sur WebGL2 réel avec Three.js r188. Prochaine étape : étudier TSL (Three.js Shading Language), les nœuds de matériaux et le pipeline Blender → glTF/GLB ; poursuivre les tests responsive/mobile et l’accessibilité, puis capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Séance 21 : TSL MeshBasicNodeMaterial, dégradé animé position/temps et redimensionnement validés avec Three.js r188 ; WebGPU indisponible dans le navigateur distant, WebGPURenderer a utilisé WebGLBackend automatiquement ; 0 erreur shader/console |
+| Prochaine étape | Étudier le pipeline Blender → glTF/GLB : export, textures, matériaux, animations, compression et chargement Three.js/GLTFLoader ; poursuivre responsive/mobile/accessibilité et mesures de performance, puis capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — Séance 22 : matériau TSL procédural avec `triNoise3D`, `uniform`, `positionNode` et déplacement le long des normales ; Three.js r188/WebGLBackend, 0 erreur, mise à jour uniforme couleur/amplitude avec 658 320 octets modifiés sur 1 316 640 lors d'une comparaison RGBA 390×844 ; WebGPU natif indisponible |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -7014,3 +7014,80 @@ Le test confirme une règle de validation : ne pas conclure « WebGPU testé » 
 #### Prochaine étape
 Approfondir TSL : uniforms contrôlables, fonctions procédurales, positionNode, normalNode, texture nodes et effets de déformation ; tenter un backend WebGPU natif dans un environnement compatible. Puis pipeline Blender → glTF/GLB, responsive/mobile/accessibilité et capstone Open Agent Skills.
 
+
+
+### Séance 22 — TSL : uniformes, bruit procédural et déformation de sommets (2026-12-31)
+
+**Statut :** étudiée et validée par un test d'intégration réel sur Three.js r188 dans un navigateur distant isolé. Pas de note attribuée : il s'agit d'un test technique ciblé, pas d'un examen indépendant de maîtrise.
+
+**Objectifs**
+- Distinguer la construction du graphe TSL de son exécution GPU.
+- Piloter des paramètres shader avec des uniformes modifiables depuis JavaScript.
+- Utiliser du bruit procédural pour générer des variations spatiales.
+- Modifier les sommets avec `positionNode` sans calculer les positions sur le CPU.
+- Vérifier qu'une mise à jour d'uniforme change réellement l'image rendue.
+
+**Notions étudiées**
+- `uniform(value)` crée un nœud uniforme ; la valeur JavaScript se modifie via `.value` sans reconstruire le graphe.
+- `triNoise3D(position, speed, time)` produit une variation procédurale 3D pilotée par la position et le temps.
+- `positionLocal` et `normalLocal` fournissent la position et la normale en espace local.
+- `material.positionNode` remplace le calcul de position locale par le nœud fourni. Pour conserver la géométrie initiale et lui ajouter un déplacement : `positionLocal.add(displacement)`.
+- `MeshBasicNodeMaterial` permet de vérifier le graphe de couleur sans introduire de dépendance à l'éclairage de scène ; `MeshStandardNodeMaterial` convient lorsque le matériau doit réagir aux lumières.
+- Les nœuds TSL sont des descriptions de calcul GPU, pas des boucles JavaScript exécutées sommet par sommet.
+
+**Livrable pratique — matériau procédural de sphère**
+Extrait conceptuel réellement utilisé dans le test r188 :
+
+```js
+const amplitude = uniform(0.2);
+const surfaceColor = uniform(new THREE.Color(0xff0000));
+
+const noiseValue = triNoise3D(
+  positionLocal.mul(5.0).add(vec3(0.0, time, 0.0)),
+  1.0,
+  time
+);
+
+const displacement = normalLocal
+  .mul(noiseValue)
+  .mul(amplitude);
+
+material.positionNode = positionLocal.add(displacement);
+material.colorNode = mix(
+  color(0x0000ff),
+  surfaceColor,
+  noiseValue.add(1.0).mul(0.5)
+);
+
+// Modification sans reconstruire le graphe :
+amplitude.value = 0.35;
+surfaceColor.value.setHex(0x0000ff);
+```
+
+Le test a utilisé un graphe TSL avec uniforme d'amplitude, uniforme de couleur, bruit procédural, déplacement le long des normales et couleur interpolée. Le fragment exact de code ci-dessus décrit les nœuds testés ; les paramètres de temps ont été passés dans l'exécution navigateur.
+
+**Validation réelle**
+- Version : Three.js r188.
+- Renderer : `WebGPURenderer`, backend réellement sélectionné : `WebGLBackend`.
+- `navigator.gpu.requestAdapter()` : aucun adaptateur retourné. Le test ne valide donc pas le backend WebGPU natif.
+- Compilation/rendu du matériau TSL : aucune erreur shader ni erreur console dans le run final.
+- Scène rendue puis redimensionnée à 390 × 844.
+- Comparaison de deux images RGBA lues immédiatement après rendu avec `gl.readPixels` : 658 320 octets différents sur 1 316 640 octets au total (50 %), avec échantillons passant du rouge [255,0,0,255] au bleu [0,0,255,255]. Cela confirme que la mise à jour des uniformes change le rendu.
+- Les premiers essais de lecture via `readRenderTargetPixelsAsync` ont échoué dans ce backend avec « Invalid value used as weak map key » ; lire le canvas après composition renvoyait des zéros, le buffer ayant été effacé. La vérification finale a été corrigée en lisant le buffer WebGL2 immédiatement après le rendu. Cette limitation de lecture est consignée et ne doit pas être masquée.
+- Les compteurs `renderer.info` affichés lors des rendus successifs étaient cumulatifs ; ils ne sont pas interprétés comme un coût par frame.
+
+**Erreurs et limites**
+- Le test prouve l'exécution du graphe et le changement visuel après mise à jour des uniformes, mais la comparaison rouge/bleu ne mesure pas isolément l'effet géométrique de l'amplitude. Un test supplémentaire devra isoler amplitude seule et mesurer la silhouette ou les positions.
+- WebGPU natif non testé, car aucun adaptateur n'était disponible.
+- Pas de test sur téléphone physique, pas de FPS/p95, GPU time, consommation, chauffe ou comparaison navigateur.
+- Le test navigateur distant ne remplace pas une validation sur l'environnement de production cible.
+
+**Sources officielles consultées le 2026-12-31**
+- Three.js — TSL : https://threejs.org/docs/pages/TSL.html — uniformes, bruit procédural, fonctions et nœuds.
+- Three.js — NodeMaterial : https://threejs.org/docs/pages/NodeMaterial.html — `positionNode`, `normalNode`, `outputNode`.
+- Three.js — WebGPURenderer : https://threejs.org/manual/pages/webgpurenderer — backend WebGPU et fallback WebGL.
+- Three.js — WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — rendu et diagnostics.
+
+**Évaluation :** non notée. Le test est une preuve d'intégration ciblée, pas une évaluation indépendante complète. Aucun examinateur indépendant n'a été sollicité.
+
+**Prochaine étape :** pipeline Blender → glTF/GLB, optimisation des meshes et textures, matériaux PBR, animations, compression et chargement avec GLTFLoader ; ensuite audits responsive, accessibilité et performance avant l'examen capstone Open Agent Skills.

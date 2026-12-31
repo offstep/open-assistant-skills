@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2026-12-31 (filière POD clôturée ; progression sites web immersifs et intégration réelle Three.js r188 mise à jour).
+> **Dernière mise à jour :** 2027-01-01 (séance 24 : compression Draco/Meshopt/KTX2 et optimisation des assets 3D).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (23 séances documentées ; pipeline glTF/GLB étudié et GLTFLoader r188 testé sur deux assets Khronos réels : Duck et CesiumMan, rendu/responsive et lecture d'animation validés ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 23 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map ; contrôleur strictement typé contre les vrais types @types/three ; tests WebGL2 réels : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process personnalisé, TSL et chargement GLB ; Duck.glb : 1 mesh, 1 matériau, 1 texture, 4 212 triangles, rendu 320×240 puis 390×844 ; CesiumMan.glb : 1 mesh skinné, 1 squelette, clip 2 s, AnimationMixer et changement de pose vérifiés ; WebGPU natif non disponible dans le navigateur distant ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, pipeline Blender→glTF/GLB et optimisation des assets (24 séances documentées ; chargements réels GLTFLoader r188 sur Duck et CesiumMan ; rendu shader/bloom/particles/TSL ; compression Draco/Meshopt/KTX2 étudiée et configuration de chargement documentée ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 24 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map ; contrôleur strictement typé contre les vrais types @types/three ; tests WebGL2 réels : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process personnalisé, TSL et chargement GLB ; Duck.glb : 1 mesh, 1 matériau, 1 texture, 4 212 triangles, rendu 320×240 puis 390×844 ; CesiumMan.glb : 1 mesh skinné, 1 squelette, clip 2 s, AnimationMixer et changement de pose vérifiés ; séance 24 : étude documentée de Draco, Meshopt et KTX2/Basis, configuration TypeScript de GLTFLoader avec décodeurs, budgets réseau/GPU et protocole de benchmark ; aucun asset compressé n'a été réellement comparé dans cette séance ; WebGPU natif non disponible dans le navigateur distant ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Approfondir les formats de textures et compression (Draco, Meshopt, KTX2/Basis), budgets de géométrie et pipeline d'assets ; réaliser un test comparatif de chargement et de tailles sur un petit modèle, puis audits responsive, accessibilité et performance avant le capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Séance 23 : Blender→glTF/GLB et GLTFLoader ; deux modèles Khronos chargés avec Three.js r188 ; Duck.glb rendu et redimensionné, CesiumMan.glb clip `animation_0` joué via AnimationMixer (0,96 s simulée, pose osseuse modifiée), aucune erreur rapportée ; pas de véritable export Blender effectué |
+| Prochaine étape | Construire un protocole de benchmark reproductible sur variantes identiques d'un modèle : GLB brut, Draco, Meshopt et textures KTX2 ; collecter tailles transférées, temps de chargement/décodage, mémoire et rendu. Obtenir de vrais assets compressés ou un exporteur Blender disponible ; ensuite audits responsive, accessibilité, performance et préparation du capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2027-01-01 — Séance 24 : compression et optimisation des assets 3D ; distinction Draco/Meshopt/KTX2-Basis, configuration GLTFLoader, budget texture 2048² ; pas de benchmark réel d'assets compressés ni de note ; prochaine étape : comparaison mesurée de variantes compressées |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -7181,3 +7181,127 @@ mixer.update(deltaSeconds);
 **Amélioration de méthode :** séparer systématiquement validation du loader, validation de l'exporteur et validation sur appareil cible. Un asset tiers chargé avec succès ne prouve pas que le pipeline de production Blender est correctement configuré.
 
 **Prochaine étape :** approfondir Draco, Meshopt, KTX2/Basis, tailles d'assets et budgets GPU ; comparer ensuite les variantes compressées et non compressées sans confondre taille réseau, temps de décodage et coût de rendu.
+
+
+### Séance 24 — Compression et optimisation des assets 3D : Draco, Meshopt et KTX2/Basis (2027-01-01)
+
+**Statut :** notions étudiées, architecture de chargement et livrable TypeScript préparés. Les APIs officielles Three.js ont été vérifiées dans la documentation actuelle. Aucun asset Draco/Meshopt/KTX2 n'a été chargé et comparé dans un navigateur pendant cette séance ; aucune mesure de taille ou de temps n'est revendiquée. Pas de note attribuée.
+
+#### Objectifs
+- Distinguer compression de géométrie, compression de buffers glTF et compression de textures.
+- Configurer GLTFLoader avec les décodeurs correspondants.
+- Comprendre le coût de téléchargement, de décodage, de transcodage, de mémoire GPU et de rendu.
+- Concevoir un benchmark honnête entre versions d'un même asset.
+
+#### Recherche et sources officielles consultées le 2027-01-01
+- Three.js — GLTFLoader : https://threejs.org/docs/pages/GLTFLoader.html — extensions supportées et méthodes setDRACOLoader, setMeshoptDecoder et setKTX2Loader.
+- Three.js — DRACOLoader : https://threejs.org/docs/pages/DRACOLoader.html — géométrie Draco, JS/WASM, worker limit et réutilisation du loader.
+- Three.js — KTX2Loader : https://threejs.org/docs/pages/KTX2Loader.html — conteneur KTX2, Basis Universal, transcodage GPU et detectSupport(renderer).
+- Khronos — KHR_draco_mesh_compression : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md — compression des géométries glTF.
+- Khronos — EXT_meshopt_compression : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md — compression des bufferViews et rapidité de décodage.
+- Khronos — KHR_meshopt_compression : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_meshopt_compression/README.md — variante KHR et statut d'extension.
+- Khronos — KHR_texture_basisu : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md — textures KTX2/Basis Universal et transcodage vers un format GPU disponible.
+- Three.js — exemple exporter GLTF : https://threejs.org/examples/misc_exporter_gltf.html — configuration KTX2Loader et MeshoptDecoder dans l'écosystème Three.js.
+
+#### Concepts consolidés
+- **Draco / KHR_draco_mesh_compression :** compression spécialisée des données de géométrie (positions, normales, attributs). Elle peut réduire sensiblement le payload de géométrie, mais ajoute un coût de décodage sur l'appareil. Draco seul ne transporte pas matériaux, textures, animations ou hiérarchie de scène ; il est généralement intégré dans un conteneur glTF. Three.js documente un DRACOLoader qui peut utiliser JavaScript ou WebAssembly selon les capacités du navigateur. Réutiliser une seule instance évite de multiplier les décodeurs/Workers.
+- **Meshopt / EXT_meshopt_compression :** compression au niveau des bufferViews, pouvant couvrir attributs de géométrie, indices, morph targets, données d'animation et transformations d'instances. Le flux est conçu pour être décodé rapidement et pour fonctionner avec des données préalablement optimisées/quantifiées. GLTFLoader requiert setMeshoptDecoder pour les assets qui utilisent cette extension. Ne pas confondre l'extension KHR_meshopt_compression (statut Release Candidate dans le registre consulté) avec EXT_meshopt_compression (ratifiée).
+- **KTX2 / Basis Universal / KHR_texture_basisu :** les textures sont empaquetées dans KTX2 puis transcodées au runtime vers un format de compression GPU pris en charge par l'appareil. Le format de sortie dépend des capacités du renderer. Il faut appeler detectSupport(renderer) avant le chargement. Le transcodage requiert les ressources JS/WASM Basis.
+- **Ces solutions ne sont pas interchangeables :** Draco et Meshopt traitent les données de buffers/maillage ; KTX2 concerne les textures. Elles peuvent être utilisées ensemble dans un asset si les extensions et outils de build le permettent.
+- **Extensions glTF :** les extensions utilisées et requises doivent être déclarées correctement. Si aucun fallback non compressé n'est fourni et que le lecteur ne prend pas en charge l'extension requise, l'asset ne peut pas être interprété normalement.
+- **Compression réseau vs mémoire GPU :** une texture PNG/JPEG téléchargée puis décodée en RGBA peut occuper bien plus de mémoire GPU que son poids réseau. KTX2/Basis peut conserver une représentation GPU bloc-compressée après transcodage. Il faut donc enregistrer séparément les octets réseau, le coût CPU/WASM et la mémoire GPU.
+- **Poids du fichier ≠ FPS :** une géométrie plus petite ne réduit pas automatiquement le nombre de triangles, de draw calls, l'overdraw ou le coût du shader. Une compression peut réduire le temps de transfert mais augmenter le temps de décodage. Le bilan dépend du réseau, du processeur, du GPU, de la résolution et du type d'asset.
+
+#### Calcul de budget texture
+Pour une texture RGBA8 de 2048 × 2048 :
+- 2048 × 2048 × 4 octets = 16 777 216 octets = 16 Mio au niveau de base.
+- Avec une chaîne complète de mipmaps, le total théorique est proche de 16 Mio × 4/3 = 21,33 Mio.
+- Cette valeur est un calcul théorique pour une texture non compressée RGBA8 ; elle ne constitue pas une mesure d'une texture KTX2 ni d'une allocation GPU réelle. Le format GPU final et les mipmaps changent le résultat.
+
+#### Livrable pratique — factory de chargement Three.js
+Configuration de référence à adapter à la version de Three.js épinglée et aux fichiers de décodeur réellement publiés :
+
+~~~ts
+import { WebGLRenderer } from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+export async function createOptimizedGLTFLoader(
+  renderer: WebGLRenderer
+): Promise<{
+  loader: GLTFLoader;
+  disposeDecoders: () => void;
+}> {
+  const draco = new DRACOLoader();
+  draco.setDecoderPath('/vendor/three/draco/');
+  draco.setWorkerLimit(2);
+
+  const ktx2 = new KTX2Loader();
+  ktx2.setTranscoderPath('/vendor/three/basis/');
+  ktx2.detectSupport(renderer);
+
+  await MeshoptDecoder.ready;
+
+  const loader = new GLTFLoader();
+  loader.setDRACOLoader(draco);
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  loader.setKTX2Loader(ktx2);
+
+  return {
+    loader,
+    disposeDecoders: () => {
+      draco.dispose();
+      ktx2.dispose();
+    }
+  };
+}
+
+// Utilisation :
+// const { loader, disposeDecoders } = await createOptimizedGLTFLoader(renderer);
+// const gltf = await loader.loadAsync('/assets/hero-optimized.glb');
+// scene.add(gltf.scene);
+//
+// À la fermeture de l'application, libérer les ressources du modèle
+// selon leur propriété/partage, puis disposeDecoders().
+~~~
+
+Les dossiers /vendor/three/draco/ et /vendor/three/basis/ doivent réellement contenir les fichiers de décodeur/transcodeur compatibles avec la version épinglée. Il faut les publier avec des chemins, en-têtes MIME et règles CORS adaptés. Ne pas copier des fichiers d'une version arbitraire. Si un asset n'utilise pas une extension, son décodeur n'est pas nécessaire pour cet asset. Vérifier l'import exact de MeshoptDecoder dans la version installée avant l'intégration.
+
+#### Protocole de benchmark à appliquer
+Comparer des variantes issues du même modèle source, avec mêmes textures, mêmes niveaux de détail, mêmes matériaux et mêmes conditions de test :
+1. GLB de référence sans compression spécialisée.
+2. Variante Draco.
+3. Variante Meshopt.
+4. Variante avec textures KTX2/Basis.
+5. Variante combinée uniquement si le pipeline de production sait la générer et si chaque extension est déclarée correctement.
+
+Pour chaque variante, enregistrer :
+- taille transférée (Resource Timing : transferSize/encodedBodySize lorsque l'origine autorise Timing-Allow-Origin) ;
+- temps entre le début de la requête et la fin du chargement/décodage ;
+- temps de création des ressources et premier rendu ;
+- nombre de géométries, triangles, draw calls et textures ;
+- mémoire/format des textures si mesurable ;
+- qualité visuelle à zoom identique ;
+- erreurs console, erreurs WebGL et compatibilité sur les appareils ciblés.
+
+Réaliser plusieurs répétitions, distinguer cache froid/cache chaud, même réseau et même appareil. Mesurer le p50 et le p95 plutôt qu'une seule exécution. renderer.info fournit des compteurs utiles, mais ne représente pas toute la mémoire GPU et ne donne pas directement le temps GPU. Ne pas comparer un asset différent ni conclure sur la base de la seule taille du fichier.
+
+#### Travail effectivement réalisé et limites
+- Lecture des pages officielles Three.js et spécifications Khronos citées ci-dessus.
+- Comparaison conceptuelle des trois familles de compression.
+- Calcul théorique du budget d'une texture RGBA8 2048² avec mipmaps.
+- Rédaction d'une factory TypeScript de configuration des trois décodeurs et d'un protocole de benchmark.
+- Aucun asset compressé n'a été téléchargé, généré ou exécuté pendant cette séance.
+- Aucun export Blender n'a été effectué ; aucune taille avant/après, aucun temps de chargement ou de décodage, aucune mémoire GPU et aucun FPS n'ont été mesurés.
+- La factory est un livrable de référence, non compilé ni exécuté dans cette séance ; l'import MeshoptDecoder et la présence des ressources de décodeur doivent être confirmés sur la version réellement installée.
+
+#### Évaluation
+**Non notée.** Les objectifs conceptuels et l'architecture de code ont été traités, mais aucun test pratique d'asset compressé n'a été exécuté et aucun examinateur indépendant n'a évalué le livrable. Il serait trompeur d'attribuer une note de maîtrise.
+
+#### Amélioration de la méthode
+Bottleneck : les séances précédentes validaient le chargement et le rendu d'assets, mais ne mesuraient pas encore le pipeline de compression. Changement : séparer dans les futurs benchmarks taille réseau, temps CPU de décodage/transcodage, mémoire GPU et coût de rendu. Critère : chaque variante doit être testée sur le même appareil et le même modèle, avec répétitions et résultats p50/p95. Résultat de cette séance : protocole conçu, expérimentation réelle encore à réaliser.
+
+#### Prochaine étape
+Obtenir un modèle identique dans des variantes Draco, Meshopt et KTX2, ou générer ces variantes dans un environnement Blender/outil glTF disponible ; mesurer tailles, latence de chargement, décodage, rendu et qualité. Ensuite, terminer les audits responsive, accessibilité, performance, SEO et sécurité avant de préparer l'examen capstone Open Agent Skills. Revue espacée de cette séance : 2027-01-02.

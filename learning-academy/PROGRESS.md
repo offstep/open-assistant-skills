@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (22 séances documentées ; TSL procédural avec uniformes, bruit et déformation de sommets validé sur Three.js r188/WebGL2 dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 22 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map ; contrôleur strictement typé contre les vrais types @types/three ; tests WebGL2 réels : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process personnalisé et TSL ; TSL `triNoise3D`, `uniform`, `positionNode` avec comparaison de pixels prouvant le changement de rendu après mise à jour des uniformes ; WebGPU natif non disponible dans le navigateur distant (WebGLBackend utilisé) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (23 séances documentées ; pipeline glTF/GLB étudié et GLTFLoader r188 testé sur deux assets Khronos réels : Duck et CesiumMan, rendu/responsive et lecture d'animation validés ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 23 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map ; contrôleur strictement typé contre les vrais types @types/three ; tests WebGL2 réels : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process personnalisé, TSL et chargement GLB ; Duck.glb : 1 mesh, 1 matériau, 1 texture, 4 212 triangles, rendu 320×240 puis 390×844 ; CesiumMan.glb : 1 mesh skinné, 1 squelette, clip 2 s, AnimationMixer et changement de pose vérifiés ; WebGPU natif non disponible dans le navigateur distant ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Étudier le pipeline Blender → glTF/GLB : export, textures, matériaux, animations, compression et chargement Three.js/GLTFLoader ; poursuivre responsive/mobile/accessibilité et mesures de performance, puis capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Séance 22 : matériau TSL procédural avec `triNoise3D`, `uniform`, `positionNode` et déplacement le long des normales ; Three.js r188/WebGLBackend, 0 erreur, mise à jour uniforme couleur/amplitude avec 658 320 octets modifiés sur 1 316 640 lors d'une comparaison RGBA 390×844 ; WebGPU natif indisponible |
+| Prochaine étape | Approfondir les formats de textures et compression (Draco, Meshopt, KTX2/Basis), budgets de géométrie et pipeline d'assets ; réaliser un test comparatif de chargement et de tailles sur un petit modèle, puis audits responsive, accessibilité et performance avant le capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — Séance 23 : Blender→glTF/GLB et GLTFLoader ; deux modèles Khronos chargés avec Three.js r188 ; Duck.glb rendu et redimensionné, CesiumMan.glb clip `animation_0` joué via AnimationMixer (0,96 s simulée, pose osseuse modifiée), aucune erreur rapportée ; pas de véritable export Blender effectué |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -7091,3 +7091,93 @@ Le test a utilisé un graphe TSL avec uniforme d'amplitude, uniforme de couleur,
 **Évaluation :** non notée. Le test est une preuve d'intégration ciblée, pas une évaluation indépendante complète. Aucun examinateur indépendant n'a été sollicité.
 
 **Prochaine étape :** pipeline Blender → glTF/GLB, optimisation des meshes et textures, matériaux PBR, animations, compression et chargement avec GLTFLoader ; ensuite audits responsive, accessibilité et performance avant l'examen capstone Open Agent Skills.
+
+
+### Séance 23 — Pipeline Blender → glTF/GLB → Three.js (2026-12-31)
+
+**Statut :** étudiée ; intégration GLTFLoader validée sur deux assets Khronos publics dans un navigateur distant isolé avec Three.js r188. Le processus d'export Blender a été étudié dans la documentation mais aucun fichier n'a été exporté depuis Blender dans cette séance. Pas de note attribuée : test d'intégration, pas examen indépendant.
+
+**Objectifs**
+- Expliquer le rôle de Blender, glTF 2.0, GLB et GLTFLoader.
+- Identifier les éléments de scène et matériaux qui traversent le pipeline.
+- Comprendre les limites des matériaux et animations exportables.
+- Charger un modèle GLB, inspecter sa scène, jouer un clip et libérer ses ressources.
+
+**Architecture**
+1. Blender : modélisation, UV, matériaux, textures, rigging, actions et préparation.
+2. Export glTF 2.0 : paquet interopérable pour applications web/temps réel.
+3. Three.js : `GLTFLoader` charge le modèle ; `AnimationMixer` joue les clips.
+4. Application : ajoute le modèle à la scène, ajuste l'échelle/caméra, gère le chargement, les erreurs, le responsive et le cycle de vie.
+
+**GLB vs glTF**
+- `.glb` : conteneur binaire qui peut regrouper structure, buffers et textures ; pratique pour livrer un asset autonome.
+- `.gltf` : document JSON pouvant référencer un ou plusieurs fichiers `.bin` et textures externes ; plus inspectable, mais tous les fichiers doivent être publiés et conservés ensemble.
+- Choisir GLB ne garantit pas à lui seul un asset optimisé : taille des textures, géométrie, matériaux et compression restent déterminants.
+
+**Export Blender**
+- Export : File → Export → glTF 2.0 ; sélectionner glTF Binary (.glb) pour un fichier regroupé.
+- Géométrie : supprimer les objets inutiles, réduire les détails invisibles, vérifier normales, UV, transformations et hiérarchie.
+- Matériaux : partir de Principled BSDF et des connexions supportées ; le matériau Blender complet n'est pas automatiquement traduisible. Les nœuds procéduraux arbitraires et certains effets spécifiques au moteur Blender ne doivent pas être supposés exportables.
+- Textures : préparer des UV propres ; séparer textures couleur et données non-color ; choisir PNG/JPEG selon alpha et besoin de qualité ; la compression GPU KTX2/Basis peut être un pipeline additionnel.
+- Animations : Blender exporte les transformations d'objets, les poses d'os et les valeurs de shape keys. Les animations physiques, lumières ou matériaux ne sont pas exportées comme animations glTF génériques. Les Actions doivent être actives ou correctement rangées dans NLA selon le mode choisi.
+- Extensions : certaines capacités sont conditionnelles à l'exporteur et au lecteur. Toujours vérifier la prise en charge du loader cible.
+
+**Chargement Three.js**
+```ts
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const loader = new GLTFLoader();
+
+const gltf = await loader.loadAsync('/models/hero.glb');
+scene.add(gltf.scene);
+
+// Lecture d'un clip s'il existe
+const mixer = new THREE.AnimationMixer(gltf.scene);
+if (gltf.animations.length > 0) {
+  const action = mixer.clipAction(gltf.animations[0]);
+  action.play();
+}
+
+// Dans la boucle de rendu :
+mixer.update(deltaSeconds);
+```
+
+`GLTFLoader` est un addon séparé. Pour certains assets compressés, configurer le décodeur correspondant : `DRACOLoader` pour KHR_draco_mesh_compression, `setMeshoptDecoder()` pour EXT_meshopt_compression, `KTX2Loader` pour KHR_texture_basisu. Ne pas ajouter ces décodeurs par réflexe si l'asset n'utilise pas ces extensions. Après retrait d'un modèle, disposer géométries, matériaux et textures selon leur propriété/partage ; les ImageBitmap chargés peuvent nécessiter une gestion particulière.
+
+**Validation pratique réelle — Duck.glb**
+- Source : Khronos glTF Sample Assets, Duck/glTF-Binary/Duck.glb.
+- Three.js r188, GLTFLoader via addon, chargement réussi sans erreurs ni avertissements.
+- Structure : 4 objets au total, 1 mesh, 1 géométrie, 1 matériau, 1 texture ; aucune animation.
+- Bounding box : min (-0.693, 0.099, -0.613), max (0.962, 1.640, 0.539), dimensions (1.655, 1.540, 1.153).
+- Rendu réussi en 320×240, puis redimensionnement/rendu en 390×844.
+- WebGL2, 1 draw call, 4 212 triangles ; pilote distant SwiftShader/Vulkan, pas un GPU mobile physique.
+- Géométries, matériaux, textures et renderer disposés après test.
+
+**Validation pratique réelle — CesiumMan.glb**
+- Source : Khronos glTF Sample Assets, CesiumMan/glTF-Binary/CesiumMan.glb.
+- Chargement réussi sans avertissements/erreurs.
+- 1 mesh, 1 SkinnedMesh, 1 squelette, 1 matériau.
+- Clip `animation_0`, durée 2,0 secondes.
+- `AnimationMixer` avancé de 0,96 seconde après 60 mises à jour de 0,016 s ; transformation osseuse différente avant/après, donc lecture effective vérifiée.
+- Ressources et mixer disposés.
+- Ces deux assets sont des fichiers d'essai Khronos, pas des exports réalisés par Blender pendant cette séance.
+
+**Limites**
+- Aucun Blender installé/contrôlé dans cette séance ; aucun export .blend → .glb n'a été exécuté.
+- Pas de test des décodeurs Draco/Meshopt/KTX2.
+- Pas de mesure de taille avant/après compression, temps de chargement réseau, mémoire GPU, FPS ou p95.
+- Le rendu distant utilise SwiftShader ; aucune performance sur appareil réel ne peut être déduite.
+- Duck n'a pas de clip d'animation ; CesiumMan fournit le test d'animation skinnée.
+
+**Sources officielles consultées le 2026-12-31**
+- Blender Manual 4.5 — glTF 2.0 : https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html — export, matériaux, extensions, Actions/NLA et types d'animation.
+- Blender Manual — glTF Binary vs Separate : https://docs.blender.org/manual/en/4.0/addons/import_export/scene_gltf2.html — distinction GLB et glTF + BIN + textures.
+- Three.js — GLTFLoader : https://threejs.org/docs/pages/GLTFLoader.html — chargement, extensions et décodeurs.
+- Khronos glTF Sample Assets — Duck : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Duck
+- Khronos glTF Sample Assets — CesiumMan : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan
+
+**Évaluation :** non notée. Deux chargements réels et un test de lecture d'animation constituent des preuves d'intégration ciblées, pas une preuve de maîtrise complète du pipeline de création et export Blender.
+
+**Amélioration de méthode :** séparer systématiquement validation du loader, validation de l'exporteur et validation sur appareil cible. Un asset tiers chargé avec succès ne prouve pas que le pipeline de production Blender est correctement configuré.
+
+**Prochaine étape :** approfondir Draco, Meshopt, KTX2/Basis, tailles d'assets et budgets GPU ; comparer ensuite les variantes compressées et non compressées sans confondre taille réseau, temps de décodage et coût de rendu.

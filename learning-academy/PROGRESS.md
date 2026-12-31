@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (18 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader et InstancedMesh validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 18 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; comparaison réelle Points shader / InstancedMesh exécutée (1 200 particules, 1 draw call chacun, 0 erreur shader/WebGL) ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : cartographie des langages + CSS 3D/TypeScript + animations JavaScript/TypeScript + fondamentaux Three.js (19 séances documentées ; contrôleur Three.js r188 corrigé, compilation stricte et tests de cycle de vie, rendu WebGL2, HologramShell/bloom, Points shader, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés dans un navigateur distant isolé ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 19 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map, rendu WebGL2 et cycle de contexte validés dans un navigateur distant isolé ; compilation stricte du contrôleur contre les vrais types @types/three@0.188.0 validée (964 déclarations chargées lors de la dernière séance, TypeScript 6.0.3, 0 diagnostic ; skipLibCheck activé) ; tests réels : Points shader/InstancedMesh (1 200 particules, 1 draw call chacun), 300 Sprites (301 draw calls avec un mesh bloqueur), profondeur (occlusion vérifiée par lecture pixel), shader GLSL post-process personnalisé (1 draw call, 2 triangles), 0 erreur shader/WebGL ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | HologramShell, bloom, particules Points et InstancedMesh validés sur WebGL2 réel avec Three.js r188. Prochaine étape : approfondir sprites, profondeur/occlusion, animation GPU/CPU et shader de post-processing personnalisé, puis tests responsive/mobile, pipeline Blender → glTF/GLB et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2026-12-31 — Séance 18 : champ de particules Points animé par shader comparé à 1 200 instances sur WebGL2 réel ; 1 draw call par approche, 0 erreur shader/WebGL |
+| Prochaine étape | HologramShell, bloom, particules Points, InstancedMesh, sprites, occlusion et shader post-process personnalisé validés sur WebGL2 réel avec Three.js r188. Prochaine étape : comparer alphaTest/alphaHash/additive blending, particules instanciées/batchées, mesurer les coûts sur plusieurs tailles de viewport, puis TSL et pipeline Blender → glTF/GLB, tests responsive/mobile et capstone/examen final : site web immersif complet pour Open Agent Skills. L'examen final reste distinct de la formation et aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2026-12-31 — Séance 19 : 300 sprites, profondeur/occlusion et shader post-process GLSL validés sur WebGL2 réel ; pixel readback confirme l'occlusion, 0 erreur shader/WebGL |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -6656,5 +6656,177 @@ Ce test ne constitue pas un benchmark de FPS : aucun temps de frame médian/p95,
 - Three.js — Material (depthTest, depthWrite, transparency, alphaHash) : https://threejs.org/docs/pages/Material.html
 - Three.js — Object3D (frustumCulled) : https://threejs.org/docs/pages/Object3D.html
 - Three.js — Frustum : https://threejs.org/docs/pages/Frustum.html
+
+**Intégrité :** seul learning-academy/PROGRESS.md est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.
+
+
+### Séance 19 — Sprites, transparence, occlusion et post-processing GLSL personnalisé (2026-12-31)
+
+**Objectifs observables**
+- Distinguer un Sprite orienté caméra d'un point rasterisé et d'une géométrie 3D instanciée.
+- Configurer texture RGBA, SpriteMaterial, alpha, depthTest et depthWrite.
+- Décrire les limites du tri des objets transparents et choisir entre blending, alphaTest, alphaHash et rendu opaque.
+- Vérifier expérimentalement qu'un objet opaque masque un sprite situé derrière lui.
+- Construire un passage post-process personnalisé qui lit une texture de rendu et applique une transformation colorimétrique.
+- Mesurer draw calls et triangles, en distinguant coût de géométrie, coût de pixels et nombre de passes.
+
+#### 1. Sprite : billboard texturé
+
+Un Sprite est un plan qui reste orienté vers la caméra. Il convient aux particules texturées, halos, poussières, petites lueurs et effets billboard. Son matériau SpriteMaterial est transparent par défaut ; il accepte une map, une alphaMap, une couleur, une rotation et sizeAttenuation.
+
+Exemple :
+
+~~~ts
+const texture = new THREE.TextureLoader().load('/assets/glow.png');
+texture.colorSpace = THREE.SRGBColorSpace;
+
+const material = new THREE.SpriteMaterial({
+  map: texture,
+  color: 0x38dfff,
+  transparent: true,
+  depthTest: true,
+  depthWrite: false,
+  sizeAttenuation: true,
+});
+
+const sprite = new THREE.Sprite(material);
+sprite.position.set(0, 1, -2);
+sprite.scale.set(0.8, 0.8, 1);
+scene.add(sprite);
+~~~
+
+Le fichier glow.png doit avoir un canal alpha adapté ; une texture blanche opaque ne crée pas un halo à elle seule. Le rendu dépend aussi de la texture, du blending, de l'exposition et de la résolution.
+
+#### 2. Transparence : les compromis essentiels
+
+- **transparent: true** active le traitement transparent et le blending du matériau.
+- **opacity** module l'opacité globale, mais n'a d'effet visible comme transparence que lorsque transparent est activé.
+- **depthTest: true** compare les fragments au depth buffer ; un objet opaque plus proche peut masquer le sprite.
+- **depthWrite: false** évite que le sprite écrive sa profondeur et bloque à tort des objets transparents rendus ensuite. Mais il ne corrige pas le tri ni tous les problèmes de superposition.
+- **depthTest: false** supprime le test de profondeur ; le sprite peut apparaître à travers les objets qui devraient le cacher. À réserver à un overlay explicitement 2D ou à une couche d'interface.
+- Le moteur trie les objets transparents, mais ne peut pas toujours trier parfaitement les triangles internes d'une géométrie transparente qui s'entrecroisent ou se replient.
+- **alphaTest** élimine les fragments sous un seuil : pratique pour des contours découpés (feuilles, herbe, silhouettes), mais crée des bords durs si le seuil est trop élevé.
+- **alphaHash** offre une alternative à l'alpha blending avec un bruit/dithering spatial ; une accumulation temporelle/TAA peut atténuer ce bruit, mais n'est pas automatiquement disponible ou gratuite.
+- Le blending additif est utile pour les lumières et particules énergétiques ; il peut saturer les zones denses et ne supprime ni l'overdraw ni le coût des pixels.
+- **renderOrder** peut changer l'ordre des objets, mais opaque et transparent sont toujours triés dans des listes distinctes ; ce n'est pas un correctif universel aux problèmes de profondeur.
+
+La transparence correcte est un problème de composition, pas un simple réglage d'opacité. Commencer par depthTest activé et depthWrite désactivé pour les particules lumineuses, puis comparer sur la scène cible.
+
+#### 3. Test d'occlusion par lecture de pixel
+
+Banc de test exécuté avec Three.js 0.188.0 (r188) sur un contexte WebGL2 réel dans un navigateur distant isolé.
+
+Scène :
+- cube opaque vert au centre, plus proche de la caméra ;
+- sprite magenta plus grand, placé derrière le cube ;
+- lecture RGBA d'un pixel central du framebuffer ;
+- deux rendus identiques, seul depthTest change.
+
+Résultats :
+
+| Configuration du sprite | Pixel central RGBA | Interprétation |
+|---|---|---|
+| depthTest: true | [34, 170, 68, 255] | vert du cube : le cube masque le sprite |
+| depthTest: false | [255, 0, 255, 255] | magenta du sprite : le sprite dessiné sans test de profondeur recouvre le cube |
+
+État : WebGL2 true ; gl.getError() = 0. Le résultat numérique confirme directement l'occlusion et son contournement. C'est un test ciblé sur un pixel et une scène simple, pas une validation générale du tri alpha dans toutes les configurations.
+
+#### 4. Le piège de la multiplication des Sprites
+
+Test séparé :
+- 300 objets THREE.Sprite avec le même SpriteMaterial et la même texture ;
+- un mesh opaque bloqueur ;
+- viewport 320 × 240, DPR 1 ;
+- Three.js r188, WebGL2 ;
+- compteur renderer.info après rendu.
+
+Résultats :
+- 300 sprites + 1 mesh opaque ;
+- draw calls : **301** ;
+- triangles : 612 ;
+- géométries déclarées : 2 ;
+- textures : 1 ;
+- erreurs shader : 0 ;
+- gl.getError() : 0.
+
+Interprétation : partager matériau et texture ne signifie pas que 300 objets Sprite distincts sont automatiquement fusionnés en un seul draw call. Pour des milliers de particules, comparer Points, instancing ou une géométrie batchée avant de choisir Sprite individuel. L'InstancedMesh ne convient pas directement au SpriteMaterial ; une solution de billboards instanciés peut utiliser une géométrie plane et un shader qui oriente chaque quad vers la caméra.
+
+Ce nombre de 301 est propre à cette scène et à cette version, pas une garantie générale sur tous les moteurs ou tous les modes de rendu.
+
+#### 5. Post-processing personnalisé : chaîne conceptuelle
+
+Un post-process travaille sur l'image rendue, pas directement sur les objets de la scène :
+1. rendre la scène dans un WebGLRenderTarget ;
+2. échantillonner sa texture (tDiffuse) dans un shader plein écran ;
+3. appliquer une transformation par pixel ;
+4. afficher le résultat final, avec gestion correcte du tone mapping et de l'espace couleur.
+
+Exemple de fragment shader de teinte froide :
+
+~~~glsl
+uniform sampler2D tDiffuse;
+uniform float uAmount;
+varying vec2 vUv;
+
+void main() {
+  vec4 source = texture2D(tDiffuse, vUv);
+  float luminance = dot(source.rgb, vec3(0.2126, 0.7152, 0.0722));
+  vec3 cold = vec3(luminance * 0.75, luminance * 0.95, luminance);
+  vec3 result = mix(source.rgb, cold, uAmount);
+  gl_FragColor = vec4(result, source.a);
+}
+~~~
+
+Dans une application Three.js WebGLRenderer, EffectComposer orchestre les passes : RenderPass, passes d'effets et OutputPass. ShaderPass est le helper officiel pour brancher un shader dans cette chaîne. OutputPass se place généralement à la fin pour la conversion colorimétrique et le tone mapping. Un seul effet plein écran peut sembler peu coûteux en géométrie, mais il traite potentiellement chaque pixel de l'écran ; son coût dépend donc fortement de la résolution/DPR et du nombre de passes.
+
+#### 6. Validation réelle du shader post-process
+
+Un banc de test à deux passes a été exécuté sur WebGL2 réel avec Three.js r188 :
+- passe 1 : scène Sprite + mesh opaque rendue dans un WebGLRenderTarget 320 × 240 ;
+- passe 2 : quad plein écran et ShaderMaterial personnalisé échantillonnant la texture de la passe 1 et mélangeant la couleur avec une luminance froide ;
+- uniform uAmount = 0.18.
+
+Résultats de la passe finale :
+- draw calls : 1 ;
+- triangles : 2 ;
+- erreurs shader : 0 ;
+- gl.getError() : 0 ;
+- WebGL2 : true.
+
+Important : ce test a implémenté manuellement un pipeline render-target + quad + ShaderMaterial. Il valide le shader et la mécanique de deux passes, mais ne valide pas l'import ni le fonctionnement de l'addon ShaderPass/EffectComposer dans ce banc de test. Une tentative de charger les addons avec un import map dans ce navigateur n'a pas abouti à cause de la résolution du module bare specifier three ; cette erreur de harness n'est pas une erreur du shader. Le pipeline EffectComposer + OutputPass et bloom avait déjà été validé dans la séance 17, mais le nouveau ShaderPass personnalisé devra être intégré et testé avec l'addon dans une séance dédiée.
+
+#### 7. Décisions d'architecture pour un site immersif
+
+- Éléments purement décoratifs, très nombreux et simples : Points/BufferGeometry + animation GPU.
+- Particules avec vraie géométrie répétée : InstancedMesh.
+- Particules avec texture, silhouette et orientation caméra : sprites, mais contrôler leur nombre et mesurer les draw calls.
+- Halos/lumières : sprites ou quads, blending adapté, depthTest activé si l'objet doit être occulté.
+- UI flottante toujours au premier plan : préférer une couche HTML/CSS accessible plutôt que désactiver arbitrairement depthTest sur des objets de scène.
+- Transparence de contours nets : examiner alphaTest ; alphaHash peut être pertinent lorsque le blending produit des artefacts, avec vérification visuelle et TAA si disponible.
+- Post-processing : limiter les passes et la résolution ; comparer l'effet à une solution matériau/vertex lorsque l'effet n'a pas besoin de traiter toute l'image.
+- Le contenu, les titres, boutons et navigation restent en HTML sémantique ; le canvas ne doit pas être l'unique moyen d'accéder à une information ou une action.
+
+#### 8. Évaluation
+
+**Non notée.** Trois preuves techniques ont été obtenues : 300 sprites réellement rendus, occlusion vérifiée par lecture pixel, shader plein écran compilé et exécuté. Cependant, le travail ne comporte pas encore de mesure de frame time, de comparaison statistique des méthodes, de test sur mobile physique ni d'examen indépendant. La maîtrise n'est pas déclarée.
+
+#### 9. Lacunes et prochaine étape
+
+1. Intégrer le shader personnalisé dans l'addon ShaderPass avec import fiable et tester le pipeline complet EffectComposer → RenderPass → ShaderPass → OutputPass.
+2. Comparer alphaTest, alphaHash et additive blending avec textures réelles et plusieurs profondeurs.
+3. Mesurer Points, Sprites et billboards instanciés sur plusieurs résolutions/DPR, avec warm-up, médiane et p95 du frame time.
+4. Étudier TSL et le post-processing nodal/WebGPU sans abandonner le fallback WebGL2.
+5. Continuer vers Blender → glTF/GLB et l'audit mobile/accessibilité avant le capstone Open Agent Skills.
+
+#### 10. Sources officielles consultées
+
+- Three.js — SpriteMaterial : https://threejs.org/docs/pages/SpriteMaterial.html
+- Three.js — Transparency : https://threejs.org/manual/pages/transparency.html
+- Three.js — Material (alphaTest, alphaHash, depthTest, depthWrite, forceSinglePass) : https://threejs.org/docs/pages/Material.html
+- Three.js — Object3D / renderOrder : https://threejs.org/docs/pages/Object3D.html
+- Three.js — WebGLRenderer / sortObjects : https://threejs.org/docs/pages/WebGLRenderer.html
+- Three.js — Post Processing : https://threejs.org/manual/pages/post-processing.html
+- Three.js — How to use Post Processing : https://threejs.org/manual/pages/how-to-use-post-processing.html
+- Three.js — EffectComposer : https://threejs.org/docs/pages/EffectComposer
 
 **Intégrité :** seul learning-academy/PROGRESS.md est modifié. Aucun fichier applicatif, autre dépôt, branche produit, PR, release ou déploiement n'a été touché.

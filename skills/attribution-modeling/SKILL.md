@@ -170,21 +170,31 @@ Run these comparisons monthly to guide budget decisions:
 ## Best Practices
 
 - **Always compare multiple models** — no single attribution model is "correct"; the comparison reveals which channels are over/under-credited in your current setup
-- **Use first-party data for attribution** — iOS privacy changes have made third-party pixel attribution unreliable; server-side UTM tracking is now essential
+- **Use first-party event data responsibly** — server-side delivery can improve reliability, but it does not bypass consent or make identifiers anonymous
 - **Standardize UTM naming conventions strictly** — `utm_source=google` and `utm_source=Google` are treated as different channels; enforce lowercase and a controlled vocabulary
-- **Apply a 30-day look-back window** — most e-commerce conversions occur within 30 days of first touch; use this as your standard window
-- **Benchmark total attributed revenue against actual revenue** — the sum of first-party attributed revenue should equal total order revenue; a large gap indicates tracking gaps
+- **Use the configured lookback window** — choose it from the property's actual setting and observed purchase cycle; run sensitivity analysis instead of assuming 30 days is universal
+- **Reconcile attributed revenue with actual orders** — document unassigned, consent-limited, refunded, cancelled, and modeled orders; do not force totals to match
 - **Report blended ROAS (total revenue / total ad spend) alongside channel ROAS** — blended ROAS is harder to manipulate and gives a true picture of overall marketing efficiency
 
 ## Common Pitfalls
 
 | Problem | Solution |
 |---------|----------|
-| Total platform-reported revenue exceeds actual revenue | This is expected — each platform claims 100% credit; use a first-party tool (Triple Whale, Rockerbox) to de-duplicate attribution |
-| 40-60% of orders show as "direct" or "none" | UTM parameters are missing from campaign links; audit your UTM setup in each ad platform; add UTMs to email footers and bio links |
+| Total platform-reported revenue exceeds actual revenue | Investigate overlapping windows, view-through credit, modeled conversions, duplicate events, refunds, and different eligibility rules; reconcile by order ID and document residual differences |
+| A large share of orders show as "direct" or "none" | Audit UTMs, redirects, consent, cross-domain tracking, and channel configuration; do not assume a universal dark-traffic percentage |
 | UTM parameters stripped by redirect domains | Test your redirect URLs; some URL shorteners strip UTM params — use Google's URL builder and verify parameters survive |
-| Attribution shows email with very low credit | Email often appears late in conversion paths under last-click because customers come back via direct; check first-click model to see email's role in awareness |
+| Attribution shows email with very low credit | Inspect the touchpoint path and compare the current GA4 models or a clearly labelled custom warehouse model; do not refer to deprecated GA4 first-click reports |
 | iOS privacy changes reduced Meta attribution accuracy | Use Meta's Conversions API (CAPI) integration — Klaviyo and Triple Whale both support CAPI to send server-side conversion events back to Meta |
+
+## Attribution limits, privacy, and current platform behavior
+
+- Attribution is not causal lift. It assigns credit under a model; use randomized holdouts, geo experiments, or other incrementality designs before claiming that a channel caused additional sales or reallocating major budgets.
+- Google Analytics 4 currently offers data-driven attribution, paid and organic last click, and Google paid channels last click in its attribution reports. First click, linear, time decay, and position-based models were deprecated in November 2023; implement custom models in a warehouse if needed and label them as custom, not GA4 report options.
+- GA4 data-driven attribution does not have the stated 400-conversions-per-month activation threshold. Google Ads has separate data-volume recommendations; do not conflate the products.
+- GA4 key-event lookback windows are configurable and defaults vary by event type. Document the property's actual setting and analyze sensitivity to alternative windows.
+- Do not assert a universal share of direct/dark traffic or that attributed revenue must equal total revenue. Report unassigned/consent-limited traffic, deduplication, refunds, cancellations, and modeled data explicitly.
+- Capture UTM/click touchpoints only under the appropriate consent and lawful basis. Use bounded retention, avoid sensitive data, secure server-side association to orders, and validate browser-supplied values.
+- Treat first-party identifiers, click IDs, IP addresses, device IDs, and hashed contact details as potentially personal data; hashing is not anonymization. Respect deletion, consent withdrawal, retention, and regional transfer requirements.
 
 ## Related Skills
 

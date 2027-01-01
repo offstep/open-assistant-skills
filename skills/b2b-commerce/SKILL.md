@@ -161,8 +161,11 @@ async function checkCreditAvailability(
   companyId: string,
   orderTotalCents: number
 ): Promise<{ approved: boolean; reason?: string }> {
+  if (!Number.isSafeInteger(orderTotalCents) || orderTotalCents <= 0) {
+    return { approved: false, reason: 'Invalid order amount' };
+  }
   const company = await db.companies.findById(companyId);
-  if (company.status !== 'approved') {
+  if (!company || company.status !== 'approved') {
     return { approved: false, reason: 'Company account not approved' };
   }
   if (company.creditLimitCents !== null) {
@@ -170,20 +173,21 @@ async function checkCreditAvailability(
     if (orderTotalCents > availableCredit) {
       return {
         approved: false,
-        reason: `Order exceeds available credit. Available: $${(availableCredit / 100).toFixed(2)}`,
+        reason: 'Order exceeds available credit',
       };
     }
   }
   return { approved: true };
 }
 
-// Record credit usage when order is placed (in same DB transaction as order creation)
+// Run this inside the same transaction as order creation. This conditional update is authoritative.
 async function consumeCredit(tx: DbTransaction, companyId: string, amountCents: number): Promise<void> {
-  // Atomic update prevents race condition when multiple buyers order simultaneously
-  await db.raw(
-    'UPDATE companies SET credit_used_cents = credit_used_cents + ? WHERE id = ? AND credit_used_cents + ? <= COALESCE(credit_limit_cents, 2147483647)',
-    [amountCents, companyId, amountCents]
+  if (!Number.isSafeInteger(amountCents) || amountCents <= 0) throw new Error('Invalid credit amount');
+  const result = await tx.raw(
+    'UPDATE companies SET credit_used_cents = credit_used_cents + ? WHERE id = ? AND status = ? AND (credit_limit_cents IS NULL OR credit_used_cents + ? <= credit_limit_cents)',
+    [amountCents, companyId, 'approved', amountCents]
   );
+  if (result.rowCount !== 1) throw new Error('Credit unavailable, company missing, or account not approved');
 }
 ```
 

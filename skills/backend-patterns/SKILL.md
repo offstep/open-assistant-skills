@@ -91,7 +91,7 @@ class MarketService {
     return markets.sort((a, b) => {
       const scoreA = results.find(r => r.id === a.id)?.score || 0
       const scoreB = results.find(r => r.id === b.id)?.score || 0
-      return scoreA - scoreB
+      return scoreB - scoreA // Higher similarity score ranks first
     })
   }
 
@@ -194,14 +194,14 @@ RETURNS jsonb
 LANGUAGE plpgsql
 AS $$
 BEGIN
-  -- Start transaction automatically
-  INSERT INTO markets VALUES (market_data);
-  INSERT INTO positions VALUES (position_data);
+  -- The RPC statement runs inside the caller's transaction.
+  INSERT INTO markets SELECT (jsonb_populate_record(NULL::markets, market_data)).*;
+  INSERT INTO positions SELECT (jsonb_populate_record(NULL::positions, position_data)).*;
   RETURN jsonb_build_object('success', true);
 EXCEPTION
   WHEN OTHERS THEN
-    -- Rollback happens automatically
-    RETURN jsonb_build_object('success', false, 'error', SQLERRM);
+    -- Re-raise so Postgres aborts the statement/transaction; do not return success-shaped JSON.
+    RAISE;
 END;
 $$;
 ```
@@ -283,8 +283,8 @@ class ApiError extends Error {
 function redactError(error: unknown): Error {
   const message = error instanceof Error ? error.message : "Unknown error"
   const redacted = message
-    .replace(/Bearer\\s+\\S+/gi, "Bearer [REDACTED]")
-    .replace(/(api[_-]?key|token|secret)=\\S+/gi, "$1=[REDACTED]")
+    .replace(/Bearer\s+\S+/gi, "Bearer [REDACTED]")
+    .replace(/(api[_-]?key|token|secret)=\S+/gi, "$1=[REDACTED]")
   return new Error(redacted)
 }
 
@@ -300,12 +300,11 @@ export function errorHandler(error: unknown, req: Request): Response {
     return NextResponse.json({
       success: false,
       error: 'Validation failed',
-      details: error.issues
-    }, { status: 400 })
+      }, { status: 400 })
   }
 
-  // Log unexpected errors
-  console.error('Unexpected error:', error)
+  // Log only a redacted message; never return raw exception details to the client.
+  logger.error('Unexpected error', redactError(error), { requestId: req.headers.get('x-request-id') ?? undefined })
 
   return NextResponse.json({
     success: false,
@@ -339,23 +338,24 @@ async function fetchWithRetry<T>(
   fn: () => Promise<T>,
   maxRetries = 3
 ): Promise<T> {
-  let lastError: Error
+  if (!Number.isInteger(maxRetries) || maxRetries < 1) throw new Error('maxRetries must be a positive integer')
+  let lastError: unknown
 
   for (let i = 0; i < maxRetries; i++) {
     try {
       return await fn()
     } catch (error) {
-      lastError = error as Error
-
-      if (i < maxRetries - 1) {
-        // Exponential backoff: 1s, 2s, 4s
-        const delay = Math.pow(2, i) * 1000
-        await new Promise(resolve => setTimeout(resolve, delay))
-      }
+      lastError = error
+      // Only retry explicitly classified transient failures on idempotent reads.
+      if (i === maxRetries - 1 || !isRetryableReadError(error)) throw error
+      const exponential = Math.min(30_000, 1_000 * (2 ** i))
+      const jittered = Math.floor(exponential * (0.5 + Math.random()))
+      // In production, honor Retry-After when present and keep a hard retry budget.
+      await new Promise(resolve => setTimeout(resolve, jittered))
     }
   }
 
-  throw lastError!
+  throw lastError instanceof Error ? lastError : new Error('Request failed')
 }
 
 // Usage
@@ -380,8 +380,12 @@ interface JWTPayload {
 
 export function verifyToken(token: string): JWTPayload {
   try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET!) as JWTPayload
-    return payload
+    const payload = jwt.verify(token, process.env.JWT_SECRET!, {
+      algorithms: ['HS256'], // Match the configured signing algorithm; never accept arbitrary algorithms.
+      issuer: process.env.JWT_ISSUER!,
+      audience: process.env.JWT_AUDIENCE!,
+    })
+    return JWTPayloadSchema.parse(payload)
   } catch (error) {
     throw new ApiError(401, 'Invalid token')
   }
@@ -420,7 +424,7 @@ interface User {
 const rolePermissions: Record<User['role'], Permission[]> = {
   admin: ['read', 'write', 'delete', 'admin'],
   moderator: ['read', 'write', 'delete'],
-  user: ['read', 'write']
+  user: ['read']
 }
 
 export function hasPermission(user: User, permission: Permission): boolean {

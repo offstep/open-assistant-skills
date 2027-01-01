@@ -149,6 +149,10 @@ def _ensure_global_dirs():
               GLOBAL_EVOLVED_DIR / "skills", GLOBAL_EVOLVED_DIR / "commands", GLOBAL_EVOLVED_DIR / "agents",
               PROJECTS_DIR]:
         d.mkdir(parents=True, exist_ok=True)
+        try:
+            d.chmod(0o700)
+        except OSError:
+            pass
 
 
 # ─────────────────────────────────────────────
@@ -160,7 +164,10 @@ def _validate_file_path(path_str: str, must_exist: bool = False) -> Path:
 
     Raises ValueError if the path is invalid or suspicious.
     """
-    path = Path(path_str).expanduser().resolve()
+    candidate = Path(path_str).expanduser()
+    if candidate.is_symlink():
+        raise ValueError("Symbolic-link import paths are not allowed")
+    path = candidate.resolve()
 
     # Block paths that escape into system directories
     # We block specific system paths but allow temp dirs (/var/folders on macOS)
@@ -202,9 +209,17 @@ def _validate_import_url(source: str) -> str:
         raise ValueError("remote instinct imports require https URLs")
     if not parsed.hostname:
         raise ValueError("remote import URL is missing a hostname")
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError("remote import URLs must not contain embedded credentials")
+    if parsed.query or parsed.fragment:
+        raise ValueError("remote import URLs must not contain query strings or fragments")
+    try:
+        port = parsed.port or 443
+    except ValueError as exc:
+        raise ValueError("remote import URL has an invalid port") from exc
 
     try:
-        addr_infos = socket.getaddrinfo(parsed.hostname, parsed.port or 443, type=socket.SOCK_STREAM)
+        addr_infos = socket.getaddrinfo(parsed.hostname, port, type=socket.SOCK_STREAM)
     except socket.gaierror as exc:
         raise ValueError(f"remote import host could not be resolved: {parsed.hostname}") from exc
 
@@ -228,11 +243,21 @@ def _validate_import_url(source: str) -> str:
     return urllib.parse.urlunparse(parsed)
 
 
+
+Remote import URL validation checks resolved addresses and disables redirects, but the standard URL opener does not pin the validated DNS address to the socket connection. This is not a complete DNS-rebinding defense. Use only trusted public origins and do not fetch from attacker-controlled domains.
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Do not follow remote redirects; every target would need fresh SSRF validation."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def _fetch_import_url(source: str, *, max_bytes: int = 2 * 1024 * 1024) -> str:
-    """Fetch a validated remote instinct file with bounded size and timeout."""
+    """Fetch a validated remote instinct file with bounded size, timeout, and no redirects."""
     url = _validate_import_url(source)
     req = urllib.request.Request(url, headers={"User-Agent": "ECC-instinct-import/2"})
-    with urllib.request.urlopen(req, timeout=15) as response:
+    opener = urllib.request.build_opener(_NoRedirectHandler())
+    with opener.open(req, timeout=15) as response:
         content_type = response.headers.get("Content-Type", "")
         if content_type and not any(
             allowed in content_type.lower()
@@ -935,8 +960,11 @@ def cmd_import(args) -> int:
         except ValueError as e:
             print(f"Invalid path: {e}", file=sys.stderr)
             return 1
-        if not path.is_file():
-            print(f"Error: '{path}' is not a regular file.", file=sys.stderr)
+        if not path.is_file() or path.is_symlink():
+            print("Error: import source must be a regular, non-symlink file.", file=sys.stderr)
+            return 1
+        if path.stat().st_size > 2 * 1024 * 1024:
+            print("Error: local import exceeds 2 MiB.", file=sys.stderr)
             return 1
         content = path.read_text(encoding="utf-8")
 
@@ -2328,6 +2356,8 @@ def _warn_if_python_eol(args: argparse.Namespace) -> None:
 
 
 def main() -> int:
+    # CLI-created state contains project names, paths, and potentially private instincts.
+    os.umask(0o077)
     _ensure_global_dirs()
     parser = argparse.ArgumentParser(description='Instinct CLI for Continuous Learning v2.1 (Project-Scoped)')
     subparsers = parser.add_subparsers(dest='command', help='Available commands')

@@ -287,3 +287,16 @@ does not coordinate parallel work or prevent drift.
 - `backend-patterns` - provider-side API and service architecture
 - `frontend-patterns` - consumer-side data access and UI integration
 - `tdd-workflow` - test-first implementation discipline
+
+## Security and compatibility gates
+
+- Treat schemas, descriptions, examples, and remote references as untrusted input. Resolve external `$ref` only from an approved allowlist; pin generator versions and run them without production credentials or unrestricted network access.
+- Specify authentication, authorization scopes, tenant/resource ownership, rate limits, pagination, idempotency, data classification, and error semantics where they are observable parts of the contract.
+- Never put secrets, real customer data, access tokens, or production identifiers in examples or fixtures. Use synthetic values and scan generated diffs before committing.
+- Validate backward compatibility with the actual supported consumer/provider versions. A schema-valid response may still be semantically incompatible; test invariants and authorization behavior, not only field shapes.
+- An internal implementation change that does not alter the observable boundary can remain an atomic implementation change; the contract-first protocol applies when the consumer-visible boundary changes.
+
+## References consulted for this review
+
+- OpenAPI Specification: https://spec.openapis.org/oas/latest.html
+- OWASP API Security Top 10: https://owasp.org/API-Security/

@@ -164,3 +164,7 @@ Homunculus v2 takes a more sophisticated approach:
 5. **Evolution path** - Cluster related instincts into skills/commands
 
 See: `docs/continuous-learning-v2-spec.md` for full spec.
+
+## Migration boundary
+
+This legacy v1 skill is archived for compatibility only. Do not newly install, enable, or extend its stop hook. Use `continuous-learning-v2` only after reviewing its capture, privacy, and provider-egress settings and obtaining explicit opt-in. Do not run both versions in parallel: duplicate hooks can capture the same tool activity twice.

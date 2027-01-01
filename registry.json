@@ -1465,14 +1465,16 @@
       "title": "context-budget",
       "version": "1.0.0",
       "path": "skills/context-budget/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/context-budget",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-context-budget-private-diagnostic"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "continuous-agent-loop",
@@ -1480,14 +1482,16 @@
       "title": "continuous-agent-loop",
       "version": "1.0.0",
       "path": "skills/continuous-agent-loop/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/continuous-agent-loop",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-agent-loop-bounded"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "continuous-learning",
@@ -1495,14 +1499,16 @@
       "title": "continuous-learning",
       "version": "1.0.0",
       "path": "skills/continuous-learning/SKILL.md",
-      "status": "proposed",
+      "status": "deprecated",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/continuous-learning",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-learning-v1-deprecated"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Deprecated; migrate to continuous-learning-v2."
     },
     {
       "id": "continuous-learning-v2",
@@ -1510,14 +1516,16 @@
       "title": "continuous-learning-v2",
       "version": "1.0.0",
       "path": "skills/continuous-learning-v2/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/continuous-learning-v2",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-learning-v2-privacy-optin"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "contract-first",
@@ -1525,14 +1533,16 @@
       "title": "contract-first",
       "version": "1.0.0",
       "path": "skills/contract-first/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/contract-first",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-contract-first-untrusted-schema"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "conventional-commit-review",
@@ -1540,42 +1550,48 @@
       "title": "conventional-commit-review",
       "version": "1.0.0",
       "path": "skills/conventional-commit-review/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/conventional-commit-review",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-conventional-commit-secrets"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "conversion-rate-optimization",
       "name": "Conversion Rate Optimization",
       "version": "1.0.0",
       "path": "skills/conversion-rate-optimization/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/marketing-growth",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch09-cro-experiment-design"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "cost-allocation-analysis",
       "name": "Cost Allocation Analysis",
       "version": "1.0.0",
       "path": "skills/cost-allocation-analysis/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/data-analytics",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch09-cost-allocation-actuals"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "cost-aware-llm-pipeline",
@@ -1583,14 +1599,16 @@
       "title": "cost-aware-llm-pipeline",
       "version": "1.0.0",
       "path": "skills/cost-aware-llm-pipeline/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/cost-aware-llm-pipeline",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-cost-aware-budget-concurrency"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "cost-tracking",
@@ -1598,14 +1616,16 @@
       "title": "cost-tracking",
       "version": "1.0.0",
       "path": "skills/cost-tracking/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/cost-tracking",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch09-cost-tracking-jsonl"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 09 content, compatibility, and safety review completed; targeted scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "council",

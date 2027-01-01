@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: "22"
       - name: Validate Python syntax
-        run: python -m compileall -q scripts skills/creation-boutique-en-ligne/scripts
+        run: python -m compileall -q scripts skills/creation-boutique-en-ligne/scripts skills/continuous-learning-v2/scripts
       - name: Validate registry and skill files
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Run e-commerce skill unit tests

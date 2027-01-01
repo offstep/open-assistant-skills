@@ -1,5 +1,8 @@
 {
-  "version": "2.1",
+  "version": "2.2",
+  "observation": {
+    "enabled": false
+  },
   "observer": {
     "enabled": false,
     "run_interval_minutes": 5,

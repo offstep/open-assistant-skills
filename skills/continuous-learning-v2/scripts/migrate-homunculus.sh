@@ -2,6 +2,14 @@
 # One-shot migration from the legacy Claude config tree into the
 # continuous-learning-v2 data directory.
 set -euo pipefail
+umask 077
+
+MODE="dry-run"
+case "${1:-}" in
+  ""|--dry-run) MODE="dry-run" ;;
+  --apply) MODE="apply" ;;
+  *) echo "Usage: $0 [--dry-run|--apply]" >&2; exit 2 ;;
+esac
 
 OLD="${HOME}/.claude/homunculus"
 
@@ -16,6 +24,13 @@ fi
 
 if [ ! -d "$OLD" ]; then
   echo "Nothing to migrate (no $OLD)."
+  exit 0
+fi
+
+old_count="$(find "$OLD" -type f 2>/dev/null | wc -l | tr -d ' ')"
+if [ "$MODE" = "dry-run" ]; then
+  echo "DRY RUN: would migrate $OLD -> $NEW ($old_count files)."
+  echo "No files moved. Re-run with --apply only after reviewing the destination and stopping Claude Code sessions."
   exit 0
 fi
 
@@ -45,7 +60,6 @@ elif [ -z "$(ls -A "$NEW" 2>/dev/null || true)" ]; then
   mv "$OLD" "$NEW"
   echo "Moved $OLD -> $NEW (replaced empty destination)"
 else
-  old_count="$(find "$OLD" -type f 2>/dev/null | wc -l | tr -d ' ')"
   new_count="$(find "$NEW" -type f 2>/dev/null | wc -l | tr -d ' ')"
   echo "Refusing to migrate: both paths exist with content." >&2
   echo "  Old: $OLD ($old_count files)" >&2

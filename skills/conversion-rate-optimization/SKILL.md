@@ -17,11 +17,11 @@ difficulty: intermediate
 
 ## Overview
 
-Conversion rate optimization (CRO) is the systematic process of increasing the percentage of visitors who complete a purchase. Before spending on tools or tests, run a structured audit using free platform analytics and a heatmap tool to identify where users actually drop off. Most stores have 3–5 high-impact fixes that require no A/B testing — just implementation.
+Conversion rate optimization (CRO) is the systematic process of increasing the percentage of visitors who complete a purchase. Before spending on tools or tests, run a structured audit using free platform analytics and a heatmap tool to identify where users actually drop off. Some issues can be corrected without an experiment, but the number and impact of fixes depend on the store's traffic, baseline, market, and evidence.
 
 ## When to Use This Skill
 
-- When overall store conversion rate is below 2% and you need a structured diagnostic approach
+- When conversion or revenue-per-visitor metrics change and you need a structured diagnostic approach
 - When preparing an A/B test backlog based on data rather than guesses
 - When optimizing a newly launched checkout flow before scaling ad spend
 - When post-redesign metrics show a conversion regression and root cause analysis is needed
@@ -33,21 +33,19 @@ Conversion rate optimization (CRO) is the systematic process of increasing the p
 
 | Tool | Cost | What It Shows |
 |------|------|---------------|
-| **Google Analytics 4** | Free | Funnel drop-off by step, conversion rate by source |
-| **Microsoft Clarity** | Free | Session recordings, heatmaps, rage-click detection |
-| **Hotjar** | Free tier available | Heatmaps, session recordings, on-site surveys |
-| **Lucky Orange** | $18/mo | Heatmaps + funnel analytics, good Shopify integration |
+| **Web analytics** | Verify current plan and consent setup | Funnel events, source/medium, revenue and conversion definitions |
+| **Session replay / heatmaps** | Verify current vendor plan | Optional qualitative evidence; requires privacy review, consent, masking and retention controls |
 
-Install at least GA4 (required) and one heatmap tool before doing any CRO work. Data collection takes 2–4 weeks before you have enough to act on.
+Use the analytics already available and verify event quality first. Heatmaps and recordings are optional, privacy-sensitive tools; sample size and observation windows depend on traffic and the decision being made.
 
 ---
 
 #### Shopify
 
-1. Go to **Shopify Admin → Online Store → Preferences**
-2. Under **Google Analytics**, enter your GA4 Measurement ID (starts with G-)
-3. For Microsoft Clarity: install the **Microsoft Clarity** app from the Shopify App Store — it auto-injects the tracking code on all pages including checkout
-4. For Hotjar: add the Hotjar tracking code to your theme under **Online Store → Themes → Edit Code → theme.liquid**
+1. Verify the current supported Shopify pixel/customer-events integration and merchant plan.
+2. Configure GA4 through the supported integration and validate the ecommerce events in DebugView.
+3. Verify checkout coverage, consent behavior, plan requirements, and sensitive-field masking before enabling any session-replay provider.
+4. Do not paste arbitrary tracking scripts into checkout or assume a theme tag covers every checkout surface.
 
 ---
 
@@ -72,21 +70,21 @@ Install at least GA4 (required) and one heatmap tool before doing any CRO work. 
 Review your store against this checklist before running any A/B tests. These are the highest-ROI fixes:
 
 **Checkout friction (fix these first):**
-- [ ] Guest checkout available without forced account creation — forcing registration is the #1 abandonment cause (35% of users leave)
-- [ ] Email field is the first field on the checkout form — captures abandoners for email recovery even if they don't complete
+- [ ] Offer guest checkout where it fits the business and fraud/compliance requirements; measure the impact rather than assuming a universal lift
+- [ ] Request only the contact details needed for fulfilment; an email address is not captured if the visitor never submits it, and marketing use requires the appropriate consent
 - [ ] Express payment methods (Shop Pay, Apple Pay, Google Pay) appear above the fold on mobile
-- [ ] Shipping cost is shown before the customer reaches the payment step — surprise shipping costs cause 25% of abandonment
+- [ ] Show shipping cost, taxes, delivery estimates, and restrictions as early and accurately as possible; measure their impact on checkout progression
 - [ ] Return policy is visible on the checkout page or product page
 
 **Product page friction:**
 - [ ] Primary "Add to Cart" button is visible without scrolling on mobile
 - [ ] Product images include multiple angles, lifestyle shots, and zoom capability
 - [ ] Reviews/ratings are displayed on the product page
-- [ ] Low stock / urgency messaging is shown when inventory < 10 units
+- [ ] Show low-stock messaging only when inventory is verified, current, and genuinely low; never invent scarcity
 
 **Trust signals:**
-- [ ] SSL padlock visible in browser
-- [ ] Payment method icons (Visa, PayPal, etc.) visible near checkout button
+- [ ] Serve checkout over HTTPS and verify certificate/security configuration; do not imitate browser security indicators
+- [ ] Only show payment methods the store actually accepts and can process
 - [ ] Money-back guarantee or return policy linked from product pages
 
 ### Step 3: Identify your highest drop-off step using platform analytics
@@ -95,8 +93,8 @@ Review your store against this checklist before running any A/B tests. These are
 
 #### Shopify
 
-1. Go to **Shopify Admin → Analytics → Reports → Checkout funnel**
-2. This shows conversion rate at each checkout step: Information → Shipping → Payment → Order confirmation
+1. Open the current Shopify analytics reports and verify the available checkout/purchase-funnel report for the merchant's plan and store configuration
+2. Confirm the report's actual step definitions, filters, attribution window, and timezone before interpreting drop-off
 3. The step with the highest drop-off is your primary target
 
 Also check:
@@ -115,18 +113,18 @@ Also check:
 
 #### GA4 (all platforms)
 
-1. Go to **GA4 → Reports → Monetization → Checkout journey**
+1. Use the current GA4 Purchase journey or Checkout journey report, depending on the question and events implemented
 2. This shows the standard Google ecommerce funnel: View Item → Add to Cart → Begin Checkout → Purchase
-3. Click on any step to see the session recordings in Clarity/Hotjar that match users who dropped off there
+3. Join analytics to recordings only where the provider supports privacy-safe matching and the user has the required consent; avoid exposing payment/contact fields
 
 ### Step 4: Review heatmaps and session recordings
 
-After 2 weeks of data collection:
+After the observation window required by the decision and available traffic:
 
 1. Open Microsoft Clarity or Hotjar
 2. **Heatmaps**: look for rage clicks (red areas users click repeatedly) on product pages and checkout — these indicate user frustration
 3. **Session recordings**: watch 10–20 sessions of users who reached checkout but did not purchase — identify specific friction points
-4. **Click maps on product pages**: are users clicking on non-clickable product images? Are they missing the "Add to Cart" button?
+4. **Click maps on product pages**: check for confusing affordances, but do not infer user intent from a heatmap alone
 
 ### Step 5: Prioritize experiments using ICE scoring
 
@@ -137,15 +135,15 @@ Before building an A/B test backlog, score each hypothesis:
 | Enable guest checkout | 5 | 5 | 3 | 75 |
 | Add Apple/Google Pay above fold on mobile | 4 | 4 | 4 | 64 |
 | Show shipping cost on product page | 4 | 4 | 3 | 48 |
-| Add "Only X left" urgency copy | 3 | 3 | 5 | 45 |
+| Clarify delivery cost before checkout | 3 | 3 | 4 | 36 |
 
-Run experiments in ICE score order. Never run more than 3 A/B tests simultaneously.
+Use ICE only as a prioritization heuristic, document assumptions, and check for experiment interference. There is no universal safe number of simultaneous tests; isolate populations or use a designed factorial/experiment framework.
 
 **A/B testing tools by platform:**
 
-- **Shopify**: Shopify Experiments (built-in, Shopify Plus only) or **Intelligems** app for all plans
-- **WooCommerce**: **Nelio A/B Testing** plugin or **Google Optimize** (discontinued — use VWO or Intelligems)
-- **All platforms**: **VWO** ($200/mo) or **Convert** ($199/mo) for serious testing programs
+- **Shopify**: verify the current plan, checkout extensibility, app permissions, and experiment-provider compatibility before selecting a tool
+- **WooCommerce**: verify the current plugin's maintenance, pricing, privacy, and compatibility with the installed WooCommerce version
+- **All platforms**: compare current vendor pricing, traffic limits, statistical method, privacy controls, and integration requirements
 
 ### Step 6: Implement the highest-impact fixes
 
@@ -153,15 +151,15 @@ For Shopify stores, many of these are theme settings, not code changes:
 
 - **Enable guest checkout**: Shopify Admin → Settings → Checkout → check "Allow customers to check out as guests"
 - **Enable Shop Pay**: Shopify Admin → Settings → Payments → Enable Shop Pay
-- **Add urgency copy**: use a free app like **Urgency Bear** or **Sales Countdown Timer** from the Shopify App Store
-- **Add trust badges**: most themes have a "trust badges" section — add it to product pages and the cart page
+- **Show stock/delivery information** only when it is accurate, current, and useful; do not create fake scarcity or countdowns
+- **Show accepted payment methods, clear return terms, contact information, and delivery promises** that the business can actually honor
 
 ## Best Practices
 
 - **Fix drop-off at the worst-performing step first** — optimize the highest-volume drop-off before moving to smaller steps
-- **Enable guest checkout** before any other test — it is consistently the #1 highest-impact change
-- **Surface trust signals near the payment form** — SSL badge, return policy, and accepted card logos at the point of highest anxiety
-- **Add express payment methods above the fold on mobile** — Shop Pay, Apple Pay, and Google Pay reduce checkout time from 2 minutes to 15 seconds on mobile
+- **Test guest checkout** when forced account creation is a measured friction point and guest orders are operationally acceptable
+- **Surface trustworthy information near the payment form** — clear return policy, support contact, delivery terms, and payment methods the store actually accepts
+- **Add express payment methods above the fold on mobile** — Shop Pay, Apple Pay, and Google Pay may reduce friction for eligible customers; measure completion and payment failures on the actual device mix
 - **Set a minimum detectable effect before running a test** — run tests without a pre-calculated sample size leads to false positives
 - **Use revenue per visitor, not just conversion rate** — sometimes a change increases CVR but reduces AOV
 
@@ -170,10 +168,19 @@ For Shopify stores, many of these are theme settings, not code changes:
 | Problem | Solution |
 |---------|----------|
 | A/B test shows conflicting results week over week | Use a fixed experiment duration based on statistical power calculation, not "when it looks significant" |
-| High cart-to-checkout rate but low checkout completion | The drop-off is inside checkout — review Shopify's Checkout Funnel report to pinpoint the specific step |
+| High cart-to-checkout rate but low checkout completion | The drop-off is inside checkout — review the current commerce checkout analytics and GA4 Checkout journey events to identify the step, validating event coverage first |
 | CRO changes improve CVR but reduce AOV | Track revenue per visitor, not just CVR |
 | Heatmaps show rage clicks on non-clickable elements | Make these elements interactive (link product images to the product page) or remove the visual affordance |
-| Funnel metrics inconsistent between GA4 and Shopify Analytics | Use Shopify's order count as ground truth; GA4 can miss orders due to ad blockers |
+| Funnel metrics inconsistent between GA4 and Shopify Analytics | Reconcile GA4 events with the commerce order ledger by transaction ID; investigate missing, duplicate, refunded, and consent-limited events rather than treating either count as universally complete |
+
+## Experiment design, privacy, and evidence
+
+- Define the primary metric, guardrail metrics (revenue per visitor, refunds, chargebacks, latency, accessibility, support contacts), unit of randomization, eligibility, minimum detectable effect, alpha/power, and sample-size method before launch.
+- Check sample-ratio mismatch, bot/internal traffic, duplicate events, cross-device contamination, novelty effects, seasonality, and overlapping experiments. Do not repeatedly peek and stop when a p-value briefly crosses a threshold; use a predeclared fixed-horizon or valid sequential method.
+- Report effect size and uncertainty, not only "winner/loser". If the sample is underpowered, call the result inconclusive rather than declaring no effect.
+- Use session replay/heatmaps only after privacy review, consent/legal-basis review, sensitive-field masking, access controls, and retention limits. Never capture payment card fields, passwords, private messages, or unnecessary personal data.
+- Google Optimize was sunset on September 30, 2023. Verify current experiment products and platform capabilities; do not recommend the retired service.
+- GA4 Purchase journey uses implemented ecommerce events; a report does not create missing events. Validate `view_item`, `add_to_cart`, `begin_checkout`, `add_shipping_info`, `add_payment_info`, `purchase`, and `refund` where relevant.
 
 ## Related Skills
 
@@ -182,3 +189,9 @@ For Shopify stores, many of these are theme settings, not code changes:
 - @cross-sell-upsell-engine
 - @social-proof-widgets
 - @marketing-attribution-dashboard
+
+## References consulted for this review
+
+- Google Analytics, Purchase journey report: https://support.google.com/analytics/answer/13128171
+- Google Analytics, Recommended ecommerce events: https://support.google.com/analytics/answer/9267735
+- Google Analytics, Google Optimize sunset: https://support.google.com/analytics/answer/12979939

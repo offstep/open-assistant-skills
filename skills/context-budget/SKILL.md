@@ -95,10 +95,16 @@ on the largest record; avoid very large records and actively growing files.
 python3 - "/path/to/selected-session.jsonl" <<'EOF'
 import json
 import sys
+from pathlib import Path
 
 total = attachment = other = unclassified = 0
+selected = Path(sys.argv[1]).expanduser()
 try:
-    with open(sys.argv[1], "rb") as source:
+    if selected.is_symlink() or not selected.is_file():
+        raise ValueError("Select a regular, non-symlink JSONL file")
+    if selected.stat().st_size > 100 * 1024 * 1024:
+        raise ValueError("Selected file exceeds the 100 MiB diagnostic limit")
+    with selected.open("rb") as source:
         for raw in source:
             size = len(raw)
             total += size
@@ -114,8 +120,8 @@ try:
                 attachment += size
             else:
                 other += size
-except OSError:
-    print("Cannot read selected JSONL file.", file=sys.stderr)
+except (OSError, ValueError):
+    print("Cannot read selected JSONL file safely.", file=sys.stderr)
     raise SystemExit(1)
 
 pct = attachment * 100.0 / total if total else 0.0
@@ -133,3 +139,7 @@ values, missing or non-string types, and blank lines are unclassified. Neither c
 These counts do not establish active context, remaining room, token usage, billing, or what a
 reconnect loads. For current harness-reported context and usage, use the version-appropriate
 [`/context` and `/usage` commands (`/cost` is an alias)](https://code.claude.com/docs/en/commands).
+
+## References consulted for this review
+
+- Claude Code Commands reference: https://code.claude.com/docs/en/commands

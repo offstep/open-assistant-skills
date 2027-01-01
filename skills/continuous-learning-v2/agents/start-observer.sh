@@ -14,6 +14,7 @@
 #   start-observer.sh status       # Check if observer is running
 
 set -e
+umask 077
 
 # NOTE: set -e is disabled inside the background subshell below
 # to prevent claude CLI failures from killing the observer loop.
@@ -48,6 +49,8 @@ fi
 # PID file is project-scoped so each project can have its own observer
 PID_FILE="${PROJECT_DIR}/.observer.pid"
 LOG_FILE="${PROJECT_DIR}/observer.log"
+chmod 700 "$PROJECT_DIR" 2>/dev/null || true
+[ -f "$LOG_FILE" ] && chmod 600 "$LOG_FILE" 2>/dev/null || true
 OBSERVATIONS_FILE="${PROJECT_DIR}/observations.jsonl"
 INSTINCTS_DIR="${PROJECT_DIR}/instincts/personal"
 SENTINEL_FILE="${CLV2_OBSERVER_SENTINEL_FILE:-${PROJECT_ROOT:-$PROJECT_DIR}/.observer.lock}"
@@ -239,7 +242,8 @@ case "$ACTION" in
     if [ -f "$PID_FILE" ]; then
       pid=$(cat "$PID_FILE")
       if kill -0 "$pid" 2>/dev/null; then
-        echo "Observer started (PID: $pid)"
+        chmod 600 "$PID_FILE" 2>/dev/null || true
+echo "Observer started (PID: $pid)"
         echo "Log: $LOG_FILE"
       else
         echo "Failed to start observer (process died immediately, check $LOG_FILE)"

@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 37 : première implémentation du capstone Astro/React Three Fiber dans `site/` ; validation statique du registre effectuée, build et audits navigateur non exécutés).
+> **Dernière mise à jour :** 2027-01-01 (séance 38 : workflow CI dédié créé ; `npm install`, `astro check` et build statique réussis sur GitHub Actions après correction des erreurs TypeScript ; tests navigateur/accessibilité et déploiement non effectués).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (37 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; première implémentation du capstone sous `site/` créée ; build, tests navigateur, audit accessibilité/performance et validation terrain restent à faire ; Module 01 toujours en cours) |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (37 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; première implémentation du capstone sous `site/` créée ; CI install/type-check/build réussie (543 pages générées) ; tests navigateur, audit accessibilité/performance et validation terrain restent à faire ; Module 01 toujours en cours) |
 | Leçons étudiées | Nouvelle filière : 32 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; séance 31 : audit clavier/focus/reflow et plan de test séquentiel spécifiés, non exécutés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Installer les dépendances dans un environnement Node, exécuter `npm run check` et `npm run build` depuis `site/`, corriger toutes les erreurs ; ensuite tester les routes, filtres, responsive, WebGL fallback, reduced motion, clavier, axe-core et Core Web Vitals ; demander une autorisation séparée avant toute configuration de déploiement. |
-| Dernière session | 2027-01-01 — Séance 37 : première implémentation Astro/React/R3F sous `site/` ; contrôles statiques du registre ; build non exécuté ; pas de note |
+| Prochaine étape | Effectuer les tests navigateur/E2E sur les routes, recherche et filtres, liens, responsive, WebGL fallback, reduced motion et clavier ; exécuter axe-core/Lighthouse et contrôler Core Web Vitals ; ajouter et committer un lockfile npm pour reproductibilité ; demander une autorisation séparée avant toute configuration de déploiement. |
+| Dernière session | 2027-01-01 — Séance 38 : CI dédiée ; installation, Astro check et build statique réussis ; 543 pages générées ; pas de tests navigateur ni de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -8946,3 +8946,53 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 6. Faire une revue visuelle et sécurité. Si l'accès réseau local reste bloqué, demander l'autorisation d'ajouter un workflow CI limité à `site/` sous `.github/workflows` pour exécuter les checks (sans déployer) ; demander ensuite une autorisation distincte de déployer.
 
 **Évaluation :** non notée. Écrire du code et vérifier le registre ne prouve pas que le projet compile, se rend correctement ou satisfait WCAG/performance. Le capstone n'est pas terminé.
+
+
+### Séance 38 — CI dédiée, correction TypeScript et build statique réussi (2027-01-01)
+
+**Statut :** pipeline CI opérationnel ; installation, contrôle Astro/TypeScript et build statique réussis sur GitHub Actions. Pas de note de maîtrise.
+
+#### Autorisation et périmètre
+- Le directeur a explicitement autorisé un workflow CI sous `.github/workflows/`, strictement limité à l'installation et aux tests du site.
+- Workflow ajouté : `.github/workflows/site-ci.yml`.
+- Déclencheurs : push sur `main` ou pull request touchant `site/**`, `registry.json`, `skills/**` ou le workflow lui-même ; déclenchement manuel possible.
+- Permissions minimales : `contents: read`.
+- Un seul job, Node 22 : checkout, installation des dépendances dans `site/`, `npm run check`, puis `npm run build`.
+- Aucun secret, aucune écriture Git, aucun artefact de déploiement, aucune publication ou action de déploiement. Le workflow ne touche pas les autres workflows du dépôt.
+
+#### Première exécution et erreurs révélées
+- Exécution CI #1 : installation réussie (469 packages), synchronisation du catalogue (537 skills / 37 catégories), puis `astro check` a échoué avec 18 diagnostics TypeScript.
+- Causes : paramètre de formatage implicitement `any`, éléments DOM typés trop génériquement, contrôles potentiellement `null`, accès non sûr aux filtres.
+- Première correction : annotation de type du formateur et typage générique des éléments DOM. Deuxième exécution : 3 diagnostics résiduels liés à l'analyse de nullabilité dans la closure `applyFilters`.
+- Correction finale : capture des éléments vérifiés dans des constantes non-nulles avant de les utiliser dans la closure ; accès défensif au dataset et filtre de type pour les sélecteurs.
+- Les échecs ont été conservés dans l'historique Git/Actions ; aucune erreur n'a été masquée en désactivant `strict`.
+
+#### Résultat de l'exécution finale
+- Commit testé : `2a9a6e7c380ade09257e5201e8811f3c1f77cc87`.
+- Workflow run #4 : `53146857289`, conclusion **success**.
+- `npm install --no-audit --no-fund` : réussi ; 469 packages installés.
+- `npm run check` : réussi ; aucune erreur TypeScript/Astro.
+- `npm run build` : réussi ; **543 pages statiques** générées en 4,16 secondes ; `sitemap-index.xml` créé.
+- Le script de synchronisation a confirmé 537 skills répartis dans 37 catégories.
+- Log de job consulté et résultat final confirmé via l'API GitHub Actions.
+
+#### Modifications et intégrité du dépôt
+- Workflow : `.github/workflows/site-ci.yml`.
+- Corrections applicatives limitées à `site/src/pages/index.astro` et `site/src/pages/skills/index.astro`.
+- Le workflow n'a pas modifié `skills-ci.yml`, `import-ecc-skills.yml`, les skills, le registre ou les tests existants.
+- L'exécution CI utilise `npm install` car aucun `package-lock.json` n'est encore committé ; le lockfile doit être ajouté pour une installation reproductible. Aucun commit automatique du workflow.
+
+#### Limites restantes
+- Le succès de build ne prouve pas le rendu visuel ni le bon fonctionnement des interactions dans un navigateur réel.
+- Pas de tests Playwright, axe-core, Lighthouse, tests multi-navigateurs, mesures LCP/INP/CLS, test de fallback WebGL ou validation sur mobile physique.
+- La CI ne vérifie actuellement que l'installation, `astro check` et le build.
+- Pas de déploiement, pas de publication et pas d'autorisation implicite pour configurer GitHub Pages.
+
+#### Prochaine étape
+1. Ajouter et versionner un `package-lock.json`, puis passer la CI à `npm ci`.
+2. Lancer un serveur de preview et tester les pages principales, quelques fiches représentatives, la recherche et chaque filtre.
+3. Ajouter des tests E2E automatisés (Playwright) et axe-core ; auditer clavier, focus, reduced motion, reflow, responsive et fallback WebGL.
+4. Contrôler SEO, sitemap, liens canoniques et Core Web Vitals.
+5. Faire une revue visuelle et de sécurité ; demander une autorisation distincte avant toute publication.
+
+**Évaluation :** non notée. Le build est une preuve d'intégrité technique du rendu statique, pas une validation de l'expérience, de l'accessibilité ou de la performance en conditions réelles.

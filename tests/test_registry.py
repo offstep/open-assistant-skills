@@ -418,7 +418,7 @@ class RegistryTests(unittest.TestCase):
         onboarding = read("codebase-onboarding")
         self.assertIn("read-only", onboarding)
         self.assertIn("Do not execute package scripts", onboarding)
-        self.assertIn("do not read .env", onboarding)
+        self.assertIn("do not read `.env`", onboarding)
 
         health = read("codehealth-mcp")
         self.assertIn("secret manager", health)

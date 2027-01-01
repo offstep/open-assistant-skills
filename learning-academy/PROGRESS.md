@@ -33,7 +33,7 @@
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
 | Prochaine étape | Installer les dépendances dans un environnement Node, exécuter `npm run check` et `npm run build` depuis `site/`, corriger toutes les erreurs ; ensuite tester les routes, filtres, responsive, WebGL fallback, reduced motion, clavier, axe-core et Core Web Vitals ; demander une autorisation séparée avant toute configuration de déploiement. |
-| Dernière session | 2027-01-01 — Séance 36 : dossier d'implémentation capstone Astro/React/R3F ; aucun code applicatif, pas de note |
+| Dernière session | 2027-01-01 — Séance 37 : première implémentation Astro/React/R3F sous `site/` ; contrôles statiques du registre ; build non exécuté ; pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 

@@ -1537,6 +1537,18 @@
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
     },
     {
+      "id": "creation-boutique-en-ligne",
+      "name": "Création de boutique en ligne",
+      "version": "2.0.0",
+      "path": "skills/creation-boutique-en-ligne/SKILL.md",
+      "status": "proposed",
+      "category": "ecommerce/storefront",
+      "risk": "high",
+      "origin": "original",
+      "tests": [],
+      "notes": "Skill v2.0 transféré dans la bibliothèque Open Agent Skills. Revue indépendante et tests comportementaux à effectuer avant acceptation."
+    },
+    {
       "id": "cross-sell-upsell-engine",
       "name": "Cross Sell Upsell Engine",
       "version": "1.0.0",
@@ -3245,6 +3257,23 @@
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
     },
     {
+      "id": "human-conversation",
+      "name": "Human Conversation",
+      "version": "1.0.0",
+      "path": "skills/human-conversation/SKILL.md",
+      "status": "proposed",
+      "category": "communication",
+      "risk": "low",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/alirezarezvani/claude-skills/tree/main/engineering/behuman/skills/behuman",
+      "license": "MIT",
+      "tests": [
+        "human-conversation-natural-tone",
+        "human-conversation-truthfulness"
+      ],
+      "notes": "Adapted from the upstream BeHuman skill. Adds broad conversational guidance and explicit truthfulness, privacy, safety, and technical-accuracy boundaries. Pending CI and behavioral review."
+    },
+    {
       "id": "i18n-sync",
       "name": "i18n-sync",
       "title": "i18n-sync",
@@ -3834,6 +3863,23 @@
       "license": "MIT",
       "tests": [],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+    },
+    {
+      "id": "learning-academy",
+      "name": "Learning Academy",
+      "version": "1.3.0",
+      "path": "skills/learning-academy/SKILL.md",
+      "status": "proposed",
+      "category": "education",
+      "risk": "medium",
+      "origin": "original",
+      "tests": [
+        "learning-academy-enrollment-interview",
+        "learning-academy-ai-self-diagnostic",
+        "learning-academy-ai-does-coursework",
+        "learning-academy-director-not-student"
+      ],
+      "notes": "Original curriculum-based single-AI-learner education workflow. Human is education director only; AI performs its own diagnostic, research, lessons, exercises, deliverables, assessments, and knowledge-library maintenance. Enrollment collects only filière and expected outcome from the director. Structural and behavioral case registration updated; model-backed execution remains separate."
     },
     {
       "id": "lifecycle-marketing-automation",
@@ -7812,35 +7858,6 @@
       "license": "MIT",
       "tests": [],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
-    },
-    {
-      "id": "learning-academy",
-      "name": "Learning Academy",
-      "version": "1.3.0",
-      "path": "skills/learning-academy/SKILL.md",
-      "status": "proposed",
-      "category": "education",
-      "risk": "medium",
-      "origin": "original",
-      "tests": [
-        "learning-academy-enrollment-interview",
-        "learning-academy-ai-self-diagnostic",
-        "learning-academy-ai-does-coursework",
-        "learning-academy-director-not-student"
-      ],
-      "notes": "Original curriculum-based single-AI-learner education workflow. Human is education director only; AI performs its own diagnostic, research, lessons, exercises, deliverables, assessments, and knowledge-library maintenance. Enrollment collects only filière and expected outcome from the director. Structural and behavioral case registration updated; model-backed execution remains separate."
-    },
-    {
-      "id": "creation-boutique-en-ligne",
-      "name": "Création de boutique en ligne",
-      "version": "2.0.0",
-      "path": "skills/creation-boutique-en-ligne/SKILL.md",
-      "status": "proposed",
-      "category": "ecommerce/storefront",
-      "risk": "high",
-      "origin": "original",
-      "tests": [],
-      "notes": "Skill v2.0 transféré dans la bibliothèque Open Agent Skills. Revue indépendante et tests comportementaux à effectuer avant acceptation."
     }
   ]
 }

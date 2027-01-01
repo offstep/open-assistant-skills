@@ -77,5 +77,55 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue(path.read_text(encoding="utf-8").strip())
 
 
+    def test_batch_01_security_and_quality_regressions(self):
+        """Guard against known defects found in the first ten-skill review."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        ecommerce_ab = read("ab-testing-ecommerce")
+        self.assertIn("45,000 visitors per variant", ecommerce_ab)
+        self.assertIn("Google Optimize was discontinued", ecommerce_ab)
+        self.assertNotIn("8,600 sessions per variant", ecommerce_ab)
+        self.assertNotIn("Create a Google Optimize account", ecommerce_ab)
+
+        pricing_ab = read("ab-testing-pricing")
+        self.assertIn("function normalCDF", pricing_ab)
+        self.assertIn("Invalid experiment counts", pricing_ab)
+        self.assertIn("Variant weights must be positive and sum to 100", pricing_ab)
+        self.assertNotIn("100 conversions per variant", pricing_ab)
+
+        commerce_a11y = read("accessibility-commerce")
+        self.assertIn("overlays are not substitutes", commerce_a11y)
+        self.assertNotIn("AccessiBe", commerce_a11y)
+        self.assertNotIn("EqualWeb", commerce_a11y)
+
+        account_security = read("account-security")
+        self.assertIn("do not strip plus-addressing", account_security)
+        self.assertNotIn("strip `+` aliases", account_security)
+        self.assertIn("maxAge: 30 * 60", account_security)
+
+        ap = read("accounts-payable-management")
+        self.assertIn("do not release payment automatically", ap)
+        self.assertIn("maker-checker", ap)
+
+        ar = read("accounts-receivable-automation")
+        self.assertIn("payment state, disputes", ar)
+        self.assertIn("request approval", ar)
+
+        affiliate = read("affiliate-program")
+        self.assertIn("const safePath", affiliate)
+        self.assertIn("commissionAmountCents: commissionCents", affiliate)
+        self.assertNotIn("res.redirect(req.query.redirect", affiliate)
+
+        audit = read("agent-architecture-audit")
+        self.assertIn("Default to a read-only audit", audit)
+        self.assertIn("untrusted data", audit)
+        self.assertIn("Do not print secret values", audit)
+
+        evaluation = read("agent-eval")
+        self.assertIn("A worktree is not a security boundary", evaluation)
+        self.assertIn("network disabled by default", evaluation)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

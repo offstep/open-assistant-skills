@@ -391,7 +391,7 @@ class RegistryTests(unittest.TestCase):
         ck = read("ck")
         self.assertIn("argv array", ck)
         self.assertIn("obtain confirmation before deletion", ck)
-        self.assertIn("path traversal", ck.lower())
+        self.assertIn("reject path traversal", ck.lower())
 
         click = read("click-path-audit")
         self.assertIn("synthetic accounts", click)

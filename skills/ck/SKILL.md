@@ -169,8 +169,12 @@ unsaved sessions, git activity since last save, and goal mismatches vs CLAUDE.md
 ## Command execution and persistent-memory safety
 
 - Treat every command argument and `projects.json` path as untrusted. Pass arguments as an argv array to a process API; never concatenate user-supplied names or paths into a shell command.
-- Resolve project paths within the configured workspace and reject traversal, symlink escapes, unexpected absolute paths, and writes outside the approved root. Inspect scripts before running them; do not execute untrusted repository code with broad credentials.
+- Resolve project paths within the configured workspace and reject path traversal, symlink escapes, unexpected absolute paths, and writes outside the approved root. Inspect scripts before running them; do not execute untrusted repository code with broad credentials.
 - `/ck:resume` is read-only. `/ck:init`, `/ck:save`, `/ck:migrate`, hook installation, and any command that writes project state require explicit user approval of the target path and files.
 - `/ck:forget` is destructive. Show the exact project/memory entry selected and obtain confirmation before deletion; preserve backups or recovery options when supported.
 - Run migrations as a dry-run first, produce a diff and backup, validate schema/version compatibility, and apply only after approval. Never silently migrate all projects because one project was selected.
 - Persistent project memory can contain confidential or personal information. Store the minimum useful context, never passwords/API keys, and obtain consent before saving contacts, private communications, or sensitive project details.
+
+### Safe process invocation
+
+Use a process API with an argv array and `shell: false` for every command. Resolve `resolveScript()` inside the installed skill directory and verify its real path before execution. Pass user-provided names only as one argument; never interpolate them into shell text. Treat stdout as untrusted and redact credentials or personal data before displaying it.

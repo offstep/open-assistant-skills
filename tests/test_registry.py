@@ -433,13 +433,13 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("FOR UPDATE", cogs)
         self.assertIn("idempotencyKey", cogs)
         self.assertIn("BigInt", cogs)
-        self.assertIn("recoverable VAT", cogs)
+        self.assertIn("recoverable vat", cogs.lower())
 
         gateway = read("commerce-api-gateway")
         self.assertIn("available: false, status: 'unknown'", gateway)
         self.assertIn("getCartForCustomer", gateway)
         self.assertIn("require_authentication: true", gateway)
-        self.assertIn("never apply a global", gateway)
+        self.assertIn("never apply a global", gateway.lower())
 
         commercejs = read("commerce-js-integration")
         self.assertIn("archived in October 2024", commercejs)

@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 30 : architecture d'intégration responsive Three.js r188 ; validation navigateur non réalisée, runner Playwright indisponible).
+> **Dernière mise à jour :** 2027-01-01 (séance 35 : audit du dépôt Open Agent Skills et architecture du capstone ; aucun code applicatif modifié).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (31 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (35 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; implémentation capstone et validations terrain restent à faire ; Module 01 toujours en cours) |
 | Leçons étudiées | Nouvelle filière : 31 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; séance 31 : audit clavier/focus/reflow et plan de test séquentiel spécifiés, non exécutés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Rétablir un runner navigateur fiable ; exécuter le contrôleur responsive Three.js r188 avec resize/DPR/reduced motion/clavier/context loss/restore/cleanup ; lancer axe-core et compléter clavier, lecteur d'écran, zoom 200–400 %, orientation et reflow. Ensuite SEO/sécurité et capstone Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2027-01-01 — Séance 31 : audit clavier et accessibilité immersive ; protocole et tests rédigés, non exécutés ; pas de note |
+| Prochaine étape | Rédiger le dossier d'implémentation du capstone (routes, composants, schémas, tests, budgets) ; obtenir l'autorisation distincte avant toute modification applicative ou déploiement ; ensuite réaliser build, tests, audit et déploiement vérifiés. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2027-01-01 — Séance 35 : audit du dépôt cible et architecture capstone ; pas de code applicatif, pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -8586,3 +8586,120 @@ Bottleneck : les validations précédentes étaient centrées sur la qualité de
 
 #### Prochaine étape
 Consolider les apprentissages en plan de capstone Open Agent Skills : inspecter l'état réel du dépôt, définir l'architecture et les critères d'acceptation, puis demander séparément l'autorisation nécessaire avant toute modification applicative. L'examen pratique doit inclure build, tests, audit et déploiement seulement si ces actions sont autorisées.
+
+
+### Séance 35 — Audit du dépôt cible et architecture du capstone Open Agent Skills (2027-01-01)
+
+**Statut :** audit documentaire en lecture seule du dépôt public et architecture de capstone préparée. Aucun fichier applicatif modifié, aucun site créé ou déployé. Pas de note attribuée.
+
+#### Périmètre de l'audit
+Dépôt consulté : https://github.com/offstep/open-assistant-skills, branche `main`.
+Sources internes inspectées en lecture seule :
+- `README.md` — positionnement, structure, provenance, cycle de vie, licence.
+- `registry.json` — schéma 1.0.0 et catalogue structuré.
+- `skills/react-frontend-engineering/SKILL.md` — exemple de frontmatter et contenu.
+- `skills/agent-security-hardening/SKILL.md` — contenu technique, avertissements et limites.
+- `skills/verification-before-completion/SKILL.md` — preuves de validation.
+- `tests/test_registry.py` — tests structurels du registre.
+- `tests/behavioral/cases.json` — cas comportementaux.
+
+#### Mesures extraites du registre live
+Analyse du JSON complet au moment de la séance :
+- **537 skills** et **37 catégories**.
+- Statut : **510 proposed**, **27 reviewed** ; aucun statut tested/accepted n'était présent dans le registre lu.
+- Risque : 311 medium, 147 low, **79 high**.
+- Origine : 326 upstream-import, 181 curated-import, 17 original, 13 adapted-upstream.
+- Licence renseignée pour 520 entrées : 519 MIT, 1 Apache-2.0 ; **17 sans licence renseignée**.
+- **8 skills** possèdent au moins un identifiant de test dans `registry.json` ; 529 n'en ont pas.
+- **20 cas comportementaux** couvrent 17 skills.
+- **74 skills high-risk** n'ont pas de test assigné dans le registre.
+- Le registre n'a pas de champ `description` pour les 537 entrées ; le descriptif doit être lu depuis le frontmatter de chaque `SKILL.md`, pas inventé ou copié d'un titre.
+Ces nombres sont un instantané du dépôt au moment de la lecture, pas une garantie d'état futur.
+
+#### Constats produit importants
+1. Le dépôt est une bibliothèque de sources de skills, pas un runtime d'installation automatique. Le site doit présenter clairement cette distinction.
+2. Le cycle de vie documenté est `proposed → reviewed → tested → accepted`, avec aussi `rejected` et `deprecated`. L'interface ne doit pas présenter les 537 skills comme « validés ».
+3. La majorité des entrées sont importées et proposées ; provenance, licence et statut sont des dimensions de confiance centrales.
+4. Le README précise qu'aucune licence globale du dépôt n'a été choisie. Il faut afficher la licence par skill et avertir lorsqu'elle est manquante ; ne pas extrapoler MIT à tout le dépôt.
+5. Les 20 cas comportementaux et les tests structurels sont des éléments distincts. Une présence dans le registre ou un fichier de scénario n'est pas une preuve que le modèle a réussi un test en exécution.
+6. Le fichier `tests/test_registry.py` vérifie structure, unicité, existence/frontmatter, provenance et cohérence des références de cas ; il ne constitue pas à lui seul un test visuel, UX, sécurité complète ou comportemental de tous les skills.
+
+#### Direction artistique et expérience retenues
+**Concept :** une bibliothèque technique vivante, avec une métaphore spatiale de constellation/index — la 3D révèle la structure, mais ne remplace jamais le catalogue lisible.
+
+- Fond sombre profond, contrastes testés ; accent cyan/violet limité aux interactions et à la visualisation, pas comme unique signal d'état.
+- Hero immersif : constellation légère des catégories, liens/nœuds activables avec commandes DOM équivalentes ; chargement 3D différé et fallback statique.
+- Catalogue principal : grille ou liste rapide, recherche instantanée, filtres par catégorie, statut, risque, origine, licence et présence de tests.
+- Cartes : nom, catégorie, statut en texte, niveau de risque en texte, origine, licence ou « non renseignée », indication de test.
+- Fiche skill : description du frontmatter, contenu structuré du SKILL.md, version, statut, risque, provenance, licence, tests associés, lien source GitHub et action de copie/téléchargement si autorisée.
+- Page « Méthodologie » : cycle de vie, différence entre reviewed/tested/accepted, protocole d'évaluation, explication des imports et limites de preuve.
+- Page « Contribuer » : comment proposer, documenter provenance/licence, créer tests positifs/négatifs/limites et soumettre une contribution.
+- Pages catégories indexables uniquement si elles offrent un contenu utile et distinct ; filtres combinatoires ne créent pas des centaines de pages SEO vides.
+- Navigation primaire accessible, fil d'Ariane sur les fiches, URLs stables, recherche utilisable au clavier.
+- Aucun score de confiance global artificiel : afficher les dimensions réelles séparément.
+
+#### Architecture technique proposée
+Hypothèse de travail à confirmer après vérification du dépôt complet et des contraintes de déploiement :
+- Next.js App Router + TypeScript strict pour pages pré-rendues, métadonnées, routes et composition React.
+- Registry et contenus Markdown lus au build depuis le dépôt ; parseur Markdown/frontmatter avec sanitization stricte, pas d'exécution de HTML/JS provenant du contenu.
+- Pages publiques pré-générées ; filtres et recherche comme composants client étroits.
+- Three.js / React Three Fiber chargé dynamiquement uniquement dans le hero ou une visualisation dédiée ; pas de WebGL requis pour catalogue ou fiches.
+- Chargement GLB/KTX2 après le contenu principal, fallback poster, budget DPR et nombre de pixels plafonné, reduced motion.
+- Données dérivées du registre et frontmatter comme source de vérité ; aucun changement de statut/licence dans l'interface publique.
+- Déploiement Preview puis Production après tests ; aucun fournisseur ou domaine de production choisi dans cette séance.
+
+Pourquoi Next.js est retenu provisoirement : le catalogue nécessite des routes SEO pré-rendues et des composants React interactifs ciblés, tout en réutilisant l'apprentissage Three.js/R3F. Ce choix doit être reconsidéré si l'inspection complète montre qu'un site statique Astro/SSG ou une autre solution est plus simple et moins coûteuse.
+
+#### Contrat de données UI
+Chaque fiche publique doit afficher au minimum :
+- `id`, `name` (ou titre), `version`, `category`, `status`, `risk`, `origin`, `upstream` si disponible, `license` ou absence explicite, `tests[]`, `path`.
+- `description` est extrait du frontmatter SKILL.md ; s'il manque, afficher un avertissement de métadonnée, jamais une description inventée.
+- Distinguer « aucun test référencé » de « test échoué » et de « test réussi ».
+- Une licence absente ne signifie pas automatiquement contenu sans copyright ni contenu libre ; afficher « licence non renseignée ».
+- Les catégories et filtres doivent utiliser les valeurs normalisées du registre ; les libellés visibles peuvent être humanisés sans altérer les IDs.
+
+#### Critères d'acceptation du capstone
+**Fonctionnel**
+- Catalogue complet et comptage cohérent avec le registre lu.
+- Recherche, filtres combinables et effacement des filtres ; état partageable par URL sans explosion de pages indexées.
+- Fiches dynamiques statiquement pré-générées pour tous les IDs valides ; 404 pour ID inconnu.
+- Liens GitHub exacts, copie de contenu et navigation cohérente.
+- Méthodologie et contribution clairement documentées.
+
+**Confiance et sécurité**
+- Statuts exacts, licences et provenance visibles ; aucune promotion artificielle de proposed à tested.
+- Markdown non fiable sanitizé ; aucune exécution de script provenant des skills.
+- CSP, headers, dépendances verrouillées et contrôle des assets.
+- Pas de secrets client ni de fetch arbitraire d'URL distante.
+
+**Immersion et performance**
+- Hero 3D décoratif et progressif ; contenu et catalogue utilisables sans WebGL.
+- Responsive desktop/tablette/mobile ; DPR et budget pixels plafonnés ; textures/modèles optimisés.
+- LCP ≤2,5s, INP ≤200ms, CLS ≤0,1 comme objectifs terrain au 75e percentile, sans prétendre qu'un test synthétique suffit.
+- Chargement paresseux des ressources non critiques ; aucune scène bloquante pour le contenu.
+
+**Accessibilité**
+- Navigation clavier complète, focus visible/non masqué, commandes DOM alternatives au drag.
+- Reduced motion, contraste, reflow 320 CSS px/zoom, axe-core et revue manuelle.
+- Tests lecteur d'écran sur parcours principaux avant revendication de conformité.
+
+**Qualité et livraison**
+- Typecheck, lint, tests unitaires/intégration/E2E, build production.
+- Contrôle des métadonnées, canonical, sitemap, robots, 404/500, headers et erreurs console.
+- Preview vérifiée ; rollback et observabilité documentés.
+- Rapport final avec liens, commit, captures, commandes, sorties et limites.
+
+#### État de preuve et autorisations
+- Dépôt et fichiers publics consultés en lecture seule ; les chiffres sont issus du JSON courant.
+- Aucun code applicatif écrit, aucune branche créée, aucun PR, workflow modifié ou déploiement lancé.
+- L'autorisation persistante couvre uniquement `learning-academy/PROGRESS.md`. Le capstone vise le dépôt Open Agent Skills, mais la modification des fichiers applicatifs et le déploiement restent soumis à une autorisation explicite distincte.
+- Le travail de cette séance est un audit produit/architecture, pas un site livré.
+
+#### Évaluation
+**Non notée.** La capacité à analyser le registre et transformer ses contraintes en exigences de produit est démontrée par les mesures et le contrat d'acceptation. L'implémentation, l'intégration et la validation utilisateur ne sont pas encore démontrées.
+
+#### Amélioration de méthode
+Bottleneck : le concept visuel pourrait pousser à surestimer le statut des contenus du catalogue. Changement : l'interface doit dériver directement ses badges, filtres et mentions de confiance des données registry/frontmatter, et distinguer présence d'un test, exécution du test et acceptation. Critère : un audit de 30 fiches aléatoires ne doit montrer aucune divergence entre UI et source. Statut : **règle de conception définie, audit UI non réalisé**.
+
+#### Prochaine étape
+Rédiger le dossier d'implémentation détaillé (routes, composants, schémas, tests, budget visuel et architecture de chargement), puis demander l'autorisation explicite de créer/modifier les fichiers applicatifs du dépôt et, séparément, de déployer. Sans cette autorisation, poursuivre les livrables de conception dans le carnet uniquement.

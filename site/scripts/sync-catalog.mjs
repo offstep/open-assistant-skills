@@ -9,6 +9,25 @@ const registryPath = path.join(repoRoot, "registry.json");
 const skillsRoot = path.join(repoRoot, "skills");
 const outputPath = path.join(siteRoot, "src/data/catalog.generated.json");
 
+function readDescription(markdown) {
+  const frontmatter = markdown.match(/^---\s*\n([\s\S]*?)\n---/);
+  if (!frontmatter) return "";
+  const lines = frontmatter[1].split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const match = lines[i].match(/^description:\s*(.*)$/);
+    if (!match) continue;
+    const value = match[1].trim();
+    if (value === ">" || value === "|") {
+      const parts = [];
+      for (let j = i + 1; j < lines.length && /^\s+/.test(lines[j]); j++) parts.push(lines[j].trim());
+      return parts.join(" ").replace(/\s+/g, " ").trim();
+    }
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) return value.slice(1, -1);
+    return value;
+  }
+  return "";
+}
+
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
 if (!Array.isArray(registry.skills)) throw new Error("registry.skills must be an array");
 
@@ -22,7 +41,6 @@ const skills = registry.skills.map((item) => {
   if (!filePath.startsWith(skillsRoot + path.sep)) throw new Error(`Path traversal rejected: ${item.path}`);
   if (!fs.existsSync(filePath)) throw new Error(`Missing SKILL.md: ${item.path}`);
   const raw = fs.readFileSync(filePath, "utf8");
-  const description = raw.match(/^description:\s*(?:"([^"]*)"|'([^']*)'|(.+))$/m);
   const withoutFrontmatter = raw.replace(/^---\s*[\s\S]*?\n---\s*/, "");
   const excerpt = withoutFrontmatter
     .replace(/^#{1,6}\s+/gm, "")
@@ -33,7 +51,7 @@ const skills = registry.skills.map((item) => {
   return {
     id: item.id,
     name: item.name || item.title || item.id,
-    description: (description?.[1] || description?.[2] || description?.[3] || "").trim(),
+    description: readDescription(raw),
     excerpt,
     version: item.version || "—",
     status: item.status || "proposed",

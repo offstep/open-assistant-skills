@@ -8374,3 +8374,121 @@ Bottleneck : la conception immersive était jusque-là évaluée surtout à part
 
 #### Prochaine étape
 Étudier sécurité applicative et supply chain d'un site 3D (CSP, XSS, dépendances, uploads, secrets, API, headers), puis établir une checklist de release et une stratégie de déploiement/observabilité avant le capstone. Revue espacée : 2027-01-02.
+
+
+### Séance 33 — Sécurité applicative, dépendances et assets 3D (2027-01-01)
+
+**Statut :** recherche documentaire, threat model et checklist de contrôles réalisés. Aucun audit de code applicatif ni scan de dépendances exécuté. Pas de note attribuée.
+
+#### Objectifs
+- Identifier les surfaces d'attaque spécifiques à un catalogue de skills et à un site 3D.
+- Prévenir XSS, injection Markdown/HTML, URL malveillantes et exécution de scripts arbitraires.
+- Définir CSP et en-têtes HTTP comme défense en profondeur.
+- Sécuriser dépendances, builds et assets 3D.
+- Distinguer contrôles frontend, backend, CI et exploitation.
+
+#### Sources
+- OWASP, Cross-Site Scripting Prevention Cheat Sheet : https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html — output encoding contextuel, safe sinks, DOMPurify pour HTML réellement nécessaire, Trusted Types et limites de CSP.
+- OWASP, JavaScript and TypeScript Security : https://cheatsheetseries.owasp.org/cheatsheets/JavaScript_and_TypeScript_Security_Cheat_Sheet.html — risques des sinks DOM, exécution dynamique, prototypes et fausse confiance dans TypeScript.
+- OWASP, Content Security Policy Cheat Sheet : https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html — CSP en défense en profondeur, politique par allowlist, déploiement et rapports.
+- MDN, Content-Security-Policy : https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy — contrôle des origines et ressources autorisées.
+- OWASP, File Upload Cheat Sheet : https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html — allowlist, vérification réelle du type, renommage, taille, autorisation, stockage isolé et traitement contrôlé.
+- OWASP, Software Supply Chain Security : https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html — lockfiles, pinning, SCA et limites des scanners.
+- OWASP DevSecOps, Dependency Management and Cooldown Policies : https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-2-Software-Composition-Analysis/2-3-2-2-Dependency-Management-and-Cooldown-Policies/ — installations déterministes, délais de prudence sur les nouvelles versions, lockfile contrôlé.
+
+#### Threat model du futur site Open Agent Skills
+Actifs à protéger :
+- comptes contributeurs et éventuels tokens d'accès ;
+- intégrité du contenu Markdown/skills affiché ;
+- réputation et disponibilité du domaine ;
+- dépendances npm, pipeline CI/CD et artefacts build ;
+- fichiers 3D, images, polices, textures et décodeurs ;
+- données d'usage et éventuelles soumissions de formulaires.
+
+Surfaces :
+1. README/Markdown du dépôt rendu en page HTML.
+2. URLs externes, liens, images et badges fournis dans les fichiers.
+3. Recherche, filtres, query params et fragments.
+4. API, formulaires, authentification et rôles de contribution.
+5. Import de GLB/GLTF, textures et fichiers médias.
+6. Scripts tiers, analytics, CDN et dépendances npm.
+7. Build, secrets, workflows et déploiement.
+
+#### Contrôles essentiels
+**Contenu non fiable**
+- Traiter README, descriptions, tags, URLs et métadonnées comme non fiables même s'ils viennent d'un dépôt public.
+- Préférer le rendu Markdown vers un AST et une allowlist de nœuds ; désactiver scripts, iframes, styles arbitraires et HTML dangereux.
+- Rendre les chaînes simples via `textContent` ou le mécanisme d'échappement du framework ; éviter `innerHTML`, `document.write`, `eval`, `new Function` et les handlers inline.
+- Si HTML riche est une exigence, sanitizer maintenu (par exemple DOMPurify), politique restrictive, mise à jour régulière et pas de mutation dangereuse après sanitization.
+- Pour les liens externes, valider les protocoles autorisés (`https:` de préférence) et éviter `javascript:`, `data:` et URL ambiguës ; `encodeURIComponent` ne valide pas une URL entière.
+- Liens ouverts dans un nouvel onglet : `rel="noopener noreferrer"` selon le contexte.
+
+**CSP et en-têtes**
+- Démarrer avec `Content-Security-Policy-Report-Only`, collecter les violations, identifier les origines requises, puis appliquer une CSP restrictive avec nonce/hash pour les scripts inline légitimes.
+- Éviter `unsafe-eval` et `unsafe-inline` sauf exception documentée et transitoire.
+- Les pages Three.js ont besoin d'une politique ajustée à leurs ressources : `script-src`, `worker-src`, `img-src`, `font-src`, `connect-src`, `style-src` et `blob:` éventuels doivent être déterminés par les imports, loaders et décodeurs réellement utilisés.
+- Ajouter selon l'architecture : HSTS après vérification HTTPS intégrale, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors` via CSP.
+- Ne pas copier une CSP générique sans tester les workers, modules, textures, CDN et rapports ; une CSP trop large perd sa valeur, une CSP trop stricte peut casser le site.
+
+**Dépendances et chaîne de build**
+- Versionner les lockfiles ; utiliser `npm ci` en CI pour installation déterministe.
+- Épingler les versions des dépendances critiques et des décodeurs Three.js à la même release ; éviter les imports `@latest` en production.
+- Examiner chaque changement de lockfile, activer alertes de vulnérabilités et SCA (npm audit ou outil dédié) ; analyser les résultats au lieu de les accepter aveuglément.
+- Garder les secrets hors du bundle client et des logs ; utiliser les secrets du fournisseur CI, permissions minimales et tokens de courte durée si disponibles.
+- Protéger la branche principale, exécuter tests/lint/typecheck/build et contrôles de dépendances avant release.
+- Produire idéalement un SBOM et conserver la provenance des artefacts ; le scanner ne prouve pas l'absence de vulnérabilités.
+
+**Assets 3D et upload**
+- Pour un dépôt contrôlé, privilégier une pipeline de build de confiance et des assets vérifiés ; ne pas charger arbitrairement les URLs externes fournies par les métadonnées.
+- Si upload utilisateur : allowlist d'extensions, signature/contenu réel, limite de taille et dimensions, nom généré, autorisation serveur, stockage séparé, quotas et traitement en sandbox.
+- Un `.glb` est un conteneur binaire et un fichier complexe : vérifier les limites de mémoire/temps, éviter les parsers obsolètes, limiter textures et géométrie, ne pas supposer que l'extension ou le Content-Type suffit.
+- Éviter SSRF : un serveur qui récupère un modèle depuis une URL fournie ne doit pas accéder aux IP privées, loopback, metadata cloud ou protocoles non autorisés ; appliquer allowlist et contrôles réseau.
+- Les métadonnées GLTF, noms de nœuds et chaînes sont du contenu non fiable lorsqu'elles sont affichées dans le DOM.
+
+#### Extrait de politique CSP de départ — non prêt à copier en production
+```http
+Content-Security-Policy-Report-Only:
+  default-src 'self';
+  base-uri 'self';
+  object-src 'none';
+  frame-ancestors 'none';
+  form-action 'self';
+  script-src 'self' 'nonce-{RANDOM_PER_RESPONSE}';
+  style-src 'self' 'nonce-{RANDOM_PER_RESPONSE}';
+  img-src 'self' data: blob:;
+  font-src 'self';
+  connect-src 'self' https://api.example.org;
+  worker-src 'self' blob:;
+  upgrade-insecure-requests;
+```
+Les valeurs `example.org` et le nonce sont des placeholders. La politique doit être adaptée aux origines réellement nécessaires ; le nonce doit être aléatoire, unique par réponse et appliqué seulement aux scripts/styles légitimes. Déployer d'abord en Report-Only et examiner les rapports.
+
+#### Exercice réalisé — scénario red team simulé
+Entrées hostiles :
+- README contenant `<img src=x onerror=alert(1)>`.
+- URL de skill contenant `javascript:...`.
+- GLB volumineux avec texture démesurée.
+- métadonnée GLTF contenant une balise HTML.
+- dépendance transitive récemment compromise.
+- endpoint de preview qui récupère une URL arbitraire.
+
+Décisions :
+- Markdown transformé en AST, HTML arbitraire désactivé ; affichage texte via sinks sûrs ; si HTML riche accepté, sanitizer avec allowlist.
+- URL validée par parsing et allowlist de schémas/origines ; aucun protocole exécutable.
+- taille, dimensions et durée de décodage plafonnées ; rejet des assets hors budget ; traitement serveur isolé si conversion.
+- métadonnées affichées comme texte.
+- lockfile contrôlé, SCA, vérification provenance, rollback et blocage de release si vulnérabilité critique non traitée.
+- endpoint de preview limité à des domaines connus, DNS/IP vérifiés et réseau sortant restreint ; aucun fetch vers réseau privé.
+Il s'agit d'un exercice de conception, pas d'un pentest ni d'une exploitation exécutée.
+
+#### Résultat et limites
+- Threat model initial et contrôles multi-couches rédigés.
+- Exemples CSP, règles de contenu, gestion des assets et dépendances fournis.
+- Aucun audit de code réel, scan npm/SCA, test CSP, fuzzing GLB, test SSRF, pentest ou vérification de workflow CI n'a été exécuté.
+- Pas de note attribuée ; pas de validation de sécurité du dépôt.
+
+#### Amélioration de méthode
+Bottleneck : les recommandations de sécurité pouvaient rester générales et ne pas être reliées à des surfaces concrètes de l'application. Changement : organiser l'analyse par actifs, surfaces, menaces, contrôles et preuves exigées. Critère futur : chaque risque critique doit avoir un contrôle préventif, une détection, une réponse et un test reproductible. Statut : **modèle de menace structuré ; vérification sur code à faire**.
+
+#### Prochaine étape
+Étudier architecture de production, stratégie de déploiement, observabilité et réponse aux incidents ; ensuite établir le plan complet du capstone Open Agent Skills et son protocole d'examen. Revue espacée : 2027-01-02.

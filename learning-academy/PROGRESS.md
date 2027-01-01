@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (28 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; aucun audit physique mobile ni audit complet WCAG ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 28 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; le moteur de rendu était simulé dans ces tests, pas de nouveau test GPU ni appareil physique ; audits WCAG complets, SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (29 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; aucun audit physique mobile ni audit complet WCAG ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 29 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Approfondir l'audit d'accessibilité avec navigation clavier complète, focus visible, contraste, lecteurs d'écran, zoom 200–400 %, orientation, contrastes et automatisation axe-core/Playwright ; puis vérifier une intégration Three.js réelle du pattern responsive sur plusieurs viewports et perte/restauration WebGL. Ensuite SEO/sécurité et capstone Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Prochaine étape | Exécuter le test Playwright + axe-core sur une page réelle du futur capstone ; compléter l'audit manuel clavier, focus, lecteur d'écran, zoom 200–400 %, orientation et reflow ; puis vérifier l'intégration Three.js réelle du pattern responsive et perte/restauration WebGL. Ensuite SEO/sécurité et capstone Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
 | Dernière session | 2027-01-01 — Séance 28 : politique DPR, responsive, commandes accessibles, reduced motion et fallback testés dans un banc DOM simulé ; pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -7901,3 +7901,126 @@ Bottleneck : le premier test harness n'a pas exécuté les scripts injectés par
 
 #### Prochaine étape
 Approfondir l'audit WCAG : navigation clavier complète, focus visible, contraste, lecteurs d'écran, zoom 200–400 %, orientation, puis axe-core/Playwright. Après cela, tester le pattern avec un vrai renderer Three.js r188 sur plusieurs viewports et scénarios de perte/restauration WebGL. Revue espacée : 2027-01-02.
+
+
+### Séance 29 — Audit d'accessibilité avancé : WCAG 2.2, axe-core et Playwright (2027-01-01)
+
+**Statut :** étude documentaire, grille d'audit et suite de tests Playwright rédigée ; calculs de contraste effectués par script. Aucun site applicatif réel n'a été scanné dans cette séance. Pas de note attribuée.
+
+#### Objectifs observables
+- Mapper les risques spécifiques d'un site immersif vers des critères WCAG 2.2.
+- Distinguer tests automatisés, vérifications manuelles et tests avec technologies d'assistance.
+- Construire un test Playwright + axe-core réutilisable.
+- Vérifier mathématiquement des rapports de contraste de couleurs d'interface.
+- Définir des critères de sortie sans prétendre à une conformité complète sur la seule base d'un scan.
+
+#### Recherche et sources
+- W3C, WCAG 2.2 Recommendation, version publiée le 12 décembre 2024 : https://www.w3.org/TR/wcag/ — recommandation de référence, applicable à tous types d'appareils ; WCAG 2.2 ajoute notamment focus non masqué, dragging movements et target size.
+- Playwright, Accessibility testing : https://playwright.dev/docs/accessibility-testing — intégration de `@axe-core/playwright`, scans des états visibles et avertissement explicite que les tests automatisés ne couvrent pas tous les problèmes.
+- Deque, axe-core repository : https://github.com/dequelabs/axe-core — règles WCAG 2.0/2.1/2.2 et bonnes pratiques ; le projet rapporte que l'automatisation trouve en moyenne 57 % des problèmes WCAG, ce qui n'est pas une garantie de couverture pour une page donnée.
+- W3C WAI, WAI-ARIA Overview : https://www.w3.org/WAI/standards-guidelines/aria/ — rôles, états, propriétés et régions dynamiques ; ARIA complète les sémantiques HTML mais ne remplace pas les interactions clavier natives.
+- WCAG 2.2 critères pertinents : 1.4.3 contraste minimum ; 1.4.10 reflow ; 1.4.11 contraste non textuel ; 2.1.1 clavier ; 2.1.2 absence de piège clavier ; 2.2.2 pause/arrêt/masquage ; 2.3.3 animations déclenchées par interaction (AAA) ; 2.4.3 ordre du focus ; 2.4.7 focus visible (2.1) ; 2.4.11 focus non masqué minimum (AA) ; 2.5.7 mouvements de glissement (AA) ; 2.5.8 taille des cibles (AA).
+
+#### Modèle mental : trois niveaux de preuve
+1. **Automatisable :** noms accessibles manquants, attributs invalides, certaines erreurs de contraste, ID dupliqués, structure et certaines règles ARIA.
+2. **Manuel :** ordre de tabulation, focus masqué par un canvas ou une barre fixe, sens des libellés, comportement à 400 %, absence de dépendance à la couleur, alternatives au drag, animation et contenus qui apparaissent au survol.
+3. **Avec technologies d'assistance / personnes :** compréhension du parcours avec lecteur d'écran, annonces des changements, usage réel avec clavier/switch/voix, expérience cognitive et motrice.
+
+Un rapport axe sans violation ne signifie donc pas conformité WCAG. Les régions cachées et états interactifs doivent être révélés avant leur scan ; Playwright documente explicitement ce point.
+
+#### Cas pratique — scène 3D immersive
+Page hypothétique : titre et description HTML, canvas décoratif, boutons « Tourner à gauche », « Tourner à droite », « Réinitialiser », informations produit et fallback.
+
+Risques identifiés et mesures :
+- Canvas seul porteur d'information → description et données essentielles en HTML.
+- Interaction uniquement par drag → boutons natifs équivalents ; respecter WCAG 2.5.7.
+- Contrôles rendus dans le canvas → déplacer les actions dans le DOM ; ordre de focus logique.
+- Focus recouvert par une navigation sticky → tester WCAG 2.4.11 et assurer le scroll du focus dans la zone visible.
+- Texte cyan/violet sur fond sombre → mesurer le contraste de chaque paire réelle ; ne pas se fier à l'éclat visuel ou au glow.
+- Scène animée en continu → respecter prefers-reduced-motion ; proposer pause si mouvement auto prolongé et non essentiel selon le contexte WCAG 2.2.2.
+- Layout bloqué par une largeur minimale → tester reflow à 320 CSS px et zoom 400 %, sans perte de contenu/fonction.
+- WebGL indisponible → garder contenu, description et actions fonctionnels avec fallback.
+
+#### Calculs de contraste réalisés
+Formule WCAG : convertir chaque canal sRGB en lumière linéaire ; luminance relative (L=0.2126R+0.7152G+0.0722B) ; rapport ((L_{clair}+0.05)/(L_{sombre}+0.05)).
+
+Fond de test : `#0B1020`.
+- Cyan `#00E5FF` sur fond : **12,31:1** — dépasse le seuil AA 4,5:1 pour le texte normal.
+- Violet `#A855F7` sur fond : **4,78:1** — passe le seuil 4,5:1 avec une marge réduite ; à revalider sur chaque état/alpha réel.
+- Violet clair `#C084FC` sur fond : **7,17:1** — marge plus confortable.
+- Gris `#64748B` sur fond : **3,98:1** — échoue pour texte normal AA (4,5:1), même s'il peut dépasser 3:1 pour grand texte selon taille/gras.
+- Gris foncé `#475569` sur fond : **2,50:1** — échoue pour texte normal et grand texte AA.
+Ces résultats sont des calculs de paires de couleurs opaques, non une mesure de captures d'écran avec transparence, gradients, glow, image ou effets de composition.
+
+#### Livrable — test Playwright + axe-core
+Code de test proposé pour le capstone, à adapter aux sélecteurs de la page réelle :
+
+```ts
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.describe("Immersive hero accessibility", () => {
+  test("has no automatically detectable WCAG 2.2 A/AA violations", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("reflows at a narrow viewport without horizontal page overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test("essential scene controls are reachable and operable by keyboard", async ({ page }) => {
+    await page.goto("/");
+    const left = page.getByRole("button", { name: /tourner.*gauche/i });
+    const right = page.getByRole("button", { name: /tourner.*droite/i });
+    const reset = page.getByRole("button", { name: /réinitialiser/i });
+
+    await expect(left).toBeVisible();
+    await expect(right).toBeVisible();
+    await expect(reset).toBeVisible();
+    await left.focus();
+    await expect(left).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("status")).toContainText(/gauche|rotation/i);
+  });
+
+  test("reduced-motion preference is applied", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator("[data-motion-state]"))
+      .toHaveAttribute("data-motion-state", "reduced");
+  });
+});
+```
+
+Le dernier test exige un contrat explicite côté application : l'attribut `data-motion-state` est un marqueur de test à implémenter, pas une API native du navigateur. Les tests de clavier doivent aussi parcourir tout le document avec Tab/Shift+Tab pour détecter un ordre illogique ou un piège ; le focus direct sur un bouton n'est qu'une assertion élémentaire.
+
+#### Résultat de l'exercice et limites
+- Grille de risques produite pour le canvas 3D, les contrôles, les animations, le fallback, les contrastes et le responsive.
+- Quatre rapports de contraste calculés ; deux paires de couleurs échouent aux seuils AA du texte normal/grand texte.
+- Suite Playwright + axe-core rédigée et alignée sur la documentation Playwright.
+- **Non exécutée** : aucun dépôt applicatif ou environnement Playwright installé n'a été utilisé pour lancer ce test ; aucun scan axe réel n'a été effectué.
+- Aucun lecteur d'écran (NVDA, VoiceOver, TalkBack) utilisé ; aucun test de zoom navigateur réel, switch access, voix, tactile physique ou revue inclusive.
+- Pas de note : la production de la méthode et du test est démontrée, mais l'exécution et la validation terrain manquent.
+
+#### Corrections conceptuelles retenues
+- ARIA n'est pas une rustine qui rend automatiquement un canvas accessible ; privilégier les éléments HTML natifs et leur comportement intégré.
+- Un scan axe ne teste que l'état courant du DOM : ouvrir les menus, dialogues et états conditionnels avant de les analyser.
+- Un contraste calculé pour des hex opaques ne valide pas un texte sur une scène 3D animée ou une surface transparente.
+- 44×44 CSS px est un objectif de confort souvent utile ; le critère WCAG 2.2 AA 2.5.8 est 24×24 CSS px avec exceptions et conditions, pas 44×44 obligatoire dans tous les cas.
+- Une page sans erreur axe peut toujours avoir un ordre de focus incohérent, des annonces vocales incompréhensibles ou des gestes impossibles.
+
+#### Amélioration de méthode
+Bottleneck : les audits précédents vérifiaient les comportements DOM simulés mais ne séparaient pas assez les niveaux de preuve automatisé, manuel et assisté. Changement : associer chaque exigence à une méthode de vérification et un niveau de preuve ; critère de succès : aucun statut « accessible » ou « conforme » n'est déduit d'un simple test DOM ou axe. Résultat : méthode clarifiée et test réutilisable ; validation d'application réelle encore à effectuer. Expérience classée **prometteuse mais non validée sur une page cible**.
+
+#### Prochaine étape
+Exécuter une version du test sur une page réelle (quand le capstone sera autorisé), réaliser une revue complète Tab/Shift+Tab, focus et reflow, puis intégrer un vrai renderer Three.js r188 dans le banc responsive. Faire ensuite un test manuel avec lecteur d'écran et vérifier perte/restauration WebGL. Revue espacée : 2027-01-02.

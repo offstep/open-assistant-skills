@@ -184,7 +184,7 @@ In **Shopify Analytics**:
 
 - **Fetch product prices live** — never hardcode prices in CMS content; prices change and stale prices erode trust
 - **Show "Out of Stock" state** in product embeds — a broken-looking card hurts conversion more than no card at all
-- **Place product embeds high in the article** — data shows most readers don't scroll past 60% of an article; embed the first product recommendation within the first 400 words
+- **Place product embeds where they support the reader's decision** — test placement against engagement, accessibility, and conversion data; do not assume a universal scroll-depth or word-count threshold
 - **Use UTM `utm_content` = product slug** — this lets you see which specific product in an article drove the conversion, not just which article
 - **Give editorial team a product search tool** — in Shopify, editors can search products by name when building pages in Shogun/PageFly; do not require them to know product IDs
 
@@ -192,11 +192,22 @@ In **Shopify Analytics**:
 
 | Problem | Solution |
 |---------|----------|
-| Product prices in articles are stale | Always fetch prices from the storefront API at render time; never embed prices as static CMS content |
+| Product prices in articles are stale | Fetch prices and availability from the authoritative commerce backend with an explicit freshness policy, and revalidate server-side at cart/checkout; never embed prices as static CMS content |
 | Out-of-stock products remain embedded in live articles | Add an inventory check in your product embed component; show "notify me" or a related product instead |
 | CMS editors can't find products to embed | Use Shogun/PageFly's product search widget; for headless, build a product picker that queries the Storefront API |
-| Content attribution double-counts — same order attributed to both content and email | In GA4, use last non-direct click as the attribution model, or manually review multi-touch paths in the Path Exploration report |
-| Buying guide SEO titles not ranking | Ensure article titles match the exact query format ("Best [Product Type] for [Use Case] in [Year]") and include product schema.org markup |
+| Content attribution double-counts — same order attributed to both content and email | In GA4, compare the currently available data-driven and paid-and-organic last-click reporting views; use Path Exploration to inspect journeys, and do not describe attribution credit as causal lift |
+| Buying guide SEO titles not ranking | Ensure article titles match the exact query format ("Best [Product Type] for [Use Case] in [Year]") and use accurate Product/Offer structured data on eligible individual product pages and validate it with the Rich Results Test |
+
+## Current attribution, product-data, and SEO safeguards
+
+- Product name, selected variant, price, currency, and availability must come from the authoritative commerce backend at request time or from a cache with an explicit freshness policy. Validate the variant and price again server-side at cart/checkout; a client-rendered card is not an inventory reservation.
+- Do not assume every page builder exposes live inventory or a working add-to-cart action on every theme/plan. Verify the current app plan, theme integration, storefront API version, and behavior in a staging store before promising it.
+- Encode article slugs and UTM values with a URL builder such as `URLSearchParams`; do not concatenate untrusted CMS strings directly into a URL. Use stable, documented campaign conventions and avoid personal data in query parameters.
+- Google product rich results are intended for individual product pages (or product variants), not generic category/list pages. Use truthful `Product`/`Offer` data that matches visible content, current price, currency, and availability; never fabricate reviews, ratings, stock, discounts, or price-valid-until dates. Validate with Google's Rich Results Test; eligibility is not a guarantee of display or ranking.
+- GA4 currently documents data-driven attribution and paid-and-organic last click / Google-paid last click options. First click, linear, time-decay, and position-based models were removed in November 2023. Do not recommend a deprecated GA4 first-click model as an available setting.
+- Attribution allocates reporting credit; it does not prove that an article caused incremental revenue. Use experiments or holdouts for causal lift claims, reconcile orders by stable IDs, and account for refunds, cancellations, consent limits, direct traffic, and duplicate events.
+- The "60% don't scroll past" and "first product within 400 words" rules are not universal evidence-based thresholds. Treat placement as a hypothesis to test with scroll, engagement, conversion, and accessibility data rather than a fixed requirement.
+- Respect analytics consent and regional privacy requirements. UTM tags and click identifiers must not carry names, emails, phone numbers, or other personal data.
 
 ## Related Skills
 
@@ -205,3 +216,9 @@ In **Shopify Analytics**:
 - @ecommerce-seo
 - @email-marketing-automation
 - @marketing-attribution-dashboard
+
+## References consulted for current guidance
+
+- Shopify Storefront API, Product query: https://shopify.dev/docs/api/storefront/latest/queries/product
+- Google Search Central, Product snippet structured data: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+- Google Analytics, Attribution models: https://support.google.com/analytics/answer/16291112?hl=en

@@ -58,7 +58,7 @@ Orphaned hook scripts (channel 3) — scripts on disk that no hook config refere
 ```bash
 for f in ~/.claude/hooks/*; do
   name=$(basename "$f")
-  grep -rq "$name" ~/.claude/settings.json ~/.claude/settings.local.json 2>/dev/null \
+  grep -rqF -- "$name" ~/.claude/settings.json ~/.claude/settings.local.json 2>/dev/null \
     || echo "ORPHAN: $f"
 done
 ```
@@ -84,8 +84,11 @@ Soft-delete with undo path (capture the date once so the log can't disagree with
 
 ```bash
 gc_date=$(date +%Y-%m-%d)
-mkdir -p ~/.claude/_gc_trash/$gc_date
-mv ~/.claude/skills/dead-skill ~/.claude/_gc_trash/$gc_date/
+mkdir -p -- ~/.claude/_gc_trash/"$gc_date"
+target="$HOME/.claude/_gc_trash/$gc_date/dead-skill"
+test ! -e "$target" || { echo "Refusing to overwrite existing backup: $target" >&2; exit 1; }
+# Verify the source resolves inside ~/.claude and is not an external symlink before moving.
+mv -- "$HOME/.claude/skills/dead-skill" "$target"
 echo "$(date -Iseconds) moved skills/dead-skill -> _gc_trash/$gc_date/ (undo: mv back)" >> ~/.claude/gc_log.md
 ```
 
@@ -94,8 +97,12 @@ Removing a confirmed-redundant permission entry (JSON has no comments — back u
 ```bash
 cp ~/.claude/settings.local.json ~/.claude/settings.local.json.bak
 echo "$(date -Iseconds) removed permission entry: Bash(git push) (undo: restore from .bak or re-add)" >> ~/.claude/gc_log.md
-jq '.permissions.allow -= ["Bash(git push)"]' ~/.claude/settings.local.json.bak \
-  > ~/.claude/settings.local.json
+tmp=$(mktemp "${HOME}/.claude/settings.local.json.XXXXXX")
+jq -e '.permissions.allow | type == "array"' ~/.claude/settings.local.json.bak >/dev/null || exit 1
+jq '.permissions.allow -= ["Bash(git push)"]' ~/.claude/settings.local.json.bak > "$tmp"
+jq -e '.permissions.allow | type == "array"' "$tmp" >/dev/null || { rm -f -- "$tmp"; exit 1; }
+chmod 600 "$tmp"  # preserve/restore the original mode and ownership as appropriate
+mv -- "$tmp" ~/.claude/settings.local.json
 ```
 
 ## Anti-Patterns
@@ -113,6 +120,16 @@ jq '.permissions.allow -= ["Bash(git push)"]' ~/.claude/settings.local.json.bak 
 - Permission cleanup is the highest-value channel per minute spent: redundant allow-entries make security review harder.
 - Keep `gc_log.md` forever. It's tiny, and "when did I disable that hook and why" comes up more often than you'd think.
 
+## Safety, scope, and filesystem integrity
+
+- Begin with a read-only inventory. Treat file names, age, size, and missing references as candidate signals, not proof that an item is unused. Never inspect or print secret values, tokens, private message contents, or full memory contents just to rank candidates.
+- A command hook executes with the user's permissions. Inspect its exact command and referenced script before recommending removal; do not infer orphan status from a basename-only search when paths, symlinks, generated commands, or plugin scopes may differ.
+- Resolve every candidate under the intended `~/.claude` or project `.claude` root. Reject path traversal and symlinks that resolve outside that root. Do not follow directory symlinks during scans.
+- Check that a soft-delete destination does not already exist; never allow `mv` to overwrite a prior backup. Preserve metadata and provide an exact undo path. Hard deletion requires a separate explicit request.
+- Permission edits are security-sensitive. Back up the original file, parse and validate its schema, remove only the exact approved entry, write a temporary file in the same directory, validate it again, preserve restrictive permissions, and atomically replace the original. Never rewrite the file from an unvalidated pipeline.
+- Confirm one item at a time with its path, evidence, consequence, and rollback. A previous approval does not authorize later candidates or a future scheduled cleanup.
+- Treat cache/log cleanup as potentially destructive: verify the owning process is stopped where needed, exclude active files, and estimate recoverable space before moving anything.
+
 ## Related Skills
 
 - `skill-stocktake` — audits skill *quality*; config-gc audits skill *existence*. Run stocktake on what survives GC.
@@ -120,3 +137,8 @@ jq '.permissions.allow -= ["Bash(git push)"]' ~/.claude/settings.local.json.bak 
 - `configure-ecc` — after installing skills with it, run config-gc to reconcile overlaps with your pre-existing setup.
 - `continuous-learning` — produces the memory files this skill later audits.
 - `security-review` — pairs well with the permissions channel.
+
+## References consulted for current guidance
+
+- Claude Code Docs, Settings files and precedence: https://code.claude.com/docs/en/settings
+- Claude Code Docs, Hooks reference and security considerations: https://code.claude.com/docs/en/hooks

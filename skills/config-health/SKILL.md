@@ -21,7 +21,7 @@ A real-time monitoring layer. delivery-gate blocks at session end; config-health
 
 ## How It Works
 
-Session Start → config-health scans rules/hooks (soft warnings, never blocks)
+Session Start → config-health scans rules/hooks (soft warnings, never blocks; command hooks themselves still execute with the user's permissions)
 Session Work → optional PreToolUse guard, only if you wire it yourself
 Session End → delivery-gate verifies (hard block, exit 2)
 
@@ -264,3 +264,18 @@ Write; not recommended by default):
 | scripts/config_health_constants.py | Constants, regexes, audit sets | — |
 | scripts/config_health_paths.py | Path resolution and defensive reads | — |
 | scripts/config_health_scan.py | Shell-command tokenising and scanning | — |
+
+## Hook security and audit limitations
+
+- Command hooks run with the user's full permissions and may read, modify, or delete any file available to that account. Review the exact hook command and script before enabling it; a health monitor is not a sandbox.
+- Hook locations have different scopes: user, shared project, project-local, and managed policy. Inspect effective settings and precedence before reporting a hook as enabled or proposing a change. Do not overwrite the existing `hooks` object when merging a new entry.
+- Install or wire hooks only after explicit consent. State the event, matcher, command, timeout, scope, and files to be changed. Keep the default startup-only behavior unless the user explicitly chooses the per-tool mode.
+- A parser that splits shell command text is not a shell interpreter. Report unparsed placeholders, nested commands, interpreter bodies, unreadable settings, and ambiguous relative paths as unknown; never claim a complete audit when anything was skipped.
+- A path is not proven safe merely because it exists. Resolve symlinks and canonical paths, and verify the target remains within the intended trusted root before reading or executing it.
+- Use a bounded timeout and avoid hooks that launch detached background processes, recursively invoke the agent, or modify settings as a side effect of an audit.
+- The timing table in this skill is a repository-specific measurement, not an independently reproduced universal benchmark. Re-measure on the target OS, Python version, filesystem, and actual hook workload before using it to justify a performance decision.
+
+## References consulted for current guidance
+
+- Claude Code Docs, Hooks reference and security considerations: https://code.claude.com/docs/en/hooks
+- Claude Code Docs, Settings files and precedence: https://code.claude.com/docs/en/settings

@@ -61,7 +61,7 @@ Composable commerce is an architectural approach based on MACH principles — Mi
    | Loyalty & Promotions | Talon.One, Voucherify |
    | Email / Notifications | SendGrid, Customer.io |
 
-   Define bounded contexts: each service owns its data and exposes it only via APIs. Never share databases between services.
+   Define bounded contexts and enforce one owner for each data domain. Other services use APIs/events rather than direct cross-domain writes; a shared database cluster may be acceptable when schema ownership and access boundaries remain explicit.
 
 2. **Implement an API composition layer (BFF)**
 
@@ -164,10 +164,10 @@ Composable commerce is an architectural approach based on MACH principles — Mi
    // Payment Service
    on('OrderCreated', async ({orderId, paymentIntentId}) => {
      try {
-       await capturePayment(paymentIntentId);
+       await capturePayment(paymentIntentId, { idempotencyKey: orderId });
        await publish('PaymentCaptured', {orderId});
      } catch (err) {
-       await publish('PaymentFailed', {orderId, reason: err.message});
+       await publish('PaymentFailed', {orderId, reason: classifyPaymentFailure(err)});
      }
    });
 
@@ -327,6 +327,18 @@ async function searchProducts(query: string, filters?: string) {
 | Shared database creates hidden coupling | Enforce the rule: one service, one schema; use event sourcing or change data capture for cross-service data propagation |
 | Debugging failures across 10 services | Implement distributed tracing with OpenTelemetry from day one; correlate logs with a single trace ID per user request |
 
+## Production reliability, security, and distributed consistency
+
+- Start with a modular monolith unless independent ownership, deployment cadence, scaling, or isolation justify service boundaries. MACH is a set of architectural options, not a requirement to split every capability into a separate service.
+- A service may share a database cluster with other services only when data ownership and access are enforced; do not let one service directly write another service's tables or bypass its API/contracts.
+- Never treat an inventory timeout, circuit-open state, or unavailable upstream as "in stock". Return an explicit `unknown`/temporarily unavailable state, block purchase when availability cannot be safely confirmed, or use a previously verified reservation with a bounded TTL.
+- Bound every upstream call with an end-to-end deadline, per-service timeout, cancellation, and response-size limit. `Promise.all` fails fast but does not cancel already-running requests; propagate abort signals and avoid retry storms.
+- For database-write-plus-event workflows, use a transactional outbox or CDC so the event is not lost between commit and publish. Expect at-least-once delivery: include a stable event ID and schema version, deduplicate at consumers, and make handlers idempotent. Configure retry limits and a dead-letter queue, and monitor replay.
+- Check the event publisher's response (including failed-entry counts); a successful HTTP/API call does not necessarily mean every event entry was accepted.
+- Sagas are not ACID transactions. Define each step's durable state, timeout, retry policy, idempotency key, compensation, and manual-reconciliation path. Never blindly repeat payment capture after an uncertain timeout; query the provider using the original idempotency key first.
+- Treat event payloads as versioned contracts. Minimize personal/customer data, never publish payment credentials or secrets, and authorize each consumer to receive only the fields it needs.
+- Keep vendor credentials server-side, scope them to the minimum API permissions, rotate them, and never expose admin/manage-project credentials to a browser or log.
+
 ## Related Skills
 
 - @commerce-api-gateway
@@ -335,3 +347,8 @@ async function searchProducts(query: string, filters?: string) {
 - @webhook-architecture
 - @flash-sale-scaling
 - @edge-commerce
+
+## References consulted for current guidance
+
+- AWS Prescriptive Guidance, Transactional outbox pattern: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+- AWS EventBridge delivery level and retry policy: https://docs.aws.amazon.com/eventbridge/latest/ref/event-delivery-level.html

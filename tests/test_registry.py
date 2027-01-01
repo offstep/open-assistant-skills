@@ -457,3 +457,68 @@ class RegistryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+    def test_batch_08_composable_kmp_config_and_content_regressions(self):
+        """Guard the batch 08 fixes for distributed systems, KMP, config and editorial safety."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        composable = read("composable-commerce")
+        self.assertIn("available: false", composable)
+        self.assertIn("transactional outbox", composable)
+        self.assertIn("idempotent", composable)
+        self.assertIn("FailedEntryCount", composable)
+        self.assertNotIn("available: true", composable)
+
+        compose = read("compose-multiplatform-patterns")
+        self.assertIn("searchJob?.cancel()", compose)
+        self.assertIn("CancellationException", compose)
+        self.assertIn("commonMain", compose)
+        self.assertIn("WindowInsets", compose)
+
+        gc = read("config-gc")
+        self.assertIn("read-only inventory", gc)
+        self.assertIn("symlinks", gc)
+        self.assertIn("one item at a time", gc)
+        self.assertIn("atomically replace", gc)
+
+        health = read("config-health")
+        self.assertIn("full permissions", health)
+        self.assertIn("explicit consent", health)
+        self.assertIn("unparsed", health)
+        self.assertIn("bounded timeout", health)
+
+        configure = read("configure-ecc")
+        self.assertIn("exact version", configure)
+        self.assertIn("separate proposed mutation", configure)
+        self.assertIn("explicit confirmation", configure)
+
+        connections = read("connections-optimizer")
+        self.assertIn("approved developers", connections)
+        self.assertIn("first-degree connections", connections)
+        self.assertIn("Do not auto-follow", connections)
+        self.assertIn("Do not scrape", connections)
+
+        commerce = read("content-commerce")
+        self.assertIn("November 2023", commerce)
+        self.assertIn("Rich Results Test", commerce)
+        self.assertIn("incremental revenue", commerce)
+        self.assertNotIn("first product recommendation within the first 400 words", commerce)
+
+        engine = read("content-engine")
+        self.assertIn("rights and permission", engine)
+        self.assertIn("explicit approval", engine)
+        self.assertIn("destination/account", engine)
+
+        cache = read("content-hash-cache-pattern")
+        self.assertIn("64 lowercase hexadecimal", cache)
+        self.assertIn("atomic", cache)
+        self.assertIn("processor/schema version", cache)
+        self.assertIn("untrusted input", cache)
+
+        context = read("context-and-decisions")
+        self.assertIn("no credentials", context)
+        self.assertIn("needs confirmation", context)
+        self.assertIn("document visibility", context)
+

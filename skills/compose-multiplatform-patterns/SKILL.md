@@ -38,6 +38,7 @@ class ItemListViewModel(
 ) : ViewModel() {
     private val _state = MutableStateFlow(ItemListState())
     val state: StateFlow<ItemListState> = _state.asStateFlow()
+    private var searchJob: Job? = null
 
     fun onSearch(query: String) {
         _state.update { it.copy(searchQuery = query) }
@@ -45,12 +46,20 @@ class ItemListViewModel(
     }
 
     private fun loadItems(query: String) {
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
-            getItems(query).fold(
-                onSuccess = { items -> _state.update { it.copy(items = items, isLoading = false) } },
-                onFailure = { e -> _state.update { it.copy(error = e.message, isLoading = false) } }
-            )
+        searchJob?.cancel() // A slow older query must not overwrite a newer result.
+        searchJob = viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, error = null) }
+            try {
+                val result = getItems(query)
+                result.fold(
+                    onSuccess = { items -> _state.update { it.copy(items = items, isLoading = false) } },
+                    onFailure = { e -> _state.update { it.copy(error = e.message, isLoading = false) } }
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _state.update { it.copy(error = error.message, isLoading = false) }
+            }
         }
     }
 }
@@ -200,8 +209,8 @@ expect fun PlatformStatusBar(darkIcons: Boolean)
 // androidMain
 @Composable
 actual fun PlatformStatusBar(darkIcons: Boolean) {
-    val systemUiController = rememberSystemUiController()
-    SideEffect { systemUiController.setStatusBarColor(Color.Transparent, darkIcons) }
+    // Prefer AndroidX edge-to-edge / WindowInsets APIs in the Android source set.
+    SideEffect { /* Apply the platform-specific window policy here. */ }
 }
 
 // iosMain
@@ -293,10 +302,25 @@ fun AppTheme(
 - Using `mutableStateOf` in ViewModels when `MutableStateFlow` with `collectAsStateWithLifecycle` is safer for lifecycle
 - Passing `NavController` deep into composables — pass lambda callbacks instead
 - Heavy computation inside `@Composable` functions — move to ViewModel or `remember {}`
-- Using `LaunchedEffect(Unit)` as a substitute for ViewModel init — it re-runs on configuration change in some setups
+- Using `LaunchedEffect(Unit)` as a durable ViewModel initialization mechanism — its lifetime follows the composition and it may restart when that composition is recreated
 - Creating new object instances in composable parameters — causes unnecessary recomposition
 
 ## References
 
 See skill: `android-clean-architecture` for module structure and layering.
 See skill: `kotlin-coroutines-flows` for coroutine and Flow patterns.
+
+## Lifecycle, concurrency, and multiplatform corrections
+
+- `collectAsStateWithLifecycle()` is the recommended lifecycle-aware Flow collector for Android UI when the corresponding lifecycle-compose dependency and lifecycle are available. In shared/common code, choose a collector supported by every target; do not assume Android lifecycle APIs exist on all KMP targets.
+- The sample `onSearch` starts a new coroutine for every keystroke. In production, debounce where appropriate and use `flatMapLatest`/cancellation or a stored Job so a slow earlier request cannot overwrite newer results. Reset stale errors and handle cancellation separately from failures.
+- Keep UI state immutable and expose observable state. Do not mark a type `@Stable` or `@Immutable` unless its entire public state satisfies the annotation contract.
+- Type-safe Navigation routes require the matching Navigation Compose version and Kotlin serialization plugin/dependencies. Verify the artifact/version against the target platform and current Kotlin Multiplatform compatibility matrix before copying the example.
+- The Android-only status-bar sample uses Accompanist `rememberSystemUiController`; do not assume that API is part of AndroidX Compose or supported indefinitely. Prefer the current AndroidX edge-to-edge and WindowInsets APIs for Android, and isolate platform behavior behind expect/actual or platform-specific source sets.
+- `Build.VERSION` and `LocalContext` belong in Android source sets, not `commonMain`. Keep Android-only imports out of shared code.
+- Modifier ordering is context-dependent; the illustrated order is one example, not a universal rule. Verify clipping, pointer hit area, semantics, and drawing order for the actual composable.
+
+## References consulted for current guidance
+
+- Android Developers, State and Jetpack Compose: https://developer.android.com/develop/ui/compose/state
+- Kotlin Multiplatform, Navigation in Compose: https://kotlinlang.org/docs/multiplatform/compose-navigation.html

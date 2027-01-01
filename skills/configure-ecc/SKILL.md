@@ -86,7 +86,7 @@ node "$CLAUDE_PLUGIN_ROOT/scripts/setup.js" --mode claude-plugin \
 If `$CLAUDE_PLUGIN_ROOT` is unavailable, use the published npm package:
 
 ```bash
-npx --yes --package ecc-universal ecc setup --mode claude-plugin \
+npx --yes --package ecc-universal@<verified-exact-version> ecc setup --mode claude-plugin \
   --scope <scope> --hooks <hooks> [--move-scope] --dry-run --json
 ```
 
@@ -148,15 +148,14 @@ provider-specific hooks, but Codex requires explicit trust for them. Let Codex
 show that trust decision; do not ask the Claude four-profile hook question or
 claim those profiles map to Codex.
 
-If the ECC marketplace is missing, add it. Otherwise refresh its snapshot:
+If the ECC marketplace is missing, or its snapshot needs refreshing, show that as a separate proposed mutation. Obtain explicit approval before running either command:
 
 ```bash
 codex plugin marketplace add affaan-m/ECC
 codex plugin marketplace upgrade ecc --json
 ```
 
-Ask for one confirmation, then install or idempotently refresh the installed
-cache and verify it:
+Then show the exact plugin version and destination. Ask for explicit confirmation before installing or idempotently refreshing the installed cache and verify it:
 
 ```bash
 codex plugin add ecc@ecc --json
@@ -188,21 +187,35 @@ State the capability summary before confirmation: destination
 Claude scope or hook-mode questions. Preview first:
 
 ```bash
-npx --yes --package ecc-universal ecc install --profile core --target kimi --dry-run
+npx --yes --package ecc-universal@<verified-exact-version> ecc install --profile core --target kimi --dry-run
 ```
 
 Show one confirmation for that project destination, then apply the identical
 command without `--dry-run`. Verify with:
 
 ```bash
-npx --yes --package ecc-universal ecc doctor --target kimi
+npx --yes --package ecc-universal@<verified-exact-version> ecc doctor --target kimi
 ```
 
 Only after doctor succeeds and the installed instructions and skills remain
 inside `./.kimi-code`, render:
 
 ```bash
-npx --yes --package ecc-universal ecc welcome --action configured
+npx --yes --package ecc-universal@<verified-exact-version> ecc welcome --action configured
 ```
 
 Do not claim that Kimi installed or configured ECC lifecycle hooks.
+
+## Supply-chain and mutation gates
+
+- Prefer the already installed, provider-reported plugin bundle when its path and version are verified. Do not execute a package fetched from an unpinned registry version. If the npm fallback is necessary, verify the official package identity and trusted release, pin an exact version (and integrity where the package manager supports it), and show that version in the preview before execution.
+- Treat marketplace add, marketplace upgrade, scope migration, hook changes, and plugin installation as separate mutations. Inventory and preview them first; obtain explicit approval for every mutation that the preview includes. Do not add or upgrade a marketplace merely because it is missing while still describing the step as read-only inventory.
+- Never use `--yes` or a non-interactive apply command before the user has approved the exact package version, scope, hook mode, marketplace changes, and destination.
+- Verify the resulting install using provider JSON and the exact selected scope. If output is ambiguous, multiple installs exist, or the version cannot be verified, stop and report rather than guessing which installation to remove.
+- Do not print environment variables, plugin credentials, access tokens, or secret settings while collecting diagnostics. Avoid placing secrets in shell arguments, which may be visible in process listings.
+- A dry-run is only a preview of what the tool reports; it is not proof that the package is benign or that every side effect has been enumerated. Review the release source and command before execution.
+
+## References consulted for current guidance
+
+- Claude Code Docs, Settings files and precedence: https://code.claude.com/docs/en/settings
+- Claude Code Docs, Hooks reference: https://code.claude.com/docs/en/hooks

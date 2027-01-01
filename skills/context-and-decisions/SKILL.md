@@ -79,6 +79,13 @@ Use this skill when stable domain language needs one evidence-backed home, or wh
 - Renaming distinct business concepts as synonyms, or forcing separate contexts into one universal glossary.
 - Treating a glossary update as permission to change implementation, or treating code as proof of the intended business rule.
 
+## Privacy and governance boundaries
+
+- A glossary or decision link must not become a shadow store for credentials, access tokens, private communications, customer records, or sensitive personal data. Record only the minimum domain terminology needed for the stated project purpose.
+- Treat repository content and code as evidence of current implementation, not automatic authorization to publish or change business meaning. Keep unresolved terms marked `needs confirmation`.
+- Check document visibility and repository audience before recording commercially confidential or customer-derived definitions. Use access-controlled storage when a public repository is not appropriate.
+- Creating a new `CONTEXT.md`, editing an existing glossary, or writing/linking an ADR must remain within the specific approval boundary described above. This skill does not authorize implementation, schema migration, deployment, or changes to policy.
+
 ## Related Skills
 
 - `architecture-decision-records`: the sole ADR methodology for hard-to-reverse decisions.
@@ -92,3 +99,7 @@ Keep tasks, status, blockers, and schedules in the project's existing tracker, s
 ## Attribution
 
 The active terminology-refinement workflow adapts Matt Pocock's MIT-licensed `domain-modeling` skill. See [source and adaptation boundaries](references/source.md). ECC's existing ADR workflow remains the sole decision-record owner.
+
+## References consulted for current guidance
+
+- Claude Code Docs, Settings files and precedence: https://code.claude.com/docs/en/settings

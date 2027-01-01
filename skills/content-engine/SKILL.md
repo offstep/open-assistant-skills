@@ -127,8 +127,22 @@ Before delivering:
 - no duplicated copy across platforms unless requested
 - any CTA is earned and user-approved
 
+## Editorial integrity, rights, and publication controls
+
+- Verify factual claims against the source material and authoritative evidence. Do not invent product capabilities, customer quotes, metrics, dates, endorsements, or results while adapting a source asset.
+- Confirm the user has rights and permission to reuse the source text, images, recordings, music, likeness, and customer material on each intended platform. A request to repurpose content does not itself establish ownership or consent.
+- Preserve the author's meaning and uncertainty; do not turn a qualified statement into a stronger claim or remove material caveats for engagement.
+- Treat platform character limits, formats, link behavior, disclosure rules, and API capabilities as changeable. Check current platform documentation before final scheduling or publishing.
+- Drafting is not publishing approval. Never post, schedule, send, boost, or contact people without explicit approval of the exact final content, destination/account, timing, and any paid spend.
+- For video and multimedia, include accurate captions/transcripts, meaningful alt text where supported, and avoid relying on color or sound alone to convey essential information.
+- Use private or sensitive source material only within the user's authorized purpose; do not expose internal notes, customer data, or private communications in public repurposed content.
+
 ## Related Skills
 
 - `brand-voice` for source-derived voice profiles
 - `crosspost` for platform-specific distribution
 - `x-api` for sourcing recent posts and publishing approved X output
+
+## References consulted for current guidance
+
+- Claude Code Docs, Hooks reference (not applicable): https://code.claude.com/docs/en/hooks

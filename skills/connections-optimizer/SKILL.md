@@ -51,8 +51,8 @@ If the user does not specify a mode, use `default`.
 
 ### Fallbacks
 
-- browser control for LinkedIn analysis and drafting
-- browser control for X if API coverage is constrained
+- browser control only for pages the user is authorized to access; respect platform UI, rate limits, and terms
+- browser control for X if API coverage is constrained; never bypass access controls or anti-automation challenges
 - Apple Mail or Mail.app drafting via desktop automation when email is the right channel
 
 ## Safety Defaults
@@ -183,6 +183,16 @@ Drafts
 - Do not force a DM when an email or no outreach is the right move.
 - Drafts should sound like the user, not like automated sales copy.
 
+## API access, privacy, and action boundaries
+
+- API availability is not implied by having a social account. X endpoints require an eligible developer app, the appropriate user-context OAuth scopes for account actions, current plan/usage access, and rate-limit handling. Verify current endpoint permissions and pricing before promising an operation.
+- LinkedIn's Connections API is restricted to approved developers and returns only the consenting member's first-degree connections subject to privacy settings; it does not permit browsing second-degree connections. Do not scrape or bypass access controls to fill gaps.
+- Do not assume that LinkedIn messaging, invitations, or connection export are available to an app. Use the currently approved product/API permissions; otherwise prepare drafts or a manual review plan.
+- Treat network inventories and relationship history as personal data. Collect the minimum fields needed, use only user-authorized accounts, avoid sensitive-attribute inference, and do not retain raw exports or private message contents longer than necessary.
+- A low reciprocity score, inactivity estimate, or missing follow-back is not proof that a person is low-value. Show the evidence, uncertainty, and reason; keep the action review-first and respect the do-not-touch list.
+- Never auto-follow, unfollow, disconnect, invite, or send a DM/email. Before any apply action, show the exact accounts and actions and obtain explicit confirmation for that batch. Do not bundle an unreviewed list into a bulk action.
+- Respect platform terms, rate limits, anti-spam rules, and user privacy. Stop on access denials, challenges, or throttling; do not rotate accounts or proxies to evade restrictions.
+
 ## Related Skills
 
 - `brand-voice` for the reusable voice profile
@@ -190,3 +200,8 @@ Drafts
 - `lead-intelligence` for weighted target and warm-path discovery
 - `x-api` for X graph access, drafting, and optional apply flows
 - `content-engine` when the user also wants public launch content around network moves
+
+## References consulted for current guidance
+
+- LinkedIn, Connections API: https://learn.microsoft.com/en-us/linkedin/shared/integrations/people/connections-api
+- X API, Get Followers / Follows: https://docs.x.com/x-api/users/get-followers

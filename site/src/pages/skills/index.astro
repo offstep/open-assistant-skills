@@ -33,6 +33,9 @@ const categories = catalog.categories;
     if (!search || filters.length !== 3 || !count || !empty) {
       throw new Error("Catalogue filter controls are incomplete.");
     }
+    const searchInput = search;
+    const resultCount = count;
+    const emptyState = empty;
 
     const categoryFilter = filters[0];
     const params = new URLSearchParams(window.location.search);
@@ -42,7 +45,7 @@ const categories = catalog.categories;
     }
 
     function applyFilters() {
-      const q = search.value.trim().toLowerCase();
+      const q = searchInput.value.trim().toLowerCase();
       const [category, status, risk] = filters.map((element) => element.value);
       let visible = 0;
       for (const card of cards) {
@@ -55,11 +58,11 @@ const categories = catalog.categories;
         card.hidden = !show;
         if (show) visible++;
       }
-      count.textContent = `${visible} of ${cards.length} skills`;
-      empty.hidden = visible !== 0;
+      resultCount.textContent = `${visible} of ${cards.length} skills`;
+      emptyState.hidden = visible !== 0;
     }
 
-    search.addEventListener("input", applyFilters);
+    searchInput.addEventListener("input", applyFilters);
     filters.forEach((element) => element.addEventListener("change", applyFilters));
     applyFilters();
   </script>

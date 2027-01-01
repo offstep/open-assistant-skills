@@ -7764,7 +7764,6 @@ export function mountHero({
   const onVisibility = () => syncMotion();
   const onMotionChange = () => syncMotion();
   let mediaListenerMode: "modern" | "legacy" = "modern";
-  let listenersInstalled = false;
 
   const cleanup = () => {
     if (disposed) return;
@@ -7805,7 +7804,6 @@ export function mountHero({
       mediaListenerMode = "legacy";
       reduced.addListener(onMotionChange);
     }
-    listenersInstalled = true;
 
     resize();
     syncMotion();
@@ -7821,7 +7819,7 @@ export function mountHero({
       },
       dispose: cleanup,
     };
-  } catch (error) {
+  } catch {
     // Rollback: remove any observer/listener and release partially created GPU resources.
     cleanup();
     canvas.hidden = true;

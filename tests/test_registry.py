@@ -282,5 +282,59 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("degrees/second", blender)
 
 
+    def test_batch_05_consent_finance_and_monitoring_regressions(self):
+        """Guard privacy, financial disclosures, current integrations, and monitoring scope."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        blueprint = read("blueprint")
+        self.assertIn("wait for explicit approval", blueprint)
+        self.assertIn("symlink escapes", blueprint)
+
+        bot = read("bot-protection")
+        self.assertIn("http.user_agent eq", bot)
+        self.assertIn("proxied through Cloudflare", bot)
+        self.assertIn("transactional reservation ledger", bot)
+        self.assertIn("hosted checkout", bot)
+
+        discovery = read("brand-discovery")
+        self.assertIn("obtain consent", discovery)
+        self.assertIn("explicit approval of the output location", discovery)
+
+        voice = read("brand-voice")
+        self.assertIn("Do not imitate a living person's distinctive voice", voice)
+
+        brownfield = read("brownfield-retrospective")
+        self.assertIn("Phases 0–3 are read-only", brownfield)
+        self.assertIn("separate authorization", brownfield)
+
+        bun = read("bun-runtime")
+        self.assertIn("currently Beta", bun)
+        self.assertIn("1.4.x", bun)
+        self.assertIn("engines.node", bun)
+
+        bnpl = read("buy-now-pay-later")
+        self.assertIn("Merchant processing fees and consumer APR are different things", bnpl)
+        self.assertIn("Shop Pay Installments", bnpl)
+        self.assertIn("Never describe every BNPL plan as interest-free", bnpl)
+
+        canary = read("canary-watch")
+        self.assertIn("SSRF", canary)
+        self.assertIn("successful deployment event", canary)
+        self.assertIn("fixed interval, duration, request budget", canary)
+
+        carrier = read("carrier-relationship-management")
+        self.assertIn("FMCSA Motus Public Company Search", carrier)
+        self.assertIn("L&I is historical-only", carrier)
+        self.assertIn("Never automatically suspend a carrier", carrier)
+
+        cart = read("cart-abandonment-recovery")
+        self.assertIn("https://a.klaviyo.com/api/events", cart)
+        self.assertIn("2026-10-15", cart)
+        self.assertIn("unique_id", cart)
+        self.assertIn("channel-specific consent", cart)
+        self.assertIn("const res = await fetch", cart)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

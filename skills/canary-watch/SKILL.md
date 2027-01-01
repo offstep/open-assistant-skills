@@ -24,7 +24,7 @@ Monitors a deployed URL for regressions. Runs in a loop until stopped or until t
 ### What It Watches
 
 ```
-1. HTTP Status — is the page returning 200?
+1. HTTP Status — does the route return its documented expected status/content?
 2. Console Errors — new errors that weren't there before?
 3. Network Failures — failed API calls, 5xx responses?
 4. Performance — LCP/CLS/INP regression vs baseline?
@@ -55,7 +55,7 @@ Monitors a deployed URL for regressions. Runs in a loop until stopped or until t
 
 ```yaml
 critical:  # immediate alert
-  - HTTP status != 200
+  - Unexpected status for this specific route
   - Console error count > 5 (new errors only)
   - LCP > 4s
   - API endpoint returns 5xx
@@ -106,5 +106,15 @@ When a critical threshold is crossed:
 
 Pair with:
 - `/browser-qa` for pre-deploy verification
-- Hooks: add as a PostToolUse hook on `git push` to auto-check after deploys
+- Hooks: do not attach to `git push`; trigger from the successful deployment event or a post-deploy CI step
 - CI: run in GitHub Actions after deploy step
+
+## Safe target, measurement, and action boundaries
+
+- Only probe domains and endpoints explicitly authorized by the user or deployment owner. Reject arbitrary user-supplied URLs, private/link-local IP ranges, metadata endpoints, unsafe redirects, and credentials embedded in URLs; revalidate every redirect hop to prevent SSRF.
+- Define expected status codes and content for each route. A blanket `HTTP != 200` rule misclassifies legitimate redirects, 204 health checks, and authenticated endpoints; never probe a destructive route.
+- LCP ≤2.5s, INP ≤200ms, and CLS ≤0.1 are Core Web Vitals 'good' thresholds measured at the 75th percentile of field data. Synthetic canary samples are diagnostic, not a substitute for field metrics; INP requires representative interaction data.
+- The `LCP > 4s` critical alert is an internal example threshold, not a universal web standard. Set alert thresholds from field baselines, user impact, sample size, and the service SLO; avoid paging on a single noisy observation.
+- Sustained watch loops must have a fixed interval, duration, request budget, and stop condition. Do not run indefinitely or create duplicate watches.
+- Notifications, Slack/Discord webhooks, and persistent logs may expose deployment URLs or incident details. Redact secrets and customer data; obtain approval before adding webhook destinations or installing hooks.
+- Run canary checks after a successful deployment event in CI/CD, not merely after `git push` (which may precede deployment or trigger recursive hooks). Monitoring does not authorize rollback, traffic shifting, or production repair; request approval unless a prior policy explicitly delegates it.

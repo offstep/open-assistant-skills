@@ -731,28 +731,32 @@
       "title": "blueprint",
       "version": "1.0.0",
       "path": "skills/blueprint/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/blueprint",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch05-blueprint-plan-only"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "bot-protection",
       "name": "Bot Protection",
       "version": "1.0.0",
       "path": "skills/bot-protection/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/security-compliance",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (security-compliance); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch05-bot-checkout-and-limit-safety"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (security-compliance); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "brand-discovery",
@@ -760,14 +764,16 @@
       "title": "brand-discovery",
       "version": "1.0.0",
       "path": "skills/brand-discovery/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "creative-production",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/brand-discovery",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch05-brand-discovery-consent"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "brand-voice",
@@ -775,14 +781,16 @@
       "title": "brand-voice",
       "version": "1.0.0",
       "path": "skills/brand-voice/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "creative-production",
       "risk": "low",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/brand-voice",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch05-brand-voice-imitation-boundary"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "brownfield-retrospective",
@@ -790,14 +798,16 @@
       "title": "brownfield-retrospective",
       "version": "1.0.0",
       "path": "skills/brownfield-retrospective/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/brownfield-retrospective",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch05-brownfield-write-authorization"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "browser-qa",
@@ -819,28 +829,32 @@
       "title": "bun-runtime",
       "version": "1.0.0",
       "path": "skills/bun-runtime/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/bun-runtime",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch05-bun-vercel-runtime-version"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "buy-now-pay-later",
       "name": "Buy Now Pay Later",
       "version": "1.0.0",
       "path": "skills/buy-now-pay-later/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/payments-checkout",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch05-bnpl-disclosure-eligibility"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "canary-watch",
@@ -848,14 +862,16 @@
       "title": "canary-watch",
       "version": "1.0.0",
       "path": "skills/canary-watch/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/canary-watch",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch05-canary-ssrf-postdeploy"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "carrier-relationship-management",
@@ -863,28 +879,32 @@
       "title": "carrier-relationship-management",
       "version": "1.0.0",
       "path": "skills/carrier-relationship-management/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/carrier-relationship-management",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch05-carrier-motus-verification"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "cart-abandonment-recovery",
       "name": "Cart Abandonment Recovery",
       "version": "1.0.0",
       "path": "skills/cart-abandonment-recovery/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/marketing-growth",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch05-cart-consent-klaviyo"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 05 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "cart-logic",

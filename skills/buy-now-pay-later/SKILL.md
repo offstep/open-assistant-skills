@@ -17,11 +17,11 @@ difficulty: intermediate
 
 ## Overview
 
-Buy Now, Pay Later lets shoppers split purchases into 4 interest-free installments or longer financing plans. Offering BNPL at checkout typically increases average order value (AOV) by 15–40% and reduces checkout abandonment for high-ticket items. The three major providers — Klarna, Afterpay (Clearpay in UK), and Affirm — each have native integrations for Shopify, WooCommerce, and BigCommerce that require no custom code to install.
+Buy Now, Pay Later (BNPL) lets eligible shoppers finance purchases through provider-specific installment or pay-later products. Pay-in-four may be interest-free, while longer financing can carry APR or fees. Conversion and AOV effects vary by merchant and must be measured; provider integrations, merchant eligibility, and supported markets differ by platform and country.
 
 ## When to Use This Skill
 
-- When AOV is in the $100–$3,000 range where installments meaningfully help conversion
+- When the merchant has evidence that financing options may address a real checkout barrier and the economics/compliance support them
 - When analytics show customers abandoning checkout at the payment step due to price
 - When competitors offer BNPL and it is becoming a category expectation (fashion, electronics, furniture)
 - When adding BNPL to an existing Stripe integration (Klarna and Afterpay are available as Stripe payment methods)
@@ -32,20 +32,20 @@ Buy Now, Pay Later lets shoppers split purchases into 4 interest-free installmen
 
 | Platform | Recommended Approach | Notes |
 |----------|---------------------|-------|
-| **Shopify** | Enable via Shopify Payments (Klarna, Afterpay built in) or install provider's app | Shopify Payments includes Klarna and Afterpay with zero additional integration; just enable them |
-| **WooCommerce** | Install the provider's official WooCommerce plugin | Klarna, Afterpay, and Affirm all have official WooCommerce plugins |
-| **BigCommerce** | Install from BigCommerce App Marketplace | All three providers have native BigCommerce apps |
-| **Custom / Headless** | Enable via Stripe (Klarna, Afterpay) or provider SDK | If using Stripe, enable as payment methods on the Payment Intent; no separate SDK needed |
+| **Shopify** | Check Shop Pay Installments eligibility and supported third-party providers | Availability depends on merchant entity, customer country, currency, plan, and provider terms; Shop Pay Installments is not universally available |
+| **WooCommerce** | Verify the provider's current official gateway/plugin for the merchant's country | Check compatibility, support status, fees, and current API credentials before installation |
+| **BigCommerce** | Check current marketplace/provider integrations | App availability and eligibility vary by provider and market |
+| **Custom / Headless** | Use Stripe or the provider's current SDK where supported | Verify account, country, currency, amount, API version, and return/redirect requirements; provider eligibility is not universal |
 
 **Provider comparison:**
 
-| Provider | Markets | Model | Merchant Fee | Order Range |
-|----------|---------|-------|--------------|-------------|
-| Klarna | US, EU, UK | Pay in 4 / Financing | ~2.49% + $0.30 | $10–$10,000 |
-| Afterpay | US, AU, UK, CA | Pay in 4 (6 weeks) | 4–6% | $35–$2,000 |
-| Affirm | US, CA | Monthly installments | 5.99%–29.99% APR on consumer | $50–$17,500 |
+| Provider | What to verify before enabling |
+|----------|-------------------------------|
+| Klarna | Supported country, product type, APR/fees, merchant fee, currency, order range, refund process, and current integration |
+| Afterpay / Clearpay | Supported market, pay-in-four terms, merchant fee, eligibility limits, refunds, and settlement |
+| Affirm | Supported market, monthly financing APR/terms, merchant fee, eligibility, credit disclosures, and refunds |
 
-Recommendation: Start with Klarna or Afterpay — they have the broadest platform support and lowest friction to enable. Add Affirm for high-ticket items ($1,000+) where monthly financing matters more than 4-installment splits.
+Merchant fees are separate from consumer APR. Obtain the current signed merchant agreement and exact customer offer; do not use static rates or order ranges from this skill.
 
 ### Step 2: Enable BNPL on your platform
 
@@ -55,9 +55,9 @@ Recommendation: Start with Klarna or Afterpay — they have the broadest platfor
 
 **Option A: Via Shopify Payments (recommended)**
 
-1. Go to **Settings → Payments → Shopify Payments → Manage**
-2. Under **Wallets and payment methods**, find **Klarna** and **Afterpay** and toggle them on
-3. Click **Save** — BNPL options will now appear automatically at checkout for eligible orders
+1. Confirm the merchant entity and customers meet the current Shop Pay Installments eligibility rules.
+2. In Shopify admin, go to **Settings → Payments → Shopify Payments → Manage → More actions → Manage payment methods**.
+3. Under Shop Pay, select **Shop Pay Installments** if it is available, then save. Other providers require their own supported integration and eligibility.
 4. To add BNPL messaging to product pages, install the **Klarna On-Site Messaging** app or **Afterpay On-Site Messaging** app from the Shopify App Store
 
 **Option B: Install the provider's Shopify app directly**
@@ -66,11 +66,11 @@ Recommendation: Start with Klarna or Afterpay — they have the broadest platfor
 - Afterpay: Install **Afterpay** from the Shopify App Store
 - Affirm: Install **Affirm** from the Shopify App Store
 
-Each app guides you through account creation and automatically adds the payment method to your checkout.
+Each provider's onboarding and checkout integration differs. Review permissions, fees, supported countries/currencies, data sharing, refunds, and the merchant agreement before activating.
 
 **Adding installment messaging to product pages (Shopify):**
 
-After installing the Klarna or Afterpay app, go to **Online Store → Themes → Customize** and add the BNPL messaging block to your product page template. This displays "4 interest-free payments of $X" beneath the price.
+After installing the Klarna or Afterpay app, go to **Online Store → Themes → Customize** and add the BNPL messaging block to your product page template. Display only the exact provider-approved installment amount and disclosures for the customer's market and offer; do not label all financing as interest-free.
 
 ---
 
@@ -85,13 +85,13 @@ After installing the Klarna or Afterpay app, go to **Online Store → Themes →
 **Afterpay:**
 1. Install the **Afterpay Gateway for WooCommerce** plugin
 2. Go to **WooCommerce → Settings → Payments → Afterpay** and enter your Merchant ID and Secret Key (from your Afterpay merchant portal)
-3. Configure the minimum and maximum order amounts to match Afterpay's eligibility range ($35–$2,000)
+3. Configure the limits from the merchant's current Afterpay/Clearpay agreement and API response; do not hard-code historical ranges
 4. Enable the on-site messaging widget to show installment amounts on product pages
 
 **Affirm:**
 1. Install the **Affirm Gateway for WooCommerce** plugin
 2. Go to **WooCommerce → Settings → Payments → Affirm** and enter your Public API Key and Private API Key (from your Affirm merchant portal)
-3. Set the minimum order threshold (Affirm recommends showing only for orders $50+)
+3. Set thresholds from the current Affirm merchant agreement and eligibility response; do not hard-code a generic minimum
 
 ---
 
@@ -113,12 +113,12 @@ After installing the Klarna or Afterpay app, go to **Online Store → Themes →
 const paymentIntent = await stripe.paymentIntents.create({
   amount: orderTotalInCents,
   currency: 'usd',
-  payment_method_types: ['card', 'klarna', 'afterpay_clearpay'],
+  payment_method_types: ['card', 'klarna', 'afterpay_clearpay'], // Include only methods enabled for this Stripe account, country, currency, and amount.
   metadata: { order_id: orderId },
 });
 ```
 
-On the client, use Stripe's `PaymentElement` — it automatically shows Klarna and Afterpay tabs for eligible order amounts with no additional configuration:
+On the client, use Stripe's `PaymentElement` — it displays only payment methods configured and eligible for this Stripe account, country, currency, and order; verify the final methods server-side:
 
 ```jsx
 import { PaymentElement } from '@stripe/react-stripe-js';
@@ -165,14 +165,14 @@ Afterpay provides a similar web component:
 
 ### Step 3: Verify eligibility rules are enforced
 
-Each provider has minimum and maximum order amounts. The platform apps and Stripe's PaymentElement handle this automatically — they only show the BNPL option when the order total is within the eligible range. Verify this is working correctly by testing with an order below the minimum (BNPL should not appear) and within range (BNPL should appear).
+Eligibility depends on provider, merchant account, customer, country, currency, and order. The Payment Element may filter options, but verify the final provider response and never assume a client display proves approval. Verify this is working correctly by testing with an order below the minimum (BNPL should not appear) and within range (BNPL should appear).
 
 ## Best Practices
 
-- **Enable via Shopify Payments if you are on Shopify** — zero extra integration; just toggle on in payment settings
-- **Show installment messaging on product pages and cart** — BNPL messaging before checkout increases AOV even for customers who end up paying in full
+- **Check Shopify eligibility first** — Shop Pay Installments requires an eligible merchant entity and customer/checkout market; other providers use separate integrations
+- **Show approved installment messaging only where eligible** — test incremental contribution margin and ensure disclosures are accurate
 - **Only show BNPL within eligible amount ranges** — displaying BNPL for a $10 order misleads customers; the platform apps handle this automatically
-- **Monitor fee impact on margin** — Afterpay charges 4–6%, which is 2–3x higher than a standard card fee; ensure your margins support the provider's rate before enabling
+- **Monitor provider fees and settlement** — use the merchant agreement, not a generic fee estimate, and model refunds, chargebacks, and payout timing
 - **Display clear terms** — "4 interest-free payments" must be accurate; each provider has compliance requirements for how you can describe their product
 
 ## Common Pitfalls
@@ -185,6 +185,16 @@ Each provider has minimum and maximum order amounts. The platform apps and Strip
 | Customers confused about BNPL terms | Link to the provider's "How it works" page in the messaging widget; each provider has compliant messaging templates you must follow |
 | Higher dispute rate with BNPL orders | BNPL disputes go through the provider (Klarna, Afterpay), not your payment processor; ensure your fulfillment process creates clear tracking and delivery confirmation |
 
+## Credit, disclosure, and financial-action safeguards
+
+- BNPL is a credit product, not simply a payment button. Pay-in-four plans may be interest-free, while longer financing can carry APR or fees. Late charges, credit checks, credit reporting, and repayment terms vary by provider, offer, market, and customer eligibility. Never describe every BNPL plan as interest-free.
+- Provider markets, merchant eligibility, consumer eligibility, supported currencies, order limits, fees, APR, settlement, and refunds vary and change. Obtain current terms from the provider/merchant agreement and show the exact customer-facing offer; do not rely on static fee/range tables or universal AOV thresholds.
+- Merchant processing fees and consumer APR are different things. Do not place an APR in a merchant-fee column or compare a consumer financing rate with card-processing fees.
+- Shopify Shop Pay Installments is limited to eligible merchant entities and customers in supported markets; current Shopify documentation lists the US, Canada, UK, and Australia (early access), with country/currency/entity requirements. Do not claim that Klarna and Afterpay are universally built into Shopify Payments.
+- Payment-method activation, plugin installation, checkout changes, and financing advertisements are consequential financial/commercial actions. Obtain explicit merchant authorization and legal/compliance review for the applicable jurisdiction before enabling them.
+- The lender/provider makes the credit and eligibility decision. Do not infer approval, override eligibility, target vulnerable consumers, or encourage borrowing. Display the exact APR, fees, installment schedule, due dates, and provider disclosures supplied for that offer.
+- Returns, cancellations, refunds, chargebacks, and disputes must be reconciled with the BNPL provider and the merchant's order system. Do not assume a merchant refund automatically cancels the customer's loan or scheduled installments.
+- Conversion/AOV uplift is not guaranteed. Evaluate incremental contribution margin after provider fees, refunds, returns, disputes, and operational costs; do not optimize only for gross AOV.
 ## Related Skills
 
 - @stripe-integration

@@ -136,6 +136,13 @@ the module file, flag "productive tensions" for the group alignment workshop.
 - **Skipping multi-founder reconciliation.** When multiple stakeholders are involved, individual interviews must complete before reconciliation. Discussing the brand collectively first introduces anchoring bias.
 - **Treating this as a one-shot session.** This skill is designed for multiple sessions. Rushing to `90_SYNTHESIS.md` in one conversation produces shallow output.
 
+## Consent, confidentiality, and write controls
+
+- The interview captures potentially sensitive founder, employee, customer, and strategy information. Explain where notes will be stored and obtain consent before recording verbatim quotes or saving participant-specific files.
+- Do not store passwords, API keys, personal contact details, customer records, protected personal data, or confidential third-party information in the brandbook. Redact or summarize where possible.
+- File writes and `state.json` updates require the user's explicit approval of the output location and persistence. An interview answer alone does not authorize writing to a repository or shared drive.
+- Preserve attribution for participant statements and distinguish verbatim Raw notes from AI-generated Synthesis. Never invent a founder quote, consensus, or participant approval.
+- Use the validated module/participant allowlists and resolve every output path within the approved project directory; reject symlink escapes and path traversal.
 ## Related Skills
 
 - `competitive-platform-analysis` — after brand-discovery establishes the positioning brief, use this to scope and categorise the competitor set.

@@ -98,3 +98,10 @@ Use this skill before or inside:
 - cold or warm outbound across X, LinkedIn, and email
 
 If another skill already has a partial voice capture section, this skill is the canonical source of truth.
+
+## Voice, attribution, and privacy guardrails
+
+- Derive a brand voice from authorized brand materials and user-approved examples. Do not imitate a living person's distinctive voice; describe high-level attributes such as cadence, formality, warmth, and vocabulary instead.
+- Distinguish verified brand language from inferred traits. Cite the source asset and date, and label uncertain interpretations rather than presenting them as approved brand policy.
+- Do not include confidential campaigns, customer messages, private employee communications, or personal data in the reusable voice guide unless explicitly authorized and necessary.
+- Treat generated examples as drafts. Obtain brand-owner approval before publishing or applying them to live customer communications.

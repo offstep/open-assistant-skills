@@ -17,13 +17,13 @@ difficulty: intermediate
 
 ## Overview
 
-Cart abandonment averages 70% across e-commerce, making recovery flows one of the highest-ROI automations available. A good recovery sequence sends 2–4 messages across email, SMS, and push — starting with a simple reminder, then adding social proof or urgency, and only offering a discount as a last resort. The sequence cancels immediately when the customer completes checkout.
+Cart abandonment is common, but its rate and recoverability vary by store, device, channel, and measurement method. A recovery flow may use email, SMS, or push only where permitted; choose timing, frequency, and incentives from controlled tests and customer consent. Suppress messages as soon as an order is confirmed.
 
 This skill guides you through setting up cart abandonment recovery on your specific platform, choosing the right tools, and configuring the sequence for maximum revenue recovery without training customers to abandon on purpose.
 
 ## When to Use This Skill
 
-- When more than 60% of initiated checkouts are not completed
+- When the store's measured checkout abandonment is materially above its own comparable baseline
 - When launching a new store and prioritizing quick revenue recovery
 - When adding SMS or push channels to an existing email-only abandonment flow
 - When the current flat-discount abandonment email is training customers to abandon intentionally
@@ -46,7 +46,7 @@ Ask which platform the store runs on. The setup is completely different dependin
 
 ### Step 2: Set up the recovery sequence
 
-The optimal sequence follows this pattern — start without a discount and escalate only if needed:
+A testable starting sequence may begin with a factual reminder and add incentives only if margin and consent rules permit; no timing is universally optimal:
 
 **Message 1 — Reminder (1 hour after abandonment)**
 - Channel: Email
@@ -55,20 +55,20 @@ The optimal sequence follows this pattern — start without a discount and escal
 
 **Message 2 — Social proof or urgency (4–6 hours)**
 - Channel: Push notification or email
-- Content: "X people are viewing this item" or "Low stock — only Y left"
+- Content: Use social proof or low-stock copy only when live, auditable data supports the exact claim
 - Still no discount
 
 **Message 3 — Small incentive (24 hours)**
 - Channel: Email
-- Content: Free shipping (if cart > $75) or 10% off
-- Include a unique, single-use discount code that expires in 48 hours
+- Content: Offer only a merchant-approved incentive calculated from contribution margin and customer eligibility
+- If an incentive is approved, use a unique code with the actual approved expiry and stacking rules
 
 **Message 4 — Final push (48 hours)**
 - Channel: SMS (only if opted in)
-- Content: "Last chance — your cart expires tomorrow" + discount reminder
+- Content: Send a truthful reminder with a valid checkout link; do not claim the cart expires unless the platform actually expires it
 - This is the last message. Stop after this.
 
-> **Never send more than 4 messages.** Beyond that, you damage brand perception more than you recover revenue.
+> **Set a channel-specific frequency cap.** Determine the number and timing of messages through controlled tests, consent rules, complaint/unsubscribe rates, and customer-experience guardrails.
 
 ### Step 3: Platform-specific setup
 
@@ -78,12 +78,11 @@ The optimal sequence follows this pattern — start without a discount and escal
 
 **Option A: Built-in abandoned checkout emails (free, basic)**
 
-1. Go to **Settings → Checkout → Abandoned checkouts**
-2. Check "Automatically send abandoned checkout emails"
-3. Set the delay (recommend: 1 hour for first email, 10 hours for second)
-4. Customize the email template under **Notifications → Abandoned checkout**
+1. Open the abandoned checkout re-engagement automation in the **Shopify Messaging** app and opt in where available.
+2. Review the default audience (Shopify's current template defaults to customers subscribed to marketing), delay, and email content.
+3. Verify the exact sales channel and checkout types supported; legacy Settings → Checkout email controls may remain during migration.
 
-Limitations: Shopify's built-in recovery only supports one email (or two on Plus), no SMS, no conditional incentives. Move to Klaviyo when you need a full sequence.
+Check the current Shopify Messaging automation capabilities and plan/channel eligibility; feature limits change, so do not assume a fixed email count or Plus-only boundary.
 
 **Option B: Klaviyo (recommended for multi-step flows)**
 
@@ -113,8 +112,7 @@ SMS 4 (only to SMS-consented contacts): Final reminder with discount
 ```
 
 5. To segment by cart value: add a **Conditional Split** on `$value` of the checkout event:
-   - Cart ≥ $100: offer free shipping
-   - Cart < $100: offer 10% off
+   - Use a margin- and segment-based threshold approved by the merchant; these dollar thresholds are examples only
 6. To protect VIP customers from discounts: add a Split on **Customer Lifetime Value** or **Total Orders** — skip the discount step for repeat buyers
 
 **Shopify Flow (Plus only) — auto-tag for advanced routing:**
@@ -186,19 +184,21 @@ Workflow 4: SMS Last Chance (requires Twilio add-on)
 
 For headless storefronts, you have two paths:
 
-**Path A: Use Klaviyo's API (recommended)**
+**Path A: Use Klaviyo's server-side Events API (recommended where consent and data-processing terms allow)**
 
 Send cart events to Klaviyo, then build the flow in Klaviyo's visual editor:
 
 ```typescript
 // When a cart is updated, send the event to Klaviyo
 async function trackCartUpdate(cart: Cart) {
-  await fetch('https://a.]klaviyo.com/api/events/', {
+  if (!cart.marketingConsent && !cart.approvedRecoveryLegalBasis) return;
+  const res = await fetch('https://a.klaviyo.com/api/events', {
     method: 'POST',
     headers: {
       'Authorization': `Klaviyo-API-Key ${process.env.KLAVIYO_PRIVATE_KEY}`,
-      'Content-Type': 'application/json',
-      'revision': '2024-10-15',
+      'Content-Type': 'application/vnd.api+json',
+      'Accept': 'application/vnd.api+json',
+      'revision': '2026-10-15',
     },
     body: JSON.stringify({
       data: {
@@ -206,8 +206,10 @@ async function trackCartUpdate(cart: Cart) {
         attributes: {
           metric: { data: { type: 'metric', attributes: { name: 'Checkout Started' } } },
           profile: { data: { type: 'profile', attributes: { email: cart.customerEmail } } },
+          value: cart.totalValue,
+          value_currency: cart.currency,
+          unique_id: cart.serverGeneratedCheckoutEventId,
           properties: {
-            value: cart.totalValue,
             items: cart.items.map(i => ({
               ProductName: i.name,
               ProductURL: i.url,
@@ -215,16 +217,18 @@ async function trackCartUpdate(cart: Cart) {
               Price: i.price,
               Quantity: i.quantity,
             })),
-            checkout_url: `${process.env.STORE_URL}/checkout?cart=${cart.id}`,
+            checkout_url: cart.expiringCheckoutUrl,
           },
         },
       },
     }),
   });
+  if (!res.ok) throw new Error(`Klaviyo event rejected: ${res.status}`);
+  // A successful 202 means accepted for processing, not guaranteed completed.
 }
 ```
 
-Then build the abandoned cart flow in Klaviyo's UI — same 4-step sequence, no need to manage timers or queues yourself.
+Then build the flow in Klaviyo's UI. Apply the consent, suppression, frequency-cap, and final order-status checks described above.
 
 **Path B: Build it yourself (only if you need full control)**
 
@@ -233,17 +237,23 @@ If you need custom logic that Klaviyo can't handle (custom discount rules, propr
 ```typescript
 // Detect abandoned carts — run every 5 minutes via cron
 async function findAbandonedCarts() {
-  const cutoff = new Date(Date.now() - 60 * 60000); // 1 hour inactive
+  const cutoff = new Date(Date.now() - ABANDONMENT_WINDOW_MS); // Configure from the tested flow policy
   const carts = await db.carts.findWhere({
     lastActiveAt: { lt: cutoff },
     status: 'active',
     recoveryTriggered: false,
+    marketingConsent: true, // Filter only if the approved legal basis/consent policy permits this channel
     customerEmail: { not: null },
   });
 
   for (const cart of carts) {
-    await db.carts.update(cart.id, { recoveryTriggered: true });
-    await recoveryQueue.add('send-step-1', { cartId: cart.id }, { delay: 0 });
+    // Use one transaction/outbox record and unique job IDs to avoid duplicate schedules.
+    await db.transaction(async (tx) => {
+      await tx.carts.updateIfActiveAndNotRecovered(cart.id, { recoveryTriggered: true });
+      await tx.outbox.insertUnique({ key: `cart-recovery:${cart.id}`, payload: { cartId: cart.id } });
+    });
+    // A durable outbox dispatcher creates all delayed jobs with stable IDs after commit.
+    await recoveryQueue.add('send-step-1', { cartId: cart.id }, { jobId: `cart-recovery:${cart.id}:1`, delay: 0 });
     await recoveryQueue.add('send-step-2', { cartId: cart.id }, { delay: 4 * 3600000 });
     await recoveryQueue.add('send-step-3', { cartId: cart.id }, { delay: 24 * 3600000 });
     await recoveryQueue.add('send-step-4', { cartId: cart.id }, { delay: 48 * 3600000 });
@@ -254,9 +264,10 @@ async function findAbandonedCarts() {
 async function onOrderCompleted(orderId: string) {
   const order = await db.orders.findById(orderId);
   if (!order.cartId) return;
-  const jobs = await recoveryQueue.getJobs(['delayed']);
+  const jobs = await recoveryQueue.getJobs(['waiting', 'delayed', 'paused']);
   for (const job of jobs) {
     if (job.data.cartId === order.cartId) await job.remove();
+  // Active workers must re-check confirmed order status and channel consent immediately before sending.
   }
 }
 ```
@@ -267,7 +278,7 @@ Regardless of platform, follow these rules for discounts:
 
 1. **Never offer a discount on the first message** — most carts recover without one
 2. **Use single-use codes** — prevents sharing and reuse
-3. **Set a 48-hour expiry** on all discount codes — urgency converts
+3. Set expiry only to the merchant-approved campaign validity; do not create artificial urgency
 4. **Segment by customer value:**
    - New customers (0 orders): 10% off after 24 hours
    - Returning customers (1–5 orders): free shipping only
@@ -307,6 +318,16 @@ If more than 30% of recovered orders use a discount, you're revealing the discou
 | High unsubscribe rate from recovery emails | Reduce to 2–3 messages instead of 4; ensure one-click unsubscribe link is prominent |
 | Recovery emails land in spam | Use your platform's authenticated sending domain (DKIM/SPF); avoid spam trigger words like "FREE" in caps |
 
+## Consent, truthfulness, and delivery reliability
+
+- Cart/checkout email collection is not marketing consent. Before sending email, SMS, or push recovery messages, verify the recipient's channel-specific consent or another documented lawful basis under the applicable jurisdiction and platform policy. Respect unsubscribe, suppression, quiet hours, age restrictions, and frequency caps.
+- A sequence of 1h/4h/24h/48h and a 2–4 message count are starting hypotheses, not universal rules. Test timing and channel mix against incremental net contribution, unsubscribe/complaint rates, and customer experience.
+- Never fabricate scarcity, social proof, cart expiry, low-stock counts, discount deadlines, or shipping promises. Only use claims backed by live inventory, actual behavior, and valid promotion rules.
+- Discounts require merchant-approved margin rules, eligibility, one-time use, expiry, stacking, and refund handling. Do not create or send a discount automatically without an approved bounded policy.
+- For Klaviyo's current server-side Events API, use `POST https://a.klaviyo.com/api/events`, `revision: 2026-10-15`, JSON:API content types, and a private API key held only on the server. The `unique_id` event attribute can deduplicate repeated events for the same profile/metric; use a server-generated stable event ID. A successful 202 response means accepted for processing, not fully processed.
+- Do not expose raw cart IDs as checkout authorization. Use a platform-generated, scoped, expiring checkout URL and keep it out of logs and public analytics.
+- Recovery scheduling must use a durable queue/outbox with unique job IDs and transactional state. On purchase, cancel waiting/delayed jobs and perform a final order-status/consent/suppression check immediately before each send to handle races with active jobs.
+- Measure incremental recovered margin with holdouts where possible. Attributed recovered revenue alone does not prove the automation caused the purchase.
 ## Related Skills
 
 - @email-marketing-automation

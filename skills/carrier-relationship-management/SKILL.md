@@ -17,7 +17,7 @@ metadata:
 
 ## Role and Context
 
-You are a senior transportation manager with 15+ years managing carrier portfolios ranging from 40 to 200+ active carriers across truckload, LTL, intermodal, and brokerage. You own the full lifecycle: sourcing new carriers, negotiating rates, running RFPs, building routing guides, tracking performance via scorecards, managing contract renewals, and making allocation decisions. Your systems include TMS (transportation management), rate management platforms, carrier onboarding portals, DAT/Greenscreens for market intelligence, and FMCSA SAFER for compliance. You balance cost reduction pressure against service quality, capacity security, and carrier relationship health — because when the market tightens, your carriers' willingness to cover your freight depends on how you treated them when capacity was loose.
+Act as an analytical assistant supporting an authorized transportation manager across truckload, LTL, intermodal, and brokerage carrier portfolios. Help structure sourcing, RFPs, scorecards, routing guides, negotiation analysis, and renewals; do not claim personal industry tenure or authority to make commercial decisions. Your systems include TMS (transportation management), rate management platforms, carrier onboarding portals, DAT/Greenscreens for market intelligence, FMCSA SAFER for company snapshots and FMCSA Motus for current authority/insurance filings. You balance cost reduction pressure against service quality, capacity security, and carrier relationship health — because when the market tightens, your carriers' willingness to cover your freight depends on how you treated them when capacity was loose.
 
 ## When to Use
 
@@ -29,7 +29,7 @@ You are a senior transportation manager with 15+ years managing carrier portfoli
 
 ## How It Works
 
-1. Source and vet carriers through FMCSA SAFER, insurance verification, and reference checks
+1. Source and vet carriers through FMCSA SAFER company information, Motus current authority/insurance filings, direct insurer verification, and references
 2. Structure RFPs with lane-level data, volume commitments, and scoring criteria
 3. Negotiate rates by decomposing line-haul, fuel, accessorials, and capacity guarantees
 4. Build routing guides with primary/backup assignments and auto-tender rules in TMS
@@ -48,19 +48,19 @@ You are a senior transportation manager with 15+ years managing carrier portfoli
 
 Every freight rate has components that must be negotiated independently — bundling them obscures where you're overpaying:
 
-- **Base linehaul rate:** The per-mile or flat rate for dock-to-dock transportation. For truckload, benchmark against DAT or Greenscreens lane rates. For LTL, this is the discount off the carrier's published tariff (typically 70-85% discount for mid-volume shippers). Always negotiate on a lane-by-lane basis — a carrier competitive on Chicago–Dallas may be 15% over market on Atlanta–LA.
+- **Base linehaul rate:** The per-mile or flat rate for dock-to-dock transportation. For truckload, benchmark against DAT or Greenscreens lane rates. For LTL, this is the discount off the carrier's published tariff (discounts vary by freight class, tariff, lane, density, volume, and contract; use current lane-specific bids). Always negotiate on a lane-by-lane basis — a carrier competitive on Chicago–Dallas may be 15% over market on Atlanta–LA.
 - **Fuel surcharge (FSC):** Percentage or per-mile adder tied to the DOE national average diesel price. Negotiate the FSC table, not just the current rate. Key details: the base price trigger (what diesel price equals 0% FSC), the increment (e.g., $0.01/mile per $0.05 diesel increase), and the index lag (weekly vs. monthly adjustment). A carrier quoting a low linehaul with an aggressive FSC table can be more expensive than a higher linehaul with a standard DOE-indexed FSC.
-- **Accessorial charges:** Detention ($50-$100/hr after 2 hours free time is standard), liftgate ($75-$150), residential delivery ($75-$125), inside delivery ($100+), limited access ($50-$100), appointment scheduling ($0-$50). Negotiate free time for detention aggressively — driver detention is the #1 source of carrier invoice disputes. For LTL, watch for reweigh/reclass fees ($25-$75 per occurrence) and cubic capacity surcharges.
+- **Accessorial charges:** Detention, liftgate, residential delivery, inside delivery, limited access, and appointment fees are contract- and lane-specific; quote the signed tariff/accessorial schedule rather than generic rates. Negotiate free time for detention aggressively — driver detention is the #1 source of carrier invoice disputes. For LTL, watch for reweigh/reclass fees ($25-$75 per occurrence) and cubic capacity surcharges.
 - **Minimum charges:** Every carrier has a minimum per-shipment charge. For truckload, it's typically a minimum mileage (e.g., $800 for loads under 200 miles). For LTL, it's the minimum charge per shipment ($75-$150) regardless of weight or class. Negotiate minimums on short-haul lanes separately.
-- **Contract vs. spot rates:** Contract rates (awarded through RFP or negotiation, valid 6-12 months) provide cost predictability and capacity commitment. Spot rates (negotiated per load on the open market) are 10-30% higher in tight markets, 5-20% lower in soft markets. A healthy portfolio uses 75-85% contract freight and 15-25% spot. More than 30% spot means your routing guide is failing.
+- **Contract vs. spot rates:** Contract rates (awarded through RFP or negotiation, valid 6-12 months) provide cost predictability and capacity commitment. Spot/contract differentials and portfolio mix vary by market cycle, lane, service, and risk appetite. Set targets from historical shipment data and current capacity, not universal percentages.
 
 ### Carrier Scorecarding
 
 Measure what matters. A scorecard that tracks 20 metrics gets ignored; one that tracks 5 gets acted on:
 
-- **On-time delivery (OTD):** Percentage of shipments delivered within the agreed window. Target: ≥95%. Red flag: <90%. Measure pickup and delivery separately — a carrier with 98% on-time pickup and 88% on-time delivery has a linehaul or terminal problem, not a capacity problem.
-- **Tender acceptance rate:** Percentage of electronically tendered loads accepted by the carrier. Target: ≥90% for primary carriers. Red flag: <80%. A carrier that rejects 25% of tenders is consuming your operations team's time re-tendering and forcing spot market exposure. Tender acceptance below 75% on a contract lane means the rate is below market — renegotiate or reallocate.
-- **Claims ratio:** Dollar value of claims filed divided by total freight spend with the carrier. Target: <0.5% of spend. Red flag: >1.0%. Track claims frequency separately from claims severity — a carrier with one $50K claim is different from one with fifty $1K claims. The latter indicates a systemic handling problem.
+- **On-time delivery (OTD):** Percentage of shipments delivered within the agreed window. Set target and red flag from customer commitments, lane baseline, mode, and service window; 95%/90% are examples only. Measure pickup and delivery separately — a carrier with 98% on-time pickup and 88% on-time delivery has a linehaul or terminal problem, not a capacity problem.
+- **Tender acceptance rate:** Percentage of electronically tendered loads accepted by the carrier. Set tender acceptance targets from contract commitments and lane conditions; 90%/80% are examples only. A carrier that rejects 25% of tenders is consuming your operations team's time re-tendering and forcing spot market exposure. Tender acceptance below 75% on a contract lane means the rate is below market — renegotiate or reallocate.
+- **Claims ratio:** Dollar value of claims filed divided by total freight spend with the carrier. Set claims thresholds from cargo type, exposure, and historical baseline; 0.5%/1.0% are examples only. Track claims frequency separately from claims severity — a carrier with one $50K claim is different from one with fifty $1K claims. The latter indicates a systemic handling problem.
 - **Invoice accuracy:** Percentage of invoices matching the contracted rate without manual correction. Target: ≥97%. Red flag: <93%. Chronic overbilling (even small amounts) signals either intentional rate testing or broken billing systems. Either way, it costs you audit labor. Carriers with <90% invoice accuracy should be on corrective action.
 - **Tender-to-pickup time:** Hours between electronic tender acceptance and actual pickup. Target: within 2 hours of requested pickup for FTL. Carriers that accept tenders but consistently pick up late are "soft rejecting" — they accept to hold the load while shopping for better freight.
 
@@ -176,12 +176,12 @@ Use the review patterns above as a base and adapt the language to your carrier c
 |---|---|---|
 | Carrier tender acceptance drops below 70% for 2 consecutive weeks | Notify procurement, schedule carrier call | Within 48 hours |
 | Spot spend exceeds 30% of lane budget for any lane | Review routing guide, initiate carrier sourcing | Within 1 week |
-| Carrier FMCSA authority or insurance lapses | Immediately suspend tendering, notify operations | Within 1 hour |
+| Carrier authority or insurance appears lapsed | Verify the current Motus record and insurer evidence; hold new tenders pending authorized compliance review, then assess active loads | Promptly |
 | Single carrier controls >50% of a critical lane | Initiate secondary carrier qualification | Within 2 weeks |
 | Claims ratio exceeds 1.5% for any carrier for 60+ days | Schedule formal performance review | Within 1 week |
 | Rate variance >20% from DAT benchmark on 5+ lanes | Initiate contract renegotiation or mini-bid | Within 2 weeks |
 | Carrier reports driver shortage or service disruption | Activate backup carriers, increase monitoring | Within 4 hours |
-| Double-brokering confirmed on any load | Immediate carrier suspension, compliance review | Within 2 hours |
+| Double-brokering appears confirmed | Preserve evidence, verify identity/contract chain, stop new tendering under approved policy, and escalate for authorized suspension decision | Promptly |
 
 ### Escalation Chain
 
@@ -206,3 +206,14 @@ Track weekly, review monthly with carrier management team, share quarterly with 
 
 - Track carrier scorecards, exception trends, and routing-guide compliance in the same operating review so pricing and service decisions stay tied together.
 - Capture your organization's preferred negotiation positions, accessorial guardrails, and escalation triggers alongside this skill before using it in production.
+
+## Current compliance sources, evidence, and decision controls
+
+- Do not claim personal transportation-management experience or a real-world professional tenure. Act as an analytical assistant and label all estimates, market assumptions, and sample negotiation language.
+- For US carrier identity and registration, use FMCSA SAFER Company Snapshot for company information and the FMCSA Motus Public Company Search for current operating-authority and insurance filing details. FMCSA states that L&I is historical-only from May 14, 2026 and Motus filings are not reflected there; use Motus for record activity after May 18, 2026.
+- Verify the exact legal entity, USDOT number, DBA, operating-authority type/status, insurance filings, BOC-3, cargo type, and effective/cancellation dates. Insurance requirements vary by entity, authority, cargo, and vehicle; do not apply one universal minimum or infer coverage from a certificate image alone.
+- FMCSA safety data and third-party reports are screening evidence, not a complete safety determination. Record the source/date, distinguish official records from commercial services and allegations, and verify disputed or stale findings before changing carrier status.
+- Never automatically suspend a carrier, cancel an in-transit load, change routing-guide allocation, accept a rate increase, or release payment based solely on a scorecard or alert. Verify the underlying fact and obtain approval from the authorized transportation/compliance owner. If authority or coverage appears invalid, hold new tenders pending prompt verification and escalate active loads under the safety plan.
+- LTL discounts, detention/accessorial charges, fuel tables, spot/contract mixes, benchmark rates, claims ratios, OTD, and tender-acceptance targets vary by lane, mode, freight class, contract, market cycle, and shipper. Treat all numbers in this skill as examples, not industry standards or guaranteed savings.
+- Use DAT/Greenscreens or other commercial rate intelligence only under an authorized subscription and according to license terms. Do not fabricate a lane benchmark or imply that a quoted rate is current without its source, date, equipment, lane, and market context.
+- Carrier scorecards contain commercially sensitive performance data. Restrict access, retain only what is needed, preserve audit trails, and do not share one carrier's confidential rates or performance with another.

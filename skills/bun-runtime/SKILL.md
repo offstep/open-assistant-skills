@@ -94,3 +94,10 @@ Bun.serve({
 - Commit the lockfile (`bun.lock`) for reproducible installs.
 - Prefer `bun run` for scripts. For TypeScript, Bun runs `.ts` natively.
 - Keep dependencies up to date; Bun and the ecosystem evolve quickly.
+
+## Compatibility and supply-chain guardrails
+
+- Vercel's Bun Functions runtime is currently Beta. Its `bunVersion` setting accepts `1.4.x` or `1.x`; `1.4.x` selects the Rust rewrite and includes breaking changes. Test the exact project and framework before switching production traffic.
+- `bunVersion` selects the Vercel Functions runtime, not necessarily the install/build tool version. A `package.json` `engines.node` field can take precedence; inspect the actual build logs and runtime selection.
+- Pin Bun and dependencies for reproducible CI. Review `bun.lock` diffs and package lifecycle scripts before install/update/audit-fix operations; do not run untrusted package scripts with production secrets present.
+- Run the project's real typecheck, tests, build, and smoke tests under both the current runtime and target Bun version before migration. Report Node-compatibility gaps rather than assuming Bun is a drop-in replacement.

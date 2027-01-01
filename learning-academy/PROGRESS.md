@@ -8492,3 +8492,97 @@ Bottleneck : les recommandations de sécurité pouvaient rester générales et n
 
 #### Prochaine étape
 Étudier architecture de production, stratégie de déploiement, observabilité et réponse aux incidents ; ensuite établir le plan complet du capstone Open Agent Skills et son protocole d'examen. Revue espacée : 2027-01-02.
+
+
+### Séance 34 — Production, déploiement, observabilité et gestion d'incident (2027-01-01)
+
+**Statut :** étude documentaire et plan de release/observabilité réalisés. Aucun déploiement ni changement de configuration d'un projet réel effectué. Pas de note attribuée.
+
+#### Objectifs
+- Séparer environnements local, preview/staging et production.
+- Définir les contrôles bloquants avant release.
+- Organiser cache, erreurs, journaux, métriques et traces.
+- Définir un protocole de rollback et de gestion d'incident.
+- Concevoir l'observabilité spécifique à une expérience WebGL.
+
+#### Sources
+- Next.js, Production Checklist : https://nextjs.org/docs/app/guides/production-checklist — Server Components, code splitting, lazy loading, caching, erreurs, metadata, sécurité, build, Lighthouse et mesures terrain.
+- Next.js, Instrumentation : https://nextjs.org/docs/pages/guides/instrumentation — initialisation de l'instrumentation serveur et intégration OpenTelemetry.
+- OpenTelemetry JavaScript : https://opentelemetry.io/docs/languages/js/ — API/SDK pour traces, métriques et logs ; l'instrumentation navigateur reste indiquée comme expérimentale dans la documentation consultée.
+- Vercel, Deployments : https://vercel.com/docs/deployments — déploiements versionnés, Preview et Production, inspection des logs et rollback.
+- Vercel, Speed Insights : https://vercel.com/docs/speed-insights — données de performance réelle et segmentation device/environment.
+- Vercel, Observability : https://vercel.com/docs/observability — erreurs, latence, logs, traces et analyse par route.
+
+#### Stratégie d'environnements
+- **Local** : développement et tests rapides, données fictives, aucun secret de production.
+- **Preview** : chaque changement important reçoit une URL isolée ; tester navigation, rendu, SEO, accessibilité, assets et sécurité sans toucher au site public.
+- **Production** : promotion explicite d'une version vérifiée ; configuration, secrets et domaine de production séparés.
+- Construire une seule fois un artefact immuable lorsque le pipeline le permet ; identifier le commit et les versions de dépendances pour chaque release.
+- Les previews ne doivent pas exposer les données privées ou secrets réels ; utiliser des données synthétiques et une protection d'accès appropriée.
+
+#### Release gate proposé
+1. TypeScript strict, lint, tests unitaires et tests de composants.
+2. Tests d'intégration sur les routes, API, chargement GLB/KTX2/Draco/Meshopt et erreurs réseau.
+3. Build production propre et démarrage local de l'artefact de production.
+4. Playwright : routes principales, liens, recherche, filtres, commandes clavier, viewport mobile, reduced motion, fallback WebGL, erreurs console.
+5. axe-core + revue manuelle focus/reflow ; lecteurs d'écran sur les parcours essentiels avant de déclarer une conformité.
+6. Lighthouse/CI en diagnostic, sans transformer un score synthétique unique en vérité terrain.
+7. Vérification du sitemap, canonical, métadonnées, 404/500, headers et CSP.
+8. SCA/lockfile, secrets, provenance des assets, permissions CI et revue des changements.
+9. Preview approuvée ; déploiement progressif si le produit et la plateforme le permettent.
+10. Vérification post-déploiement : smoke tests, erreurs, disponibilité, Core Web Vitals et rollback prêt.
+
+#### Observabilité spécifique au site immersif
+Métriques métier/produit :
+- affichage réussi du catalogue et des pages de skill ;
+- clics vers source GitHub, recherche sans résultat, filtres utilisés ;
+- taux d'échec de chargement de GLB/KTX2 et délai de disponibilité de la scène ;
+- taux de fallback WebGL et erreurs de contexte perdu ;
+- commandes clavier/tactiles utilisées (événements agrégés et respectueux de la vie privée).
+
+Métriques techniques :
+- LCP, INP, CLS en données réelles ;
+- erreurs JS non capturées et rejets de promesses ;
+- temps de chargement réseau, poids des assets et erreurs HTTP ;
+- durée de parsing/décodage des modèles ;
+- temps CPU de préparation, draw calls/triangles via renderer.info comme diagnostics, pas comme FPS ;
+- frame time et FPS uniquement avec instrumentation de boucle adaptée et échantillonnage raisonnable ; ne pas confondre CPU submission avec temps GPU.
+- taux de succès par navigateur, type d'appareil et version de build.
+
+Logs et traces :
+- corréler un incident à un release ID, route et identifiant de requête non personnel ;
+- ne jamais journaliser tokens, cookies, mots de passe, contenus privés ou paramètres sensibles ;
+- échantillonner les événements haute fréquence et contrôler les coûts ;
+- la télémétrie browser OpenTelemetry doit être considérée avec prudence, car sa maturité/support diffère de l'instrumentation Node.
+
+#### Runbook d'incident
+**Déclencheurs** : hausse des erreurs JS, pages inaccessibles, chargement de scène défaillant, régression forte LCP/INP/CLS, CSP qui bloque une ressource critique, fuite de données ou dépendance compromise.
+
+1. Détecter et qualifier : impact utilisateurs, route, navigateurs, version et début.
+2. Contenir : désactiver la scène 3D ou une fonctionnalité non essentielle par feature flag si elle cause le problème ; conserver le contenu HTML.
+3. Si impact large ou sécurité : arrêter le rollout et revenir à la dernière release connue comme saine ; ne pas tenter un patch improvisé directement en production.
+4. Préserver les logs et éléments de preuve sans collecter de données sensibles inutiles.
+5. Corriger en branche isolée, reproduire en preview et exécuter les tests ciblés.
+6. Redéployer progressivement, vérifier les métriques et confirmer la disparition de l'incident.
+7. Faire un postmortem sans blâme : cause, impact, détection, réponse, facteurs contributifs, actions assignées et tests de non-régression.
+
+#### Exercice de transfert réalisé — incident simulé
+Scénario : une nouvelle version de la bibliothèque de décodeur KTX2 entraîne une erreur de chargement sur les appareils mobiles, alors que les pages HTML restent disponibles.
+- Décision initiale : suspendre la promotion, vérifier la corrélation au release et comparer les versions de décodeur, formats KTX2, navigateur et GPU.
+- Mitigation : désactiver temporairement la scène 3D ou servir une variante GLB/texture compatible préalablement vérifiée ; ne pas masquer le catalogue.
+- Rollback : revenir au dernier build connu sain si l'erreur est corrélée au déploiement et touche le parcours principal.
+- Correction : reproduire sur une matrice de navigateurs/appareils, pinner versions, tester KTX2Loader + transcoder et ajouter un smoke test sur asset réel.
+- Vérification : taux de chargement, console errors, fallback, LCP/INP, trafic de support et stabilité après rollout.
+- Ce cas est simulé ; aucun incident ou rollback réel n'a été exécuté.
+
+#### Résultat et limites
+- Plan d'environnements, release gate, observabilité et runbook produits.
+- Le plan est aligné sur la documentation officielle Next.js, OpenTelemetry et Vercel.
+- Aucun projet n'a été déployé ; aucune pipeline CI n'a été modifiée ; aucun rollback, alerte, dashboard, trace ou métrique terrain n'a été configuré.
+- Pas de note attribuée : conception et exercice de transfert simulé, sans exécution de production.
+
+#### Amélioration de méthode
+Bottleneck : les validations précédentes étaient centrées sur la qualité de la page, sans contrat clair d'exploitation après publication. Changement : chaque fonctionnalité critique reçoit désormais un signal de santé, une stratégie de dégradation, un owner opérationnel et un rollback testable. Critère : tout incident simulé doit avoir détection, mitigation, récupération et test de non-régression. Statut : **runbook défini sur scénario simulé ; pas de validation opérationnelle réelle**.
+
+#### Prochaine étape
+Consolider les apprentissages en plan de capstone Open Agent Skills : inspecter l'état réel du dépôt, définir l'architecture et les critères d'acceptation, puis demander séparément l'autorisation nécessaire avant toute modification applicative. L'examen pratique doit inclure build, tests, audit et déploiement seulement si ces actions sont autorisées.

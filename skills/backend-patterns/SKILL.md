@@ -391,7 +391,7 @@ export function verifyToken(token: string): JWTPayload {
 
 export async function requireAuth(request: Request) {
   const authorization = request.headers.get('authorization') ?? ''
-  const match = authorization.match(/^Bearer\\s+(\\S+)$/i)
+  const match = authorization.match(/^Bearer\s+(\S+)$/i)
   const token = match?.[1]
 
   if (!token) {

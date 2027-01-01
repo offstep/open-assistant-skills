@@ -184,17 +184,45 @@ async function validateCoupon(
 }
 
 // Atomic redemption — use inside the order creation transaction
-async function redeemCoupon(tx: Tx, couponId: string, customerId: string, orderId: string, discountCents: number) {
-  // Atomic increment with guard — prevents over-redemption under concurrency
-  const result = await tx.raw(
-    `UPDATE coupons SET usage_count = usage_count + 1
-     WHERE id = ? AND (usage_limit IS NULL OR usage_count < usage_limit)
-     RETURNING id`,
-    [couponId]
-  );
-  if (result.rowCount === 0) throw new Error('COUPON_EXHAUSTED');
+async function redeemCoupon(
+  tx: DbTransaction,
+  input: { couponId: string; customerId: string; orderId: string; order: Order; now: Date }
+): Promise<CouponRedemption> {
+  // Enforce a unique (coupon_id, order_id) constraint for idempotent retries.
+  const existing = await tx.couponRedemptions.findUnique({
+    couponId: input.couponId,
+    orderId: input.orderId,
+  });
+  if (existing) return existing;
 
-  await tx.couponRedemptions.insert({ coupon_id: couponId, customer_id: customerId, order_id: orderId, discount_cents: discountCents });
+  // The row lock serializes global and per-customer limit checks.
+  const coupon = await tx.coupons.findForUpdate(input.couponId);
+  if (!coupon) throw new Error('Coupon not applicable');
+
+  const validation = validateCouponForOrder(coupon, input.order, input.now);
+  if (!validation.valid) throw new Error('Coupon not applicable');
+
+  if (coupon.perCustomerLimit !== null) {
+    const uses = await tx.couponRedemptions.count({
+      couponId: coupon.id,
+      customerId: input.customerId,
+    });
+    if (uses >= coupon.perCustomerLimit) throw new Error('Coupon not applicable');
+  }
+
+  if (coupon.usageLimit !== null && coupon.usageCount >= coupon.usageLimit) {
+    throw new Error('Coupon not applicable');
+  }
+  await tx.coupons.incrementUsageCount(coupon.id);
+
+  return tx.couponRedemptions.create({
+    couponId: coupon.id,
+    customerId: input.customerId,
+    orderId: input.orderId,
+    discountMinorUnits: validation.discountMinorUnits,
+    currency: input.order.currency,
+    redeemedAt: input.now,
+  });
 }
 ```
 
@@ -239,15 +267,15 @@ async function bulkGenerate(template: CouponTemplate, quantity: number): Promise
 - **Validate at order creation, not just at cart** — re-check coupon validity (expiry, usage limits) when the order is actually placed to handle race conditions
 - **Soft-delete coupons** — deactivate rather than delete to preserve redemption history for accounting
 - **Track discount abuse** — monitor abuse signals such as repeated code guessing, account cycling, unusual redemption velocity, and refund patterns; use proportionate rules and provide a review path rather than a fixed arbitrary threshold
-- **Cap maximum discount amounts** — for percentage coupons, set a maximum dollar discount to prevent runaway promotions (e.g., 20% off capped at $50)
+- **Cap maximum discount amounts** — store a currency-specific cap in minor units and document the cap/rounding policy; any example amount is illustrative only
 
 ## Common Pitfalls
 
 | Problem | Solution |
 |---------|----------|
 | Two customers redeem the last use simultaneously | Use atomic `UPDATE ... WHERE usage_count < usage_limit` and verify rowCount === 1 (custom builds); platforms handle this natively |
-| Coupon still valid after order cancellation | Decrement the usage count when an order is cancelled or refunded; platform behavior varies; verify the current provider's cancellation/refund semantics and apply the merchant's documented policy |
-| Per-customer limit bypassed with multiple accounts | Supplement customer-ID checks with email checks; for high-value campaigns, require verified phone numbers |
+| Coupon still valid after order cancellation | Apply the documented cancellation/refund policy and verify the platform's behavior; do not automatically restore or consume a use without checking the redemption ledger |
+| Per-customer limit bypassed with multiple accounts | Use proportionate anti-abuse signals only where necessary and lawful; do not require extra personal data such as phone numbers by default |
 | Bulk-generated codes collide with existing ones | Use `INSERT ... ON CONFLICT DO NOTHING` and regenerate collisions until target quantity is met |
 | Free-shipping coupon stacks with a percentage discount unexpectedly | Define your stacking policy explicitly; on Shopify, use the "Can be combined with" settings on each discount |
 

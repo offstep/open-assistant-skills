@@ -170,7 +170,7 @@ truth. Do not create a running review log.
 
 ## Version and repository-snapshot caveat (2027-01-01)
 
-- The documented adapter currently pins Codex CLI `0.146.0`. The upstream Codex repository's latest release on 2027-01-01 is `0.180.0` (released 2026-12-23). The old pin is a last-tested compatibility target, not the latest release. Do not silently widen the version guard; retest every relevant CLI flag, feature toggle, sandbox boundary, and approval mode first.
+- The documented adapter currently pins Codex CLI `0.146.0`. The upstream Codex repository's latest release on 2027-01-01 is `0.180.0` (released 2026-12-23). The old pin is a last-tested compatibility target, not the latest release. Do not silently widen the version guard; fail closed on an untested version and retest every relevant CLI flag, feature toggle, sandbox boundary, and approval mode first.
 - The repository snapshot contains this `SKILL.md` but does not contain the referenced adapter implementation or its referenced test file. Do not claim this repository provides an executable, tested multi-model adapter until those artifacts are present and independently reviewed.
 - The Codex CLI executable found on `PATH` is part of the trust boundary. Verify its origin and exact version; a version string alone does not prove the binary is trusted.
 - External review sends the review packet to OpenAI and may incur API/account cost. Obtain consent for both data sharing and the cost/budget. Keep credentials out of the packet. The external model's critique is advisory and never authorizes a merge or deployment.

@@ -93,9 +93,9 @@ Set up a reconciled exposure and settlement report in the accounting/treasury sy
 |---------|----------|
 | FX gain/loss mixed with revenue in reports | Add a dedicated FX account to your chart of accounts; configure QuickBooks or Xero to post FX differences there |
 | Automatic conversion at an unexpected rate | Verify whether the provider supports the required settlement currency/account and compare the actual conversion fee; do not assume manual payouts are available |
-| Over-hedging speculative revenue | Only hedge firm commitments (confirmed orders, signed contracts); hedging forecast revenue creates accounting complications |
+| Over-hedging speculative revenue | Hedge only exposures permitted by the approved policy and sufficiently probable; some forecast transactions may qualify for cash-flow hedge accounting if the applicable documentation and eligibility requirements are met. Do not hedge speculative revenue. |
 | Currency conversion fees eating margins | Compare the FX spread charged by Shopify Payments, Stripe, and PayPal — compare actual provider statements and contractual pricing; spreads vary by currency pair, region, plan, amount, and date |
-| Inconsistent exchange rates between systems | Use A2X or Synder to sync ecommerce transactions to your accounting system with consistent exchange rates |
+| Inconsistent exchange rates between systems | Use a supported reconciliation tool or controlled ledger export, verifying the integration's rate source, transaction-date behavior, and audit trail |
 
 ## Related Skills
 
@@ -103,3 +103,14 @@ Set up a reconciled exposure and settlement report in the accounting/treasury sy
 - @payment-reconciliation-automation
 - @tax-compliance-automation
 - @accounts-receivable-automation
+
+## Treasury, derivative, and accounting safeguards
+
+- Build an exposure register by functional currency and maturity: receivables, payables, firm commitments, highly probable forecast transactions, amount, settlement date, forecast confidence, counterparty, and natural offsets.
+- Distinguish transaction, translation, and economic exposure. Net cash-flow exposures by currency/time bucket before considering instruments; document residual timing, basis, concentration, and liquidity risks.
+- A forward contract creates an obligation at an agreed rate/date. An option provides a right with a premium and may expire worthless. Swaps and structured products add basis, liquidity, counterparty, and collateral risks. Model adverse cash flows, margin/collateral, early termination, and settlement before any instrument is considered.
+- Do not recommend a derivative from a revenue threshold or short-term rate forecast. Require a written treasury policy, risk appetite, counterparty limits, delegated authority, and segregation of duties. Do not speculate or use leverage to chase returns.
+- Forecast transactions may qualify for cash-flow hedge accounting under IFRS 9 or another applicable framework only when formal designation, documentation, eligibility, effectiveness, and ongoing testing requirements are met.
+- Under IAS 21, initial recognition generally uses the spot exchange rate at the transaction date; later treatment depends on the item and accounting framework. Use the entity's approved accounting-rate source and auditor guidance; a mid-market web quote is not automatically an acceptable book rate.
+- Provider capabilities, currency support, fees, settlement accounts, and country eligibility change. Verify current official terms and the regulated entity's actual contract before presenting a provider as available.
+- This is a treasury-risk framework, not personalized financial advice. I am not a financial advisor; obtain qualified treasury, legal, and accounting advice before entering derivatives or changing hedge ratios.

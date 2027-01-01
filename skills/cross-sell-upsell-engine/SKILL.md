@@ -169,7 +169,7 @@ Track these metrics weekly in your recommendation app's analytics:
 
 - **Exclude out-of-stock items from recommendations** — always — nothing is more frustrating than clicking a recommendation that is unavailable (Rebuy and most apps handle this automatically)
 - **Start with a small relevant set** — test the number of options and monitor choice overload, accessibility, and conversion
-- **Manual overrides for new products** — new SKUs have no purchase history; manually configure them as recommended alongside bestsellers for the first 30 days (all major apps have manual override)
+- **Manual overrides for new products** — new SKUs have no purchase history; use curated recommendations where the vendor supports them, and review performance without assuming every app has the same override feature
 - **Refresh auto-recommendations after seasonal changes** — purchasing patterns shift; review recommendations quarterly
 - **Measure incrementality separately** — tag exposure and additions, then compare with a randomized holdout; attribution alone is not causal
 
@@ -177,11 +177,11 @@ Track these metrics weekly in your recommendation app's analytics:
 
 | Problem | Solution |
 |---------|----------|
-| Checkout recommendations increase cart abandonment | A/B test before enabling; limit to 1 low-cost item under $30; remove if test shows negative impact |
-| Recommendations show the same product being viewed | Exclude the current product from recommendations (most apps do this automatically; verify in settings) |
+| Checkout recommendations increase cart abandonment | A/B test before enabling; limit the number of offers based on evidence and accessibility; do not use a fixed price cap |
+| Recommendations show the same product being viewed | Exclude the current product using a verified vendor setting or server-side rule |
 | Cold start — no recommendations for new products | Add manual recommendations in your app's admin panel; pair new products with bestsellers |
-| Recommendations irrelevant (e.g., suggest a phone case with a t-shirt) | Review auto-generated recommendations and block irrelevant pairs using the "block" feature in your app |
-| Bundle discount codes being shared publicly | Use your app's built-in auto-apply discount (no code to share) rather than coupon codes |
+| Recommendations irrelevant (e.g., suggest a phone case with a t-shirt) | Review auto-generated recommendations and block irrelevant pairs using a documented exclusion rule supported by the selected app |
+| Bundle discount codes being shared publicly | Use a documented discount mechanism with explicit eligibility and clear terms; do not assume the recommendation app enforces stacking or redemption limits |
 
 ## Related Skills
 
@@ -190,3 +190,13 @@ Track these metrics weekly in your recommendation app's analytics:
 - @conversion-rate-optimization
 - @loyalty-program-optimization
 - @email-marketing-automation
+
+## Privacy, fairness, inventory, and anti-dark-pattern controls
+
+- Use only customer/product data the business is authorized to process, for a documented purpose and lawful basis. Minimize fields, retention, and cross-tenant access; provide applicable notice, consent, and opt-out controls.
+- Do not infer or target sensitive traits, exploit vulnerable customers, or use protected-class proxies. Keep relevance and product compatibility ahead of margin; monitor disparate outcomes and customer feedback.
+- Revalidate price, currency, availability, product compatibility, shipping restrictions, and discount eligibility at render and checkout. A stale recommendation must never create an order for unavailable stock or a different price.
+- Do not preselect paid add-ons, hide recurring charges, invent scarcity, use fake countdowns, disguise advertising, or make rejecting an upsell harder than accepting it. Show total price and terms clearly.
+- Keep vendor API credentials server-side. Use the vendor's current documented authentication mechanism; do not put secrets in URL query strings, browser bundles, analytics, or logs.
+- Click-through rate and average order value among clickers are selection-biased. Measure incremental lift with a randomized holdout or other credible causal design, with guardrails for refunds, chargebacks, cancellations, support contacts, and long-term retention.
+- There are no universal CTR, AOV-lift, or minimum-order thresholds. Set baselines, sample size, minimum detectable effect, and stopping rules from the store's traffic and economics.

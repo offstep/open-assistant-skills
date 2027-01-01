@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 25 : comparatif de tailles des assets Khronos Draco, Meshopt EXT et KTX2).
+> **Dernière mise à jour :** 2027-01-01 (séance 26 : chargement, décodage et rendu réels des assets Khronos Draco, Meshopt EXT et KTX2 avec Three.js r188).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (25 séances documentées ; intégrations réelles Three.js r188 et GLTFLoader non compressé ; comparaison statique des tailles de variantes Khronos Draco, Meshopt EXT et KTX2 ; audits responsive/accessibilité/performance et capstone restent à faire ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 25 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : inventaire réel GitHub API des assets Khronos, lecture des déclarations glTF, mesures statiques des tailles : Duck Draco −75,3 % dossier (buffer géométrie −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier (textures −32,0 %) ; pas de chargement/décodage navigateur des trois variantes ni de mesure réseau/GPU ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (26 séances documentées ; intégrations réelles Three.js r188 et GLTFLoader compressé (Draco, EXT_meshopt, KTX2) validées sur assets Khronos ; comparaison statique des tailles et premier test runtime ; benchmark multi-répétitions sur matériel réel, audits responsive/accessibilité/performance/SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 26 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes en WebGL2, sans erreur GL ; animation BrainStem et textures compressées KTX2 vérifiées ; timings d'une exécution sur SwiftShader uniquement, pas de benchmark matériel réel, pas de mesure réseau fiable ni de FPS/GPU réel ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Faire fonctionner l'intégration GLTFLoader compressée dans un navigateur vierge avec import map correctement configurée, charger réellement les trois assets et relever temps de décodage/chargement, rendu, erreurs et formats ; mesurer séparément cache froid/chaud et transfert HTTP. Puis audits responsive, accessibilité, performance, SEO, sécurité et préparation du capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2027-01-01 — Séance 25 : comparaison statique des tailles d'assets Khronos ; Duck Draco −75,3 %, BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % ; chargement runtime non validé, pas de note ; prochaine étape : intégration navigateur réelle |
+| Prochaine étape | Réaliser un benchmark reproductible multi-répétitions et, si possible, sur un appareil physique : cache froid/chaud, transfert HTTP autorisé par Timing-Allow-Origin, p50/p95, mémoire et performances mobiles ; puis audits responsive, accessibilité, performance, SEO et sécurité. Préparer ensuite le capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2027-01-01 — Séance 26 : chargement/décodage/rendu des trois variantes compressées via GLTFLoader r188, WebGL2, animation BrainStem et KTX2 vérifiés ; timings exploratoires sur SwiftShader, pas de benchmark matériel réel ; pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -7411,3 +7411,108 @@ Bottleneck : l'environnement navigateur distant n'a pas permis de résoudre les 
 
 #### Prochaine étape
 Réussir l'intégration runtime dans un navigateur vierge ou via un bundle Vite : charger les trois variantes, confirmer extensions/décodeurs, mesurer temps de chargement/décodage et premier rendu, compter meshes/triangles/draw calls, comparer les images, et relever erreurs. Distinguer cache froid/chaud et transfert HTTP des tailles de fichiers. Ensuite, audits responsive, accessibilité, performance, SEO et sécurité avant le capstone Open Agent Skills. Revue espacée : 2027-01-02.
+
+
+### Séance 26 — Intégration runtime réelle des variantes Draco, EXT_meshopt et KTX2 avec Three.js r188 (2027-01-01)
+
+**Statut :** les trois assets Khronos ont été chargés, décodés et rendus dans un navigateur distant propre avec les modules ESM et les décodeurs officiels Three.js r188. Les trois chargements sont PASS ; WebGL2 actif ; aucune erreur WebGL signalée. Pas de note attribuée : il s'agit d'une validation d'intégration ciblée, pas d'un examen complet ni d'un benchmark matériel représentatif.
+
+#### Objectifs
+- Résoudre le problème de résolution ESM/import map observé à la séance 25.
+- Charger réellement un asset utilisant chacun des codecs : Draco, EXT_meshopt et KTX2/Basis.
+- Vérifier les décodeurs, la scène, le premier rendu et les erreurs WebGL.
+- Vérifier que l'animation du modèle Meshopt est conservée.
+- Confirmer que les textures KTX2 sont chargées comme textures compressées.
+- Séparer les mesures exploratoires des conclusions de performance.
+
+#### Sources consultées
+- Three.js GLTFLoader (documentation officielle) : https://threejs.org/docs/pages/GLTFLoader.html — extensions prises en charge et méthodes setDRACOLoader, setKTX2Loader et setMeshoptDecoder.
+- Three.js DRACOLoader : https://threejs.org/docs/pages/DRACOLoader.html — configuration du chemin des décodeurs Draco et workers.
+- Three.js KTX2Loader : https://threejs.org/docs/pages/KTX2Loader.html — configuration du transcoder Basis et detectSupport(renderer).
+- Three.js installation/addons : https://threejs.org/manual/#installation#addons — import explicite des addons et cohérence de version.
+- Khronos glTF Sample Assets : https://github.com/KhronosGroup/glTF-Sample-Assets — modèles et variantes testés.
+- Khronos KHR_texture_basisu : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md — conteneur KTX2 et transcodage Basis Universal.
+
+#### Résolution de l'environnement ESM
+- Création d'un document navigateur vierge avec import map présente dans le <head>, avant le premier script type="module".
+- Import map épinglée sur three@0.188.0 et le préfixe three/addons/ vers examples/jsm/.
+- Le test minimal a confirmé THREE.REVISION = 188 et l'import de GLTFLoader.
+- Le test complet a importé GLTFLoader, DRACOLoader, KTX2Loader et MeshoptDecoder depuis la même version.
+- Configuration : DRACOLoader.setDecoderPath(.../examples/jsm/libs/draco/), KTX2Loader.setTranscoderPath(.../examples/jsm/libs/basis/), KTX2Loader.detectSupport(renderer), await MeshoptDecoder.ready, puis enregistrement des trois décodeurs dans GLTFLoader.
+- La page a affiché les résultats dans le DOM après exécution, ce qui a évité de dépendre d'une variable globale non récupérée par l'outil d'automatisation.
+- Cette correction a contourné le problème de contexte/import observé précédemment ; elle ne prouve pas qu'une application de production bundlée n'aura aucun problème de configuration.
+
+#### Résultats runtime — première exécution séquentielle
+Environnement : Chrome 159 distant, Linux x86_64, WebGL2. Le renderer non masqué indiqué par le navigateur était ANGLE / Vulkan / SwiftShader (rendu logiciel). Viewport 320 × 240. Les durées sont une seule observation par asset, pas des p50/p95.
+
+| Asset | Chargement + décodage (ms) | Préparation + premier rendu (ms) | Meshes | Triangles | Draw calls | Animations | Erreur GL |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Duck Draco | 63,8 | 4,8 | 1 | 4 212 | 1 | 0 | 0 |
+| BrainStem EXT_meshopt | 53,2 | 23,9 | 49 | 61 666 | 49 | 1 | 0 |
+| FlightHelmet KTX2 | 727,8 | 121,3 | 6 | 94 722 | 11 | 0 | 0 |
+
+- Les temps « chargement + décodage » couvrent l'opération loadAsync observée : téléchargement, parsing et décodage combinés ; ils ne séparent pas précisément chaque sous-étape.
+- « Préparation + premier rendu » comprend le calcul de bounding box, le centrage/cadrage de la caméra et l'appel render ; ce n'est pas une mesure isolée du temps GPU.
+- Le nombre de draw calls est celui de renderer.info.render.calls après un rendu isolé de chaque scène.
+- Les trois assets ont renvoyé gl.getError() = 0. Le renderer signalait WebGL2.
+- Ces timings sont propres à cet environnement logiciel distant et à une seule exécution ; ils ne permettent pas de comparer la vitesse relative des codecs ni de prédire un téléphone réel.
+
+#### Vérification supplémentaire — animation et KTX2
+- BrainStem EXT_meshopt : GLTFLoader a retrouvé le clip animation_0, durée 34,9 s, 13 tracks et 18 os. Après AnimationMixer.update(0,75), le quaternion du premier os avait changé ; l'animation a donc été effectivement évaluée après décodage.
+- FlightHelmet KTX2 : 30 références de textures compressées ont été trouvées dans les propriétés de matériaux ; renderer.info.memory.textures indiquait 17 textures comptées. Les références répétées ne doivent pas être interprétées comme 30 textures GPU distinctes. Le format GL rapporté par les objets de texture était 36492 ; aucune traduction en format matériel précis n'est affirmée ici. gl.getError() = 0.
+- Le chargement KTX2 a donc bien produit des objets CompressedTexture, avec le transcoder Basis chargé et detectSupport(renderer) exécuté.
+
+#### Resource Timing et limites de mesure réseau
+- Resource Timing a exposé des entrées pour les assets et les fichiers de décodeurs/transcodeurs.
+- Pour les ressources servies depuis raw.githubusercontent.com, transferSize, encodedBodySize et decodedBodySize étaient à 0 en raison de l'absence de données de taille cross-origin accessibles dans ce contexte. Il est donc impossible de tirer une taille transférée fiable de ces entrées.
+- Les ressources CDN des décodeurs exposaient certains octets et timings, mais cela ne constitue pas une mesure complète du coût réseau des assets.
+- Le deuxième chargement du même modèle KTX2 a bénéficié d'un contexte navigateur déjà utilisé et possiblement de caches chauds ; il ne constitue pas un protocole cache froid/chaud contrôlé.
+
+#### Validation et qualité de preuve
+- Trois assets distincts chargés avec succès : Duck Draco, BrainStem EXT_meshopt, FlightHelmet KTX2.
+- GLTFLoader r188 et les trois familles de décodeurs ont été réellement exécutés dans le navigateur.
+- Le modèle BrainStem a conservé une animation exploitable ; le modèle FlightHelmet a produit des textures compressées.
+- Aucun échec de shader/GL n'a été rapporté dans les tests ciblés.
+- Environnement : Chrome 159 sous Linux, SwiftShader logiciel. Il ne représente pas un GPU mobile ou desktop physique.
+- Pas de comparaison visuelle à qualité égale entre les assets compressés et originaux ; pas de répétitions, p50/p95, mesure fiable de transfert HTTP, FPS, temps GPU, mémoire GPU réelle, consommation, chaleur, Safari ou Android physique.
+- Les tests ne démontrent pas qu'un codec est toujours meilleur qu'un autre. Le choix doit dépendre de la nature de l'asset, de la qualité, des appareils cibles et du pipeline de livraison.
+
+#### Livrable technique — configuration de référence
+```ts
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const draco = new DRACOLoader();
+draco.setDecoderPath("/vendor/three/draco/");
+
+const ktx2 = new KTX2Loader();
+ktx2.setTranscoderPath("/vendor/three/basis/");
+ktx2.detectSupport(renderer);
+
+await MeshoptDecoder.ready;
+
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+loader.setKTX2Loader(ktx2);
+loader.setMeshoptDecoder(MeshoptDecoder);
+
+const gltf = await loader.loadAsync("/assets/model.glTF");
+scene.add(gltf.scene);
+
+// À la fermeture : libérer les ressources appartenant à la scène,
+// puis les workers/transcodeurs lorsqu'ils ne sont plus partagés.
+draco.dispose();
+ktx2.dispose();
+```
+Les chemins /vendor doivent être fournis avec les fichiers issus de la version Three.js verrouillée. En production, éviter de disposer un décodeur partagé tant que d'autres loaders ou scènes l'utilisent.
+
+#### Évaluation
+**Non notée.** Trois tests d'intégration runtime ont réussi, avec une vérification ciblée de l'animation et des textures compressées. L'environnement SwiftShader, l'absence de mesures répétées et l'absence d'examinateur indépendant ne permettent pas d'attribuer une note de maîtrise.
+
+#### Amélioration de la méthode
+Bottleneck précédent : import ESM et récupération des résultats de test dans un contexte navigateur distant. Changement appliqué : page vierge, import map dans le head avant tout module, versions épinglées, résultat écrit dans le DOM. Résultat : import de Three.js r188 et chargement des trois assets réussis. Le changement est **efficace pour ce banc d'essai** ; il reste à vérifier dans un projet bundlé et dans le navigateur de production.
+
+#### Prochaine étape
+Construire un benchmark reproductible avec plusieurs répétitions, séparer cache froid et chaud, mesurer les transferts sur une origine autorisant Timing-Allow-Origin, et tester sur un vrai appareil physique si disponible. Ensuite, terminer les audits responsive, accessibilité, performance, SEO et sécurité avant l'examen capstone Open Agent Skills. Revue espacée : 2027-01-02.

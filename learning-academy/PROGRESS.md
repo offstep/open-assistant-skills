@@ -500,7 +500,7 @@ Lacunes : pas de données de campagne réelles ; aucune expérience effectivemen
 
 Décision : leçon étudiée et autoévaluée à 89/100, mais **pas encore maîtrisée**. Le seuil cible de 90/100 n'est pas atteint et aucune évaluation indépendante n'a été réalisée. Une nouvelle épreuve de transfert et, si disponible, un examinateur indépendant sont requis avant de déclarer la maîtrise.
 
-Prochaine action : approfondir les modèles de croissance, le calcul du CAC par canal et l'incrémentalité ; puis effectuer une épreuve de transfert plus difficile.
+Prochaine action : rétablir un runner navigateur, puis tester le contrôleur responsive Three.js r188 en conditions réelles ; poursuivre l'audit WCAG et préparer le capstone Open Agent Skills.
 
 - 2026-12-29 — Leçon 09 étudiée ; plan GTM AI Evaluation Studio, simulation de funnel, expériences marketing et transfert B2C freemium réalisés. Autoévaluation 89/100 ; maîtrise non déclarée.
 
@@ -8097,3 +8097,164 @@ Bottleneck : dépendance de l'environnement distant au module Playwright non ins
 
 #### Prochaine étape
 Rétablir un runner navigateur fonctionnel ou utiliser un environnement navigateur réellement disponible ; exécuter le contrôleur sur Three.js r188 avec les scénarios desktop/mobile, reduced motion, commandes clavier, context loss/restore et cleanup. Ensuite lancer axe-core et compléter les tests manuels. Revue espacée : 2027-01-02.
+
+
+### Séance 31 — Audit clavier et accessibilité des interactions immersives (2027-01-01)
+
+**Statut :** étude documentaire, audit de conception et protocole de tests Playwright produits. Aucun site applicatif réel n'a été audité ; les tests ne sont pas exécutés. Pas de note attribuée.
+
+#### Objectifs observables
+- Définir une navigation clavier complète pour une interface immersive.
+- Prévenir les pièges de focus, les contrôles invisibles et les contenus masqués.
+- Fournir une alternative sans glisser-déposer à chaque interaction 3D non essentielle.
+- Définir des critères de reflow et de focus visibles alignés sur WCAG 2.2.
+- Séparer les preuves automatisées des vérifications manuelles et assistées.
+
+#### Sources consultées
+- W3C, Web Content Accessibility Guidelines (WCAG) 2.2 : https://www.w3.org/TR/WCAG22/ — recommandation normative ; critères clavier 2.1.1/2.1.2, focus visible 2.4.7, focus non masqué minimum 2.4.11, dragging movements 2.5.7, target size minimum 2.5.8, reflow 1.4.10 et contenu au survol/focus 1.4.13.
+- W3C WAI, Understanding Focus Visible : https://www.w3.org/WAI/WCAG22/Understanding/focus-visible — l'indicateur doit être visible pour un mode clavier et ne pas disparaître par temporisation.
+- W3C WAI, Understanding Reflow : https://www.w3.org/WAI/WCAG22/Understanding/reflow.html — vérifier le reflow et les éléments sticky qui peuvent masquer le focus.
+- Playwright, Accessibility testing : https://playwright.dev/docs/accessibility-testing — axe-core détecte des problèmes courants, mais les tests manuels et les tests inclusifs restent nécessaires.
+
+#### Modèle d'interaction retenu
+- Le contenu essentiel (titres, descriptions, détails, liens, navigation) reste dans le DOM HTML ; le canvas 3D n'est jamais l'unique source d'information.
+- Un canvas purement décoratif reçoit `aria-hidden="true"` et n'entre pas dans l'ordre de tabulation.
+- Toute fonction de la scène possède une commande HTML native : boutons « Rotation gauche », « Rotation droite », « Réinitialiser », ou une commande équivalente non basée sur le drag.
+- Ne pas rendre un `div` cliquable avec `tabIndex=0` si un vrai `button` ou `a` convient.
+- L'ordre de tabulation suit l'ordre logique du document ; aucun piège clavier. Les dialogues modaux, s'ils existent, nécessitent une gestion de focus dédiée et un retour du focus au déclencheur.
+- Le focus doit rester visible et être dégagé des en-têtes/pieds fixes ; utiliser un scroll-margin adapté et tester les vrais états sticky.
+- Les tooltips ou panneaux qui apparaissent au survol doivent également être déclenchables au focus, persistants quand le pointeur passe dessus, et dismissibles lorsque WCAG 1.4.13 s'applique.
+- Les contrôles de scène ne doivent pas capturer les touches globales de navigation ; Escape doit pouvoir fermer un panneau ou dialogue selon son contrat.
+- Pour les préférences reduced motion, ne pas rendre la fonction dépendante de l'animation : conserver les commandes et le rendu statique informatif.
+
+#### Extrait de structure et styles
+```html
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+<main id="main">
+  <section aria-labelledby="hero-title">
+    <h1 id="hero-title">Explorer le produit</h1>
+    <p id="scene-description">Objet en trois dimensions, représenté au centre.</p>
+    <div class="scene" aria-describedby="scene-description">
+      <canvas aria-hidden="true"></canvas>
+      <p class="scene-fallback">La visualisation 3D est indisponible ; les informations du produit restent accessibles ci-dessous.</p>
+    </div>
+    <div class="scene-controls" aria-label="Commandes de visualisation">
+      <button type="button">Tourner à gauche</button>
+      <button type="button">Tourner à droite</button>
+      <button type="button">Réinitialiser la vue</button>
+    </div>
+    <p role="status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
+  </section>
+</main>
+```
+
+```css
+.skip-link {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+  z-index: 1000;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #00e5ff;
+  outline-offset: 3px;
+}
+:where(main, section, button, a) {
+  scroll-margin-block: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+Cet extrait est un patron de départ, pas une preuve de conformité. Les couleurs doivent être testées sur les fonds réels, y compris overlays et états focus ; les règles globales reduced-motion doivent être adaptées pour ne pas casser des animations fonctionnelles ou des composants tiers.
+
+#### Plan de test automatisable proposé
+1. Scanner les états de page visibles avec axe-core et WCAG 2.2 A/AA.
+2. Parcourir tout le document avec Tab et Shift+Tab ; vérifier l'ordre, la visibilité et l'absence de piège.
+3. Activer chaque commande de scène par Enter et Space ; vérifier le résultat fonctionnel, pas seulement le focus.
+4. Vérifier le lien d'évitement et les liens de navigation.
+5. Tester 320 CSS px et 400 % de zoom dans un navigateur réel ; rechercher débordement horizontal et contenu masqué.
+6. Émuler reduced motion ; vérifier que la scène reste compréhensible et les contrôles actifs.
+7. Ouvrir les menus/dialogues et états conditionnels avant le scan axe ; scanner chaque état séparément.
+
+Exemple Playwright à adapter au produit :
+```ts
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("axe: WCAG 2.2 A/AA on the visible page", async ({ page }) => {
+  await page.goto("/");
+  const report = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(report.violations).toEqual([]);
+});
+
+test("keyboard can operate every scene command", async ({ page }) => {
+  await page.goto("/");
+  const left = page.getByRole("button", { name: "Tourner à gauche" });
+  await left.focus();
+  await expect(left).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("status")).toContainText(/gauche/i);
+});
+
+test("skip link moves focus to main content", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: /aller au contenu principal/i });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main")).toBeFocused();
+});
+
+test("reduced motion leaves scene controls usable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Réinitialiser la vue" })).toBeEnabled();
+});
+```
+
+Remarque : l'exemple de skip-link suppose que le conteneur main est focusable ou que le navigateur déplace le focus selon la structure et le comportement natif. En pratique, vérifier le comportement réel ; si nécessaire, ajouter `tabindex="-1"` à la cible et tester le retour au parcours clavier. Un test ciblant un seul bouton ne remplace pas un parcours Tab/Shift+Tab complet.
+
+#### Audit de conception réalisé par l'apprenant
+| Risque | Décision de conception | Preuve à exiger |
+|---|---|---|
+| Canvas est l'unique interface | Contenu HTML équivalent ; canvas décoratif | Test sans WebGL + lecteur d'écran |
+| Rotation uniquement au drag | Boutons de rotation et reset | Clavier + pointeur simple |
+| Focus caché par header sticky | Scroll margin et zones libres | Parcours complet avec header réel |
+| Tooltip hover seulement | Focus, persistance, dismiss | Test clavier et pointeur |
+| Navigation 3D capture les flèches | Contrôles locaux explicites | Vérifier que scroll et navigation restent possibles |
+| Motion obligatoire | Scène statique et commandes conservées | prefers-reduced-motion |
+| Viewport étroit | Layout fluide, pas de largeur minimale rigide | 320 CSS px et zoom 400 % |
+
+#### Résultat et limites
+- Grille de conception et de preuves créée pour les interactions clavier, focus, alternatives au drag, tooltips, reduced motion et reflow.
+- Patron HTML/CSS et quatre tests Playwright proposés.
+- Les sources officielles confirment les critères AA et les limites des scans automatisés.
+- **Non exécuté :** aucun projet applicatif n'a été testé ; axe-core et Playwright n'ont pas été lancés ; aucune navigation réelle clavier, aucun zoom navigateur, aucun lecteur d'écran, aucun switch ou appareil tactile n'a été utilisé.
+- Le navigateur connecté de l'utilisateur n'était pas accessible dans ce contexte ; l'environnement de navigateur distant Playwright précédemment indisponible n'a pas été considéré comme un test réussi.
+- Pas de note attribuée. Le livrable est une spécification et un protocole, pas une validation d'accessibilité.
+
+#### Corrections conceptuelles
+- WCAG 2.2 AA 2.5.8 vise 24×24 CSS px avec exceptions ; 44×44 est une cible de confort, pas le minimum normatif général.
+- Focus visible (2.4.7 AA) et focus non masqué minimum (2.4.11 AA) sont deux exigences différentes.
+- Un test axe sans violation ne garantit pas une navigation clavier cohérente ni une bonne expérience de lecteur d'écran.
+- Un canvas décoratif ne doit pas recevoir un focus artificiel ; les actions sont dans le DOM.
+- Un test de reduced motion doit vérifier l'utilisabilité et pas simplement la présence d'un attribut de test.
+
+#### Amélioration de méthode
+Bottleneck : la suite de tests proposée précédemment vérifiait le focus direct sur un bouton mais ne démontrait pas un parcours clavier complet. Changement : transformer l'audit en parcours séquentiel de l'ordre de tabulation, puis séparer les assertions automatisables des vérifications manuelles. Critère de succès futur : chaque élément interactif visible doit être atteignable, identifiable, activable et non masqué au fil du parcours complet ; les états conditionnels doivent être testés séparément. Statut : **méthode améliorée sur le papier, expérience non exécutée**.
+
+#### Prochaine étape
+Rétablir un runner de navigateur fiable, puis intégrer le contrôleur responsive à une vraie page Three.js r188 et exécuter des tests reproductibles sur desktop et mobile simulé : resize, DPR, reduced motion, clavier, contexte WebGL perdu/restauré, cleanup. Ensuite axe-core, zoom/reflow et revue assistive-tech. Revue espacée : 2027-01-02.

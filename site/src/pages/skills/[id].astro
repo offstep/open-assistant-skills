@@ -1,0 +1,24 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import catalog from "../../data/catalog.generated.json";
+export function getStaticPaths() {
+  return catalog.skills.map((skill) => ({ params: { id: skill.id }, props: { skill } }));
+}
+const { skill } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const repoUrl = `https://github.com/offstep/open-assistant-skills/blob/main/${skill.path}`;
+---
+<SiteLayout title={skill.name} description={skill.description || skill.excerpt || `Explore the ${skill.name} skill entry and its provenance.`}>
+  <div class="container">
+    <header class="page-intro"><div class="eyebrow"><a href={`${base}skills/`}>← All skills</a> / {skill.category}</div><h1>{skill.name}</h1><p>{skill.description || "No description is recorded in this skill's frontmatter."}</p></header>
+    <div class="detail-layout">
+      <article class="panel detail-main">
+        <div class="card-meta"><span class={`pill status-${skill.status}`}>{skill.status}</span><span class={`pill risk-${skill.risk}`}>{skill.risk} risk</span><span class="pill">v{skill.version}</span></div>
+        <h2>At a glance</h2><p>{skill.excerpt || "The source file is available in the repository. This catalogue entry does not include a generated content preview."}</p>
+        <div class="notice">Lifecycle status describes the repository's review process. A “proposed” skill has not necessarily been independently reviewed or behaviorally tested. Do not treat inclusion in this catalogue as a guarantee of correctness.</div>
+        <div class="provenance"><h2>Source and provenance</h2><p>Repository path: <code>{skill.path}</code></p><p>Origin: <strong>{skill.origin}</strong></p>{skill.upstream && <p>Upstream source: <a href={skill.upstream} target="_blank" rel="noreferrer">{skill.upstream}</a></p>}<p>Test references: {skill.tests.length ? skill.tests.join(", ") : "None recorded in registry."}</p><a class="button" href={repoUrl} target="_blank" rel="noreferrer">Read full SKILL.md ↗</a></div>
+      </article>
+      <aside class="panel detail-side"><div class="eyebrow">Registry metadata</div><dl><dt>Lifecycle</dt><dd>{skill.status}</dd><dt>Risk level</dt><dd>{skill.risk}</dd><dt>Category</dt><dd>{skill.category}</dd><dt>Origin</dt><dd>{skill.origin}</dd><dt>License field</dt><dd>{skill.license || "Not specified"}</dd><dt>Version</dt><dd>{skill.version}</dd><dt>Test references</dt><dd>{skill.tests.length}</dd></dl><a class="button secondary" style="width:100%;margin-top:24px" href={repoUrl} target="_blank" rel="noreferrer">Open source file ↗</a></aside>
+    </div>
+  </div>
+</SiteLayout>

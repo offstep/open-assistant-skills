@@ -1,0 +1,17 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import catalog from "../data/catalog.generated.json";
+---
+<SiteLayout title="Methodology" description="Understand lifecycle states, risk labels, provenance and evidence limits in Open Assistant Skills.">
+  <div class="container"><header class="page-intro"><div class="eyebrow">Governance / evidence / provenance</div><h1>Trust, with<br/>the receipts.</h1><p>The catalogue makes the repository's evidence visible. It does not convert a markdown file into a validated capability.</p></header>
+    <div class="prose">
+      <div class="notice">Important: repository inclusion is not proof of quality, safety, compatibility or effectiveness. Always inspect the source and validate it in the intended runtime.</div>
+      <h2>Lifecycle states</h2><ul><li><strong>Proposed:</strong> catalogued, awaiting review.</li><li><strong>Reviewed:</strong> content or structure has been reviewed; this does not automatically mean behavior was tested.</li><li><strong>Tested:</strong> evidence from recorded tests exists. Inspect the linked scenarios and their scope.</li><li><strong>Accepted:</strong> accepted under the repository's process; not a universal guarantee.</li><li><strong>Rejected / deprecated:</strong> not recommended for normal adoption or superseded.</li></ul>
+      <h2>Risk labels</h2><p>Risk is a repository classification intended to guide scrutiny. It is not a security certification. High-risk procedures require stronger review and explicit authorization boundaries.</p>
+      <h2>Provenance and licenses</h2><p>Imported, adapted and original entries have different origins. A missing per-entry license is displayed as “Not specified”. The repository does not claim a single repository-wide license. Check upstream attribution and license terms before reuse.</p>
+      <h2>Current registry snapshot</h2><p>Generated during the site build from <code>registry.json</code> and each referenced SKILL.md frontmatter. Current build input contains <strong>{catalog.total}</strong> entries across <strong>{catalog.categories.length}</strong> categories; <strong>{catalog.counts.withTests}</strong> have test references and <strong>{catalog.counts.missingLicense}</strong> have no license field.</p>
+      <p>Source of truth: <a href="https://github.com/offstep/open-assistant-skills/blob/main/registry.json">registry.json</a> and the individual skill files. This page is not a substitute for reading the underlying evidence.</p>
+      <h2>How to evaluate a skill</h2><ol><li>Read the complete SKILL.md and all referenced scripts or resources.</li><li>Check provenance, upstream commit and license.</li><li>Review risk, permissions and external-action boundaries.</li><li>Run positive, negative and edge-case scenarios in a sandbox.</li><li>Record environment, versions, failures and independent review.</li></ol>
+    </div>
+  </div>
+</SiteLayout>

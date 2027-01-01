@@ -1,0 +1,9 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import catalog from "../../data/catalog.generated.json";
+const categories = catalog.categories.map((name) => ({ name, count: catalog.skills.filter((s) => s.category === name).length })).sort((a,b)=>b.count-a.count);
+---
+<SiteLayout title="Categories" description="Browse skills by repository category.">
+  <div class="container"><header class="page-intro"><div class="eyebrow">Taxonomy / {categories.length} groups</div><h1>Explore by<br/>discipline.</h1><p>Categories follow the repository registry. They are useful entry points, not claims that all entries share the same review quality.</p></header>
+  <div class="grid category-grid">{categories.map((c) => <a class="panel category-card" href={`../skills/?category=${encodeURIComponent(c.name)}`}><strong>{c.name}</strong><span>{c.count} SKILLS ↗</span></a>)}</div></div>
+</SiteLayout>

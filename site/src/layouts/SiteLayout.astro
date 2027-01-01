@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+const { title = "Open Assistant Skills", description = "A transparent, searchable library of reusable assistant skills.", canonical } = Astro.props;
+const pageTitle = title === "Open Assistant Skills" ? title : `${title} — Open Assistant Skills`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b12" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <title>{pageTitle}</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href={import.meta.env.BASE_URL} aria-label="Open Assistant Skills home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>OPEN<span class="brand-light"> / SKILLS</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href={`${import.meta.env.BASE_URL}skills/`}>Explore</a>
+        <a href={`${import.meta.env.BASE_URL}categories/`}>Categories</a>
+        <a href={`${import.meta.env.BASE_URL}methodology/`}>Methodology</a>
+        <a class="nav-github" href="https://github.com/offstep/open-assistant-skills" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <a class="brand" href={import.meta.env.BASE_URL}><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>OPEN<span class="brand-light"> / SKILLS</span></span></a>
+      <p>A source library, not a promise of model capability.</p>
+      <a href="https://github.com/offstep/open-assistant-skills">View repository ↗</a>
+    </footer>
+  </body>
+</html>

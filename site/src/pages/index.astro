@@ -1,0 +1,40 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import HeroScene from "../components/HeroScene";
+import catalog from "../data/catalog.generated.json";
+const base = import.meta.env.BASE_URL;
+const featured = catalog.skills.filter((s) => ["react-frontend-engineering","agent-security-hardening","verification-before-completion","browser-qa","senior-architecture-review","test-driven-development"].includes(s.id)).slice(0,6);
+const fmt = (n) => new Intl.NumberFormat("en").format(n);
+---
+<SiteLayout description="Explore a transparent library of reusable assistant skills, with lifecycle status, risk, provenance and test coverage.">
+  <div class="container">
+    <section class="hero">
+      <div class="scene-wrap" style="display:none"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">A field guide for capable assistants</div>
+        <h1>Better work.<br/><span>Built on skills.</span></h1>
+        <p>A searchable library of reusable procedures for assistant work. Explore how each skill is sourced, what has been reviewed, and where evidence is still missing.</p>
+        <div class="hero-actions"><a class="button" href={`${base}skills/`}>Explore the library <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/offstep/open-assistant-skills" target="_blank" rel="noreferrer">Inspect the source</a></div>
+        <div class="hero-note">OPEN SOURCE REPOSITORY · EVIDENCE BEFORE CONFIDENCE</div>
+      </div>
+      <HeroScene client:visible />
+    </section>
+    <section class="stats" aria-label="Library overview">
+      <div class="panel stat"><strong>{fmt(catalog.total)}</strong><span>Skills indexed</span></div>
+      <div class="panel stat"><strong>{catalog.categories.length}</strong><span>Categories</span></div>
+      <div class="panel stat"><strong>{catalog.counts.statuses.reviewed}</strong><span>Reviewed</span></div>
+      <div class="panel stat"><strong>{catalog.counts.withTests}</strong><span>With test references</span></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">Start exploring</div><h2>Skills worth a closer look</h2></div><a class="muted mono" href={`${base}skills/`}>ALL SKILLS ↗</a></div>
+      <div class="grid skill-grid">
+        {featured.map((skill) => <a class="panel skill-card" href={`${base}skills/${skill.id}/`}><div class="eyebrow">{skill.category}</div><h3>{skill.name}</h3><p>{skill.description || skill.excerpt}</p><div class="card-meta"><span class={`pill status-${skill.status}`}>{skill.status}</span><span class={`pill risk-${skill.risk}`}>{skill.risk} risk</span></div></a>)}
+      </div>
+    </section>
+    <section class="section panel" style="padding:clamp(22px,5vw,48px)">
+      <div class="eyebrow">Trust is part of the interface</div><h2 style="font-size:clamp(28px,4vw,44px);letter-spacing:-.05em;margin:12px 0">Not every skill is equally ready.</h2>
+      <p class="muted" style="max-width:680px;line-height:1.8">Browse lifecycle status, risk, origin, license and test references before adopting a procedure. Imported material remains clearly identified; missing evidence is not hidden behind a polished interface.</p>
+      <a class="button secondary" href={`${base}methodology/`}>How the library is governed ↗</a>
+    </section>
+  </div>
+</SiteLayout>

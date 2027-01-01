@@ -1,0 +1,8 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout title="Contribute" description="How to propose and validate a skill for Open Assistant Skills.">
+  <div class="container"><header class="page-intro"><div class="eyebrow">Build the library together</div><h1>Make it useful.<br/>Make it verifiable.</h1><p>Good skills are small, composable, attributable and tested against realistic failure cases.</p></header>
+    <div class="prose"><h2>Contribution path</h2><ol><li>Create a focused directory under <code>skills/</code> with a <code>SKILL.md</code>.</li><li>Include required frontmatter: name, description and version.</li><li>Define when to use it, required inputs, workflow, output and failure handling.</li><li>State safety boundaries and which actions require human approval.</li><li>Add positive, negative and edge-case scenarios.</li><li>Document upstream sources, adaptations and license terms.</li><li>Run repository validation and update the registry honestly.</li></ol><div class="notice">Never mark a skill “tested” or “accepted” without recorded evidence. Do not copy upstream material without checking its license and attribution requirements.</div><p><a class="button" href="https://github.com/offstep/open-assistant-skills" target="_blank" rel="noreferrer">Open repository ↗</a></p></div>
+  </div>
+</SiteLayout>

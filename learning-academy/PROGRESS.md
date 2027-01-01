@@ -8916,14 +8916,15 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 - Documentation locale : installation, développement, contrôle, build, architecture et limites de validation.
 
 #### Validation réellement effectuée
-- Parsing JSON du `package.json` réussi.
+- Parsing JSON du `package.json` réussi ; scripts `predev`, `precheck` et `prebuild` présents.
 - Audit statique de `registry.json` et de l'arbre Git : **537 entrées**, **537 IDs uniques**, **37 catégories**, **0 ID dupliqué**, **0 chemin de skill absent** dans l'arbre du dépôt.
+- Le parseur de frontmatter a été exercé en JavaScript sur quatre SKILL.md représentatifs (`react-frontend-engineering`, `agent-security-hardening`, `verification-before-completion`, `browser-qa`) : frontmatter détecté et description récupérée dans les quatre cas, y compris une description longue.
 - Comparaison Git entre le commit initial et la tête courante : les **18 fichiers ajoutés** se trouvent tous sous `site/`. Aucun autre fichier du dépôt n'est modifié.
 - Les workflows existants ne se déclenchent pas sur les changements sous `site/` (leurs filtres de chemins couvrent les skills, le registre, tests/scripts et leur propre workflow). Aucun workflow n'a été modifié ni déclenché.
 
 #### Ce qui n'a PAS été validé
-- Les dépendances npm n'ont pas été installées dans un environnement Node pour ce capstone.
-- `npm run check`, `npm run build` et `npm run preview` n'ont pas été exécutés.
+- Node.js 22.16.0 et npm 10.9.2 sont présents dans l'environnement local, mais le clone GitHub a échoué (`Could not resolve host: github.com`) ; les sources ne sont donc pas disponibles localement pour lancer l'installation.
+- Les dépendances npm n'ont pas été installées ; `npm run check`, `npm run build` et `npm run preview` n'ont pas été exécutés.
 - Aucun test Playwright, axe-core, Lighthouse, audit SEO effectif, test multi-navigateur, test WebGL réel de ce site, mesure Core Web Vitals ou essai sur appareil mobile physique.
 - Aucune capture du rendu final n'a été vérifiée. La direction artistique est une première implémentation, pas une validation visuelle.
 - Pas de lockfile npm à ce stade ; la reproductibilité des dépendances doit être améliorée avant release.
@@ -8932,7 +8933,8 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 #### Historique Git et vérification
 - Commits d'implémentation successifs : `73c42abd2472bce0e2ac1ed451e76560147d993f`, `03fb296652b3b6c316821c625731d8627f8226a4`, `336ecd4eb3c7b0f0a7164708df05a85060ee27fc`, `b2c450b67683b634830a9cf8e287e264a3fbf1d8`, `8365c460a4594eb0f2607056d09779898dce00b1`.
 - Commit applicatif final : `8365c460a4594eb0f2607056d09779898dce00b1` (18 fichiers ajoutés sous `site/`, aucun autre chemin modifié).
-- Commit du carnet : `c6754b3ff91cfe4608a84a47feac6234b29c4e6e` ; tête de branche vérifiée après écriture : `main` → `c6754b3ff91cfe4608a84a47feac6234b29c4e6e`.
+- Le carnet a été mis à jour et revérifié dans les commits `c6754b3ff91cfe4608a84a47feac6234b29c4e6e`, `f26271da4cd534bc5adf3921496a53a2f0010eab` et `3620d7e3e314b57bf0747c5090804ed6a121f2b9`.
+- Tête de branche vérifiée après la dernière correction du carnet : `main` → `3620d7e3e314b57bf0747c5090804ed6a121f2b9`.
 - Comparaison de commits vérifiée : les 18 fichiers applicatifs sont tous sous `site/`.
 
 #### Lacunes et prochaine action
@@ -8941,6 +8943,6 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 3. Ouvrir le site construit et tester accueil, 537 pages de skills, liens, filtres et query de catégorie.
 4. Tests responsive 320/390/768/1280/1440, clavier, focus, reflow, reduced motion, fallback WebGL, axe-core et SEO.
 5. Mesurer les performances et vérifier que l'île 3D ne dégrade pas LCP/INP/CLS.
-6. Faire une revue visuelle et sécurité, puis seulement demander l'autorisation distincte de déployer.
+6. Faire une revue visuelle et sécurité. Si l'accès réseau local reste bloqué, demander l'autorisation d'ajouter un workflow CI limité à `site/` sous `.github/workflows` pour exécuter les checks (sans déployer) ; demander ensuite une autorisation distincte de déployer.
 
 **Évaluation :** non notée. Écrire du code et vérifier le registre ne prouve pas que le projet compile, se rend correctement ou satisfait WCAG/performance. Le capstone n'est pas terminé.

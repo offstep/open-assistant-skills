@@ -141,37 +141,44 @@ interface InventoryCostLayer {
   receiptDate: Date;
   quantityReceived: number;
   quantityRemaining: number;  // Decrements as units are sold
-  unitCostCents: number;      // Purchase price per unit
-  landedCostCents: number;    // Allocated freight/duties per unit
+  unitCostCents: number;      // Purchase price per unit in minor units
+  landedCostRemainingCents: number; // Total landed-cost minor units assigned to remaining units
 }
 
 // FIFO cost assignment when an order is fulfilled
-async function assignCogsFifo(variantId: string, locationId: string, quantity: number, orderId: string) {
+async function assignCogsFifo(variantId: string, locationId: string, quantity: number, orderId: string, orderLineId: string) {
+  if (!Number.isSafeInteger(quantity) || quantity <= 0) throw new Error('Quantity must be a positive integer');
   let remaining = quantity;
   let totalCostCents = 0n;
 
   return db.transaction(async tx => {
-    // Consume oldest cost layers first (FIFO)
-    const layers = await tx.inventoryCostLayers.findAll({
+    // findAllForUpdate must issue SELECT ... FOR UPDATE in deterministic order.
+    const layers = await tx.inventoryCostLayers.findAllForUpdate({
       where: { variantId, locationId, quantityRemaining: { gt: 0 } },
-      orderBy: { receiptDate: 'asc' },
+      orderBy: [{ receiptDate: 'asc' }, { id: 'asc' }],
     });
 
     for (const layer of layers) {
       if (remaining <= 0) break;
       const units = Math.min(remaining, layer.quantityRemaining);
-      const totalUnitCost = layer.unitCostCents + layer.landedCostCents;
+      const landedShareCents = Number(
+        (BigInt(layer.landedCostRemainingCents) * BigInt(units)) / BigInt(layer.quantityRemaining)
+      );
 
       await tx.inventoryCostLayers.update(layer.id, {
         quantityRemaining: layer.quantityRemaining - units,
+        landedCostRemainingCents: layer.landedCostRemainingCents - landedShareCents,
       });
-      await tx.cogsEntries.create({
-        orderId, variantId, quantity: units,
-        unitCostCents: totalUnitCost,
+      // A unique DB constraint on idempotencyKey prevents duplicate COGS on retry.
+      await tx.cogsEntries.createUnique({
+        idempotencyKey: `${orderLineId}:${layer.id}`,
+        orderId, orderLineId, variantId, quantity: units,
+        purchaseCostCents: units * layer.unitCostCents,
+        landedCostCents: landedShareCents,
         costingMethod: 'fifo',
       });
 
-      totalCostCents += units * totalUnitCost;
+      totalCostCents += BigInt(units) * BigInt(layer.unitCostCents) + BigInt(landedShareCents);
       remaining -= units;
     }
 
@@ -182,14 +189,20 @@ async function assignCogsFifo(variantId: string, locationId: string, quantity: n
 
 // Allocate landed costs to a received shipment (by value)
 async function allocateLandedCostsByValue(shipmentId: string, totalLandedCostCents: number) {
-  const layers = await db.inventoryCostLayers.findByShipment(shipmentId);
-  const totalValue = layers.reduce((s, l) => s + l.unitCostCents * l.quantityReceived, 0);
-
-  for (const layer of layers) {
-    const share = (layer.unitCostCents * layer.quantityReceived) / totalValue;
-    const perUnitLanded = Math.round((share * totalLandedCostCents) / layer.quantityReceived);
-    await db.inventoryCostLayers.update(layer.id, { landedCostCents: perUnitLanded });
-  }
+  if (!Number.isSafeInteger(totalLandedCostCents) || totalLandedCostCents < 0) throw new Error('Invalid landed cost');
+  await db.transaction(async tx => {
+    const layers = await tx.inventoryCostLayers.findByShipmentForUpdate(shipmentId); // deterministic row locks
+    const totalValue = layers.reduce((sum, layer) => sum + BigInt(layer.unitCostCents) * BigInt(layer.quantityReceived), 0n);
+    if (totalValue <= 0n) throw new Error('Shipment has no positive inventory value');
+    let remaining = BigInt(totalLandedCostCents);
+    for (let i = 0; i < layers.length; i++) {
+      const layer = layers[i];
+      const value = BigInt(layer.unitCostCents) * BigInt(layer.quantityReceived);
+      const allocated = i === layers.length - 1 ? remaining : (BigInt(totalLandedCostCents) * value) / totalValue;
+      await tx.inventoryCostLayers.update(layer.id, { landedCostRemainingCents: Number(allocated) });
+      remaining -= allocated;
+    }
+  });
 }
 ```
 

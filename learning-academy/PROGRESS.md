@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 38 : workflow CI dédié créé ; `npm install`, `astro check` et build statique réussis sur GitHub Actions après correction des erreurs TypeScript ; tests navigateur/accessibilité et déploiement non effectués).
+> **Dernière mise à jour :** 2027-01-01 (séance 39 : site Astro publié en production sur Vercel ; déploiement READY ; 543 pages prévues par le build CI antérieur ; bundle 3D principal de 908,18 kB brut / 246,04 kB gzip à optimiser ; audit visuel et navigateur encore à réaliser).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (37 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; première implémentation du capstone sous `site/` créée ; CI install/type-check/build réussie (543 pages générées) ; tests navigateur, audit accessibilité/performance et validation terrain restent à faire ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 32 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; séance 31 : audit clavier/focus/reflow et plan de test séquentiel spécifiés, non exécutés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (39 séances consignées ; intégrations Three.js r188 et GLTFLoader compressé validées ; capstone Astro publié sur Vercel en production ; 537 skills / 37 catégories ; CI check/build réussis ; aucun audit visuel multi-navigateur, axe-core/Lighthouse ou essai mobile physique ; bundle HeroScene 908,18 kB brut / 246,04 kB gzip à découper/optimiser ; Module 01 toujours en cours) |
+| Leçons étudiées | 32 séances techniques documentées, plus séances d'implémentation et de mise en production du capstone ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séances 25–27 : compression et benchmark CPU exploratoire ; séances 28–31 : responsive, WCAG, clavier et audit planifié ; séances 32–36 : SEO, sécurité, architecture et dossier du capstone ; séances 37–38 : implémentation Astro et CI ; séance 39 : déploiement Vercel READY, avec alerte de bundle 3D ; pas d'audit physique mobile, de certification WCAG ou de mesure Core Web Vitals ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Effectuer les tests navigateur/E2E sur les routes, recherche et filtres, liens, responsive, WebGL fallback, reduced motion et clavier ; exécuter axe-core/Lighthouse et contrôler Core Web Vitals ; ajouter et committer un lockfile npm pour reproductibilité ; demander une autorisation séparée avant toute configuration de déploiement. |
-| Dernière session | 2027-01-01 — Séance 38 : CI dédiée ; installation, Astro check et build statique réussis ; 543 pages générées ; pas de tests navigateur ni de note |
+| Prochaine étape | Ouvrir et contrôler visuellement le site sur mobile et desktop ; tester accueil, catalogue, recherche, filtres, fiches, clavier, reduced motion et fallback WebGL ; optimiser le chunk HeroScene de 908,18 kB (246,04 kB gzip) par découpage différé et réduction du coût Three.js/R3F ; ajouter lockfile et tests Playwright/axe-core/Lighthouse ; mesurer Core Web Vitals avant de considérer le capstone validé. |
+| Dernière session | 2027-01-01 — Séance 39 : déploiement de production Vercel READY ; domaine public attribué ; build réussi ; optimisation du chunk 3D et audit navigateur encore requis |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -8996,3 +8996,49 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 5. Faire une revue visuelle et de sécurité ; demander une autorisation distincte avant toute publication.
 
 **Évaluation :** non notée. Le build est une preuve d'intégrité technique du rendu statique, pas une validation de l'expérience, de l'accessibilité ou de la performance en conditions réelles.
+
+
+### Séance 39 — Mise en production du capstone sur Vercel (2027-01-01)
+
+**Statut :** déploiement de production créé et marqué **READY** par Vercel. Le site est publié sur un domaine public Vercel ; le déploiement continu est relié à la branche `main`.
+
+#### Autorisation et périmètre
+- Le directeur a explicitement autorisé la mise en ligne après avoir demandé à voir le site.
+- Projet Vercel créé : `open-assistant-skills`, lié au dépôt `offstep/open-assistant-skills`, répertoire racine `site/`.
+- Réglages : Astro, Node 22, `npm run build`, sortie `dist/`. Protection SSO limitée aux previews ; le domaine de production reste public.
+- Configuration Astro adaptée à la racine du domaine Vercel : canonical `https://open-assistant-skills.vercel.app`, suppression du préfixe GitHub Pages `/open-assistant-skills`.
+- Commit de configuration : `c97a7416a471fdf6f3a4a4664e8f76cc09a431b5`.
+- Aucun domaine personnalisé acheté ou configuré. Aucun secret ni variable sensible ajouté.
+
+#### Résultat de publication
+- Projet Vercel : `prj_7IuFtW9xtATOLx8izG5DVuOstQXb`.
+- Déploiement : `dpl_Hb68xdCsdoyQY2MckwMMLBB5V8Dg`.
+- Cible : production, branche `main`, commit `c97a741`.
+- État final relu via Vercel : **READY**.
+- Domaine de production : https://open-assistant-skills.vercel.app
+- Alias de déploiement : https://open-assistant-skills-k1fqeiamc-offstep-5231.vercel.app
+- Build Vercel : installation de 469 packages réussie ; script de synchronisation confirme 537 skills et 37 catégories ; compilation Astro/Vite réussie ; génération des routes statiques.
+- Le précédent workflow CI avait déjà confirmé 543 pages statiques ; la publication actuelle est bien sur le commit de configuration Vercel.
+
+#### Alerte de performance relevée
+- Vite signale un chunk JavaScript dépassant 500 kB.
+- `HeroScene` : 908,18 kB non compressés, 246,04 kB gzip.
+- Les autres chunks affichés : 12,19 kB (4,67 kB gzip) et 211,49 kB (65,68 kB gzip).
+- Le build réussit malgré cet avertissement ; il ne faut pas le confondre avec une performance mobile validée.
+- Prochaine amélioration : différer/segmenter le chargement 3D, contrôler l'import R3F/Three.js, ne charger la scène que lorsque l'expérience l'exige, puis mesurer le coût réel.
+
+#### Limites et preuves
+- La lecture du statut Vercel confirme que le déploiement est READY et que des alias publics ont été attribués.
+- La tentative d'ouverture HTTP via l'outil de recherche web n'a pas permis d'inspecter le rendu ; elle ne constitue donc pas une vérification visuelle.
+- Aucun test manuel dans le navigateur du directeur, aucun screenshot, aucun Playwright E2E, axe-core, Lighthouse, test clavier réel, test tactile sur appareil physique ou mesure LCP/INP/CLS.
+- Le statut READY prouve la fin du déploiement, pas la qualité visuelle, l'accessibilité ou la performance en usage réel.
+- Le build a généré la sortie statique, mais la navigation et les interactions doivent encore être auditées sur le domaine public.
+
+#### Prochaine étape
+1. Effectuer une revue visuelle réelle sur mobile et desktop ; vérifier liens, routes, catalogue, recherche et filtres.
+2. Ajouter un lockfile npm et remplacer `npm install` par `npm ci` dans la CI.
+3. Optimiser le chunk `HeroScene` de 908,18 kB brut / 246,04 kB gzip.
+4. Ajouter Playwright et axe-core, tester clavier, focus, reflow, reduced motion, fallback WebGL et pages de skills.
+5. Exécuter Lighthouse et mesurer LCP/INP/CLS ; ne revendiquer aucune conformité ou performance avant les résultats.
+
+**Évaluation :** non notée. Le capstone est désormais publié, mais sa validation fonctionnelle, visuelle, accessibilité et performance reste incomplète.

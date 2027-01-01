@@ -33,7 +33,7 @@ Commerce stores face three major bot threats: scrapers that harvest pricing and 
 
 | Platform | Built-in Bot Protection | Recommended Additional Layer |
 |----------|------------------------|------------------------------|
-| **Shopify** | Shopify includes basic bot detection and rate limiting | Enable Cloudflare (free plan) in front of your Shopify store for WAF rules and bot management |
+| **Shopify** | Shopify includes platform-managed bot/fraud protections | Use native controls first; add an external WAF only if Shopify's current DNS/proxy requirements explicitly support the architecture |
 | **WooCommerce** | None built in — the login and checkout forms are fully exposed | Wordfence (free) for login protection; Cloudflare for WAF and rate limiting |
 | **BigCommerce** | Basic DDoS protection included | Cloudflare for advanced bot management; BigCommerce supports custom scripts for CAPTCHA |
 | **High-traffic drops (any platform)** | None | Cloudflare Waiting Room (Business/Enterprise) or Queue-it for managed queue |
@@ -43,12 +43,12 @@ Commerce stores face three major bot threats: scrapers that harvest pricing and 
 
 ---
 
-#### Step 2a: Enable Cloudflare (works for all platforms)
+#### Step 2a: Evaluate Cloudflare proxying (only where the origin platform supports it)
 
 Cloudflare WAF and bot controls apply to traffic routed through Cloudflare's proxy; DNS hosting alone does not provide application-layer protection.
 
-1. **Add your domain to Cloudflare** at cloudflare.com (free plan works for most stores)
-2. Update your domain's nameservers to the Cloudflare nameservers provided
+1. Confirm the origin platform supports proxied DNS and reverse-proxying; do not assume hosted commerce platforms such as Shopify support an arbitrary Cloudflare proxy.
+2. If supported, add the domain to Cloudflare and verify origin TLS, host headers, webhooks, checkout, and provider support before changing nameservers.
 3. In Cloudflare dashboard:
    - **SSL/TLS → Overview**: set to "Full (Strict)"
    - **Security → WAF → Managed rules**: enable **Cloudflare Managed Ruleset** (free) and **OWASP Core Ruleset**
@@ -66,13 +66,13 @@ Cloudflare WAF and bot controls apply to traffic routed through Cloudflare's pro
    ```
 
 **Cloudflare Bot Management:** feature availability and pricing depend on current plan/contract; check the current vendor plan matrix.
-For stores with serious scalping or scraping problems, Cloudflare Bot Management uses machine learning to score every request and challenge or block suspicious traffic without impacting legitimate shoppers.
+For stores with serious scalping or scraping problems, Cloudflare Bot Management uses machine learning to score every request and challenge or block suspicious traffic; monitor false positives and tune thresholds so legitimate shoppers are not unnecessarily blocked.
 
 ---
 
 #### Step 2b: Add CAPTCHA to high-risk forms
 
-Use **Cloudflare Turnstile** as one risk-based challenge option on supported forms; it is not a substitute for authentication, rate limiting, or an accessible alternative. Turnstile uses passive signals before showing a visible challenge — most legitimate users never see a CAPTCHA.
+Use **Cloudflare Turnstile** as one risk-based challenge option on supported forms; it is not a substitute for authentication, rate limiting, or an accessible alternative. Turnstile may use managed/passive challenges, but provide an accessible fallback for users who cannot complete the challenge.
 
 **Adding Turnstile to a Shopify store:**
 1. Sign up for Cloudflare Turnstile at cloudflare.com/products/turnstile (free)
@@ -155,7 +155,7 @@ const limiters = {
 };
 
 export async function middleware(request: NextRequest) {
-  const ip = request.ip ?? getClientIpFromTrustedProxy(request); // Implement using only headers from configured trusted proxies.
+  const ip = getClientIpFromTrustedProxy(request); // Implement using the hosting platform's trusted proxy configuration; do not parse arbitrary X-Forwarded-For.
   const pathname = request.nextUrl.pathname;
 
   const limiter = pathname.startsWith('/checkout') ? limiters.checkout

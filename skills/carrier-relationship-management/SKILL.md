@@ -108,12 +108,12 @@ When adding a new lane to your network, evaluate candidates on this decision tre
 1. **Do existing portfolio carriers cover this lane?** If yes, negotiate with incumbents first — adding a new carrier for one lane introduces onboarding cost ($500-$1,500) and relationship management overhead. Offer existing carriers the new lane as incremental volume in exchange for a rate concession on an existing lane.
 2. **If no incumbent covers the lane:** Source 3-5 candidates. For lanes >500 miles, prioritize asset carriers with domicile within 100 miles of the origin. For lanes <300 miles, consider regional carriers and dedicated fleets. For infrequent lanes (<1 load/week), a broker with strong regional coverage may be the most practical option.
 3. **Evaluate:** Run FMCSA compliance check. Request 12-month service history on the specific lane from each candidate (not just their network average). Check DAT lane rates for market benchmark. Compare total cost (linehaul + FSC + expected accessorials), not just linehaul.
-4. **Trial period:** Award 30-day trial at contracted rates. Set clear KPIs: OTD ≥93%, tender acceptance ≥85%, invoice accuracy ≥95%. Review at 30 days — do not lock in a 12-month commitment without operational validation.
+4. **Trial period:** Award a time-bounded trial under an approved agreement. Set lane-specific KPIs from customer commitments and baseline data; OTD 93%, tender acceptance 85%, and invoice accuracy 95% are illustrative starting values. Review at the agreed checkpoint — do not lock in a 12-month commitment without operational validation.
 
 ### When to Consolidate vs. Diversify
 
 - **Consolidate (reduce carrier count) when:** You have more than 3 carriers on a lane with <5 loads/week (each carrier gets too little volume to care). Your carrier management resources are stretched. You need deeper pricing from a strategic partner (volume concentration = leverage). The market is loose and carriers are competing for your freight.
-- **Diversify (add carriers) when:** A single carrier handles >40% of a critical lane. Tender rejections are rising above 15% on a lane. You're entering peak season and need surge capacity. A carrier shows financial distress indicators (late payments to drivers reported on Carrier411, FMCSA insurance lapses, sudden driver turnover visible via CDL postings).
+- **Diversify (add carriers) when:** A single carrier handles >40% of a critical lane. Tender rejections are rising above 15% on a lane. You're entering peak season and need surge capacity. A carrier shows credible, independently verified risk indicators; third-party driver complaints, stale filings, and hiring posts are leads for due diligence, not proof of financial distress.
 
 ### Spot vs. Contract Decisions
 
@@ -123,15 +123,15 @@ When adding a new lane to your network, evaluate candidates on this decision tre
 
 ### Carrier Exit Criteria
 
-Remove a carrier from your active routing guide when any of these thresholds are met, after documented corrective action has failed:
+Consider removing a carrier from the active routing guide when project-specific thresholds are met and documented corrective action has failed; thresholds below are examples, not universal rules, and the authorized transportation owner makes the decision:
 
 - OTD below 85% for 60 consecutive days
 - Tender acceptance below 70% for 30 consecutive days with no communication
 - Claims ratio exceeds 2% of spend for 90 days
-- FMCSA authority revoked, insurance lapsed, or safety rating downgraded to Unsatisfactory
+- FMCSA authority or required insurance appears invalid: verify current Motus records and insurer confirmation; hold new tenders pending compliance review and manage in-transit loads under the safety plan
 - Invoice accuracy below 88% for 90 days after corrective notice
 - Discovery of double-brokering your freight
-- Evidence of financial distress: bond revocation, driver complaints on CarrierOK or Carrier411, unexplained service collapse
+- Verified evidence of financial distress or compliance risk; treat third-party complaints as unverified allegations until corroborated
 
 ## Key Edge Cases
 
@@ -139,7 +139,7 @@ These are situations where standard playbook decisions lead to poor outcomes. Br
 
 1. **Capacity squeeze during a hurricane:** Your top carrier evacuates drivers from the Gulf Coast. Spot rates triple. The temptation is to pay any rate to move freight. The expert move: activate pre-positioned regional carriers, reroute through unaffected corridors, and negotiate multi-load commitments with spot carriers to lock a rate ceiling.
 
-2. **Double-brokering discovery:** You're told the truck that arrived isn't from the carrier on your BOL. The insurance chain may be broken and your freight is at higher risk. Do not accept the load if it hasn't departed. If in transit, document everything and demand a written explanation within 24 hours.
+2. **Double-brokering discovery:** You're told the truck that arrived isn't from the carrier on your BOL. The insurance chain may be broken and your freight is at higher risk. Do not accept the load if it hasn't departed. If in transit, preserve documents, confirm the actual carrier/driver and insurance chain, notify the authorized safety/compliance owner, and follow the contract and incident protocol; do not invent a universal 24-hour deadline.
 
 3. **Rate renegotiation after 40% volume loss:** Your company lost a major customer and your freight volume dropped. Your carriers' contract rates were predicated on volume commitments you can no longer meet. Proactive renegotiation preserves relationships; letting carriers discover the shortfall at invoice time destroys trust.
 

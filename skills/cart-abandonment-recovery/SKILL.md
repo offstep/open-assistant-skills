@@ -145,7 +145,7 @@ Workflow 1: Cart Reminder
 Workflow 2: Urgency Email
   Trigger: Cart Abandoned
   Timing Rule: Wait 6 hours
-  Action: Send Email (template: "Items selling fast")
+  Action: Send Email (template: factual reminder of the saved cart contents)
 
 Workflow 3: Discount Email
   Trigger: Cart Abandoned
@@ -153,7 +153,7 @@ Workflow 3: Discount Email
   Action: Generate Coupon (10% off, single-use, expires in 48 hours)
   Action: Send Email (template: include generated coupon code)
 
-Workflow 4: SMS Last Chance (requires Twilio add-on)
+Workflow 4: Optional SMS Reminder (requires supported provider integration and consent)
   Trigger: Cart Abandoned
   Timing Rule: Wait 48 hours
   Opt-in Rule: Customer has SMS marketing consent
@@ -161,12 +161,12 @@ Workflow 4: SMS Last Chance (requires Twilio add-on)
 ```
 
 5. Set a **Rule** on each workflow: "Customer has not purchased since workflow started" — this auto-cancels the sequence on conversion
-6. For VIP segmentation: add a Rule checking `Customer → Total Spent > $500` to skip the discount workflow
+6. For VIP segmentation: add a Rule checking `Customer → LTV percentile or segment threshold configured from actual store data` to skip the discount workflow
 
 **Option B: CartFlows + FluentCRM (free alternative)**
 
 1. Install CartFlows (cart abandonment tracking) and FluentCRM (email automation)
-2. CartFlows captures abandoned checkouts and syncs to FluentCRM as contacts
+2. CartFlows may capture checkout details and sync contacts; verify lawful basis, marketing consent, suppression, and data-processing terms before syncing
 3. Build the email sequence in FluentCRM's automation builder
 
 ---
@@ -174,9 +174,9 @@ Workflow 4: SMS Last Chance (requires Twilio add-on)
 #### BigCommerce
 
 1. Install **Klaviyo** or **Omnisend** from the BigCommerce app marketplace
-2. Both platforms automatically track BigCommerce abandoned cart events
-3. Build the flow using the same 4-step sequence described above
-4. BigCommerce also has a built-in abandoned cart saver (**Marketing → Abandoned Cart Emails**) but it's limited to 3 emails with no SMS or conditional logic
+2. Verify the current BigCommerce integration, event mapping, consent fields, and suppression behavior before enabling the flow
+3. Build a flow using the tested, approved timing and channel sequence; no universal four-step template
+4. Check current BigCommerce abandoned-cart features, plan limits, and consent defaults; capabilities can change
 
 ---
 

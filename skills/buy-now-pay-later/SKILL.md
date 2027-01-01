@@ -58,7 +58,7 @@ Merchant fees are separate from consumer APR. Obtain the current signed merchant
 1. Confirm the merchant entity and customers meet the current Shop Pay Installments eligibility rules.
 2. In Shopify admin, go to **Settings → Payments → Shopify Payments → Manage → More actions → Manage payment methods**.
 3. Under Shop Pay, select **Shop Pay Installments** if it is available, then save. Other providers require their own supported integration and eligibility.
-4. To add BNPL messaging to product pages, install the **Klarna On-Site Messaging** app or **Afterpay On-Site Messaging** app from the Shopify App Store
+4. Add provider-approved messaging only if the app is currently supported for the merchant's region, theme, and Shopify plan; do not imply that it enables the payment method
 
 **Option B: Install the provider's Shopify app directly**
 
@@ -70,7 +70,7 @@ Each provider's onboarding and checkout integration differs. Review permissions,
 
 **Adding installment messaging to product pages (Shopify):**
 
-After installing the Klarna or Afterpay app, go to **Online Store → Themes → Customize** and add the BNPL messaging block to your product page template. Display only the exact provider-approved installment amount and disclosures for the customer's market and offer; do not label all financing as interest-free.
+If the current provider app exposes a supported theme app block, add it through the theme editor and preview all supported variants; do not inject undocumented scripts or hard-code installment claims. Display only the exact provider-approved installment amount and disclosures for the customer's market and offer; do not label all financing as interest-free.
 
 ---
 
@@ -165,22 +165,22 @@ Afterpay provides a similar web component:
 
 ### Step 3: Verify eligibility rules are enforced
 
-Eligibility depends on provider, merchant account, customer, country, currency, and order. The Payment Element may filter options, but verify the final provider response and never assume a client display proves approval. Verify this is working correctly by testing with an order below the minimum (BNPL should not appear) and within range (BNPL should appear).
+Eligibility depends on provider, merchant account, customer, country, currency, and order. The Payment Element may filter options, but verify the final provider response and never assume a client display proves approval. Test provider eligibility in sandbox using eligible/ineligible amounts, country, currency, and customer profiles. Verify the server-side provider response; a hidden or visible client option is not proof of approval.
 
 ## Best Practices
 
 - **Check Shopify eligibility first** — Shop Pay Installments requires an eligible merchant entity and customer/checkout market; other providers use separate integrations
 - **Show approved installment messaging only where eligible** — test incremental contribution margin and ensure disclosures are accurate
-- **Only show BNPL within eligible amount ranges** — displaying BNPL for a $10 order misleads customers; the platform apps handle this automatically
+- **Show BNPL only for provider-confirmed eligible offers** — validate amount, country, currency, customer, and merchant status server-side
 - **Monitor provider fees and settlement** — use the merchant agreement, not a generic fee estimate, and model refunds, chargebacks, and payout timing
-- **Display clear terms** — "4 interest-free payments" must be accurate; each provider has compliance requirements for how you can describe their product
+- **Display exact approved terms** — show the schedule, APR/fees, due dates, and required provider disclosures returned for the offer; use 'interest-free' only when that specific offer says so
 
 ## Common Pitfalls
 
 | Problem | Solution |
 |---------|----------|
 | BNPL option not appearing at checkout | Check that the order amount is within the provider's eligible range; verify the API credentials in the plugin/app settings are for the correct environment (live vs. sandbox) |
-| BNPL appearing for ineligible order amounts | Set minimum/maximum amount thresholds in the plugin settings; Stripe's PaymentElement enforces this automatically |
+| BNPL appearing for ineligible order amounts | Verify server-side provider eligibility and configured country/currency/order constraints; do not rely solely on the Payment Element |
 | Product page messaging not updating when variant price changes | Klarna and Afterpay web components read the `data-purchase-amount` attribute; update this attribute in JavaScript when the price changes |
 | Customers confused about BNPL terms | Link to the provider's "How it works" page in the messaging widget; each provider has compliant messaging templates you must follow |
 | Higher dispute rate with BNPL orders | BNPL disputes go through the provider (Klarna, Afterpay), not your payment processor; ensure your fulfillment process creates clear tracking and delivery confirmation |

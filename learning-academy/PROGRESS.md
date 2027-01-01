@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 24 : compression Draco/Meshopt/KTX2 et optimisation des assets 3D).
+> **Dernière mise à jour :** 2027-01-01 (séance 25 : comparatif de tailles des assets Khronos Draco, Meshopt EXT et KTX2).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, pipeline Blender→glTF/GLB et optimisation des assets (24 séances documentées ; chargements réels GLTFLoader r188 sur Duck et CesiumMan ; rendu shader/bloom/particles/TSL ; compression Draco/Meshopt/KTX2 étudiée et configuration de chargement documentée ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 24 séances techniques documentées ; intégration réelle Three.js r188 par CDN/import map ; contrôleur strictement typé contre les vrais types @types/three ; tests WebGL2 réels : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process personnalisé, TSL et chargement GLB ; Duck.glb : 1 mesh, 1 matériau, 1 texture, 4 212 triangles, rendu 320×240 puis 390×844 ; CesiumMan.glb : 1 mesh skinné, 1 squelette, clip 2 s, AnimationMixer et changement de pose vérifiés ; séance 24 : étude documentée de Draco, Meshopt et KTX2/Basis, configuration TypeScript de GLTFLoader avec décodeurs, budgets réseau/GPU et protocole de benchmark ; aucun asset compressé n'a été réellement comparé dans cette séance ; WebGPU natif non disponible dans le navigateur distant ; Module 01 toujours en cours ; filière POD clôturée après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (25 séances documentées ; intégrations réelles Three.js r188 et GLTFLoader non compressé ; comparaison statique des tailles de variantes Khronos Draco, Meshopt EXT et KTX2 ; audits responsive/accessibilité/performance et capstone restent à faire ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 25 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : inventaire réel GitHub API des assets Khronos, lecture des déclarations glTF, mesures statiques des tailles : Duck Draco −75,3 % dossier (buffer géométrie −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier (textures −32,0 %) ; pas de chargement/décodage navigateur des trois variantes ni de mesure réseau/GPU ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Construire un protocole de benchmark reproductible sur variantes identiques d'un modèle : GLB brut, Draco, Meshopt et textures KTX2 ; collecter tailles transférées, temps de chargement/décodage, mémoire et rendu. Obtenir de vrais assets compressés ou un exporteur Blender disponible ; ensuite audits responsive, accessibilité, performance et préparation du capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2027-01-01 — Séance 24 : compression et optimisation des assets 3D ; distinction Draco/Meshopt/KTX2-Basis, configuration GLTFLoader, budget texture 2048² ; pas de benchmark réel d'assets compressés ni de note ; prochaine étape : comparaison mesurée de variantes compressées |
+| Prochaine étape | Faire fonctionner l'intégration GLTFLoader compressée dans un navigateur vierge avec import map correctement configurée, charger réellement les trois assets et relever temps de décodage/chargement, rendu, erreurs et formats ; mesurer séparément cache froid/chaud et transfert HTTP. Puis audits responsive, accessibilité, performance, SEO, sécurité et préparation du capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2027-01-01 — Séance 25 : comparaison statique des tailles d'assets Khronos ; Duck Draco −75,3 %, BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % ; chargement runtime non validé, pas de note ; prochaine étape : intégration navigateur réelle |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -7305,3 +7305,109 @@ Bottleneck : les séances précédentes validaient le chargement et le rendu d'a
 
 #### Prochaine étape
 Obtenir un modèle identique dans des variantes Draco, Meshopt et KTX2, ou générer ces variantes dans un environnement Blender/outil glTF disponible ; mesurer tailles, latence de chargement, décodage, rendu et qualité. Ensuite, terminer les audits responsive, accessibilité, performance, SEO et sécurité avant de préparer l'examen capstone Open Agent Skills. Revue espacée de cette séance : 2027-01-02.
+
+
+### Séance 25 — Benchmark statique d'assets Khronos : Draco, Meshopt EXT et KTX2/Basis (2027-01-01)
+
+**Statut :** comparaison reproductible des tailles de fichiers officiels réalisée via l'API GitHub et inspection des documents glTF/README ; les déclarations d'extensions ont été vérifiées. Les tentatives de lancer les modules Three.js dans le navigateur distant ont échoué au stade de résolution des imports ESM/import map ; aucun chargement GLTFLoader, décodage ou rendu des trois variantes compressées n'est donc revendiqué. Pas de note attribuée.
+
+#### Objectifs
+- Trouver des variantes officielles du même modèle dans plusieurs niveaux de compression.
+- Comparer les tailles totales des dossiers et isoler les buffers ou textures.
+- Vérifier les extensions réellement déclarées dans les documents glTF.
+- Distinguer les mesures de taille stockée des mesures de transfert HTTP, de décodage et de rendu.
+- Corriger toute confusion entre KHR_meshopt_compression et EXT_meshopt_compression.
+
+#### Sources consultées
+- Khronos glTF Sample Assets : https://github.com/KhronosGroup/glTF-Sample-Assets — dépôt de référence contenant les modèles et leurs variantes.
+- Khronos Duck : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Duck — variante glTF et glTF-Draco.
+- Khronos BrainStem : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BrainStem — variante glTF et glTF-Meshopt-EXT.
+- Khronos FlightHelmet README : https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/FlightHelmet/README.md — procédure glTF-Transform, choix ETC1S/UASTC et tableau de tailles des textures.
+- Three.js GLTFLoader : https://threejs.org/docs/pages/GLTFLoader.html — prise en charge de KHR_draco_mesh_compression, KHR_meshopt_compression, EXT_meshopt_compression et KHR_texture_basisu ; décodeurs configurables.
+- Khronos KHR_texture_basisu : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md — statut ratifié et transcodage universel vers le format GPU adapté.
+- Khronos KHR_meshopt_compression : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_meshopt_compression/README.md — statut Release Candidate dans la version consultée.
+- Khronos EXT_meshopt_compression : https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md — statut Complete/Ratified.
+- Khronos KTX Artist Guide : https://github.com/KhronosGroup/3D-Formats-Guidelines/blob/main/KTXArtistGuide.md — KTX reste compressé en mémoire et est transcodé vers le format GPU de l'appareil.
+
+#### Méthode et provenance des tailles
+- Inventaire du dépôt par l'API GitHub git/trees/main?recursive=1.
+- Pour chaque variante, addition des tailles GitHub size des fichiers .gltf, .glb, .bin, .png, .jpg, .jpeg et .ktx2 présents dans le dossier.
+- Inspection des fichiers .gltf bruts via raw.githubusercontent.com pour lire extensionsUsed, extensionsRequired, buffers, meshes, nodes, textures et images.
+- Les tailles sont des tailles de fichiers stockés dans le dépôt, en octets, pas des tailles de réponse HTTP compressées (gzip/Brotli), pas des mesures Resource Timing et pas des temps de téléchargement.
+- Les dossiers comparés sont les variantes publiées par Khronos pour le même modèle. Les différences de format glTF/JSON, de buffers et d'extensions sont prises en compte dans les limites décrites ci-dessous.
+
+#### Résultats 1 — Duck / Draco
+Dossiers Khronos :
+- Models/Duck/glTF/ : Duck.gltf 4 964 o + Duck0.bin 102 040 o + DuckCM.png 16 302 o = **123 306 o**.
+- Models/Duck/glTF-Draco/ : Duck.gltf 3 797 o + Duck.bin 10 368 o + DuckCM.png 16 302 o = **30 467 o**.
+- Réduction du dossier : (1 − 30 467 / 123 306) × 100 = **75,29 %**.
+- Réduction du buffer géométrique : (1 − 10 368 / 102 040) × 100 = **89,84 %**.
+- Les deux documents indiquent 1 mesh, 3 nodes, 1 texture et 1 image.
+- Variante brute : aucune extension de compression ; buffer byteLength 102 040.
+- Variante Draco : extensionsUsed et extensionsRequired contiennent KHR_draco_mesh_compression ; buffer byteLength 10 368.
+- Le PNG est identique dans les deux dossiers ; c'est pourquoi la réduction du dossier total est inférieure à celle du seul buffer de géométrie.
+
+**Interprétation :** pour cet exemple, Draco réduit fortement le payload de géométrie. Le résultat ne prouve pas que Draco réduit les triangles, le temps GPU ou le FPS ; il réduit les octets de représentation géométrique avant décodage.
+
+#### Résultats 2 — BrainStem / Meshopt
+Dossiers Khronos :
+- Models/BrainStem/glTF/ : BrainStem.gltf 232 477 o + BrainStem0.bin 3 105 104 o = **3 337 581 o**.
+- Models/BrainStem/glTF-Meshopt-EXT/ : BrainStem.gltf 81 504 o + BrainStem.bin 347 840 o = **429 344 o**.
+- Réduction des fichiers du dossier : (1 − 429 344 / 3 337 581) × 100 = **87,14 %**.
+- Les deux documents indiquent 1 mesh et 22 nodes.
+- La variante compressée utilise KHR_mesh_quantization et EXT_meshopt_compression dans extensionsUsed et extensionsRequired.
+- Cette variante utilise bien l'extension EXT ratifiée, pas KHR_meshopt_compression.
+- Le modèle BrainStem est un asset animé/hiérarchique dans la collection Khronos ; ce benchmark de taille ne vérifie pas la conservation des animations par un loader ni la fidélité de pose.
+
+**Correction technique importante :**
+- Le dossier glTF-Meshopt de BrainStem est une variante utilisant KHR_meshopt_compression.
+- Le dossier glTF-Meshopt-EXT utilise EXT_meshopt_compression.
+- La spécification consultée donne toujours le statut **Release Candidate** à KHR_meshopt_compression et **Complete, Ratified** à EXT_meshopt_compression.
+- La documentation Three.js actuelle répertorie la prise en charge des deux extensions via GLTFLoader et setMeshoptDecoder.
+- Pour ce comparatif, seule la variante EXT a été utilisée afin de ne pas présenter la KHR RC comme ratifiée.
+
+#### Résultats 3 — FlightHelmet / KTX2 Basis Universal
+Dossiers Khronos :
+- Models/FlightHelmet/glTF/ : total des fichiers **48 392 569 o**.
+- Models/FlightHelmet/glTF-KTX-BasisU/ : total des fichiers **33 959 955 o**.
+- Réduction du dossier : (1 − 33 959 955 / 48 392 569) × 100 = **29,82 %**.
+- Les deux documents ont 6 meshes, 6 nodes, 15 textures, 15 images et le même buffer géométrique de 3 227 148 octets.
+- Variante KTX2 : extensionsUsed contient KHR_texture_basisu et extensionsRequired la contient également ; le client doit donc la prendre en charge pour charger cette variante.
+- Le README Khronos documente les textures : total avant **43,06 Mio**, après **29,29 Mio**, delta **−13,76 Mio** (environ 31,96 % de réduction selon les octets relevés).
+- La méthode de traitement utilise glTF-Transform v4.3.0 : ETC1S pour les textures baseColor, UASTC pour normal, occlusion et metallicRoughness.
+- Certaines textures UASTC augmentent individuellement en taille ; par exemple GlassPlastic normal passe de 2,53 MB à 2,63 MB selon le README. D'autres diminuent fortement. Il faut évaluer la qualité et le poids texture par texture, pas supposer un gain universel.
+- Le buffer géométrique et les six meshes ne sont pas compressés différemment dans cette variante ; le gain total provient principalement des images KTX2.
+
+#### Synthèse chiffrée
+
+| Modèle | Référence | Variante | Réduction |
+|---|---:|---:|---:|
+| Duck, dossier entier | 123 306 o | 30 467 o | 75,29 % |
+| Duck, buffer géométrie | 102 040 o | 10 368 o | 89,84 % |
+| BrainStem, dossier entier | 3 337 581 o | 429 344 o | 87,14 % |
+| FlightHelmet, dossier entier | 48 392 569 o | 33 959 955 o | 29,82 % |
+| FlightHelmet, textures selon README | 43,06 Mio | 29,29 Mio | ≈31,96 % |
+
+Ces pourcentages décrivent des octets de fichiers stockés dans le dépôt, pas des gains de latence ni de mémoire GPU. Les variantes ont des manifestes et extensions différents ; la compatibilité, le fallback et les paramètres de qualité doivent être vérifiés avant toute utilisation en production.
+
+#### Diagnostic de l'intégration runtime
+- Tentative de lancer Three.js r188 et GLTFLoader dans un navigateur Firecrawl distant avec import map et addons ESM.
+- Le navigateur a renvoyé un avertissement indiquant qu'une règle d'import map pour le specifier three avait été retirée parce qu'elle entrait en conflit avec des specifiers déjà résolus ; les imports de module n'ont pas abouti et window.__benchResults n'a jamais été renseigné.
+- Aucun résultat PASS/FAIL de GLTFLoader sur Duck Draco, BrainStem Meshopt ou FlightHelmet KTX2 n'est donc disponible.
+- Pas de décodage Draco/WASM, pas de MeshoptDecoder, pas de transcodage Basis, pas de rendu compressé, pas de mesure du temps de chargement, pas de transfert HTTP, pas de mémoire GPU ni de FPS.
+- Ce diagnostic est une limite de l'environnement de test/import ESM, pas une preuve d'incompatibilité des assets ou de Three.js.
+- La prochaine validation doit utiliser une page/browser vierge avec import map installée avant tout module, ou un bundler temporaire et une version Three.js épinglée, puis exécuter les assets en séquence.
+
+#### Évaluation
+**Non notée.** Preuve obtenue : tailles de fichiers vérifiées par GitHub API, manifestes glTF analysés et tableau de tailles FlightHelmet recoupé avec le README Khronos. Aucun test de décodage ou de rendu runtime n'a été réussi dans cette séance ; aucun examinateur indépendant.
+
+#### Limites et prudence sur les licences
+- Khronos avertit que les licences varient selon les modèles. Vérifier le README et la licence du modèle avant toute réutilisation ou redistribution.
+- Le README FlightHelmet indique CC0 ; les licences de Duck et BrainStem sont distinctes et ne doivent pas être présumées libres pour un usage commercial.
+- Les mesures statiques ne suffisent pas à choisir une technique de production : qualité, coût de décodage, mémoire GPU, compatibilité et coût d'outillage comptent aussi.
+
+#### Amélioration de la méthode
+Bottleneck : l'environnement navigateur distant n'a pas permis de résoudre les modules ESM après qu'un specifier three avait déjà été résolu ; le protocole n'a donc pas produit de validation de décodeur. Changement proposé : utiliser une page vierge et injecter l'import map avant tout module, ou produire une petite application Vite avec dépendances verrouillées et lancer un navigateur réel. Critère de succès : les trois variantes doivent se charger et se rendre sans erreur, avec versions Three.js/décodeurs enregistrées et résultats mesurés séparément. Expérience non encore évaluée ; aucun gain de méthode n'est revendiqué.
+
+#### Prochaine étape
+Réussir l'intégration runtime dans un navigateur vierge ou via un bundle Vite : charger les trois variantes, confirmer extensions/décodeurs, mesurer temps de chargement/décodage et premier rendu, compter meshes/triangles/draw calls, comparer les images, et relever erreurs. Distinguer cache froid/chaud et transfert HTTP des tailles de fichiers. Ensuite, audits responsive, accessibilité, performance, SEO et sécurité avant le capstone Open Agent Skills. Revue espacée : 2027-01-02.

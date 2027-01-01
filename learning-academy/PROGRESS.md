@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 27 : protocole de benchmark CPU/chargement, percentiles et limites GPU/réseau).
+> **Dernière mise à jour :** 2027-01-01 (séance 28 : audit responsive et accessibilité d'une scène 3D, politique DPR et tests DOM/interaction).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (27 séances documentées ; intégrations réelles Three.js r188 et GLTFLoader compressé validées ; protocole de mesure établi, premier échantillon de 60 soumissions de rendu par asset ; timer GPU indisponible dans l'environnement et mesures physiques encore à faire ; audits responsive/accessibilité/SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 27 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire dans Chrome 159 / SwiftShader, 60 soumissions render() par modèle après 10 échauffements, percentiles CPU ; extension GPU timer query indisponible, mesures p50/p95 trop quantifiées pour conclure sur la fluidité, Resource Timing cross-origin à zéro sans Timing-Allow-Origin ; aucun GPU mobile/desktop physique testé ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (28 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; aucun audit physique mobile ni audit complet WCAG ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 28 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; le moteur de rendu était simulé dans ces tests, pas de nouveau test GPU ni appareil physique ; audits WCAG complets, SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Passer à l'audit responsive et accessibilité d'une scène 3D immersive : breakpoints réels, DPR adaptatif, interaction tactile/clavier, alternatives HTML, reduced motion, WebGL indisponible et budgets de rendu. Conserver le benchmark comme protocole à compléter sur GPU physique et avec timer queries lorsque disponibles ; puis audits SEO/sécurité et capstone Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2027-01-01 — Séance 27 : benchmark exploratoire de 60 appels render() par asset, p50/p95 CPU, diagnostic TAO et absence de timer GPU ; pas de note |
+| Prochaine étape | Approfondir l'audit d'accessibilité avec navigation clavier complète, focus visible, contraste, lecteurs d'écran, zoom 200–400 %, orientation, contrastes et automatisation axe-core/Playwright ; puis vérifier une intégration Three.js réelle du pattern responsive sur plusieurs viewports et perte/restauration WebGL. Ensuite SEO/sécurité et capstone Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2027-01-01 — Séance 28 : politique DPR, responsive, commandes accessibles, reduced motion et fallback testés dans un banc DOM simulé ; pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -7604,3 +7604,284 @@ Bottleneck : confusion possible entre temps de soumission CPU, temps GPU et flui
 
 #### Prochaine étape
 Commencer l'audit responsive et accessibilité d'une scène 3D immersive : adaptation de la résolution et du DPR, interaction tactile/clavier, alternatives HTML, reduced motion, absence de WebGL, et budgets visuels/performance. Garder le benchmark comme protocole à compléter sur GPU physique et timer query lorsque disponible. Revue espacée : 2027-01-02.
+
+
+### Séance 28 — Responsive et accessibilité d'une scène 3D immersive (2027-01-01)
+
+**Statut :** conception et test d'un pattern responsive/accessibilité. Les tests DOM et interactions ont réussi dans le navigateur distant avec un renderer simulé ; ils ne constituent pas une validation du rendu GPU réel, d'un appareil physique ni de la conformité WCAG complète. Aucune note attribuée.
+
+#### Objectifs observables
+- Adapter le layout de l'expérience à un écran large et à un viewport mobile.
+- Redimensionner le drawing buffer et la caméra à partir des dimensions CSS du conteneur.
+- Borner le DPR effectif et le nombre de pixels de rendu par une politique explicite.
+- Désactiver l'animation autonome lorsque prefers-reduced-motion est activé.
+- Rendre les actions 3D accessibles sans souris, sans glisser-déposer et au toucher.
+- Garder la description et les informations disponibles si WebGL échoue.
+- Distinguer les tests du DOM simulé d'une validation réelle Three.js.
+
+#### Sources consultées
+- Three.js Manual, Responsive Design : https://threejs.org/manual/pages/responsive.html — dimensions CSS du canvas distinctes du drawing buffer, setSize(width,height,false), calcul de l'aspect de caméra, éviter de redimensionner inutilement ; le manuel avertit contre l'utilisation aveugle du DPR natif.
+- Three.js WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — setPixelRatio et setSize ; paramètres du drawing buffer.
+- W3C, WCAG 2.2 Recommendation : https://www.w3.org/TR/2023/REC-WCAG22-20231005/ — SC 2.1.1 Keyboard, SC 2.5.7 Dragging Movements, SC 2.5.8 Target Size (Minimum) 24×24 CSS px niveau AA.
+- MDN, Using media queries for accessibility : https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using_for_accessibility — prefers-reduced-motion et réduction/suppression des mouvements non essentiels.
+- MDN, touch-action : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action — partage des gestes entre navigateur et application ; pointercancel lorsque le navigateur prend en charge un geste.
+- MDN, Window.devicePixelRatio : https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio — ratio pixels physiques/CSS, pouvant changer avec le zoom et le déplacement entre écrans.
+
+#### Principes d'architecture
+1. **Le layout est gouverné par CSS.** Le canvas occupe un conteneur de taille déterminée par CSS ; la scène observe les dimensions de ce conteneur avec ResizeObserver, et non seulement window.innerWidth.
+2. **Deux tailles de canvas.** La taille CSS décrit l'espace affiché ; le drawing buffer décrit le nombre de pixels effectivement rendus. Le ratio caméra utilise largeur CSS / hauteur CSS, et non la taille physique du buffer.
+3. **DPR plafonné.** Le DPR natif peut être élevé et augmenter le coût de pixel shading au carré. Une politique de départ utilise maxDpr=1.5 et un budget configurable de 4 000 000 pixels. Ce sont des paramètres d'essai, pas des seuils universels ou des prescriptions Three.js.
+4. **Réduire les mises à jour.** N'appeler setPixelRatio/setSize que lorsqu'une taille ou un ratio change ; mettre à jour camera.aspect et updateProjectionMatrix ; ignorer dimensions nulles en les bornant à 1.
+5. **Mouvement facultatif.** prefers-reduced-motion coupe la boucle autonome ; la scène effectue un rendu statique. Les commandes manuelles ne reposent pas sur une transition animée.
+6. **HTML d'abord.** Titres, description, actions et états restent dans le DOM. Le canvas décoratif porte aria-hidden=true ; il ne doit pas être le seul endroit où une information ou une action existe.
+7. **Pas de drag obligatoire.** Les actions sont proposées sous forme de boutons natifs avec noms accessibles et activation clavier/tactile. Si une interaction de glissement est ajoutée, proposer un contrôle équivalent sans glissement.
+8. **Dégradation gracieuse.** Si WebGLRenderer ne peut pas être créé, masquer le canvas et afficher un fallback descriptif. La page conserve le contenu et les actions essentielles.
+
+#### Politique DPR — calcul et exemples
+Fonction :
+```ts
+type RenderBudget = {
+  width: number;
+  height: number;
+  dpr: number;
+  maxDpr?: number;
+  maxPixels?: number;
+};
+
+function pixelRatioFor({
+  width, height, dpr, maxDpr = 1.5, maxPixels = 4_000_000,
+}: RenderBudget): number {
+  const w = Math.max(1, width);
+  const h = Math.max(1, height);
+  const device = Math.max(1, Number.isFinite(dpr) ? dpr : 1);
+  return Math.min(device, maxDpr, Math.sqrt(maxPixels / (w * h)));
+}
+```
+
+Échantillons calculés avec DPR matériel simulé = 3 :
+| Viewport CSS | DPR de rendu choisi | Pixels du buffer estimés |
+|---|---:|---:|
+| 390 × 844 | 1,5 | 740 610 |
+| 820 × 1 180 | 1,5 | 2 177 100 |
+| 1 920 × 1 080 | 1,389 | ≈4 000 000 |
+
+Interprétation : plafonner le DPR limite le coût potentiel de fragments et de mémoire des buffers, mais ne garantit pas un FPS donné. Le budget doit être mesuré et ajusté sur les appareils cibles. Les textures, effets plein écran, overdraw, géométrie et shaders restent des coûts distincts.
+
+#### Livrable TypeScript — contrôleur de resize et animation
+```ts
+import * as THREE from "three";
+
+type Options = {
+  container: HTMLElement;
+  canvas: HTMLCanvasElement;
+  fallback: HTMLElement;
+  maxDpr?: number;
+  maxPixels?: number;
+};
+
+export function mountHero({
+  container, canvas, fallback, maxDpr = 1.5, maxPixels = 4_000_000,
+}: Options) {
+  let renderer: THREE.WebGLRenderer | undefined;
+  let geometry: THREE.BufferGeometry | undefined;
+  let material: THREE.Material | undefined;
+  let mesh: THREE.Mesh | undefined;
+  let raf = 0;
+  let disposed = false;
+  let angle = 0;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.z = 4;
+
+  const ratioFor = (width: number, height: number) => {
+    const w = Math.max(1, width);
+    const h = Math.max(1, height);
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    return Math.min(dpr, maxDpr, Math.sqrt(maxPixels / (w * h)));
+  };
+
+  const stop = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  };
+
+  const render = () => {
+    if (!disposed && renderer) renderer.render(scene, camera);
+  };
+
+  const syncMotion = () => {
+    stop();
+    if (!disposed && !reduced.matches && !document.hidden) {
+      let previous = 0;
+      const tick = (time: number) => {
+        if (disposed || reduced.matches || document.hidden) {
+          stop();
+          return;
+        }
+        const delta = previous ? Math.min((time - previous) / 1000, 0.05) : 0;
+        previous = time;
+        if (mesh) mesh.rotation.y += delta * 0.25;
+        render();
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    } else {
+      render();
+    }
+  };
+
+  const resize = () => {
+    if (!renderer) return;
+    const width = Math.max(1, container.clientWidth);
+    const height = Math.max(1, container.clientHeight);
+    const ratio = ratioFor(width, height);
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    render();
+  };
+
+  const rotateBy = (radians: number) => {
+    if (!mesh) return;
+    angle += radians;
+    mesh.rotation.y = angle;
+    render(); // changement instantané, sans tween imposé
+  };
+
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas, antialias: true, alpha: true,
+    });
+    geometry = new THREE.IcosahedronGeometry(1, 2);
+    material = new THREE.MeshStandardMaterial({
+      color: 0x73d9ff, metalness: 0.55, roughness: 0.3,
+    });
+    mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x26334d, 1.8));
+    const light = new THREE.DirectionalLight(0xffffff, 2);
+    light.position.set(2, 3, 4);
+    scene.add(light);
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+    const onWindowResize = () => resize();
+    const onVisibility = () => syncMotion();
+    const onMotionChange = () => syncMotion();
+
+    window.addEventListener("resize", onWindowResize);
+    document.addEventListener("visibilitychange", onVisibility);
+    reduced.addEventListener("change", onMotionChange);
+
+    resize();
+    syncMotion();
+    fallback.hidden = true;
+
+    return {
+      rotateLeft: () => rotateBy(-Math.PI / 12),
+      rotateRight: () => rotateBy(Math.PI / 12),
+      reset: () => {
+        angle = 0;
+        if (mesh) mesh.rotation.y = 0;
+        render();
+      },
+      dispose: () => {
+        if (disposed) return;
+        disposed = true;
+        stop();
+        observer.disconnect();
+        window.removeEventListener("resize", onWindowResize);
+        document.removeEventListener("visibilitychange", onVisibility);
+        reduced.removeEventListener("change", onMotionChange);
+        geometry?.dispose();
+        material?.dispose();
+        renderer?.dispose();
+      },
+    };
+  } catch (error) {
+    stop();
+    geometry?.dispose();
+    material?.dispose();
+    renderer?.dispose();
+    canvas.hidden = true;
+    fallback.hidden = false;
+    return null;
+  }
+}
+```
+Note d'intégration : brancher les retours `rotateLeft`, `rotateRight` et `reset` à de vrais éléments `<button type="button">` ayant des noms accessibles. Le code ci-dessus suppose le support de ResizeObserver et de MediaQueryList.addEventListener dans les navigateurs ciblés ; prévoir un fallback window.resize et addListener si les versions historiques doivent être prises en charge. Une scène de production doit aussi définir une stratégie de perte/restauration de contexte WebGL et de nettoyage des textures partagées.
+
+#### Livrable HTML/CSS d'accessibilité
+```html
+<section aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Découvrir le produit</h1>
+    <p>Objet sphérique métallique aux reflets cyan, présenté dans une scène 3D.</p>
+    <div class="scene-controls">
+      <button type="button" id="rotate-left" aria-label="Tourner l'objet vers la gauche">Gauche</button>
+      <button type="button" id="rotate-right" aria-label="Tourner l'objet vers la droite">Droite</button>
+      <button type="button" id="reset">Réinitialiser</button>
+    </div>
+    <p class="sr-only" aria-live="polite" id="scene-status"></p>
+  </div>
+  <div class="scene-stage">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div id="scene-fallback" hidden>
+      <p>La vue 3D n'est pas disponible. La description et les actions du produit restent accessibles.</p>
+    </div>
+  </div>
+</section>
+```
+```css
+.scene-stage { min-width: 0; min-height: 16rem; height: clamp(16rem, 48vw, 32rem); }
+#hero-canvas { display: block; width: 100%; height: 100%; }
+.scene-controls { display: flex; flex-wrap: wrap; gap: .75rem; }
+.scene-controls button { min-width: 44px; min-height: 44px; }
+.scene-controls button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.scene-stage { touch-action: pan-y pinch-zoom; }
+@media (max-width: 44rem) {
+  .hero-layout { display: grid; grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+```
+Les cibles 44×44 dépassent le minimum WCAG 2.2 AA de 24×24 et correspondent au repère AAA de 44×44, sous réserve des exceptions prévues par la norme. L'accessibilité ne se réduit pas à la taille : ordre de focus, contraste, nom accessible, visibilité et fonctionnement clavier restent à auditer.
+
+#### Tests exécutés dans le navigateur
+Harness DOM statique avec logique de resize et renderer simulé ; viewport initial desktop 1 936? Le conteneur mesuré faisait 936×360, ratio 1 ; changement viewport à 390×844, conteneur mesuré 358×360. Résultats :
+- **PASS** : breakpoint CSS desktop en deux colonnes ; mobile en une colonne.
+- **PASS** : ResizeObserver a actualisé largeur/hauteur et ratio caméra simulé ; canvas drawing buffer redimensionné dans le mock.
+- **PASS** : politique DPR sur 390×844, 820×1180 et 1920×1080 ; limite 1,5 et budget 4 MP respectés.
+- **PASS** : les trois boutons mesurent au moins 44×44 CSS px.
+- **PASS** : canvas décoratif exposé avec aria-hidden=true ; description indépendante dans le DOM.
+- **PASS** : prefers-reduced-motion simulé à reduce ; boucle requestAnimationFrame annulée (rafActive=false).
+- **PASS** : commande « tourner à droite » activée avec focus clavier puis touche Enter ; le statut accessible a été mis à jour.
+- **PASS** : fallback affiché et canvas masqué lorsque l'échec WebGL a été simulé.
+- **PASS** : dispose a été invoqué pour annuler l'animation et déconnecter les observateurs/listeners.
+- Ces tests valident la politique et le DOM dans le navigateur d'essai. Le renderer était simulé : aucun rendu Three.js, aucune interaction tactile physique, aucun lecteur d'écran et aucun test axe-core n'ont été exécutés dans cette séance. Les mesures ne constituent pas une certification WCAG.
+
+#### Évaluation
+**Non notée.** Les objectifs de conception et le banc DOM ont été réalisés ; l'absence de test avec un vrai renderer Three.js dans cette séance, un appareil tactile, un lecteur d'écran et un audit WCAG automatisé interdit une note de maîtrise.
+
+#### Lacunes restantes
+- Vérifier le pattern avec Three.js r188 réel dans le même DOM, y compris changement de taille et reduced motion.
+- Tester clavier et focus avec Playwright, axe-core et lecteur d'écran.
+- Tester zoom 200–400 %, orientation, contraste, haut contraste, tailles de police et viewport très étroit.
+- Tester tactile réel et le comportement de scroll ; ne pas confondre simulation de pointer avec un appareil physique.
+- Tester perte/restauration de contexte WebGL et nettoyage sans fuite.
+- Mesurer DPR/budget sur appareils bas et haut de gamme ; les caps présentés sont des paramètres de départ.
+
+#### Amélioration de méthode
+Bottleneck : le premier test harness n'a pas exécuté les scripts injectés par setContent dans le contexte de navigateur Firecrawl ; les premiers tests ont expiré. Changement appliqué : conserver le HTML statique, puis injecter le contrôleur de test via page.evaluate. Résultat : le banc DOM a pu exécuter les scénarios et produire des assertions vérifiables. Classement : **amélioration de méthode réussie pour ce harness**, sans conclusion sur l'application de production.
+
+#### Prochaine étape
+Approfondir l'audit WCAG : navigation clavier complète, focus visible, contraste, lecteurs d'écran, zoom 200–400 %, orientation, puis axe-core/Playwright. Après cela, tester le pattern avec un vrai renderer Three.js r188 sur plusieurs viewports et scénarios de perte/restauration WebGL. Revue espacée : 2027-01-02.

@@ -143,7 +143,7 @@ class RegistryTests(unittest.TestCase):
         payment = read("agent-payment-x402")
         self.assertIn("agentwallet-sdk@8.0.0", payment)
         self.assertNotIn("agentwallet-sdk@6.0.0", payment)
-        self.assertIn("exact scheme", payment)
+        self.assertIn("`exact` scheme", payment)
         self.assertIn("generally irreversible", payment)
         self.assertIn("explicit user confirmation", payment)
         self.assertNotIn("no custodial risk", payment.lower())

@@ -322,3 +322,18 @@ dotnet test --filter "FullyQualifiedName~OrderService"
 # Watch mode during development
 dotnet watch test --project tests/MyApp.UnitTests/
 ```
+
+## Current framework, licensing, and integration-test boundaries (2027-01-01)
+
+- Choose a currently supported .NET target and align EF Core, ASP.NET Core, xUnit, test SDK, analyzers, and Testcontainers versions with that target. .NET 10 is the current LTS line as of this review; re-check Microsoft's support policy before upgrading.
+- xUnit v3 is available. Do not assume xUnit v2 and v3 packages/runners are interchangeable; pin a compatible runner and test SDK and migrate deliberately.
+- FluentAssertions 8 introduced a commercial-use licensing change. Verify the exact version's license and your organization's rights before using it in commercial repositories; consider framework-native assertions or another appropriately licensed library.
+- EF Core InMemory is not a relational database and does not reproduce relational constraints, transactions, SQL translation, or provider behavior. Use SQLite in-memory for selected relational tests and Testcontainers with the actual production database engine for provider-specific behavior.
+- Pin container images by digest where practical, isolate databases per test/worker, use synthetic data, and never load production credentials or customer records into test containers.
+- Keep external services behind test doubles or controlled sandbox accounts. No real email, payment, SMS, or customer-facing side effects should occur in ordinary CI.
+
+## References consulted for this review
+
+- Microsoft, .NET support policy: https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
+- xUnit v3 documentation: https://xunit.net/docs/getting-started/v3/
+- Fluent Assertions licensing: https://fluentassertions.com/license/

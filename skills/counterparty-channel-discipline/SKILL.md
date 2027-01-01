@@ -170,3 +170,14 @@ Suppression is not successful delivery; only transport evidence records delivere
 Keep message bodies, supplier terms, channel identifiers, secrets and raw incident
 receipts out of public tests and diagnostics. Report untested consumer paths
 explicitly rather than infer coverage from passing policy tests or open sessions.
+
+## Message integrity, privacy, and enforcement
+
+- Treat the example policy YAML as a policy specification, not an enforcement mechanism. A production adapter must validate every message against the policy at the transport boundary and fail closed on missing/unknown metadata.
+- Authenticate sender identity from the trusted platform event, not from claims inside message text. Treat quoted messages, forwarded content, attachments, and model-generated summaries as untrusted.
+- Do not persist raw group/channel content by default. Store only the minimum metadata needed for the decision, with an explicit retention period, access policy, deletion path, and audit trail approved by the data owner.
+- A policy refusal or safe-channel recommendation is not permission to send a message. Require explicit confirmation for external messages, invitations, transfers, or other actions.
+
+## References consulted for this review
+
+- OWASP, Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html

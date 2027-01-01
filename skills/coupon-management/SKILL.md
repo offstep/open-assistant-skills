@@ -3,7 +3,7 @@ version: 1.0.0
 name: coupon-management
 description: "Build a coupon system with percentage and fixed discounts, usage limits per customer, expiration dates, and bulk unique-code generation"
 category: pricing-promotions
-risk: critical
+risk: high
 source: curated
 date_added: "2026-03-12"
 tags: [coupons, discounts, promotions, validation, bulk-generation, promo-codes]
@@ -64,8 +64,8 @@ Coupon systems let merchants create promotional codes with configurable rules: p
 3. All generated codes share the same rules (discount value, expiry, usage limits)
 4. Export the codes to CSV for use in your email marketing platform
 
-**Shopify Plus — Shopify Scripts for advanced stacking:**
-- Use **Shopify Scripts** (Shopify Plus only) for custom coupon logic: e.g., different discount percentages by customer tag, auto-apply coupons without a code
+**Shopify — supported discount customization:**
+- Use Shopify Functions discount extensions where the merchant plan and current API support the required logic. Shopify Scripts has been retired; do not build new workflows on it.
 - Access via **Apps → Script Editor** in your Shopify admin
 
 ---
@@ -93,7 +93,7 @@ Coupon systems let merchants create promotional codes with configurable rules: p
 6. Click **Publish**
 
 **Bulk unique codes on WooCommerce:**
-- Install **WooCommerce Smart Coupons** (premium plugin, ~$99/year from StoreApps)
+- Install **WooCommerce Smart Coupons** (premium extension; verify its current license, pricing, maintenance status, and compatibility before recommending it)
 - Go to **WooCommerce → Smart Coupons → Generate Coupons**
 - Set quantity, discount amount, expiry, and prefix — generates a CSV of unique codes
 - Import or distribute via your email platform
@@ -116,7 +116,7 @@ Coupon systems let merchants create promotional codes with configurable rules: p
 4. Click **Save**
 
 **Bulk codes on BigCommerce:**
-Use the BigCommerce Promotions API (`POST /v2/coupons`) to generate codes programmatically, then export for distribution.
+Use the BigCommerce Promotions API (`Use the current BigCommerce Promotions API and confirm the supported promotion/coupon resource and API version.`) to generate codes programmatically, then export for distribution.
 
 ---
 
@@ -126,30 +126,61 @@ For headless stores, you need to build the validation and redemption logic. The 
 
 ```typescript
 // Coupon validation at checkout
-async function validateCoupon(
-  code: string,
-  customerId: string,
-  orderSubtotalCents: number
-): Promise<{ valid: boolean; discountCents: number; error?: string }> {
-  const coupon = await db.coupons.findOne({ code: code.toUpperCase().trim(), is_active: true });
-  if (!coupon) return { valid: false, discountCents: 0, error: 'Code not found' };
+async type CouponValidation = {
+  valid: boolean;
+  discountMinorUnits: number;
+  reason?: string;
+};
 
-  const now = new Date();
-  if (coupon.expires_at && coupon.expires_at < now) return { valid: false, discountCents: 0, error: 'Code expired' };
-  if (coupon.usage_limit && coupon.usage_count >= coupon.usage_limit) return { valid: false, discountCents: 0, error: 'Code fully used' };
-  if (coupon.min_order_cents && orderSubtotalCents < coupon.min_order_cents) return { valid: false, discountCents: 0, error: `Minimum order $${coupon.min_order_cents / 100}` };
+// Pure eligibility calculation; call again inside the redemption transaction.
+function validateCouponForOrder(coupon: Coupon, order: Order, now: Date): CouponValidation {
+  if (!coupon.isActive) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  if (coupon.startsAt && now < coupon.startsAt) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  if (coupon.expiresAt && now >= coupon.expiresAt) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  if (coupon.usageLimit !== null && coupon.usageCount >= coupon.usageLimit) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  if (coupon.currency !== order.currency) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  if (coupon.minOrderMinorUnits !== null && order.subtotalMinorUnits < coupon.minOrderMinorUnits) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  if (!isEligibleOrder(coupon, order)) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
 
-  // Per-customer limit check
-  if (coupon.per_customer_limit) {
-    const uses = await db.couponRedemptions.count({ coupon_id: coupon.id, customer_id: customerId });
-    if (uses >= coupon.per_customer_limit) return { valid: false, discountCents: 0, error: 'Already used' };
+  if (!Number.isSafeInteger(order.subtotalMinorUnits) || order.subtotalMinorUnits < 0) {
+    return { valid: false, discountMinorUnits: 0, reason: 'Invalid order amount' };
   }
+  let discountMinorUnits: number;
+  if (coupon.type === 'percentage') {
+    if (!Number.isFinite(coupon.value) || coupon.value <= 0 || coupon.value > 100) {
+      return { valid: false, discountMinorUnits: 0, reason: 'Invalid coupon configuration' };
+    }
+    discountMinorUnits = Math.round(order.subtotalMinorUnits * coupon.value / 100);
+    if (coupon.maxDiscountMinorUnits !== null) {
+      discountMinorUnits = Math.min(discountMinorUnits, coupon.maxDiscountMinorUnits);
+    }
+  } else {
+    if (!Number.isSafeInteger(coupon.valueMinorUnits) || coupon.valueMinorUnits <= 0) {
+      return { valid: false, discountMinorUnits: 0, reason: 'Invalid coupon configuration' };
+    }
+    discountMinorUnits = coupon.valueMinorUnits;
+  }
+  return { valid: true, discountMinorUnits: Math.min(discountMinorUnits, order.subtotalMinorUnits) };
+}
 
-  const discountCents = coupon.type === 'percentage'
-    ? Math.round(orderSubtotalCents * (coupon.value / 100))
-    : Math.min(coupon.value_cents, orderSubtotalCents);
+async function validateCoupon(
+  rawCode: string,
+  customerId: string,
+  order: Order
+): Promise<CouponValidation> {
+  const code = rawCode.trim().toUpperCase();
+  if (!/^[A-Z0-9-]{6,40}$/.test(code)) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  const coupon = await db.coupons.findOne({ code, is_active: true });
+  if (!coupon) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
 
-  return { valid: true, discountCents };
+  const result = validateCouponForOrder(coupon, order, new Date());
+  if (!result.valid) return result;
+  if (coupon.perCustomerLimit !== null) {
+    const uses = await db.couponRedemptions.count({ couponId: coupon.id, customerId });
+    if (uses >= coupon.perCustomerLimit) return { valid: false, discountMinorUnits: 0, reason: 'Coupon not applicable' };
+  }
+  // Preview only; redeemCoupon repeats every check under a transaction/row lock.
+  return result;
 }
 
 // Atomic redemption — use inside the order creation transaction
@@ -170,24 +201,33 @@ async function redeemCoupon(tx: Tx, couponId: string, customerId: string, orderI
 **Bulk code generation for email campaigns:**
 
 ```typescript
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 
-function generateCode(prefix = 'PROMO', length = 8): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no ambiguous chars
-  return prefix + '-' + Array.from(crypto.randomBytes(length))
-    .map(b => chars[b % chars.length]).join('');
+function generateCode(prefix = 'PROMO', length = 10): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  if (!Number.isInteger(length) || length < 8 || length > 32) throw new Error('Code length must be 8–32 characters');
+  if (!/^[A-Z0-9-]{0,12}$/.test(prefix)) throw new Error('Invalid coupon prefix');
+  return prefix + '-' + Array.from({ length }, () => chars[crypto.randomInt(chars.length)]).join('');
 }
 
 async function bulkGenerate(template: CouponTemplate, quantity: number): Promise<string[]> {
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10_000) throw new Error('Quantity must be 1–10,000');
   const codes: string[] = [];
-  while (codes.length < quantity) {
-    const batch = Array.from({ length: Math.min(500, quantity - codes.length) }, () => generateCode(template.prefix));
+  let attempts = 0;
+  const maxAttempts = quantity * 5;
+  while (codes.length < quantity && attempts < maxAttempts) {
+    attempts++;
+    const batch = Array.from(
+      { length: Math.min(500, quantity - codes.length) },
+      () => generateCode(template.prefix)
+    );
     const inserted = await db.coupons.insertMany(
       batch.map(code => ({ ...template, code, usage_limit: 1, per_customer_limit: 1 })),
       { onConflict: 'ignore' }
     );
     codes.push(...inserted.map(r => r.code));
   }
+  if (codes.length !== quantity) throw new Error('Could not generate requested unique coupon codes');
   return codes;
 }
 ```
@@ -198,7 +238,7 @@ async function bulkGenerate(template: CouponTemplate, quantity: number): Promise
 - **Use single-use codes for targeted campaigns** — set usage limit to 1 per code when distributing unique codes via email to prevent sharing
 - **Validate at order creation, not just at cart** — re-check coupon validity (expiry, usage limits) when the order is actually placed to handle race conditions
 - **Soft-delete coupons** — deactivate rather than delete to preserve redemption history for accounting
-- **Track discount abuse** — if a customer has abandoned and recovered with a discount code three or more times, consider excluding them from discount campaigns
+- **Track discount abuse** — monitor abuse signals such as repeated code guessing, account cycling, unusual redemption velocity, and refund patterns; use proportionate rules and provide a review path rather than a fixed arbitrary threshold
 - **Cap maximum discount amounts** — for percentage coupons, set a maximum dollar discount to prevent runaway promotions (e.g., 20% off capped at $50)
 
 ## Common Pitfalls
@@ -206,7 +246,7 @@ async function bulkGenerate(template: CouponTemplate, quantity: number): Promise
 | Problem | Solution |
 |---------|----------|
 | Two customers redeem the last use simultaneously | Use atomic `UPDATE ... WHERE usage_count < usage_limit` and verify rowCount === 1 (custom builds); platforms handle this natively |
-| Coupon still valid after order cancellation | Decrement the usage count when an order is cancelled or refunded; Shopify does this automatically |
+| Coupon still valid after order cancellation | Decrement the usage count when an order is cancelled or refunded; platform behavior varies; verify the current provider's cancellation/refund semantics and apply the merchant's documented policy |
 | Per-customer limit bypassed with multiple accounts | Supplement customer-ID checks with email checks; for high-value campaigns, require verified phone numbers |
 | Bulk-generated codes collide with existing ones | Use `INSERT ... ON CONFLICT DO NOTHING` and regenerate collisions until target quantity is met |
 | Free-shipping coupon stacks with a percentage discount unexpectedly | Define your stacking policy explicitly; on Shopify, use the "Can be combined with" settings on each discount |

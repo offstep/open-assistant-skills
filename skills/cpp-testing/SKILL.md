@@ -325,3 +325,19 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
 
 - **Catch2**: header-only, expressive matchers
 - **doctest**: lightweight, minimal compile overhead
+
+## Sanitizer, reproducibility, and supply-chain controls
+
+- Run AddressSanitizer + UndefinedBehaviorSanitizer in one CI configuration; run ThreadSanitizer in a separate configuration because ASan and TSan are generally not compatible in the same binary.
+- Pin GoogleTest by a verified release/commit and verify downloaded source integrity. Avoid floating container tags for integration-test dependencies; pin image digests where practical.
+- Use deterministic seeds and record them for property-based/fuzz tests. Keep fuzz corpora free of secrets, customer data, and licensed/private payloads.
+- Never point integration/load tests at production databases, payment gateways, or third-party services without explicit authorization, a safe rate ceiling, synthetic data, and a stop plan.
+- The GoogleTest death-test mechanism and sanitizer availability vary by OS/compiler. Mark unsupported cases explicitly rather than silently skipping them and claiming coverage.
+- Test memory/lifetime boundaries, integer overflow, parser limits, malformed input, cancellation, concurrency races, and error paths—not only the happy path.
+
+## References consulted for this review
+
+- GoogleTest documentation: https://google.github.io/googletest/
+- CMake CTest documentation: https://cmake.org/cmake/help/latest/manual/ctest.1.html
+- Clang AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html
+- Clang ThreadSanitizer: https://clang.llvm.org/docs/ThreadSanitizer.html

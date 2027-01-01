@@ -1633,14 +1633,16 @@
       "title": "council",
       "version": "1.0.0",
       "path": "skills/council/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/council",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch10-council-perspective-independence"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "council-multi-model",
@@ -1648,14 +1650,16 @@
       "title": "council-multi-model",
       "version": "1.0.0",
       "path": "skills/council-multi-model/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/council-multi-model",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch10-codex-version-and-missing-adapter"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted. Adapter/test artifacts referenced by the skill are absent from this repository snapshot; upstream CLI pin 0.146.0 is last-tested, while 0.180.0 is the latest release checked on 2027-01-01."
     },
     {
       "id": "counterparty-channel-discipline",
@@ -1663,28 +1667,32 @@
       "title": "counterparty-channel-discipline",
       "version": "1.0.0",
       "path": "skills/counterparty-channel-discipline/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/counterparty-channel-discipline",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch10-counterparty-channel-policy"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "coupon-management",
       "name": "Coupon Management",
       "version": "1.0.0",
       "path": "skills/coupon-management/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/pricing-promotions",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (pricing-promotions); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch10-coupon-concurrency-idempotency"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (pricing-promotions); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "cpp-coding-standards",
@@ -1692,14 +1700,16 @@
       "title": "cpp-coding-standards",
       "version": "1.0.0",
       "path": "skills/cpp-coding-standards/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/cpp-coding-standards",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch10-cpp-lifetime-and-version"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "cpp-testing",
@@ -1707,28 +1717,32 @@
       "title": "cpp-testing",
       "version": "1.0.0",
       "path": "skills/cpp-testing/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "testing",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/cpp-testing",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch10-cpp-sanitizer-matrix"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "cross-sell-upsell-engine",
       "name": "Cross Sell Upsell Engine",
       "version": "1.0.0",
       "path": "skills/cross-sell-upsell-engine/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/marketing-growth",
-      "risk": "low",
+      "risk": "medium",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch10-crosssell-privacy-incrementality"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "crosspost",
@@ -1736,14 +1750,16 @@
       "title": "crosspost",
       "version": "1.0.0",
       "path": "skills/crosspost/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/crosspost",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch10-crosspost-publish-approval"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "csharp-testing",
@@ -1751,28 +1767,32 @@
       "title": "csharp-testing",
       "version": "1.0.0",
       "path": "skills/csharp-testing/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "testing",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/csharp-testing",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch10-csharp-framework-licensing"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
     {
       "id": "currency-hedging-management",
       "name": "Currency Hedging Management",
       "version": "1.0.0",
       "path": "skills/currency-hedging-management/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/payments-checkout",
-      "risk": "low",
+      "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch10-currency-hedging-risk"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted. Risk elevated to high: derivative/treasury and accounting guidance requires qualified review."
     },
     {
       "id": "customer-accounts",

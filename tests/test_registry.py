@@ -588,3 +588,73 @@ if __name__ == "__main__":
         migration = (clv2_root / "scripts" / "migrate-homunculus.sh").read_text(encoding="utf-8")
         self.assertIn('MODE="dry-run"', migration)
 
+
+    def test_batch_10_council_coupon_cpp_crosspost_and_fx_regressions(self):
+        """Guard batch 10's model independence, commerce, code and treasury safety fixes."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        council = read("council")
+        self.assertIn("simulated perspectives", council)
+        self.assertIn("not automatically independent", council)
+        self.assertIn("separate approval", council)
+
+        multi = read("council-multi-model")
+        self.assertIn("0.146.0", multi)
+        self.assertIn("0.180.0", multi)
+        self.assertIn("does not contain the referenced adapter implementation", multi)
+        self.assertIn("fail closed", multi)
+
+        counterparty = read("counterparty-channel-discipline")
+        self.assertIn("policy specification", counterparty)
+        self.assertIn("not an enforcement mechanism", counterparty)
+        self.assertIn("Do not persist raw group/channel content", counterparty)
+
+        coupon = read("coupon-management")
+        self.assertIn("crypto.randomInt", coupon)
+        self.assertIn("maxAttempts", coupon)
+        self.assertIn("findForUpdate", coupon)
+        self.assertIn("idempotent", coupon)
+        self.assertIn("Shopify Functions", coupon)
+        self.assertNotIn("Math.random", coupon)
+        self.assertNotIn("POST /v2/coupons", coupon)
+
+        cpp = read("cpp-coding-standards")
+        self.assertIn("C++20", cpp)
+        self.assertIn("C++23", cpp)
+        self.assertIn("std::string_view", cpp)
+        self.assertIn("non-owning", cpp)
+
+        cpp_test = read("cpp-testing")
+        self.assertIn("AddressSanitizer", cpp_test)
+        self.assertIn("ThreadSanitizer", cpp_test)
+        self.assertIn("separate configuration", cpp_test)
+        self.assertIn("synthetic data", cpp_test)
+
+        cross_sell = read("cross-sell-upsell-engine")
+        self.assertIn("server-side", cross_sell)
+        self.assertIn("randomized holdout", cross_sell)
+        self.assertIn("anti-dark-pattern", cross_sell)
+        self.assertNotIn("10–30% incremental revenue", cross_sell)
+        self.assertNotIn("REBUY_API_KEY", cross_sell)
+
+        crosspost = read("crosspost")
+        self.assertIn("exact content", crosspost)
+        self.assertIn("destination account", crosspost)
+        self.assertIn("explicitly approves", crosspost)
+
+        csharp = read("csharp-testing")
+        self.assertIn(".NET 10", csharp)
+        self.assertIn("xUnit v3", csharp)
+        self.assertIn("commercial-use licensing", csharp)
+        self.assertIn("EF Core InMemory", csharp)
+        self.assertIn("Testcontainers", csharp)
+
+        fx = read("currency-hedging-management")
+        self.assertIn("no universal annual-revenue threshold", fx)
+        self.assertIn("IFRS 9", fx)
+        self.assertIn("IAS 21", fx)
+        self.assertIn("I am not a financial advisor", fx)
+        self.assertNotIn("$500,000", fx)
+        self.assertNotIn("Hedge at least 50%", fx)
+

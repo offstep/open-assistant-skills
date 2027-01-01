@@ -724,3 +724,18 @@ Before marking C++ work complete:
 - [ ] Exceptions are custom types, thrown by value, caught by reference (E.14, E.15)
 - [ ] `'\n'` instead of `std::endl` (SL.io.50)
 - [ ] No magic numbers (ES.45)
+
+## Language-version and lifetime safety
+
+- Declare the project's required C++ standard in the build system and test the exact compiler/standard-library versions used in CI and production. Do not assume a feature is available because a compiler accepts the syntax as an extension.
+- `std::span` is C++20; `std::expected` and `std::print` are C++23 library features whose availability depends on the standard library implementation. Guard examples by the project's declared standard and feature-test macros.
+- `std::string_view`, `std::span`, iterators, and references are non-owning. Never return/store them beyond the lifetime of the referenced object; do not construct a view from a temporary string.
+- Prefer clear single ownership (`unique_ptr` or value semantics). Use `shared_ptr` only for genuine shared ownership, not as a default pointer type. Raw pointers/references should normally express non-owning access.
+- Do not use `volatile` for thread synchronization. Use atomics, mutexes, condition variables, or higher-level concurrency primitives with a documented memory-ordering model.
+- Validate lengths, integer conversions, allocation sizes, and indices at trust boundaries. Avoid signed overflow, unchecked narrowing, and unsafe parsing of untrusted input.
+- Core Guidelines are guidance, not a proof of safety. Combine code review with compiler warnings, static analysis, sanitizers, fuzzing, and threat modeling.
+
+## References consulted for this review
+
+- C++ Core Guidelines: https://github.com/isocpp/CppCoreGuidelines
+- C++ draft standard: https://eel.is/c++draft/

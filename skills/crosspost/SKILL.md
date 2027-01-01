@@ -123,3 +123,16 @@ Before delivering:
 - `brand-voice` for reusable source-derived voice capture
 - `content-engine` for voice capture and source shaping
 - `x-api` for X publishing workflows
+
+## Publication, rights, and platform safety
+
+- Drafting is the default. Do not publish, schedule, reply, delete, or message from a connected account unless the user explicitly approves the exact content, destination account, platform, timing, and action.
+- Verify current platform API access, rate limits, media specs, character limits, disclosures, branded-content rules, and account eligibility at execution time; do not rely on hard-coded platform limits.
+- Preserve attribution and rights for images, audio, clips, screenshots, testimonials, and quoted posts. Do not republish private messages or customer content without permission.
+- Remove private metadata and location details from media where appropriate. Do not expose customer identifiers, internal URLs, unpublished metrics, or credentials in captions or alt text.
+- Cross-posting is not verbatim duplication: adapt tone, links, accessibility text, media crop, and disclosure to each platform while preserving factual claims. Do not invent engagement results or platform-native features.
+
+## References consulted for this review
+
+- X API documentation: https://docs.x.com/x-api
+- Meta Content Publishing API: https://developers.facebook.com/docs/instagram-platform/content-publishing/

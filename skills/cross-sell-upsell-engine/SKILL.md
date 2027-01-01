@@ -3,7 +3,7 @@ version: 1.0.0
 name: cross-sell-upsell-engine
 description: "Recommend complementary and premium products at checkout, in cart, and post-purchase using purchase patterns, browsing history, and margin optimization"
 category: marketing-growth
-risk: safe
+risk: medium
 source: curated
 date_added: "2026-03-12"
 tags: [cross-sell, upsell, recommendations, aov]
@@ -17,11 +17,11 @@ difficulty: intermediate
 
 ## Overview
 
-Cross-sells and upsells generate 10–30% incremental revenue with minimal customer acquisition cost. Every major e-commerce platform has apps that handle the recommendation logic without custom code. The key decisions are: which placement to start with (PDP, cart, or post-purchase), what recommendation logic to use (manual bundles vs. algorithm-based), and how to avoid checkout friction. Start with one placement and measure before expanding.
+Cross-sells and upsells can increase order value in some catalogs, but results vary and are not automatically incremental. Choose placements and recommendation logic from customer needs, product compatibility, inventory, and measured evidence. Start with one bounded experiment and a holdout before expanding.
 
 ## When to Use This Skill
 
-- When average order value (AOV) is below industry benchmarks and you want to grow it without paid traffic
+- When customers have relevant complementary products and you want to test whether recommendations improve incremental contribution margin
 - When launching a new recommendation widget on PDP, cart, or checkout pages
 - When replacing a generic "You may also like" carousel with affinity-based personalization
 - When building a bundle builder or "complete the look" feature
@@ -34,14 +34,14 @@ Cross-sells and upsells generate 10–30% incremental revenue with minimal custo
 | Platform | Recommended Tool | Why |
 |----------|-----------------|-----|
 | **Shopify** | Rebuy (most powerful) or Frequently Bought Together | Rebuy uses AI-based recommendations with multiple placement types; FBT is simpler and cheaper for basic "people also bought" |
-| **Shopify (Plus)** | Rebuy + Shopify Functions | Shopify Functions allows custom cart transforms for bundle discounts |
+| **Shopify** | Verify current Rebuy app, Functions extension type, merchant plan, and checkout surface; discount functions and cart-transform functions have different capabilities |
 | **WooCommerce** | WooCommerce built-in cross-sell/upsell + YITH WooCommerce Frequently Bought Together | WooCommerce has native upsell and cross-sell fields on every product; YITH adds the "FBT" widget |
 | **BigCommerce** | Also Bought or Boost Commerce (App Marketplace) | Both integrate natively with BigCommerce product catalog |
 | **Custom / Headless** | Rebuy API or Recombee | Both offer recommendation APIs; Rebuy integrates directly with Shopify/BigCommerce backends |
 
 ### Step 2: Decide on placement — start with one
 
-| Placement | Expected AOV Lift | Conversion Risk | Start Here? |
+| Placement | Evidence to collect | Primary guardrail |
 |-----------|------------------|-----------------|-------------|
 | Product page (below Add to Cart) | Moderate | Low | Yes — best starting point |
 | Cart page (sidebar or bottom) | High | Low | Yes — high intent, low friction |
@@ -63,15 +63,15 @@ Cross-sells and upsells generate 10–30% incremental revenue with minimal custo
 3. Go to **Rebuy → Product Page Widgets** to add a "Frequently Bought Together" widget below the Add to Cart button
 4. Go to **Rebuy → Post-Purchase Offers** to add a one-click upsell on the order confirmation page
 5. Rebuy uses Shopify's order history to compute co-purchase affinity automatically — no manual configuration needed
-6. To create manual bundles: go to **Rebuy → Data Sources → Manual Recommendations** and pair specific products
+6. Create manual bundles in the currently supported vendor UI or catalog workflow; verify the present menu and permissions
 
 **Using Frequently Bought Together (simpler, cheaper):**
 
 1. Install from the Shopify App Store
 2. The app automatically analyzes order history to suggest product pairs
-3. Review auto-generated bundles under **FBT → Bundles** and remove irrelevant pairs
+3. Review generated bundle candidates in the current app UI and remove irrelevant or incompatible pairs
 4. Configure the widget appearance to match your theme
-5. Set a bundle discount (optional) — 5–10% off when both products are added together
+5. Set a bundle discount (optional) — a margin-safe discount tested against a holdout
 
 **For post-purchase upsells on Shopify:**
 - Use **ReConvert** or **CartHook** for post-purchase one-click upsell pages
@@ -119,7 +119,8 @@ Use Rebuy's API or Recombee for headless storefronts:
 ```typescript
 // Fetch recommendations from Rebuy for a given product
 const response = await fetch(
-  `https://rebuyengine.com/api/v1/products/recommended?key=${REBUY_API_KEY}&shopify_product_ids=${productId}&limit=4`
+  // Use the vendor's documented server-side SDK/authentication; do not put credentials in a URL.
+  const response = await rebuyServerClient.getRecommendations({ productId, limit: 4 });
 );
 const { data } = await response.json();
 ```
@@ -149,8 +150,8 @@ async function computeProductAffinity() {
 
 ### Step 4: Configure pricing and discount strategy
 
-- **Bundle discounts**: 5–10% off when both products are added together — enough to motivate, not enough to erode margin
-- **Upsell price range**: show upsells priced 10–50% above the current product; upsells above 2× the original price rarely convert
+- **Bundle discounts**: a discount only when the post-discount contribution margin remains positive and a holdout shows incremental benefit
+- **Upsell price range**: choose price points from product value, compatibility, customer research, and measured contribution margin; there is no universal percentage or 2× conversion cutoff
 - **Checkout recommendations**: limit to 1–2 low-cost add-ons (under $30) — multiple recommendations at checkout increase abandonment
 - **Post-purchase offers**: these can be higher-priced since the customer is already in a buying mindset
 
@@ -160,17 +161,17 @@ Track these metrics weekly in your recommendation app's analytics:
 
 | Metric | Target | Where to Find |
 |--------|--------|---------------|
-| Recommendation CTR | 8–15% (PDP), 15–25% (cart) | Rebuy → Analytics, FBT → Reports |
-| Orders with recommended item added | 5–15% of all orders | App dashboard → Attach rate |
-| AOV lift from recommendations | $5–$20 depending on catalog | Compare AOV of orders with/without recommendation clicks |
+| Recommendation CTR | Establish a store-specific baseline; no universal target | Reconcile events to actual product additions and orders |
+| Incremental orders/contribution | Estimate via randomized holdout, not an industry percentage | Refunds, returns, support and margin |
+| Incremental contribution margin | Estimate with randomized holdout and order-level costs | Avoid comparing clickers with non-clickers (selection bias) |
 
 ## Best Practices
 
 - **Exclude out-of-stock items from recommendations** — always — nothing is more frustrating than clicking a recommendation that is unavailable (Rebuy and most apps handle this automatically)
-- **Start with 3–4 recommendations max** — showing more products creates decision paralysis and reduces CTR
+- **Start with a small relevant set** — test the number of options and monitor choice overload, accessibility, and conversion
 - **Manual overrides for new products** — new SKUs have no purchase history; manually configure them as recommended alongside bestsellers for the first 30 days (all major apps have manual override)
 - **Refresh auto-recommendations after seasonal changes** — purchasing patterns shift; review recommendations quarterly
-- **Track recommendation attribution separately** — tag orders where a recommended item was added so you can measure true incremental AOV
+- **Measure incrementality separately** — tag exposure and additions, then compare with a randomized holdout; attribution alone is not causal
 
 ## Common Pitfalls
 

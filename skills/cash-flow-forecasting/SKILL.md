@@ -47,7 +47,7 @@ Before building a forecast, gather 12 months of actuals. Here is where to find t
 5. **Export orders:** Go to **Orders → Export** — download all orders with financial data; use this to build a detailed spreadsheet model
 
 **Shopify Payments cash timing:**
-- Standard payout: 2–3 business days after the transaction
+- Use the account-specific payout schedule shown in the merchant dashboard; timing varies by region, account history, reserves, and risk review
 - After confirming your payout schedule in **Finances → Payout schedule**, build this lag into your inflow model
 
 ---
@@ -77,16 +77,16 @@ The most important step is understanding the lag between when revenue is earned 
 
 | Channel | Typical Cash Lag | Notes |
 |---------|-----------------|-------|
-| Shopify Payments (credit card) | 2–3 business days | Set in Shopify under Finances → Payout schedule |
+| Shopify Payments (credit card) | Account-specific | Verify actual payout schedule and reserves in Shopify Finance for this merchant entity |
 | Stripe (direct) | 2 business days | Configurable; can be daily |
 | PayPal | 1–3 business days | New accounts may have longer holds |
-| Amazon FBA | 14 days | Bi-weekly disbursements; check Seller Central → Payments |
-| Amazon FBM | 14 days | Same bi-weekly schedule |
+| Amazon FBA | Account/marketplace-specific | Verify current disbursement schedule, reserve, and settlement report in Seller Central |
+| Amazon FBM | Account/marketplace-specific | Verify current seller disbursement terms and any reserve/hold |
 | eBay Managed Payments | 2 business days | Check eBay Payments dashboard |
-| Walmart Marketplace | 14 days | Monthly disbursement cycle |
+| Walmart Marketplace | Account/marketplace-specific | Verify current payout cycle and settlement report in Seller Center |
 | Wholesale / Net-30 | 30 days | Invoice date to expected payment |
-| Wholesale / Net-60 | 60 days | Factor in 2–5% bad debt rate |
-| Buy Now Pay Later (Afterpay, Klarna) | 2–3 business days | BNPL providers pay merchant immediately; no customer lag |
+| Wholesale / Net-60 | Contractual due date plus actual payment behavior | Use receivables aging and customer-specific default assumptions; do not use a universal bad-debt rate |
+| Buy Now Pay Later | Provider/merchant-agreement-specific | Model settlement schedule, reserves, fees, refunds, and disputes from the actual provider account |
 
 **Build this timing into your cash inflow schedule:** For each week's projected revenue, create a separate row showing when that cash actually arrives. Revenue earned this week from Amazon arrives in the week two weeks from now.
 
@@ -116,7 +116,7 @@ OPERATING OUTFLOWS
   - Platform/software subscriptions
   - Rent & facilities
   - Customer refunds (process in same week issued)
-  - Sales tax remittances (quarterly — schedule known dates)
+  - Sales tax/VAT remittances (use the entity's jurisdiction-specific filing frequency and due dates)
 
 NET WEEKLY CASH FLOW
 CLOSING CASH BALANCE
@@ -134,12 +134,12 @@ Run three scenarios:
 | Scenario | Revenue Assumption | Purpose |
 |----------|-------------------|---------|
 | **Base case** | Current trajectory (prior 4-week average) | Day-to-day planning |
-| **Bear case** | 70–75% of base case revenue | Stress test; answers "how long can we survive?" |
+| **Bear case** | a downside case derived from actual demand/cost drivers; 70–75% is illustrative only | Stress test; answers "how long can we survive?" |
 | **Bull case** | 120–125% of base case revenue | Upside planning; "can we fund the growth?" |
 
 **Critical rule:** In the bear case, reduce inflows by the revenue shortfall percentage but do NOT reduce fixed outflows (payroll, rent, software). Only variable costs (COGS, marketing, variable fulfillment) should scale with revenue. This is the most common forecasting mistake — in a revenue downturn, fixed costs remain, which dramatically worsens cash position.
 
-**Runway calculation:** Find the first week in the bear case where the Closing Cash Balance reaches your minimum viable cash threshold (typically 4–6 weeks of fixed operating costs). The number of weeks until that point is your runway under the bear case.
+**Runway calculation:** Find the first week in the bear case where the Closing Cash Balance reaches your minimum viable cash threshold (a minimum liquidity threshold approved for this business based on volatility and obligations; 4–6 weeks is illustrative only). The number of weeks until that point is your runway under the bear case.
 
 ### Step 5: Connect to live data for automatic updates
 
@@ -171,7 +171,7 @@ These tools connect to your bank, payment processors, and ecommerce platforms to
 - **Model Amazon payment timing explicitly** — Amazon bi-weekly disbursements are the single largest source of cash timing surprises for marketplace sellers; map the exact disbursement dates for the next 13 weeks
 - **Build a minimum viable cash threshold** — define the minimum cash balance needed to operate; alert yourself when the forecast shows cash approaching this floor
 - **Track the ad spend cash outflow date, not the spend date** — Meta and Google bill monthly or when a threshold is reached; the credit card payment date is when cash leaves, not when impressions run
-- **Schedule tax remittances as known outflows** — sales tax remittances, quarterly estimated income taxes, and VAT payments are predictable; put them on the calendar in the model
+- **Schedule tax remittances as known outflows** — sales tax remittances, income-tax installments, payroll taxes, sales-tax/VAT remittances, and other statutory payments follow jurisdiction- and entity-specific schedules; verify the calendar
 
 ## Common Pitfalls
 
@@ -184,6 +184,16 @@ These tools connect to your bank, payment processors, and ecommerce platforms to
 | Single-point estimate only | Always run base and bear scenarios; a model showing only the base case gives false confidence |
 | Missing one-time outflows | Tax payments, insurance renewals, software annual contracts, and trade show expenses are predictable; add them to a forward calendar and populate the model |
 
+## Forecast integrity, tax, and payment controls
+
+- Distinguish booked revenue from cash collected. Model invoice dates, actual payment terms, marketplace reserves, refunds, chargebacks, processor fees, payout delays, supplier deposits, inventory, payroll, debt service, taxes, and owner distributions on their real cash dates.
+- Payout schedules for Shopify, Amazon, Walmart, PayPal, BNPL providers, and card processors vary by country, account history, risk review, reserve, bank holidays, and merchant agreement. Use account-specific payout reports, not fixed timing assumptions from a generic table.
+- Net-30/60 bad-debt rates, tax remittance frequency, seasonal demand, bear/base/bull percentages, and minimum cash reserves are business-specific assumptions. Calibrate them to actual receivables aging, jurisdictional tax calendar, sales seasonality, contract terms, and risk appetite; label scenario multipliers as illustrative.
+- Separate VAT/sales tax collected from revenue and cash available for operations. Tax registration, filing frequency, tax point, payroll, withholding, and remittance rules depend on jurisdiction and entity; validate dates/amounts with a qualified accountant or tax professional.
+- Undrawn credit facilities are not cash on hand. Separate restricted/reserved balances, customer deposits, gift-card liabilities, marketplace reserves, and available bank cash. Model FX conversion and settlement currency explicitly.
+- A 13-week rolling forecast is a useful operating tool, not a guarantee. Update actuals weekly, compare forecast vs actual, document driver changes, and run downside sensitivities on sales, gross margin, payment delay, refunds, and supplier disruption.
+- Read-only bank feeds and financial connectors require explicit account authorization and least-privilege scopes. Never ask for passwords or store raw bank credentials; do not initiate transfers, payouts, loans, or vendor payments without separate explicit approval.
+- A runway figure is scenario-dependent. Do not treat 4–6 weeks of fixed costs or any other reserve as universal; define minimum liquidity from contractual obligations, volatility, funding access, and business risk.
 ## Related Skills
 
 - @ecommerce-budgeting-forecasting

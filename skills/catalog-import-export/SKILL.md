@@ -154,21 +154,27 @@ For headless storefronts, build a pipeline that validates, transforms, and upser
 import { z } from 'zod';
 import { parse } from 'csv-parse';
 import { createReadStream } from 'fs';
+import { realpath, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { realpath, stat } from 'node:fs/promises';
+import path from 'node:path';
 
 // Define and validate the import schema
 const productRowSchema = z.object({
   handle: z.string().min(1).regex(/^[a-z0-9-]+$/, 'Handle must be lowercase alphanumeric with hyphens'),
   title: z.string().min(1).max(255),
-  price: z.coerce.number().positive(),
+  price: z.string().regex(/^\d+(?:\.\d{1,2})?$/, 'Use a decimal price string'),
   sku: z.string().min(1),
-  inventory_quantity: z.coerce.number().int().min(0).default(0),
-  image_url: z.string().url().optional(),
+  inventory_quantity: z.coerce.number().int().min(0).optional(),
+  image_url: z.string().url().refine((value) => new URL(value).protocol === 'https:', 'HTTPS image URL required').optional(),
 });
+type ProductImportRow = z.infer<typeof productRowSchema>;
 
 // Stream-parse large CSV files without loading into memory
 export async function* parseCatalogCsv(filePath: string) {
-  const parser = createReadStream(filePath).pipe(
-    parse({ columns: true, skip_empty_lines: true, trim: true })
+  const safePath = await resolveApprovedImportPath(filePath);
+  const parser = createReadStream(safePath).pipe(
+    parse({ columns: true, skip_empty_lines: true, trim: true, max_record_size: 1_000_000 })
   );
   let rowIndex = 2;
   for await (const rawRow of parser) {
@@ -188,7 +194,7 @@ export async function runCatalogImport(filePath: string) {
   for await (const { row, data, errors: rowErrors } of parseCatalogCsv(filePath)) {
     if (rowErrors) { errors.push({ row, errors: rowErrors }); continue; }
     // Upsert by handle — re-running the same file won't create duplicates
-    await db.products.upsert({ where: { handle: data!.handle }, create: data!, update: data! });
+    await db.products.upsert({ where: { handle: data!.handle }, create: data!, update: buildExplicitPatch(data!) });
     processed++;
   }
 
@@ -264,9 +270,40 @@ After importing:
 | Inventory reset to 0 after product import | Keep inventory out of the product import CSV if you manage it separately; most platforms let you skip inventory columns |
 | Google feed rejected by Merchant Center | Verify required fields: `id`, `title`, `description`, `link`, `image_link`, `availability`, `price`, `brand`, `gtin` or `mpn` |
 
+## Import security, data integrity, and feed compliance
+
+- Treat supplier CSVs, XML, ZIPs, images, and product descriptions as untrusted. Enforce file-size, row-count, decompression, timeout, and memory limits; validate file signatures and encoding; reject path traversal, symlink escapes, ZIP bombs, XXE, and malformed rows.
+- Resolve import paths within an approved staging directory. Never accept arbitrary filesystem paths from users or read secrets/config files as part of an import.
+- Validate image URLs before server-side fetching: require HTTPS, allowlist approved hostnames, block private/link-local/loopback IPs, revalidate DNS and every redirect hop, and set strict timeouts/size limits to prevent SSRF.
+- Use a dry-run preview and field-level diff before any bulk import. Missing columns must mean 'leave unchanged' unless the user explicitly selected a clearing operation; never default absent inventory to zero or overwrite prices/stock silently.
+- Use decimal-safe money representation and explicit currency. Avoid JavaScript floating-point arithmetic for prices; validate positive minor-unit integers or decimal strings according to currency exponent and platform schema.
+- Enforce unique SKU/variant/handle constraints, valid product/variant references, quantity limits, and idempotent batch IDs. Use transactions or staged batches, checkpoints, rollback/reconciliation, and a backup before destructive catalog or inventory updates.
+- CSV quoting does not prevent spreadsheet formula injection. Neutralize exported cells beginning with `=`, `+`, `-`, `@`, tab, or carriage return according to the target spreadsheet format; escape HTML on storefront rendering.
+- Product images and descriptions must be owned or licensed for the intended use. Do not copy supplier/customer media into public feeds without rights.
+- Validate Google Merchant Center feeds against current required attributes for the target country/product category. Ensure price, currency, availability, shipping, tax, landing-page content, and identifiers match the live product page; a syntactically valid XML file is not necessarily policy-compliant.
+- Obtain explicit approval before committing large imports, changing live inventory/prices, exporting personal data, or scheduling recurring syncs. Produce an audit report of inserted, updated, skipped, and rejected rows.
 ## Related Skills
 
 - @variant-matrix
 - @product-data-modeling
 - @multi-warehouse
 - @product-content-enrichment
+
+
+```typescript
+// Resolve an import file only inside a dedicated staging directory; enforce a file-size cap.
+async function resolveApprovedImportPath(input: string): Promise<string> {
+  const root = await realpath(process.env.CATALOG_IMPORT_STAGING_DIR!);
+  const candidate = await realpath(path.resolve(root, input));
+  const relative = path.relative(root, candidate);
+  if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Import path escapes staging directory');
+  const info = await stat(candidate);
+  if (!info.isFile() || info.size > 20 * 1024 * 1024) throw new Error('Invalid or oversized import file');
+  return candidate;
+}
+
+function buildExplicitPatch(data: ProductImportRow) {
+  return Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined));
+}
+
+```

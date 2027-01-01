@@ -911,56 +911,64 @@
       "name": "Cart Logic",
       "version": "1.0.0",
       "path": "skills/cart-logic/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/payments-checkout",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch06-cart-storefront-version-integrity"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "cart-recovery-sms",
       "name": "Cart Recovery Sms",
       "version": "1.0.0",
       "path": "skills/cart-recovery-sms/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/marketing-growth",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch06-sms-consent-suppression"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "cash-flow-forecasting",
       "name": "Cash Flow Forecasting",
       "version": "1.0.0",
       "path": "skills/cash-flow-forecasting/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/data-analytics",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch06-cash-forecast-assumption-safety"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "catalog-import-export",
       "name": "Catalog Import Export",
       "version": "1.0.0",
       "path": "skills/catalog-import-export/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/catalog-inventory",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (catalog-inventory); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch06-catalog-import-ssrf-formula"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (catalog-inventory); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "change-impact",
@@ -968,42 +976,48 @@
       "title": "change-impact",
       "version": "1.0.0",
       "path": "skills/change-impact/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/change-impact",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch06-change-impact-read-only"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "chargeback-management-prevention",
       "name": "Chargeback Management Prevention",
       "version": "1.0.0",
       "path": "skills/chargeback-management-prevention/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/payments-checkout",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch06-chargeback-vamp-ce3-integrity"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "checkout-flow-optimization",
       "name": "Checkout Flow Optimization",
       "version": "1.0.0",
       "path": "skills/checkout-flow-optimization/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/payments-checkout",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch06-checkout-extensibility-express"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "ci-cd-quality-gates",
@@ -1025,14 +1039,16 @@
       "title": "cisco-ios-patterns",
       "version": "1.0.0",
       "path": "skills/cisco-ios-patterns/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "software-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/cisco-ios-patterns",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch06-cisco-change-approval"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "ck",
@@ -1040,14 +1056,16 @@
       "title": "ck",
       "version": "1.0.0",
       "path": "skills/ck/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/ck",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch06-ck-command-injection-forget"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "click-path-audit",
@@ -1055,14 +1073,16 @@
       "title": "click-path-audit",
       "version": "1.0.0",
       "path": "skills/click-path-audit/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/click-path-audit",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch06-click-audit-destructive-action"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 06 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "clickhouse-io",

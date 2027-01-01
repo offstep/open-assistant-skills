@@ -336,5 +336,68 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("const res = await fetch", cart)
 
 
+    def test_batch_06_financial_messaging_and_operational_regressions(self):
+        """Guard checkout/cart, SMS, finance, imports, and infrastructure safety."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        cart = read("cart-logic")
+        self.assertIn("2026-10", cart)
+        self.assertNotIn("2024-01", cart)
+        self.assertIn("explicit merge rules", cart)
+        self.assertIn("Discount Functions", cart)
+        self.assertIn("userErrors", cart)
+
+        sms = read("cart-recovery-sms")
+        self.assertIn("channel-specific", sms)
+        self.assertIn("A2P 10DLC", sms)
+        self.assertIn("STOP", sms)
+        self.assertNotIn("20–35% recovery rates", sms)
+
+        cash = read("cash-flow-forecasting")
+        self.assertIn("account-specific payout", cash)
+        self.assertIn("jurisdiction-specific", cash)
+        self.assertIn("Undrawn credit facilities are not cash", cash)
+        self.assertNotIn("BNPL providers pay merchant immediately", cash)
+
+        catalog = read("catalog-import-export")
+        self.assertIn("resolveApprovedImportPath", catalog)
+        self.assertIn("createReadStream(safePath)", catalog)
+        self.assertIn("max_record_size", catalog)
+        self.assertIn("formula injection", catalog)
+        self.assertIn("inventory_quantity: z.coerce.number().int().min(0).optional()", catalog)
+
+        impact = read("change-impact")
+        self.assertIn("read-only by default", impact)
+        self.assertIn("separately authorizes", impact)
+
+        chargeback = read("chargeback-management-prevention")
+        self.assertIn("Visa's VAMP", chargeback)
+        self.assertIn("CE 3.0", chargeback)
+        self.assertIn("only eligible Shop Pay orders", chargeback)
+        self.assertNotIn("above 1% (Visa)", chargeback)
+
+        checkout = read("checkout-flow-optimization")
+        self.assertIn("ExpressCheckoutElement", checkout)
+        self.assertIn("checkout.liquid", checkout)
+        self.assertIn("Google Optimize was sunset in 2023", checkout)
+        self.assertNotIn("PaymentRequestButtonElement, useStripe", checkout)
+
+        cisco = read("cisco-ios-patterns")
+        self.assertIn("explicit change authorization", cisco)
+        self.assertIn("configuration backup", cisco)
+        self.assertIn("write erase", cisco)
+
+        ck = read("ck")
+        self.assertIn("argv array", ck)
+        self.assertIn("obtain confirmation before deletion", ck)
+        self.assertIn("path traversal", ck.lower())
+
+        click = read("click-path-audit")
+        self.assertIn("synthetic accounts", click)
+        self.assertIn("Do not submit real payments", click)
+        self.assertIn("Do not click delete", click)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

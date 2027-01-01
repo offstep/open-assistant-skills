@@ -17,14 +17,14 @@ difficulty: intermediate
 
 ## Overview
 
-SMS cart abandonment recovery consistently achieves 20–35% recovery rates — typically 3–5× higher than email — because text messages are read within 3 minutes of delivery for 90% of recipients. The key is a properly timed sequence (not spam), deep personalization using cart contents, and bulletproof TCPA/GDPR compliance. Most merchants should use a dedicated SMS app rather than building custom infrastructure.
+SMS cart recovery can be useful for customers who have explicitly opted in, but response and recovery rates vary by market, audience, and offer. Use a permission-based, low-frequency flow and measure incremental margin, complaints, and opt-outs; no read/recovery rate is guaranteed.
 
 > **Note:** For multi-channel cart recovery (email + SMS + push), see @cart-abandonment-recovery. This skill focuses on SMS-only recovery.
 
 ## When to Use This Skill
 
-- When email-only cart recovery sequences plateau below a 10% recovery rate
-- When launching SMS as a new marketing channel and cart recovery is the highest-ROI starting point
+- When a measured, consent-compliant email recovery flow has a documented performance gap and an SMS test is justified
+- When evaluating SMS as a new marketing channel and the business has approved the compliance, margin, and customer-experience case
 - When re-platforming to a new SMS provider and need to rebuild flows
 - When A/B testing recovery channels to find the optimal message mix
 
@@ -51,9 +51,9 @@ TCPA (US) requires express written consent before sending marketing SMS. Build t
 
 1. Install Postscript from the Shopify App Store
 2. Go to **Postscript → Opt-in Tools → Checkout Opt-in**
-3. Postscript automatically adds a compliant SMS opt-in checkbox to your Shopify checkout with the required TCPA disclosure text
+3. Use a supported checkout extension/surface for a separate, optional marketing-SMS consent checkbox. Review and approve the exact disclosure text; installing the app does not automatically establish compliance
 4. Enable **Keyword Opt-in** under **Opt-in Tools → Keywords** — customers can text your keyword to subscribe
-5. Postscript handles STOP/HELP responses, quiet hours, and consent storage automatically
+5. Configure and test STOP/HELP, suppression sync, quiet hours, and consent records in the actual account; verify behavior end-to-end rather than assuming it is enabled
 
 **Using Attentive:**
 
@@ -70,7 +70,7 @@ TCPA (US) requires express written consent before sending marketing SMS. Build t
 
 1. Install SMSBump plugin from WordPress plugin directory
 2. Go to **SMSBump → Opt-in → Checkout Opt-in** and enable the checkout checkbox with TCPA language
-3. Configure quiet hours under **SMSBump → Settings → Compliance** — enforce 8am–9pm in recipient timezone
+3. Configure quiet hours using the recipient's local timezone and the strictest applicable local/provider rule; 8 a.m.–9 p.m. is not a universal global rule
 4. Go to **SMSBump → Automations → Cart Abandonment** and enable the abandonment flow
 
 ---
@@ -85,21 +85,21 @@ TCPA (US) requires express written consent before sending marketing SMS. Build t
 
 ### Step 3: Build the cart recovery sequence
 
-Use your SMS platform's automation builder. The optimal 3-message sequence:
+Use your SMS platform's automation builder. A testable starting sequence (timing and message count must be tested and comply with consent/frequency rules):
 
 **Message 1 — Reminder (20–30 minutes after abandonment)**
 - No discount — most recoveries happen here without one
 - Include the product name and a direct checkout link
-- Example: "Hi [First Name], you left [Product Name] in your cart. Complete your order: [link] Reply STOP to opt out."
+- Example: "Hi [First Name], you left items in your cart. Review your saved checkout here: [approved link]. Reply STOP to opt out."
 
 **Message 2 — Social proof or urgency (60 minutes)**
 - Reference low stock or popularity
-- Example: "[Product Name] is almost gone — only 3 left. Your cart is saved: [link] Reply STOP to opt out."
+- Example: "Your saved checkout is still available: [approved link]. Reply STOP to opt out."
 
 **Message 3 — Discount (24 hours)**
 - Only for carts above your minimum threshold (recommend $50+)
 - Use a unique single-use code
-- Example: "Last chance, [First Name]! Use [CODE] for 10% off before your cart expires. Checkout: [link] Reply STOP to opt out."
+- Example: "If a merchant-approved offer is available, show its exact terms and expiry here: [approved link]. Reply STOP to opt out."
 
 **Configuration in Postscript:**
 1. Go to **Postscript → Automations → New Automation → Checkout Abandoned**
@@ -132,10 +132,10 @@ Use your SMS platform's automation builder. The optimal 3-message sequence:
 
 ## Best Practices
 
-- **Capture phone number before payment** — on Shopify, Postscript captures the phone number at checkout step 1 so you can recover even if the customer never completes payment
-- **Enforce quiet hours** — Postscript, Attentive, and SMSBump all enforce this automatically; verify it is enabled in settings (8am–9pm recipient local time)
+- **Separate phone capture from marketing consent** — collect only required checkout details; an optional marketing-SMS opt-in must be separate, unbundled, and recorded
+- **Enforce quiet hours** — configure and test provider settings against the recipient's local time and applicable state/country restrictions
 - **Keep messages under 160 characters** — longer messages split into multiple SMS and increase cost
-- **Always include STOP opt-out** — required by TCPA; all major SMS apps include this automatically
+- **Provide and process opt-out instructions** — configure STOP/HELP and suppression according to carrier/provider rules; test actual delivery and suppression
 - **Set a 7-day suppression after a completed sequence** — if a customer abandons again right after a recovery sequence, give them space
 
 ## Common Pitfalls
@@ -143,12 +143,22 @@ Use your SMS platform's automation builder. The optimal 3-message sequence:
 | Problem | Solution |
 |---------|----------|
 | SMS sent after order placed | Ensure each message step has "Order Not Placed" condition enabled in your automation |
-| Anonymous cart abandonment not captured | Postscript and Attentive capture phone at checkout step 1; enable this in your checkout settings |
+| Anonymous cart abandonment not captured | collect a number only where the checkout/platform permits it, and keep marketing consent separate from transaction contact data |
 | Customers learn to abandon for discounts | Never discount on messages 1 or 2; skip discounts for repeat customers |
 | Carrier filtering (messages not delivered) | Avoid all-caps, free link shorteners, and excessive punctuation; use your platform's verified sending number |
 | High opt-out rate after first message | Message is too aggressive or cart value threshold is too low; raise the threshold and soften copy |
-| TCPA lawsuit exposure | Use your SMS platform's built-in compliance tools; never import phone numbers without proof of explicit consent |
+| TCPA lawsuit exposure | Use provider compliance tools plus legal review; never import phone numbers without auditable channel-specific consent and source records |
 
+## SMS consent, carrier policy, and suppression controls
+
+- Capturing a phone number for shipping or account service is not consent to marketing SMS. Keep transactional and marketing consent separate, optional, unbundled from purchase, and recorded with the exact disclosure, source, timestamp, jurisdiction, and campaign.
+- For US marketing texts, obtain the legally required prior express written consent where applicable and comply with TCPA/FCC rules, state mini-TCPA laws, carrier policies, and provider terms. International requirements differ; get jurisdiction-specific review before launch.
+- Register US long-code messaging under A2P 10DLC where required; complete toll-free verification or sender-ID registration as applicable. Use the approved brand/campaign, message samples, and sender identity; registration does not itself prove recipient consent.
+- Process STOP and other recognized opt-out keywords promptly across all connected systems; maintain a central suppression list. Handle HELP, confirmation messages, frequency disclosures, message/data-rate disclosures, and terms/privacy links according to provider and carrier requirements.
+- Schedule only within the recipient's local permitted hours and any stricter state/provider rules. 8 a.m.–9 p.m. is not a universal global safe harbor; resolve timezone reliably and suppress when unknown if policy requires.
+- Postscript, Attentive, Klaviyo, SMSBump, and Twilio provide tools, not a guarantee of legal compliance. Verify current opt-in surfaces, checkout extensibility, consent synchronization, STOP/HELP behavior, and quiet-hour settings in the actual merchant account.
+- Do not send messages containing false scarcity, unverified stock counts, fake cart expiry, or unsupported shipping promises. Use approved checkout links with safe domains and avoid exposing raw cart tokens or sensitive order details in SMS.
+- Measure incremental margin, opt-out/complaint rates, delivery failures, and customer experience with holdouts where possible. Published read/recovery-rate claims are not guaranteed results for this store.
 ## Related Skills
 
 - @cart-abandonment-recovery

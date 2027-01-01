@@ -17,11 +17,11 @@ difficulty: intermediate
 
 ## Overview
 
-Checkout abandonment averages 70% across ecommerce. The biggest friction points — too many form fields, no guest checkout, hidden fees revealed late, and no express payment options — are all fixable through platform settings and apps without custom code. Best-in-class stores achieve 50–60% checkout completion by applying a handful of high-impact changes.
+Checkout abandonment benchmarks vary by device, traffic source, product, geography, and methodology. Diagnose the store's own funnel before changing checkout; some improvements require supported platform extensions or code, and no completion rate is universal.
 
 ## When to Use This Skill
 
-- When checkout abandonment rate exceeds 70% and you need to diagnose the cause
+- When checkout abandonment materially exceeds the store's own comparable baseline
 - When redesigning checkout as part of a storefront rebuild
 - When integrating express checkout (Apple Pay, Google Pay, PayPal Express) into an existing flow
 - When A/B testing checkout layout changes
@@ -33,7 +33,7 @@ Checkout abandonment averages 70% across ecommerce. The biggest friction points 
 | Platform | Checkout Control Level | Best Optimization Approach |
 |----------|----------------------|---------------------------|
 | **Shopify** | Limited (Shopify controls the core flow) | Use Checkout Extensibility apps + Settings to configure; no custom HTML/CSS without Plus |
-| **Shopify Plus** | Full control via Checkout Extensibility | Use checkout.liquid customizations + Shopify Functions + checkout extension apps |
+| **Shopify Plus** | Use supported Checkout Extensibility APIs/app blocks; legacy checkout.liquid customizations are sunset for modern checkout surfaces |
 | **WooCommerce** | Full control | Configure settings + use checkout optimization plugins |
 | **BigCommerce** | Moderate control via Stencil theme | Theme customization + One Page Checkout configuration |
 | **Custom / Headless** | Full control | Build optimized flow using Stripe Elements or platform Storefront API |
@@ -51,8 +51,8 @@ Checkout abandonment averages 70% across ecommerce. The biggest friction points 
 
 **Enable express checkout buttons:**
 1. Go to **Settings → Payments**
-2. Under **Wallets**, enable **Shop Pay**, **Apple Pay**, **Google Pay**, and **Meta Pay**
-3. Shop Pay has the highest conversion rate of any express payment method on Shopify — enable it first
+2. Under **Wallets**, enable only the wallet/payment methods supported by the merchant's account, country, currency, and customer device (for example Shop Pay, Apple Pay, Google Pay, or PayPal where eligible)
+3. Measure express payment methods on the store's own eligible traffic; do not assume one wallet is universally highest-converting
 4. Go to **Online Store → Themes → Customize** and add express checkout buttons to your cart page and product pages
 
 **Enable address autocomplete:**
@@ -81,7 +81,7 @@ Go to **Settings → Checkout** and disable **Order notes** unless your store ac
 
 **Enable address autocomplete:**
 1. Install **WooCommerce Address Autocomplete** by DHL or use **Google Places Autocomplete for WooCommerce** from the WordPress plugin repository
-2. Enter your Google Places API key in the plugin settings — this reduces address form completion time by ~40%
+2. Enter your Google Places API key in the plugin settings — this may reduce manual entry for supported addresses; measure the effect and follow Google Places billing, privacy, and data-use terms
 
 **Remove unnecessary checkout fields:**
 1. Go to **WooCommerce → Settings → Advanced → Checkout** or use a field editor plugin
@@ -122,34 +122,32 @@ Go to the **BigCommerce App Marketplace** and search for checkout optimization. 
 For headless storefronts, build the checkout with these high-impact patterns:
 
 **Express checkout buttons (highest priority):**
-Place express checkout buttons at the top of the checkout page — above the form — so Apple Pay and Google Pay users can complete in two taps. Use Stripe's `PaymentRequestButton` element:
+Place eligible express checkout methods in a clear, accessible position so supported customers can complete checkout with fewer steps. Use Stripe's current `ExpressCheckoutElement` (the legacy `PaymentRequestButtonElement` is deprecated):
 
 ```jsx
-import { PaymentRequestButtonElement, useStripe } from '@stripe/react-stripe-js';
-import { useState, useEffect } from 'react';
+import { ExpressCheckoutElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import { useState } from 'react';
 
-function ExpressCheckout({ cart }) {
+// Render inside an <Elements> provider configured with a server-created PaymentIntent clientSecret.
+function ExpressCheckout() {
   const stripe = useStripe();
-  const [paymentRequest, setPaymentRequest] = useState(null);
+  const elements = useElements();
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!stripe) return;
-    const pr = stripe.paymentRequest({
-      country: 'US',
-      currency: 'usd',
-      total: { label: 'Total', amount: Math.round(cart.total * 100) },
-      requestPayerName: true,
-      requestPayerEmail: true,
-      requestShipping: true,
-    });
-    pr.canMakePayment().then(result => {
-      if (result) setPaymentRequest(pr);
-    });
-  }, [stripe, cart.total]);
+  if (!stripe || !elements) return null;
 
-  return paymentRequest
-    ? <PaymentRequestButtonElement options={{ paymentRequest }} />
-    : null;
+  return (
+    <>
+      <ExpressCheckoutElement onConfirm={async () => {
+        const result = await stripe.confirmPayment({
+          elements,
+          confirmParams: { return_url: `${window.location.origin}/checkout/complete` },
+        });
+        if (result.error) setError(result.error.message ?? 'Payment could not be completed');
+      }} />
+      {error && <p role="alert">{error}</p>}
+    </>
+  );
 }
 ```
 
@@ -188,9 +186,19 @@ After making changes, monitor these metrics in Google Analytics 4 (configure a c
 | Apple Pay not showing on iOS | Apple Pay requires HTTPS, a verified domain, and a registered merchant ID with Apple; on Shopify this is handled automatically when you enable it in Payment settings |
 | Express checkout buttons appearing but not working | Each button requires testing in the live environment with a real device; test Apple Pay on an iOS device with a saved card, not in a browser emulator |
 | Address autocomplete selecting wrong country | Restrict autocomplete to the countries your store ships to; WooCommerce plugins and Shopify both allow country restriction |
-| Checkout abandonment increasing after redesign | Run an A/B test before fully committing; use Google Optimize or VWO to test the old vs. new checkout and compare completion rates |
+| Checkout abandonment increasing after redesign | Run an A/B test before fully committing; use a currently supported experimentation platform or server-side experiment framework; Google Optimize was sunset in 2023 and compare completion rates |
 | Mobile checkout form too long | On mobile, consolidate fields and use platform-native address autocomplete to minimize typing; consider a single-column layout |
 
+## Modern checkout, accessibility, and experimentation safeguards
+
+- Checkout abandonment benchmarks vary by device, traffic source, product, geography, and methodology. Treat 70% abandonment and 50–60% completion as external benchmarks, not a diagnosis or guaranteed target for an individual store.
+- Shopify's legacy `checkout.liquid` customization is deprecated/sunset for modern checkout surfaces. Use supported Checkout Extensibility APIs and app blocks; available extension points and capabilities depend on the merchant's plan and Shopify's current rollout. Do not recommend editing `checkout.liquid` for new work.
+- Express payment methods vary by country, browser, currency, account, and customer eligibility. Do not claim Shop Pay is always the highest-converting method or assume Meta Pay is available. Measure actual payment-method performance and preserve a standard accessible checkout path.
+- Stripe's `PaymentRequestButtonElement` is legacy/deprecated in favor of the current Express Checkout Element. Use the current Stripe Elements integration and verify method availability in the merchant's account and supported browser/device.
+- Google Places/address autocomplete requires current API setup, billing, terms, privacy disclosure, and supported country coverage. Do not promise a universal 40% reduction in completion time or store provider place data beyond its terms.
+- One-page vs multi-step checkout is an experiment, not a universal rule. Preserve progress, keyboard access, autofill, clear errors, accessible labels, and review before payment.
+- Do not use dark patterns: no hidden fees, prechecked marketing consent, forced account creation where guest checkout is required, fake countdowns, false scarcity, disguised ads, or obstructive cancellation/opt-out. Show the full payable total and shipping/tax terms before payment.
+- Google Optimize was sunset in 2023. Use a currently supported experimentation platform or server-side experiment framework, define sample size/stop rules, and measure contribution margin, refunds, fraud, accessibility, and performance—not conversion alone.
 ## Related Skills
 
 - @stripe-integration

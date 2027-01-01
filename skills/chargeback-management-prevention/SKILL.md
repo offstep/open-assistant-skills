@@ -17,13 +17,13 @@ difficulty: advanced
 
 ## Overview
 
-A chargeback occurs when a cardholder disputes a transaction with their bank, forcing a reversal of funds and levying a fee ($15–$100 per dispute) on the merchant. A chargeback ratio above 1% (Visa) or 1.5% (Mastercard) triggers the card network's dispute monitoring programs, which can result in monthly fines and ultimately account termination.
+A chargeback occurs when a cardholder disputes a transaction with their bank, forcing a reversal of funds and levying a fee ($15–$100 per dispute) on the merchant. Network monitoring thresholds and calculations differ by card brand, region, acquirer, and time period; Visa's VAMP and Mastercard's programs are not interchangeable with a simple dispute percentage.
 
 Effective chargeback management has two tracks: (1) preventing disputes with fraud scoring and clear communication, and (2) winning more disputes by submitting complete evidence within the response window. Most platforms now integrate directly with Stripe or PayPal for dispute management, making automated evidence submission accessible to all merchants.
 
 ## When to Use This Skill
 
-- When chargeback ratio is approaching 0.65% (the early-warning level Visa monitors before the 1% threshold)
+- When the merchant's acquirer dashboard shows elevated fraud/dispute activity relative to the current network program definitions
 - When your team is manually compiling evidence packages and missing response deadlines
 - When processing international transactions with higher dispute rates
 - When your dispute win rate is below 40% and you need to understand why
@@ -52,18 +52,18 @@ The most cost-effective chargeback strategy is prevention.
 
 2. **Act on fraud indicators**: For orders with multiple red flags, go to **Orders → [Order] → Fraud analysis** and review the risk factors before fulfilling. Cancel and refund orders with a "High" risk level before they ship.
 
-3. **Enable Shopify Protect** (if on Shopify Payments): This is Shopify's built-in chargeback protection for fraudulent orders. Eligible orders are automatically covered — Shopify pays the chargeback amount and fee. Go to **Settings → Payments** to verify Protect is active on your account.
+3. **Check Shopify Protect for Shop Pay orders:** protection applies only to orders that Shopify marks eligible/protected and that meet fulfillment and program terms. It does not cover all Shopify Payments transactions. Verify each order's actual protection status and current terms.
 
-4. **Install Signifyd or NoFraud**: For higher-volume stores, install **Signifyd** or **NoFraud** from the Shopify App Store. These provide chargeback guarantees — if a fraud dispute occurs on an order they approved, they pay the chargeback.
+4. **Evaluate Signifyd or NoFraud**: review current contracts, covered order types, approval rules, exclusions, fees, and claims process. A guarantee applies only within the signed terms and does not eliminate all fraud or dispute risk.
 
 #### WooCommerce
 
 1. **Enable Stripe Radar**: In the Stripe Dashboard, go to **Radar → Rules** and configure fraud rules. Stripe Radar evaluates every transaction and blocks high-risk ones.
 
 2. **Add Stripe Radar rules** for your risk profile:
-   - Block payments where the billing zip code does not match
-   - Require 3D Secure for transactions above $500
-   - Block prepaid cards for digital goods (high fraud category)
+   - Use AVS/CVC mismatch as a risk signal and calibrate rules; do not automatically block every mismatch without measuring false declines
+   - Request 3D Secure based on issuer, region/SCA requirements, transaction risk, and tested rules; $500 is not a universal threshold
+   - Evaluate prepaid-card risk using the store's fraud data and product context; avoid blanket declines without evidence
 
 3. **Enable AVS and CVV checks**: In **Stripe Dashboard → Settings → Radar** enable AVS and CVC checks. Go to **WooCommerce → Settings → Payments → Stripe** and enable the "Require a valid postal code from the customer" option.
 
@@ -71,7 +71,7 @@ The most cost-effective chargeback strategy is prevention.
 
 1. Go to **Store Setup → Payment Methods** and enable your gateway's fraud filters
 2. For Stripe: configure Radar rules in the Stripe Dashboard (same as WooCommerce above)
-3. For PayPal: enable **PayPal Seller Protection** requirements — require signature confirmation for orders over $250
+3. For PayPal: enable **PayPal Seller Protection** requirements — follow the current PayPal Seller Protection signature requirement for the transaction's currency, amount, country, and eligibility
 
 ### Step 3: Respond to disputes effectively
 
@@ -113,9 +113,9 @@ The most cost-effective chargeback strategy is prevention.
 
 ### Step 4: Use Visa CE 3.0 for friendly fraud
 
-Visa Compelling Evidence 3.0 (CE 3.0) is a powerful tool for disputing friendly fraud (customer received goods but claims they did not authorize the purchase). If the customer has 2 prior non-disputed transactions on the same card in the past 120 days, you can submit these as evidence to shift liability to the issuer.
+Visa Compelling Evidence 3.0 (CE 3.0) is a powerful tool for disputing friendly fraud (customer received goods but claims they did not authorize the purchase). For eligible Visa fraud disputes, CE 3.0 requires detailed prior-transaction and matching-data criteria across a defined lookback window. Two prior transactions within 120 days alone are not sufficient; follow the processor's current workflow and do not promise a liability shift.
 
-In **Stripe Dashboard**: when submitting evidence for a Visa fraud dispute, scroll to the **Prior undisputed transactions** section and add the charge IDs of 2 prior non-disputed purchases by the same customer. Stripe will format and submit this as CE 3.0 evidence.
+In **Stripe Dashboard**: when submitting evidence for a Visa fraud dispute, scroll to the **Prior undisputed transactions** section and add only transactions and matching data that meet the current Visa/Stripe CE 3.0 requirements for the dispute reason code; verify eligibility in the dashboard.
 
 ### Step 5: Monitor your dispute ratio
 
@@ -125,15 +125,14 @@ Set a calendar reminder to check your dispute ratio monthly. Both Stripe and Sho
 - **Shopify Payments**: Go to **Settings → Payments → Disputes** and review the monthly summary
 
 **Alert thresholds:**
-- 0.65%: Warning level — review your fraud prevention rules
-- 0.90%: Critical level — Visa's early intervention program; contact your payment processor
+- Monitor Visa VAMP and Mastercard program metrics using the current acquirer definitions, regional thresholds, and denominator; do not rely on fixed universal percentages
 - 1.00%: Visa monitoring program enrollment — monthly fines begin
 
 ## Best Practices
 
 - **Respond to every dispute** — even $5–$20 disputes count against your ratio; only accept (concede) a dispute if the win probability is near zero
 - **Collect evidence at order creation**, not when the dispute arrives — delivery confirmations, IP addresses, and device data are harder to obtain 60 days later
-- **Use Shopify Protect or Signifyd** if on Shopify — chargeback guarantees remove the financial risk entirely for covered orders
+- **Review Shopify Protect or a contracted fraud-guarantee provider** — coverage is limited to eligible order types and contract terms; no program removes all financial risk
 - **Set response deadline reminders at T-5 days** — the response window is non-negotiable; build calendar reminders for all open disputes
 - **Block repeat disputers** — customers with 2+ chargebacks in 12 months should be flagged; Stripe Radar allows you to create a block rule for email addresses with prior disputes
 
@@ -146,8 +145,18 @@ Set a calendar reminder to check your dispute ratio monthly. Both Stripe and Sho
 | High friendly fraud rate | Implement Visa CE 3.0 using prior transaction evidence; add an explicit refund policy acceptance checkbox at checkout |
 | Dispute ratio counted differently by processor and card network | Visa counts chargebacks-to-transactions in the same calendar month; use the same calculation window for your monitoring |
 | PayPal disputes not visible until escalated | Check PayPal Resolution Center daily, not just your email; disputes start as "Inquiries" before becoming "Disputes" |
-| Shopify Protect not covering all orders | Protect has eligibility requirements (card-present equivalent signals); review the Protect coverage report to see which order types qualify |
+| Shopify Protect not covering all orders | Shopify Protect applies only to orders explicitly marked eligible/protected and meeting the program's fulfillment terms; check each order's eligible/protected status and fulfillment requirements; coverage is not universal |
 
+## Current network programs, evidence integrity, and protection limits
+
+- Card-network monitoring programs change. Visa's VAMP combines fraud reports and disputes relative to settled transactions and has region-specific thresholds; it is not equivalent to a simple chargeback percentage. Mastercard uses separate monitoring programs. Use the merchant's current acquirer/network dashboard and current program rules rather than static 1%, 1.5%, 0.65%, or 0.90% universal thresholds.
+- Calculate ratios using the exact network/acquirer numerator, denominator, time window, region, and merchant grouping. Do not compare a processor dashboard's dispute rate directly with a network program ratio without checking definitions.
+- Visa Compelling Evidence 3.0 is limited to eligible Visa fraud disputes (including applicable 10.4 claims) and has detailed prior-transaction and matching-data criteria. Two prior undisputed payments within 120 days is not a sufficient or accurate summary. Use the processor's current CE 3.0 workflow, only genuine authorized evidence, and do not promise a liability shift or win.
+- Shopify Protect covers only eligible Shop Pay orders that meet its fulfillment and other terms; it does not protect every Shopify Payments transaction or every fraud/chargeback type. Check the order's actual eligible/protected status and current terms before fulfillment.
+- PayPal Seller Protection signature requirements depend on the current transaction amount, currency, country, and program rules. Do not hard-code a universal $250 threshold; consult the transaction's eligibility and current PayPal policy.
+- AVS mismatch, prepaid card use, IP/geolocation mismatch, order value, and velocity are risk signals, not proof of fraud. Calibrate rules to the store's data and market, use 3DS where appropriate, and measure false declines. Do not set universal $500 3DS triggers.
+- Assess each dispute's deadline, evidence, fees, network ratio impact, customer history, and economics. Contest only with truthful, relevant evidence; accept when the evidence or economics do not support a response. Never fabricate delivery scans, communications, policies, or customer history.
+- Minimize cardholder and customer data in evidence. Never store or submit full PAN/CVV or unnecessary sensitive data; follow PCI DSS, processor rules, privacy law, and retention limits. A chargeback outcome is not guaranteed.
 ## Related Skills
 
 - @stripe-integration

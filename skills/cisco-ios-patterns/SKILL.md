@@ -164,3 +164,11 @@ source rather than relying on a generic ping.
 - Agent: `network-troubleshooter`
 - Skill: `network-config-validation`
 - Skill: `network-interface-health`
+
+## Network change safety and command authorization
+
+- Network-device commands can disconnect users, expose management planes, or cause outages. Read-only `show`/`ping`/`traceroute` inspection is the default; do not enter configuration mode or execute write, clear, reload, erase, or interface shutdown commands without explicit change authorization.
+- Before any approved change, confirm device model, IOS/IOS XE version, topology, management access, maintenance window, affected interfaces/VLANs/routing protocols, dependencies, and rollback path. Take and verify a configuration backup and ensure out-of-band/console access.
+- Separate candidate configuration from commit/save. `copy running-config startup-config`, `write memory`, `reload`, `write erase`, `clear`, and `no ...` commands have materially different consequences; explain the effect and ask before execution.
+- Use staged changes, one device/feature at a time, pre/post checks, and a documented rollback. Do not apply a config snippet blindly across models or software versions; verify command support and licensing against current Cisco documentation.
+- Never paste enable secrets, SNMP communities, private keys, RADIUS/TACACS credentials, or full unredacted configs into public tickets or reports. Redact sensitive values and restrict access.

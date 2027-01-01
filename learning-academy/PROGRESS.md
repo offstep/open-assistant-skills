@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 28 : audit responsive et accessibilité d'une scène 3D, politique DPR et tests DOM/interaction).
+> **Dernière mise à jour :** 2027-01-01 (séance 30 : architecture d'intégration responsive Three.js r188 ; validation navigateur non réalisée, runner Playwright indisponible).
 
 ## Règles permanentes de la formation
 
@@ -27,8 +27,8 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (29 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; aucun audit physique mobile ni audit complet WCAG ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 29 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (30 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; aucun audit physique mobile ni audit complet WCAG ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 30 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
@@ -8024,3 +8024,76 @@ Bottleneck : les audits précédents vérifiaient les comportements DOM simulés
 
 #### Prochaine étape
 Exécuter une version du test sur une page réelle (quand le capstone sera autorisé), réaliser une revue complète Tab/Shift+Tab, focus et reflow, puis intégrer un vrai renderer Three.js r188 dans le banc responsive. Faire ensuite un test manuel avec lecteur d'écran et vérifier perte/restauration WebGL. Revue espacée : 2027-01-02.
+
+
+### Séance 30 — Intégration responsive avec Three.js r188 (2027-01-01)
+
+**Statut :** architecture d'intégration et contrôleur TypeScript produits ; validation réelle de cette intégration non effectuée. Tentative de navigateur distant bloquée : le runner Node ne possède pas le module `playwright`, puis l'agent de navigateur n'a pas réussi à exécuter la tâche. Aucune note attribuée.
+
+#### Objectifs
+- Relier un conteneur CSS responsive à un vrai WebGLRenderer.
+- Maintenir l'aspect caméra selon les dimensions du conteneur.
+- Borner le DPR et le budget de pixels.
+- Synchroniser animation, reduced motion et visibilité de l'onglet.
+- Fournir des commandes DOM clavier/tactiles et un fallback.
+- Gérer perte/restauration de contexte et nettoyage des ressources.
+
+#### Sources consultées
+- Three.js Manual, Responsive Design : https://threejs.org/manual/pages/responsive.html — dimensions CSS, dessin interne, redimensionnement conditionnel, limitation du drawing buffer et coût d'un DPR trop élevé.
+- Three.js WebGLRenderer docs : https://threejs.org/docs/pages/WebGLRenderer.html — WebGL2, setPixelRatio(), setSize(width,height,updateStyle), setAnimationLoop(), dispose().
+- MDN, prefers-reduced-motion : https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion — préférence système pour réduire ou remplacer les mouvements non essentiels.
+- MDN, matchMedia : https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia — lecture de la préférence et événement change.
+- MDN, webglcontextlost : https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event — événement de perte et preventDefault() pour permettre une tentative de restauration.
+- Khronos WebGL Wiki, Handling Context Lost : https://wikis.khronos.org/webgl/HandlingContextLost — ressources GPU invalidées et nécessité de restaurer l'état et les ressources.
+- MDN, WEBGL_lose_context : https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context/loseContext — extension de test de perte/restauration synthétique.
+
+#### Architecture et règles
+1. CSS détermine la taille du conteneur ; ResizeObserver mesure ce conteneur plutôt que de déduire sa hauteur du viewport.
+2. Le ratio caméra est widthCSS / heightCSS. setSize(width,height,false) conserve la taille CSS contrôlée par CSS.
+3. DPR choisi = min(devicePixelRatio, 1.5, sqrt(maxPixels/(width×height))). 1.5 et 4 MP sont des limites de départ expérimentales, non des seuils universels.
+4. Ne redimensionner que si largeur, hauteur ou DPR changent.
+5. setAnimationLoop() est démarré seulement si mouvement autorisé et document visible ; sinon boucle arrêtée et rendu statique.
+6. Les commandes restent des boutons HTML natifs, hors canvas ; le canvas décoratif peut être aria-hidden si toutes les informations et actions sont disponibles ailleurs.
+7. Lors de webglcontextlost : preventDefault, suspendre l'animation, informer l'utilisateur et conserver les objets côté JavaScript.
+8. Lors de webglcontextrestored : laisser Three.js reconstruire son état interne, recalculer les dimensions et relancer le rendu. Ne pas recréer systématiquement les objets sans avoir démontré que c'est nécessaire.
+9. Dispose doit être idempotent : arrêter setAnimationLoop, déconnecter ResizeObserver, retirer les listeners, disposer les ressources détenues par le composant puis renderer.dispose(). Les textures partagées doivent avoir un propriétaire explicite et ne pas être libérées prématurément.
+
+#### Livrable produit
+Un contrôleur `mountHero({container, canvas, fallback, status})` en TypeScript a été rédigé dans la séance. Il construit une scène IcosahedronGeometry + MeshStandardMaterial + HemisphereLight + DirectionalLight, crée WebGLRenderer sur un canvas fourni, observe le conteneur, calcule un DPR plafonné, met à jour le drawing buffer et l'aspect caméra, synchronise setAnimationLoop avec reduced motion et document.hidden, expose rotate/reset/dispose, et gère le fallback et les événements de contexte.
+
+Extrait de politique DPR :
+```ts
+const dpr = Math.min(
+  Math.max(1, window.devicePixelRatio || 1),
+  1.5,
+  Math.sqrt(4_000_000 / (width * height))
+);
+renderer.setPixelRatio(dpr);
+renderer.setSize(width, height, false);
+camera.aspect = width / height;
+camera.updateProjectionMatrix();
+```
+
+#### Validation réellement obtenue
+- Sources officielles consultées et API confirmée dans la documentation Three.js.
+- Contrôleur et séquences d'événements relus pour cohérence logique.
+- Tentative d'exécution navigateur : premier essai échoué sur erreur de syntaxe du script d'orchestration ; second essai échoué car le module Node `playwright` n'était pas installé ; tentative via agent navigateur échouée avant exécution.
+- **Aucun** rendu WebGL réel de ce contrôleur, test mobile, test clavier automatisé, test axe-core, test de perte/restauration ou compilation TypeScript de cette version n'a été réalisé pendant cette séance.
+- Les validations Three.js r188 précédentes du carnet portent sur d'autres scènes et ne sont pas des preuves de ce contrôleur.
+
+#### Points de vigilance
+- Vérifier l'ordre des listeners internes Three.js et du listener applicatif lors de la restauration.
+- Tester la disponibilité de matchMedia.addEventListener sur les navigateurs cibles et prévoir un fallback si nécessaire.
+- Vérifier qu'un contexte perdu n'entraîne pas de rendu répété ou d'état de fallback incohérent.
+- Vérifier une taille de conteneur nulle puis non nulle et un changement de DPR avec zoom/changement d'écran.
+- Ajouter et tester un fallback window.resize si ResizeObserver n'existe pas.
+- Vérifier que la boucle d'animation n'est jamais dupliquée et que dispose() est idempotent.
+
+#### Évaluation
+**Non notée.** Le livrable d'architecture est écrit, mais aucun test d'exécution ou de compilation propre à ce contrôleur n'a été obtenu. Aucun examinateur indépendant.
+
+#### Amélioration de méthode
+Bottleneck : dépendance de l'environnement distant au module Playwright non installé, découverte trop tard dans le protocole. Changement proposé : avant toute validation, effectuer un test de capacité minimal du runner (module Playwright, navigateur, réseau CDN). Critère : le test de capacité doit réussir avant de lancer un scénario plus long. Statut : **proposé, non encore testé**.
+
+#### Prochaine étape
+Rétablir un runner navigateur fonctionnel ou utiliser un environnement navigateur réellement disponible ; exécuter le contrôleur sur Three.js r188 avec les scénarios desktop/mobile, reduced motion, commandes clavier, context loss/restore et cleanup. Ensuite lancer axe-core et compléter les tests manuels. Revue espacée : 2027-01-02.

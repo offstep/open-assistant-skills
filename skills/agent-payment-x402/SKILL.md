@@ -9,7 +9,7 @@ metadata:
 
 # Agent Payment Execution (x402)
 
-Enable AI agents to make policy-gated payments with built-in spending controls. Uses the x402 HTTP payment protocol and MCP tools so agents can pay for external services, APIs, or other agents without custodial risk.
+Enable AI agents to make policy-gated payments with built-in spending controls. Uses the x402 HTTP payment protocol and MCP tools so agents can pay for external services, APIs, or other agents without requiring a pooled custodial wallet; signer-key security and payment authorization remain critical.
 
 ## When to Use
 
@@ -468,7 +468,7 @@ Any store with an atomic conditional insert works: DynamoDB `PutItem` with `attr
 
 When building an orchestrator that calls the agentpay MCP server, enforce budgets before dispatching paid tool calls.
 
-> **Prerequisites**: Install the package before adding the MCP config — `npx` without `-y` will prompt for confirmation in non-interactive environments, causing the server to hang: `npm install -g agentwallet-sdk@6.0.0`
+> **Prerequisites**: Install the package before adding the MCP config — `npx` without `-y` will prompt for confirmation in non-interactive environments, causing the server to hang: `npm install -g agentwallet-sdk@8.0.0`
 
 ```typescript
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -487,7 +487,7 @@ async function main() {
   // to a third-party subprocess that manages private keys.
   const transport = new StdioClientTransport({
     command: "npx",
-    args: ["agentwallet-sdk@6.0.0"],
+    args: ["agentwallet-sdk@8.0.0"],
     env: {
       PATH: process.env.PATH ?? "",
       NODE_ENV: process.env.NODE_ENV ?? "production",
@@ -572,7 +572,7 @@ main().catch((err) => {
 ## Best Practices
 
 - **Set budgets before delegation**: When spawning sub-agents, attach a SpendingPolicy via your orchestration layer. Never give an agent unlimited spend.
-- **Pin your dependencies**: Always specify an exact version in your MCP config (e.g., `agentwallet-sdk@6.0.0`). Verify package integrity before deploying to production.
+- **Pin your dependencies**: Always specify an exact version in your MCP config (e.g., `agentwallet-sdk@8.0.0`). Verify package integrity before deploying to production.
 - **Audit trails**: Use `list_transactions` in post-task hooks to log what was spent and why.
 - **Fail closed**: If the payment tool is unreachable, block the paid action — don't fall back to unmetered access.
 - **Pair with security-review**: Payment tools are high-privilege. Apply the same scrutiny as shell access.
@@ -601,5 +601,5 @@ main().catch((err) => {
 - Keep signing keys outside model context, tool output, logs, source files, and agent-writable storage. Use a dedicated signing boundary with least privilege, rotation/revocation, and auditable key access. A non-custodial design does not remove private-key compromise risk.
 - The `exact` scheme is a push payment and is generally irreversible once settled; refunds require a separate authorized transfer. Reconcile settlement status and transaction hash before retrying an uncertain request; do not sign a second payment just because a response timed out.
 - The x402 protocol does not itself define client-side budget management or session approval. Enforce budgets and approvals in the buyer's application, not by assuming the protocol guarantees them. Testnet support is not production settlement support; verify the chosen facilitator's live `/supported` response and production status for every target network.
-- Version note: the published `agentwallet-sdk` package is currently 8.0.0. The package notice states versions 7.0.0 and earlier lack security repairs published October 25, 2026. Do not use the 6.0.0 example below; pin a currently reviewed release and re-check its advisories before installation.
+- Version note: the published `agentwallet-sdk` package is currently 8.0.0. The package notice states versions 7.0.0 and earlier lack security repairs published October 25, 2026. Do not use older examples; pin a currently reviewed release and re-check its advisories before installation.
 - Never treat this skill as financial, tax, sanctions, or legal advice. Check jurisdiction, provider eligibility, sanctions/KYT controls, token issuer risks, volatility, and transaction fees before enabling mainnet payments.

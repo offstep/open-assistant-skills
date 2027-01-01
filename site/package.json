@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/sync-catalog.mjs",
     "prebuild": "node scripts/sync-catalog.mjs",
     "precheck": "node scripts/sync-catalog.mjs",
     "dev": "astro dev",

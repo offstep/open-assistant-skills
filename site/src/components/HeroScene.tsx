@@ -1,6 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { Float, Line, Stars } from "@react-three/drei";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 
 function Core({ reducedMotion }: { reducedMotion: boolean }) {
@@ -33,7 +33,14 @@ function Network() {
 }
 
 export default function HeroScene() {
-  const [reducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [reducedMotion, setReducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   return (
     <div className="scene-wrap" aria-hidden="true">
       <div className="scene-fallback"><span /></div>

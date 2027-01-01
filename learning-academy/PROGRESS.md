@@ -8931,8 +8931,9 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 
 #### Historique Git et vérification
 - Commits d'implémentation successifs : `73c42abd2472bce0e2ac1ed451e76560147d993f`, `03fb296652b3b6c316821c625731d8627f8226a4`, `336ecd4eb3c7b0f0a7164708df05a85060ee27fc`, `b2c450b67683b634830a9cf8e287e264a3fbf1d8`, `8365c460a4594eb0f2607056d09779898dce00b1`.
-- Tête de branche vérifiée : `main` → `8365c460a4594eb0f2607056d09779898dce00b1`.
-- Comparaison de commits vérifiée : 18 fichiers ajoutés, tous sous `site/`.
+- Commit applicatif final : `8365c460a4594eb0f2607056d09779898dce00b1` (18 fichiers ajoutés sous `site/`, aucun autre chemin modifié).
+- Commit du carnet : `c6754b3ff91cfe4608a84a47feac6234b29c4e6e` ; tête de branche vérifiée après écriture : `main` → `c6754b3ff91cfe4608a84a47feac6234b29c4e6e`.
+- Comparaison de commits vérifiée : les 18 fichiers applicatifs sont tous sous `site/`.
 
 #### Lacunes et prochaine action
 1. Obtenir un environnement Node/npm et installer les dépendances ; générer puis committer un lockfile sous `site/`.

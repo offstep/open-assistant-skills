@@ -1,11 +1,11 @@
 import { Canvas } from "@react-three/fiber";
-import { Float, Line, OrbitControls, Stars } from "@react-three/drei";
-import { Suspense, useMemo } from "react";
+import { Float, Line, Stars } from "@react-three/drei";
+import { Suspense, useMemo, useState } from "react";
 import * as THREE from "three";
 
-function Core() {
-  return (
-    <Float speed={0.7} rotationIntensity={0.16} floatIntensity={0.22}>
+function Core({ reducedMotion }: { reducedMotion: boolean }) {
+  const core = (
+    <>
       <mesh>
         <icosahedronGeometry args={[1.05, 2]} />
         <meshStandardMaterial color="#101b2a" metalness={0.82} roughness={0.22} wireframe />
@@ -18,8 +18,9 @@ function Core() {
         <torusGeometry args={[1.55, 0.008, 8, 160]} />
         <meshBasicMaterial color="#b69cff" />
       </mesh>
-    </Float>
+    </>
   );
+  return reducedMotion ? <group>{core}</group> : <Float speed={0.7} rotationIntensity={0.16} floatIntensity={0.22}>{core}</Float>;
 }
 
 function Network() {
@@ -32,18 +33,18 @@ function Network() {
 }
 
 export default function HeroScene() {
+  const [reducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   return (
     <div className="scene-wrap" aria-hidden="true">
       <div className="scene-fallback"><span /></div>
-      <Canvas dpr={[1, 1.35]} camera={{ position: [0, 0, 6.8], fov: 42 }} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
+      <Canvas frameloop={reducedMotion ? "demand" : "always"} dpr={[1, 1.35]} camera={{ position: [0, 0, 6.8], fov: 42 }} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }} fallback={<div className="scene-fallback"><span /></div>}>
         <Suspense fallback={null}>
           <ambientLight intensity={0.7} />
           <pointLight position={[4, 3, 4]} intensity={28} color="#67e8f9" />
           <pointLight position={[-3, -2, -2]} intensity={18} color="#9b7cff" />
-          <Core />
+          <Core reducedMotion={reducedMotion} />
           <Network />
-          <Stars radius={30} depth={8} count={500} factor={1.6} saturation={0} fade speed={0.12} />
-          <OrbitControls enableZoom={false} enablePan={false} enableRotate={false} />
+          {!reducedMotion && <Stars radius={30} depth={8} count={500} factor={1.6} saturation={0} fade speed={0.12} />}
         </Suspense>
       </Canvas>
     </div>

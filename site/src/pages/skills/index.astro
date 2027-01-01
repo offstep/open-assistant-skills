@@ -14,7 +14,7 @@ const categories = catalog.categories;
     </section>
     <div class="results-line"><span id="result-count" aria-live="polite">{catalog.total} skills</span><span>FILTERS UPDATE LOCALLY</span></div>
     <div class="grid skill-grid" id="skill-results">
-      {catalog.skills.map((skill) => <a class="panel skill-card" data-skill-card data-name={skill.name.toLowerCase()} data-search={`${skill.id} ${skill.name} ${skill.description} ${skill.category}`.toLowerCase()} data-category={skill.category} data-status={skill.status} data-risk={skill.risk} href={`../${skill.id}/`}>
+      {catalog.skills.map((skill) => <a class="panel skill-card" data-skill-card data-search={`${skill.id} ${skill.name} ${skill.description} ${skill.category}`.toLowerCase()} data-category={skill.category} data-status={skill.status} data-risk={skill.risk} href={`./${skill.id}/`}>
         <div class="eyebrow">{skill.category}</div><h3>{skill.name}</h3><p>{skill.description || skill.excerpt || "No description supplied in the skill frontmatter."}</p>
         <div class="card-meta"><span class={`pill status-${skill.status}`}>{skill.status}</span><span class={`pill risk-${skill.risk}`}>{skill.risk} risk</span>{skill.tests.length>0 && <span class="pill">{skill.tests.length} tests</span>}</div>
       </a>)}
@@ -27,6 +27,9 @@ const categories = catalog.categories;
     const cards = [...document.querySelectorAll("[data-skill-card]")];
     const count = document.querySelector("#result-count");
     const empty = document.querySelector("#no-results");
+    const params = new URLSearchParams(window.location.search);
+    const initialCategory = params.get("category");
+    if (initialCategory && filters[0].querySelector(`option[value="${CSS.escape(initialCategory)}"]`)) filters[0].value = initialCategory;
     function applyFilters() {
       const q = search.value.trim().toLowerCase();
       const [category,status,risk] = filters.map((el) => el.value);
@@ -41,5 +44,6 @@ const categories = catalog.categories;
     }
     search.addEventListener("input", applyFilters);
     filters.forEach((el) => el.addEventListener("change", applyFilters));
+    applyFilters();
   </script>
 </SiteLayout>

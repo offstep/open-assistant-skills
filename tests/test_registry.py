@@ -189,7 +189,7 @@ class RegistryTests(unittest.TestCase):
         self.assertNotIn("cannot happen again", regression)
 
         analytics = read("analytics-integration")
-        self.assertIn("not a way to bypass browser restrictions", analytics)
+        self.assertIn("while respecting browser privacy controls and user consent", analytics)
         self.assertIn("ad_user_data", analytics)
         self.assertIn("ad_personalization", analytics)
         self.assertIn("Google & YouTube", analytics)

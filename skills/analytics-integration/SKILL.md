@@ -65,7 +65,7 @@ Implement a robust analytics stack for e-commerce using Google Analytics 4 (GA4)
 
 1. Go to the Shopify App Store and install the **Meta** channel app (free)
 2. Follow the setup wizard to connect your Facebook Business account
-3. Meta sends pixel events automatically through the Shopify integration, including the Conversions API for server-side deduplication
+3. Verify the current Meta channel settings for browser Pixel and Conversions API delivery, event matching, consent handling, and deduplication; do not assume server-side delivery is enabled by default
 
 ---
 
@@ -224,6 +224,7 @@ gtag('consent', 'default', {
 gtag('consent', 'update', {
   ad_storage: preferences.marketing ? 'granted' : 'denied',
   ad_user_data: preferences.marketing ? 'granted' : 'denied',
+  ad_personalization: preferences.personalizedAds ? 'granted' : 'denied',
   analytics_storage: preferences.analytics ? 'granted' : 'denied',
 });
 ```
@@ -243,14 +244,14 @@ curl -X POST \
 - **Clear `ecommerce: null` before every e-commerce push** — GTM merges data layer objects, so stale item arrays from a previous event will contaminate the next one
 - **Use your server-generated order ID as `transaction_id`** — never generate it on the client; this ensures deduplication works when both browser and server events fire
 - **Send Conversions API events from a post-payment webhook** — webhook delivery is more reliable than the client completing a fetch call during checkout
-- **Gate `purchase` events behind idempotency checks** — store fired `transaction_id` values in sessionStorage and skip re-firing if the confirmation page is reloaded
+- **Gate `purchase` events behind server-side idempotency** — persist processed transaction IDs against the order/payment webhook; browser session flags are only a UI duplicate guard
 - **Use GTM environments for staging** — test GTM changes in a staging environment so QA traffic never pollutes live reports
 
 ## Common Pitfalls
 
 | Problem | Solution |
 |---------|----------|
-| Duplicate purchase events in GA4 | Check `sessionStorage.getItem('purchase_fired_' + order.id)` before pushing; set it after the push fires |
+| Duplicate purchase events in GA4 | Use a server-side idempotency record keyed by the confirmed transaction/order ID; use sessionStorage only as a secondary client-side guard |
 | Items array empty in GTM | Forgot to push `{ ecommerce: null }` before the event — GTM caches the previous items array |
 | Meta Pixel and Conversions API both counting conversions | Pass matching `eventID` (browser) and `event_id` (server) — Meta deduplicates on this field |
 | Shopify GA4 funnel shows no data | Verify the GA4 Measurement ID in **Google & YouTube sales channel setup** matches your property; check GA4 DebugView to confirm events are firing |

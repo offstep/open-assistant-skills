@@ -7668,6 +7668,7 @@ function pixelRatioFor({
 Interprétation : plafonner le DPR limite le coût potentiel de fragments et de mémoire des buffers, mais ne garantit pas un FPS donné. Le budget doit être mesuré et ajusté sur les appareils cibles. Les textures, effets plein écran, overdraw, géométrie et shaders restent des coûts distincts.
 
 #### Livrable TypeScript — contrôleur de resize et animation
+
 ```ts
 import * as THREE from "three";
 
@@ -7686,9 +7687,13 @@ export function mountHero({
   let geometry: THREE.BufferGeometry | undefined;
   let material: THREE.Material | undefined;
   let mesh: THREE.Mesh | undefined;
+  let observer: ResizeObserver | undefined;
   let raf = 0;
   let disposed = false;
   let angle = 0;
+  let lastWidth = 0;
+  let lastHeight = 0;
+  let lastRatio = 0;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scene = new THREE.Scene();
@@ -7727,16 +7732,20 @@ export function mountHero({
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
-    } else {
+    } else if (!document.hidden) {
       render();
     }
   };
 
   const resize = () => {
-    if (!renderer) return;
+    if (!renderer || disposed) return;
     const width = Math.max(1, container.clientWidth);
     const height = Math.max(1, container.clientHeight);
     const ratio = ratioFor(width, height);
+    if (width === lastWidth && height === lastHeight && ratio === lastRatio) return;
+    lastWidth = width;
+    lastHeight = height;
+    lastRatio = ratio;
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -7745,16 +7754,34 @@ export function mountHero({
   };
 
   const rotateBy = (radians: number) => {
-    if (!mesh) return;
+    if (!mesh || disposed) return;
     angle += radians;
     mesh.rotation.y = angle;
     render(); // changement instantané, sans tween imposé
   };
 
+  const onWindowResize = () => resize();
+  const onVisibility = () => syncMotion();
+  const onMotionChange = () => syncMotion();
+  let mediaListenerMode: "modern" | "legacy" = "modern";
+  let listenersInstalled = false;
+
+  const cleanup = () => {
+    if (disposed) return;
+    disposed = true;
+    stop();
+    observer?.disconnect();
+    window.removeEventListener("resize", onWindowResize);
+    document.removeEventListener("visibilitychange", onVisibility);
+    if (mediaListenerMode === "modern") reduced.removeEventListener("change", onMotionChange);
+    else reduced.removeListener(onMotionChange);
+    geometry?.dispose();
+    material?.dispose();
+    renderer?.dispose();
+  };
+
   try {
-    renderer = new THREE.WebGLRenderer({
-      canvas, antialias: true, alpha: true,
-    });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     geometry = new THREE.IcosahedronGeometry(1, 2);
     material = new THREE.MeshStandardMaterial({
       color: 0x73d9ff, metalness: 0.55, roughness: 0.3,
@@ -7766,15 +7793,19 @@ export function mountHero({
     light.position.set(2, 3, 4);
     scene.add(light);
 
-    const observer = new ResizeObserver(resize);
-    observer.observe(container);
-    const onWindowResize = () => resize();
-    const onVisibility = () => syncMotion();
-    const onMotionChange = () => syncMotion();
-
+    if ("ResizeObserver" in window) {
+      observer = new ResizeObserver(resize);
+      observer.observe(container);
+    }
     window.addEventListener("resize", onWindowResize);
     document.addEventListener("visibilitychange", onVisibility);
-    reduced.addEventListener("change", onMotionChange);
+    if (typeof reduced.addEventListener === "function") {
+      reduced.addEventListener("change", onMotionChange);
+    } else {
+      mediaListenerMode = "legacy";
+      reduced.addListener(onMotionChange);
+    }
+    listenersInstalled = true;
 
     resize();
     syncMotion();
@@ -7788,31 +7819,18 @@ export function mountHero({
         if (mesh) mesh.rotation.y = 0;
         render();
       },
-      dispose: () => {
-        if (disposed) return;
-        disposed = true;
-        stop();
-        observer.disconnect();
-        window.removeEventListener("resize", onWindowResize);
-        document.removeEventListener("visibilitychange", onVisibility);
-        reduced.removeEventListener("change", onMotionChange);
-        geometry?.dispose();
-        material?.dispose();
-        renderer?.dispose();
-      },
+      dispose: cleanup,
     };
   } catch (error) {
-    stop();
-    geometry?.dispose();
-    material?.dispose();
-    renderer?.dispose();
+    // Rollback: remove any observer/listener and release partially created GPU resources.
+    cleanup();
     canvas.hidden = true;
     fallback.hidden = false;
     return null;
   }
 }
 ```
-Note d'intégration : brancher les retours `rotateLeft`, `rotateRight` et `reset` à de vrais éléments `<button type="button">` ayant des noms accessibles. Le code ci-dessus suppose le support de ResizeObserver et de MediaQueryList.addEventListener dans les navigateurs ciblés ; prévoir un fallback window.resize et addListener si les versions historiques doivent être prises en charge. Une scène de production doit aussi définir une stratégie de perte/restauration de contexte WebGL et de nettoyage des textures partagées.
+Note d'intégration : brancher les retours `rotateLeft`, `rotateRight` et `reset` à de vrais éléments `<button type="button">` ayant des noms accessibles. Le code prévoit un fallback window.resize si ResizeObserver est absent et un fallback MediaQueryList.addListener pour d'anciens navigateurs. Le nettoyage est idempotent et couvre aussi une initialisation partielle. Une scène de production doit définir sa stratégie de perte/restauration de contexte WebGL et de nettoyage des textures partagées.
 
 #### Livrable HTML/CSS d'accessibilité
 ```html

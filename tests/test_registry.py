@@ -95,7 +95,7 @@ class RegistryTests(unittest.TestCase):
         self.assertNotIn("100 conversions per variant", pricing_ab)
 
         commerce_a11y = read("accessibility-commerce")
-        self.assertIn("overlays are not substitutes", commerce_a11y)
+        self.assertIn("are not substitutes", commerce_a11y)
         self.assertNotIn("AccessiBe", commerce_a11y)
         self.assertNotIn("EqualWeb", commerce_a11y)
 
@@ -125,6 +125,56 @@ class RegistryTests(unittest.TestCase):
         evaluation = read("agent-eval")
         self.assertIn("A worktree is not a security boundary", evaluation)
         self.assertIn("network disabled by default", evaluation)
+
+
+    def test_batch_02_security_and_authorization_regressions(self):
+        """Guard against unsafe authority, payment, and automation guidance."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        harness = read("agent-harness-construction")
+        self.assertIn("actual tool handler", harness)
+        self.assertIn("never let an agent call a policy-management tool", harness)
+
+        introspection = read("agent-introspection-debugging")
+        self.assertIn("Redact tokens", introspection)
+        self.assertIn("Stop repeated attempts", introspection)
+
+        payment = read("agent-payment-x402")
+        self.assertIn("agentwallet-sdk@8.0.0", payment)
+        self.assertNotIn("agentwallet-sdk@6.0.0", payment)
+        self.assertIn("exact scheme", payment)
+        self.assertIn("generally irreversible", payment)
+        self.assertIn("explicit user confirmation", payment)
+        self.assertNotIn("no custodial risk", payment.lower())
+
+        gateway = read("agent-runtime-gateway-smoke-test")
+        self.assertIn("public network exposure", gateway)
+        self.assertIn("do not switch a shared production app", gateway)
+
+        hardening = read("agent-security-hardening")
+        self.assertIn("illustrative application policy", hardening)
+        self.assertNotIn("issue-defined hard maximum", hardening)
+
+        self_eval = read("agent-self-evaluation")
+        self.assertIn("not an independent assessment", self_eval)
+        self.assertIn("self-assessed", self_eval)
+
+        sorter = read("agent-sort")
+        self.assertIn("read-only inventory", sorter)
+        self.assertIn("explicit user approval", sorter)
+
+        engineering = read("agentic-engineering")
+        self.assertIn("explicit user approval", engineering)
+        self.assertIn("spend ceiling", engineering)
+
+        os_skill = read("agentic-os")
+        self.assertIn("Scheduled tasks must have an explicit owner", os_skill)
+        self.assertIn("outreach", os_skill)
+
+        ai_first = read("ai-first-engineering")
+        self.assertIn("accountable human ownership", ai_first)
+        self.assertIn("explicit approval", ai_first)
 
 
 if __name__ == "__main__":

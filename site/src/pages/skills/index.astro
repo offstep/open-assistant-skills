@@ -22,28 +22,45 @@ const categories = catalog.categories;
     <p class="empty" id="no-results" hidden>No skills match these filters. Try a broader search.</p>
   </div>
   <script>
-    const search = document.querySelector("#skill-search");
-    const filters = ["#category-filter","#status-filter","#risk-filter"].map((id) => document.querySelector(id));
-    const cards = [...document.querySelectorAll("[data-skill-card]")];
-    const count = document.querySelector("#result-count");
-    const empty = document.querySelector("#no-results");
+    const search = document.querySelector<HTMLInputElement>("#skill-search");
+    const filters = ["#category-filter", "#status-filter", "#risk-filter"]
+      .map((id) => document.querySelector<HTMLSelectElement>(id))
+      .filter((element): element is HTMLSelectElement => element !== null);
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>("[data-skill-card]")];
+    const count = document.querySelector<HTMLElement>("#result-count");
+    const empty = document.querySelector<HTMLParagraphElement>("#no-results");
+
+    if (!search || filters.length !== 3 || !count || !empty) {
+      throw new Error("Catalogue filter controls are incomplete.");
+    }
+
+    const categoryFilter = filters[0];
     const params = new URLSearchParams(window.location.search);
     const initialCategory = params.get("category");
-    if (initialCategory && filters[0].querySelector(`option[value="${CSS.escape(initialCategory)}"]`)) filters[0].value = initialCategory;
+    if (initialCategory && categoryFilter?.querySelector(`option[value="${CSS.escape(initialCategory)}"]`)) {
+      categoryFilter.value = initialCategory;
+    }
+
     function applyFilters() {
       const q = search.value.trim().toLowerCase();
-      const [category,status,risk] = filters.map((el) => el.value);
+      const [category, status, risk] = filters.map((element) => element.value);
       let visible = 0;
       for (const card of cards) {
-        const show = (!q || card.dataset.search.includes(q)) && (!category || card.dataset.category === category) && (!status || card.dataset.status === status) && (!risk || card.dataset.risk === risk);
+        const data = card.dataset;
+        const show =
+          (!q || (data.search ?? "").includes(q)) &&
+          (!category || data.category === category) &&
+          (!status || data.status === status) &&
+          (!risk || data.risk === risk);
         card.hidden = !show;
         if (show) visible++;
       }
       count.textContent = `${visible} of ${cards.length} skills`;
       empty.hidden = visible !== 0;
     }
+
     search.addEventListener("input", applyFilters);
-    filters.forEach((el) => el.addEventListener("change", applyFilters));
+    filters.forEach((element) => element.addEventListener("change", applyFilters));
     applyFilters();
   </script>
 </SiteLayout>

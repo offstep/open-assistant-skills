@@ -128,7 +128,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
    // Composite endpoint for Product Detail Page
    app.get<{Params: {id: string}}>('/api/pdp/:id', async (request, reply) => {
      const {id} = request.params;
-     const customerId = request.headers['x-customer-id'] as string | undefined;
+     // Customer identity is read from verified auth context, never from a browser-supplied header.
 
      const [product, inventory, content] = await Promise.allSettled([
        catalogClient.getProduct(id),
@@ -137,13 +137,14 @@ An API gateway sits between storefront clients and the set of backend commerce s
      ]);
 
      if (product.status === 'rejected') {
-       if (isNotFoundError(product.reason)) return reply.status(404).send({error: 'Product not found'});
+       if (isNotFoundError(product.reason)) if (isNotFoundError(product.reason)) return reply.status(404).send({error: 'Product not found'});
+        return reply.status(503).send({error: 'Product service temporarily unavailable'});
        return reply.status(503).send({error: 'Product service temporarily unavailable'});
      }
 
      return {
        product: product.value,
-       inventory: inventory.status === 'fulfilled' ? inventory.value : {available: true, quantity: null},
+       inventory: inventory.status === 'fulfilled' ? inventory.value : {available: false, status: 'unknown', quantity: null},
        content: content.status === 'fulfilled' ? content.value : null,
      };
    });
@@ -160,7 +161,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
        ...cart,
        lines: cart.lines.map((line: any) => ({
          ...line,
-         inventory: inventoryMap[line.productId] ?? {available: true},
+         inventory: inventoryMap[line.productId] ?? {available: false, status: 'unknown'},
        })),
      };
    });
@@ -240,7 +241,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
 
    // Response caching with stale-while-revalidate
    import {fastifyCaching} from '@fastify/caching';
-   app.register(fastifyCaching, {privacy: fastifyCaching.privacy.PUBLIC, expiresIn: 60});
+   // Configure cache only on explicit public, non-personalized routes; never cache cart/account data as PUBLIC.
    ```
 
 6. **Add distributed tracing with OpenTelemetry**

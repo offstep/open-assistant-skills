@@ -4,7 +4,7 @@ import HeroScene from "../components/HeroScene";
 import catalog from "../data/catalog.generated.json";
 const base = import.meta.env.BASE_URL;
 const featured = catalog.skills.filter((s) => ["react-frontend-engineering","agent-security-hardening","verification-before-completion","browser-qa","senior-architecture-review","test-driven-development"].includes(s.id)).slice(0,6);
-const fmt = (n) => new Intl.NumberFormat("en").format(n);
+const fmt = (n: number) => new Intl.NumberFormat("en").format(n);
 ---
 <SiteLayout description="Explore a transparent library of reusable assistant skills, with lifecycle status, risk, provenance and test coverage.">
   <div class="container">

@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 35 : audit du dépôt Open Agent Skills et architecture du capstone ; aucun code applicatif modifié).
+> **Dernière mise à jour :** 2027-01-01 (séance 36 : dossier d'implémentation du capstone Astro/React/R3F ; aucun code applicatif créé).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (35 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; implémentation capstone et validations terrain restent à faire ; Module 01 toujours en cours) |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (36 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; implémentation capstone et validations terrain restent à faire ; Module 01 toujours en cours) |
 | Leçons étudiées | Nouvelle filière : 31 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; séance 31 : audit clavier/focus/reflow et plan de test séquentiel spécifiés, non exécutés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Rédiger le dossier d'implémentation du capstone (routes, composants, schémas, tests, budgets) ; obtenir l'autorisation distincte avant toute modification applicative ou déploiement ; ensuite réaliser build, tests, audit et déploiement vérifiés. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2027-01-01 — Séance 35 : audit du dépôt cible et architecture capstone ; pas de code applicatif, pas de note |
+| Prochaine étape | Obtenir l'autorisation explicite de créer les fichiers sous site/ dans offstep/open-assistant-skills ; construire le site Astro/React/R3F, exécuter build/tests/audits et corriger ; demander une autorisation séparée avant déploiement. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2027-01-01 — Séance 36 : dossier d'implémentation capstone Astro/React/R3F ; aucun code applicatif, pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -8703,3 +8703,185 @@ Bottleneck : le concept visuel pourrait pousser à surestimer le statut des cont
 
 #### Prochaine étape
 Rédiger le dossier d'implémentation détaillé (routes, composants, schémas, tests, budget visuel et architecture de chargement), puis demander l'autorisation explicite de créer/modifier les fichiers applicatifs du dépôt et, séparément, de déployer. Sans cette autorisation, poursuivre les livrables de conception dans le carnet uniquement.
+
+
+### Séance 36 — Dossier d'implémentation du capstone : choix du stack, routes, composants et tests (2027-01-01)
+
+**Statut :** dossier d'implémentation détaillé préparé à partir de l'audit du dépôt et des documentations officielles. Aucun projet ou fichier applicatif créé ; pas de déploiement. Pas de note attribuée.
+
+#### Décision d'architecture — Astro + React island + Three.js/R3F
+Après comparaison avec Next.js, la recommandation est modifiée :
+- Le produit est principalement un catalogue documentaire statique et public : 537 skills, fiches détaillées, catégories, méthodologie et contribution.
+- Astro est conçu pour les sites riches en contenu et génère du HTML statique par défaut ; ses Content Collections offrent schémas et validation de contenu.
+- Les composants React peuvent être rendus en HTML puis hydratés sélectivement via `client:visible`, `client:idle` ou `client:load`.
+- Le hero 3D et les contrôles complexes peuvent rester un îlot React/R3F, sans envoyer le runtime React/Three.js sur toutes les pages.
+- Next.js reste une bonne alternative si le produit évolue vers une application connectée, avec comptes, personnalisation, API serveur et états dynamiques complexes.
+
+Sources :
+- Astro, Why Astro? : https://docs.astro.build/en/concepts/why-astro/ — orientation content-driven et compromis de performance.
+- Astro, Content Collections : https://docs.astro.build/en/guides/content-collections/ — loaders build-time, schémas et TypeScript.
+- Astro, Framework Components : https://docs.astro.build/en/guides/framework-components/ — composants React rendus statiquement et hydratation sélective.
+- Astro, Client Directives : https://docs.astro.build/reference/directives-reference/ — `client:load`, `client:idle`, `client:visible`.
+- Astro, Integrations : https://docs.astro.build/en/guides/integrations/ — intégration React, sitemap et adaptateurs.
+- Next.js, Production Checklist : https://nextjs.org/docs/app/guides/production-checklist — alternative avec Server Components, metadata, caching et optimisation.
+
+#### Arborescence cible proposée
+```text
+site/
+  public/
+    favicon.svg
+    og/
+      open-agent-skills.png
+    models/
+      constellation-hero.glb
+    textures/
+  src/
+    components/
+      SiteHeader.astro
+      SiteFooter.astro
+      SearchCatalog.tsx
+      FilterPanel.tsx
+      SkillCard.astro
+      TrustStatus.astro
+      HeroScene.tsx
+      SceneFallback.astro
+      CopySkillButton.tsx
+    layouts/
+      BaseLayout.astro
+      SkillLayout.astro
+    lib/
+      catalog.ts
+      frontmatter.ts
+      markdown.ts
+      filters.ts
+      urls.ts
+      seo.ts
+      security.ts
+    pages/
+      index.astro
+      skills/
+        index.astro
+        [id].astro
+      categories/
+        [category].astro
+      methodology.astro
+      contribute.astro
+      404.astro
+    styles/
+      tokens.css
+      global.css
+      motion.css
+    content.config.ts
+  tests/
+    unit/
+    e2e/
+  astro.config.mjs
+  package.json
+  tsconfig.json
+  README.md
+```
+Arborescence proposée, pas un état existant du dépôt. Les fichiers source originaux du dépôt restent à la racine ; le site serait isolé dans `site/` afin de ne pas perturber la bibliothèque Python, le registre et les tests existants.
+
+#### Routes et génération
+- `/` : landing immersive, présentation du projet, métriques de confiance issues du registre, CTA vers le catalogue.
+- `/skills/` : catalogue paginé/virtualisé seulement si le volume et les mesures le justifient ; recherche et filtres accessibles.
+- `/skills/{id}/` : page statique par ID issu du registre ; 404 si ID absent.
+- `/categories/{slug}/` : catégorie normalisée, page indexable seulement si contenu utile et suffisamment distinct.
+- `/methodology/` : cycle proposed/reviewed/tested/accepted, définitions et limites.
+- `/contribute/` : contribution, provenance, licences, scénario positif/négatif/edge case.
+- `/404` : page d'erreur utile avec recherche et retour catalogue.
+- Le registre est la source de vérité pour IDs, catégories, statuts, risques, origine, licences et tests. La description vient du frontmatter de chaque skill.
+- Les fiches sont générées au build à partir des IDs présents dans le registre. Vérifier l'existence du fichier référencé ; signaler une incohérence et échouer le build plutôt que masquer silencieusement une entrée.
+- Filtres combinés dans query params ; canonical sur la page parente par défaut. Pas de génération de route indexable par combinaison arbitraire.
+
+#### Contrats TypeScript proposés
+```ts
+type LifecycleStatus =
+  | "proposed" | "reviewed" | "tested"
+  | "accepted" | "rejected" | "deprecated";
+
+type Risk = "low" | "medium" | "high";
+
+type SkillRecord = {
+  id: string;
+  name: string;
+  title?: string;
+  version: string;
+  path: string;
+  status: LifecycleStatus;
+  category: string;
+  risk: Risk;
+  origin: string;
+  upstream?: string;
+  license?: string;
+  tests: string[];
+  description: string; // parsed from SKILL.md frontmatter, not fabricated
+  content: string;     // sanitized/rendered Markdown
+};
+```
+Le type runtime doit traiter les champs optionnels réellement absents ; le type ne doit pas prétendre que toutes les entrées possèdent description ou license. La validation de schéma doit distinguer erreur bloquante, avertissement et valeur manquante autorisée.
+
+#### Pipeline contenu sécurisé
+1. Lire `registry.json` au build.
+2. Valider version du schéma, IDs uniques, chemins relatifs et catégories.
+3. Résoudre chaque chemin dans la racine du dépôt et vérifier containment ; rejeter `..`, chemins absolus et symlink escapes.
+4. Lire le `SKILL.md` correspondant et extraire frontmatter + Markdown.
+5. Valider name/version/description ; comparer name à ID ; si description absente, rendre une alerte éditoriale et non un texte inventé.
+6. Rendre Markdown via AST et allowlist ; pas d'HTML brut ni de scripts ; assainir les liens et schémas URL.
+7. Générer les pages statiques et un index de recherche.
+8. Échouer le build en cas de duplicate IDs, route collision, path escape ou JSON invalide ; warnings documentés pour licence manquante et métadonnées facultatives.
+9. Construire sitemap uniquement depuis routes canoniques publiques.
+
+#### Architecture visuelle et motion
+- Direction : bibliothèque technique premium, fond sombre, typographie lisible, surfaces sobres ; accents cyan/violet pour repères, pas pour encoder seuls les statuts.
+- Hero : visualisation constellation de catégories, peu de géométrie, lignes et particules ; animation lente et non obligatoire.
+- Interaction : sélectionner une catégorie par nœud peut mettre à jour un contrôle HTML synchronisé ; chaque action est également accessible par boutons/liste.
+- Hero 3D rendu après contenu critique, via React island avec `client:visible` ou déclenchement explicite ; poster statique visible avant chargement.
+- Aucun WebGL sur pages de fiches par défaut ; si une scène produit une valeur réelle, elle est lazy-loaded.
+- Motion tokens : durations courtes pour feedback, transitions de section limitées, pas de scroll hijacking, pas d'animation de curseur imposée.
+- Reduced motion : scène statique, transitions désactivées, navigation et contenu inchangés.
+
+#### Plan de tests détaillé
+**Données/build**
+- registre JSON invalide, ID dupliqué, path traversal, fichier manquant, frontmatter mal formé, name mismatch, licence absente.
+- build produit 537 fiches si le registre conserve 537 entrées ; toute variation de compteur doit être expliquée par la source.
+- 404 pour ID inconnu ; canonical unique par page.
+
+**UI et recherche**
+- recherche par ID, nom, description, catégorie et tag ; recherche vide ; accents ; casse ; résultats zéro.
+- filtres combinés status/risk/origin/license/tests ; reset ; query params partageables.
+- tests d'alignement source/UI sur échantillon stratifié, puis parcours complet des champs critiques.
+
+**Sécurité**
+- Markdown hostile, liens javascript/data, URL externe, chemin traversal, contenu GLB hors budget.
+- aucune donnée d'entrée non fiable ne passe dans `innerHTML` non sanitizé.
+- headers et CSP testés en preview.
+
+**E2E / accessibilité**
+- navigation complète clavier ; focus visible/non masqué ; skip link ; boutons de copie avec confirmation.
+- axe-core sur accueil, catalogue, fiche, méthodologie et états filtres ouverts.
+- 320/360/390/768/1280/1440 CSS px, zoom 200–400 %, orientation et long content.
+- reduced motion, WebGL indisponible, contexte perdu, chargement lent, offline et erreurs CDN.
+- lecteur d'écran sur catalogue, fiche, filtres et status live.
+
+**Performance/SEO**
+- LCP/INP/CLS synthétiques puis données terrain après lancement.
+- comparaison bundle initial sans/avec island ; vérifier que Three.js ne fait pas partie du bundle initial catalogue.
+- sitemap, robots, titles, descriptions, canonical, Open Graph, structured data.
+- tests d'URL Inspection et Rich Results quand domaine réel et Search Console disponibles.
+
+#### Gate de livraison
+- Build reproductible et lockfile.
+- Tests unitaires/intégration/E2E et audit sécurité.
+- Preview testée et rapport de résultats.
+- Déploiement seulement après choix du fournisseur/domaine et autorisation.
+- Vérification post-release et rollback.
+
+#### État et limites
+- Dossier d'implémentation préparé, stack recommandé : Astro + React/R3F isolé + Three.js.
+- Le choix est fondé sur le caractère essentiellement documentaire/statique du catalogue ; il n'est pas encore confirmé par un prototype mesuré.
+- Aucun fichier applicatif créé ; aucune dépendance installée ; aucun build, test, preview ou déploiement effectué.
+- Pas de note attribuée ; le dossier constitue une spécification, pas un site fonctionnel.
+
+#### Prochaine étape
+Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offstep/open-assistant-skills`, puis construire un prototype complet, exécuter les tests et corriger les défauts. Le déploiement devra être autorisé séparément.

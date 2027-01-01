@@ -159,7 +159,7 @@ In AppLovin's advertising dashboard at manage.applovin.com:
    - **Optimization Goal**: Purchase (ROAS optimization)
    - **Bid Strategy**: Target ROAS — set from contribution margin, cohort economics, and measured conversion volume; do not use a universal target ROAS or purchase threshold
    - **Daily Budget**: set a test budget from the approved experiment budget and expected sample size; there is no universal minimum daily budget
-   - **Targeting**: Tier-1 countries (US, CA, GB, AU) for highest ROAS; age 25–54
+   - **Targeting**: select only eligible regions and audiences supported by the app's consent, age-rating, local law, and platform policies; validate performance experimentally rather than assuming Tier-1 or age bands are universally optimal
 3. Upload creative assets: 15s and 30s video ads, playable ads, and static banners
 4. Under **Audience Signals**, upload a lookalike audience based on your top purchasers (export from your MMP)
 
@@ -228,17 +228,17 @@ Configure the identical schema in AppLovin's SKAN configuration panel (**MAX →
 - **Use an MMP when justified** by the attribution requirements; verify the current integration and consent/data-sharing behavior
 - **Set revenue postbacks server-side** — client-side events can be spoofed; server postbacks give AppLovin reliable ROAS signal
 - **Preload ads before they are needed** — call `load()` immediately after `didHide` to have an ad ready for the next impression
-- **Use in-app bidding for all placements** — simultaneous auction outperforms sequential waterfall by 15–30% eCPM
-- **Refresh creatives every two weeks** — AppLovin's algorithm tires of creatives quickly; add new video and playable formats
-- **Cap retargeting frequency** — limit to 3 impressions per user per day
+- **Evaluate in-app bidding against waterfall with controlled tests** — results depend on network mix, ad format, geography, floor prices, and fill rate
+- **Refresh creatives when measured fatigue appears** — use cohort-level frequency, CTR, conversion, and creative diagnostics rather than a universal two-week cadence
+- **Set frequency caps** from user experience, consent, platform rules, and campaign measurement; no single cap suits every product or market
 
 ## Common Pitfalls
 
 | Problem | Solution |
 |---------|----------|
 | Purchase postbacks not registering | Verify postback token is correct; ensure `revenue` uses decimal format (not integer) |
-| SDK fails to initialize on iOS | Add `NSUserTrackingUsageDescription` to Info.plist; implement ATT prompt before SDK init |
-| ROAS campaign underspending | Lower your tROAS target; ensure 50+ purchase events/day for the algorithm to optimize |
+| Tracking permission is unavailable or denied | Respect ATT and regional consent state; do not treat SDK initialization as permission to track or delay an ATT prompt without a clear user-facing reason |
+| ROAS campaign underspending | Review eligible conversion volume, attribution configuration, bid strategy, budget, creative, and margin; do not assume a fixed daily event threshold |
 | SKAN conversion values showing all zeros | Confirm `updateConversionValue` is called after final purchase confirmation, not just payment intent |
 | Rewarded ad not loading after first show | Call `load()` in `didHide` callback, not `didDisplay` |
 | Android GAID missing in postbacks | Request `AD_ID` permission on Android 13+; user may have limited ad tracking in device settings |

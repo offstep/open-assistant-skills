@@ -213,7 +213,7 @@ class RegistryTests(unittest.TestCase):
 
         applovin = read("applovin-ads-integration")
         self.assertIn("applovin-sdk:13.7.1", applovin)
-        self.assertIn("trackingConsentGranted", applovin)
+        self.assertIn("Pass only when necessary", applovin)
         self.assertNotIn("minimum $200/day", applovin)
         self.assertNotIn("start at 200%", applovin)
 

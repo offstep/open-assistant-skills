@@ -40,7 +40,7 @@ Same triggers as **When to Use** above — this heading is what ECC uses for ski
 
 ### 1. Connect the MCP server
 
-Copy the `codescene` entry from `mcp-configs/mcp-servers.json` into your harness MCP config.
+After reviewing and pinning the package version in the project lockfile, copy the `codescene` entry from `mcp-configs/mcp-servers.json` into your harness MCP config. Do not allow `npx` to download an unpinned package at runtime.
 
 **Claude Code** (`~/.claude.json` → `mcpServers`):
 
@@ -49,7 +49,7 @@ Copy the `codescene` entry from `mcp-configs/mcp-servers.json` into your harness
   "command": "npx",
   "args": ["-y", "@codescene/codehealth-mcp"],
   "env": {
-    "CS_ACCESS_TOKEN": "YOUR_CS_ACCESS_TOKEN_HERE"
+    "CS_ACCESS_TOKEN": "<inject from a secret manager at runtime>"
   }
 }
 ```

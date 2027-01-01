@@ -148,7 +148,7 @@ interface InventoryCostLayer {
 // FIFO cost assignment when an order is fulfilled
 async function assignCogsFifo(variantId: string, locationId: string, quantity: number, orderId: string) {
   let remaining = quantity;
-  let totalCostCents = 0;
+  let totalCostCents = 0n;
 
   return db.transaction(async tx => {
     // Consume oldest cost layers first (FIFO)
@@ -176,7 +176,7 @@ async function assignCogsFifo(variantId: string, locationId: string, quantity: n
     }
 
     if (remaining > 0) throw new Error(`Insufficient cost layers for ${variantId}`);
-    return { totalCostCents };
+    return { totalCostCents: totalCostCents.toString() };
   });
 }
 

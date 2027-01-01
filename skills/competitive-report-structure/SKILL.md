@@ -152,6 +152,13 @@ End with questions that force decisions, not admiration of the analysis:
 - **Starting before all profile cards are complete.** Benchmark-methodology must finish before assembly begins. Partial data produces gaps that undermine the heatmap and white-space analysis.
 - **Adding a blended total column to the matrix.** Explicitly excluded — it creates a false composite that obscures the asymmetry the client needs to act on.
 
+## Decision integrity and publication safeguards
+
+- The positioning brief and competitor cards must be supported by evidence. If the brief is absent or cards are incomplete, do not invent the target quadrant or fill gaps with synthetic competitors; label the report provisional or stop before strategic recommendations.
+- Do not turn 1–5 ordinal scores into false precision. Explain rubric, confidence, evidence coverage, and unknowns; do not create a blended total if the methodology excludes it.
+- Distinguish verified facts, competitor self-claims, third-party claims, analysis, and recommendations. Cite every material competitor claim with source/date and note conflicting evidence.
+- A white-space claim is a hypothesis from the observed set, not proof that no competitor exists. State the scope, geography, language, and search limits.
+- Do not disclose confidential client data, non-public competitor information, personal data, or proprietary pricing in a public report without authorization. Get owner approval before sending the report to a board, publishing it, or distributing it outside the project team.
 ## Related Skills
 
 - `benchmark-methodology` — the prerequisite; produces the scored competitor profile cards this skill assembles.

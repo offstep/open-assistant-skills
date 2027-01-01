@@ -1090,14 +1090,16 @@
       "title": "clickhouse-io",
       "version": "1.0.0",
       "path": "skills/clickhouse-io/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/clickhouse-io",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch07-clickhouse-dedup-query-safety"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "cloud-infrastructure-engineering",
@@ -1117,14 +1119,16 @@
       "title": "code-tour",
       "version": "1.0.0",
       "path": "skills/code-tour/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/code-tour",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch07-code-tour-ref-integrity"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "codebase-onboarding",
@@ -1132,14 +1136,16 @@
       "title": "codebase-onboarding",
       "version": "1.0.0",
       "path": "skills/codebase-onboarding/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/codebase-onboarding",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch07-onboarding-readonly-secrets"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "codehealth-mcp",
@@ -1147,14 +1153,16 @@
       "title": "codehealth-mcp",
       "version": "1.0.0",
       "path": "skills/codehealth-mcp/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/codehealth-mcp",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch07-codescene-mcp-privacy"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "coding-standards",
@@ -1162,56 +1170,64 @@
       "title": "coding-standards",
       "version": "1.0.0",
       "path": "skills/coding-standards/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/coding-standards",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch07-coding-standards-mutation-concurrency"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "cogs-tracking-allocation",
       "name": "Cogs Tracking Allocation",
       "version": "1.0.0",
       "path": "skills/cogs-tracking-allocation/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/catalog-inventory",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (catalog-inventory); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch07-cogs-fifo-concurrency"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (catalog-inventory); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "commerce-api-gateway",
       "name": "Commerce Api Gateway",
       "version": "1.0.0",
       "path": "skills/commerce-api-gateway/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/headless-modern",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (headless-modern); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch07-gateway-inventory-auth-failclosed"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (headless-modern); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "commerce-js-integration",
       "name": "Commerce Js Integration",
       "version": "1.0.0",
       "path": "skills/commerce-js-integration/SKILL.md",
-      "status": "proposed",
+      "status": "deprecated",
       "category": "ecommerce/headless-modern",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (headless-modern); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch07-commercejs-archived-migration"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (headless-modern); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Deprecated: upstream GitHub organization archived 2024-10-09; migrate existing installs."
     },
     {
       "id": "commerce-retention-messaging",
@@ -1247,14 +1263,16 @@
       "title": "competitive-platform-analysis",
       "version": "1.0.0",
       "path": "skills/competitive-platform-analysis/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/competitive-platform-analysis",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch07-competitive-brief-evidence"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "competitive-report-structure",
@@ -1262,14 +1280,16 @@
       "title": "competitive-report-structure",
       "version": "1.0.0",
       "path": "skills/competitive-report-structure/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/competitive-report-structure",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch07-competitive-report-unknowns"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 07 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "composable-commerce",

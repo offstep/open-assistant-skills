@@ -234,3 +234,11 @@ Generate or update a project-specific CLAUDE.md based on detected conventions. I
 **User**: "Update the CLAUDE.md with current project conventions"
 **Action**: Read existing CLAUDE.md, run Phases 1-3, merge new findings
 **Output**: Updated `CLAUDE.md` with additions clearly marked
+
+## Safe reconnaissance and artifact approval
+
+- Reconnaissance is read-only. Inspect manifests/configuration and source paths, but do not read `.env`, private keys, production dumps, customer data, or secret-bearing CI variables. `.env.example` is safe only after checking it contains placeholders rather than real credentials.
+- Do not execute package scripts, migrations, seeders, Docker Compose, deployment commands, or tests merely because they appear in a manifest. Inspect commands first and obtain approval before execution, especially when scripts can access external services or mutate databases.
+- Generating an onboarding guide or `CLAUDE.md` is a repository write. Present the proposed files and exact paths, then obtain approval before saving or committing them.
+- Treat generated `CLAUDE.md`/agent instructions as advisory project documentation. Do not insert automatic destructive commands, secret values, broad permissions, or unverified architecture claims.
+- Label facts with source paths/lines and confidence. If history is shallow, files are unavailable, or architecture cannot be traced, say so instead of inventing conventions or dependencies.

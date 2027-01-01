@@ -205,6 +205,14 @@ axis positions, tier, and source links. Studio A and Studio E are the
 sharpest head-to-head rivals; Freelancer D is the "memorable but
 un-hireable" cautionary case to learn from.
 
+## Evidence, scope, and ethical boundaries
+
+- A positioning brief is required before selecting competitors, but do not invent one. If it is missing, ask the client/owner or stop with a clearly labelled provisional scope.
+- Candidate counts (10–18 screened, 8–12 profiled), 1–5 scores, and tier boundaries are working heuristics, not universal market standards. Adapt to market size and available evidence; small markets may have fewer credible comparators.
+- Distinguish public fact, self-reported marketing claim, third-party evidence, inference, and unknown. Two sources do not automatically make a claim true; prefer primary/current evidence and preserve source date/context.
+- Use public, lawfully accessible information. Do not impersonate customers, bypass logins/paywalls, scrape in violation of terms, obtain trade secrets, or use confidential client/competitor information without authorization.
+- Do not fabricate competitor size, pricing, outcomes, client lists, or scores. Mark missing pricing/metrics as unknown rather than assigning a low score or inventing a midpoint.
+- Avoid publishing personal data about employees/founders unless it is genuinely public, relevant, proportionate, and lawfully usable. Do not infer sensitive attributes or private business performance.
 ## Related Skills
 
 - `brand-discovery` — use first to establish the positioning brief and strategic tension that scopes the competitor set.

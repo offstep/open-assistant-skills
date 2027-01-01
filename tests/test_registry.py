@@ -399,5 +399,61 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("Do not click delete", click)
 
 
+    def test_batch_07_data_integrity_and_competitive_evidence_regressions(self):
+        """Guard database semantics, accounting, gateways, and research integrity."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        clickhouse = read("clickhouse-io")
+        self.assertIn("ReplacingMergeTree", clickhouse)
+        self.assertIn("asynchronous background merges", clickhouse)
+        self.assertIn("AggregateFunction(count)", clickhouse)
+        self.assertIn("Bind query values as parameters", clickhouse)
+
+        tour = read("code-tour")
+        self.assertIn("only create", tour.lower())
+        self.assertIn("approval before saving", tour)
+        self.assertIn("ref", tour)
+
+        onboarding = read("codebase-onboarding")
+        self.assertIn("read-only", onboarding)
+        self.assertIn("Do not execute package scripts", onboarding)
+        self.assertIn("do not read .env", onboarding)
+
+        health = read("codehealth-mcp")
+        self.assertIn("secret manager", health)
+        self.assertIn("pin", health.lower())
+        self.assertIn("A score regression triggers investigation", health)
+
+        standards = read("coding-standards")
+        self.assertIn("Local mutation is valid", standards)
+        self.assertIn("concurrency limits", standards)
+
+        cogs = read("cogs-tracking-allocation")
+        self.assertIn("FOR UPDATE", cogs)
+        self.assertIn("idempotencyKey", cogs)
+        self.assertIn("BigInt", cogs)
+        self.assertIn("recoverable VAT", cogs)
+
+        gateway = read("commerce-api-gateway")
+        self.assertIn("available: false, status: 'unknown'", gateway)
+        self.assertIn("getCartForCustomer", gateway)
+        self.assertIn("require_authentication: true", gateway)
+        self.assertIn("never apply a global", gateway)
+
+        commercejs = read("commerce-js-integration")
+        self.assertIn("archived in October 2024", commercejs)
+        self.assertIn("do not use it for a new production store", commercejs)
+
+        platform = read("competitive-platform-analysis")
+        self.assertIn("do not invent one", platform)
+        self.assertIn("Mark missing pricing/metrics as unknown", platform)
+        self.assertIn("lawfully accessible", platform)
+
+        report = read("competitive-report-structure")
+        self.assertIn("white-space claim is a hypothesis", report)
+        self.assertIn("Do not turn 1–5 ordinal scores into false precision", report)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -60,10 +60,11 @@ CREATE TABLE user_events (
     user_id String,
     event_type String,
     timestamp DateTime,
+    version UInt64,
     properties String
-) ENGINE = ReplacingMergeTree()
+) ENGINE = ReplacingMergeTree(version)
 PARTITION BY toYYYYMM(timestamp)
-ORDER BY (user_id, event_id, timestamp)
+ORDER BY (user_id, event_id)
 PRIMARY KEY (user_id, event_id);
 ```
 
@@ -75,7 +76,7 @@ CREATE TABLE market_stats_hourly (
     hour DateTime,
     market_id String,
     total_volume AggregateFunction(sum, UInt64),
-    total_trades AggregateFunction(count, UInt32),
+    total_trades AggregateFunction(count),
     unique_users AggregateFunction(uniq, String)
 ) ENGINE = AggregatingMergeTree()
 PARTITION BY toYYYYMM(hour)
@@ -99,7 +100,7 @@ ORDER BY hour DESC;
 ### Efficient Filtering
 
 ```sql
--- PASS: GOOD: Use indexed columns first
+-- PASS: Match ORDER BY/partition keys to the query's filter pattern; predicate text order does not force execution order
 SELECT *
 FROM markets_analytics
 WHERE date >= '2025-01-01'
@@ -108,7 +109,7 @@ WHERE date >= '2025-01-01'
 ORDER BY date DESC
 LIMIT 100;
 
--- FAIL: BAD: Filter on non-indexed columns first
+-- FAIL: BAD: This query lacks a selective primary-key/partition filter and may scan many granules
 SELECT *
 FROM markets_analytics
 WHERE volume > 1000
@@ -132,11 +133,11 @@ WHERE created_at >= today() - INTERVAL 7 DAY
 GROUP BY day, market_id
 ORDER BY day DESC, total_volume DESC;
 
--- PASS: Use quantile for percentiles (more efficient than percentile)
+-- PASS: quantile is approximate; use quantileExact only when exactness is required and cost is acceptable
 SELECT
-    quantile(0.50)(trade_size) AS median,
-    quantile(0.95)(trade_size) AS p95,
-    quantile(0.99)(trade_size) AS p99
+    quantile(0.50)(trade_size) AS median_approx,
+    quantile(0.95)(trade_size) AS p95_approx,
+    quantile(0.99)(trade_size) AS p99_approx
 FROM trades
 WHERE created_at >= now() - INTERVAL 1 HOUR;
 ```
@@ -445,3 +446,14 @@ pgClient.on('notification', async (msg) => {
 - Review slow query log
 
 **Remember**: ClickHouse excels at analytical workloads. Design tables for your query patterns, batch inserts, and leverage materialized views for real-time aggregations.
+
+## Correctness, query safety, and operational boundaries
+
+- `ReplacingMergeTree` deduplicates only rows with the same full `ORDER BY` sorting key, and only during asynchronous background merges. It is not a unique constraint or immediate upsert; queries may still see duplicates. Use a stable sorting key, a version column, and an explicit query-time deduplication strategy where correctness requires it. Do not run `OPTIMIZE ... FINAL` as a routine fix.
+- The `ORDER BY` key and partition key must match actual filter/grouping patterns. SQL predicate order does not force ClickHouse to evaluate indexed predicates first; partition pruning, primary-key marks, projections, and data-skipping indexes determine read efficiency.
+- `AggregateFunction(count)` has no argument type; use `countState()` when writing aggregate states and `countMerge()` when reading them. Validate aggregate-state types against the actual ClickHouse version and materialized-view definition.
+- `quantile` and `uniq` are approximate aggregate functions. Use `quantileExact`/`uniqExact` only when exactness is required and the compute/memory cost is acceptable; label approximate metrics correctly.
+- Use `Decimal` for money and exact financial quantities; avoid `Float64` for currency. Define timezone, precision, nullable behavior, and overflow limits explicitly.
+- Bind query values as parameters. Dynamic table/database/column identifiers cannot generally be bound as values; select them from a strict allowlist. Never concatenate untrusted SQL, and limit query time, memory, rows, concurrency, and external table functions.
+- Use TLS, least-privilege users, row/column policies where appropriate, and redact credentials/PII. Keep ClickHouse ports and system tables off the public internet.
+- `ALTER`, `DELETE`, `TRUNCATE`, `DROP`, `OPTIMIZE`, cluster-wide `ON CLUSTER`, and materialized-view changes can be expensive or destructive. Explain impact, take backups where supported, and obtain explicit approval before production writes or schema changes.

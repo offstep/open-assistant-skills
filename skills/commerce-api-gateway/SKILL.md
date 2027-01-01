@@ -137,7 +137,8 @@ An API gateway sits between storefront clients and the set of backend commerce s
      ]);
 
      if (product.status === 'rejected') {
-       return reply.status(404).send({error: 'Product not found'});
+       if (isNotFoundError(product.reason)) return reply.status(404).send({error: 'Product not found'});
+       return reply.status(503).send({error: 'Product service temporarily unavailable'});
      }
 
      return {
@@ -199,6 +200,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
        jwt:
          jwks:
            - url: https://your-auth-provider/.well-known/jwks.json
+         # Configure the current Router's issuer, audience, and allowed-algorithm validation for this issuer.
 
    authorization:
      require_authentication: false  # Allow public queries; subgraphs enforce per-field auth

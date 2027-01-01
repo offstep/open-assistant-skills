@@ -95,10 +95,10 @@ function similarity(a, b) { }
 function email(e) { }
 ```
 
-### Immutability Pattern (CRITICAL)
+### Immutability and mutation ownership
 
 ```typescript
-// PASS: ALWAYS use spread operator
+// PASS: use immutable updates for shared state / React state
 const updatedUser = {
   ...user,
   name: 'New Name'
@@ -106,7 +106,7 @@ const updatedUser = {
 
 const updatedArray = [...items, newItem]
 
-// FAIL: NEVER mutate directly
+// FAIL: mutating shared state without clear ownership
 user.name = 'New Name'  // BAD
 items.push(newItem)     // BAD
 ```
@@ -125,8 +125,8 @@ async function fetchData(url: string) {
 
     return await response.json()
   } catch (error) {
-    console.error('Fetch failed:', error)
-    throw new Error('Failed to fetch data')
+    logger.error({err: redactError(error)}, 'Fetch failed')
+    throw new Error('Failed to fetch data', {cause: error})
   }
 }
 
@@ -141,6 +141,7 @@ async function fetchData(url) {
 
 ```typescript
 // PASS: GOOD: Parallel execution when possible
+// Use Promise.all only for independent, bounded operations.
 const [users, markets, stats] = await Promise.all([
   fetchUsers(),
   fetchMarkets(),
@@ -551,3 +552,11 @@ setTimeout(callback, DEBOUNCE_DELAY_MS)
 ```
 
 **Remember**: Code quality is not negotiable. Clear, maintainable code enables rapid development and confident refactoring.
+
+## Context-sensitive standards and safe diagnostics
+
+- These are defaults, not absolute laws. Local mutation is valid when ownership is clear and it improves performance/readability; prefer immutable updates for shared state and React state, but do not copy large collections blindly or deep-clone without need.
+- `Promise.all` is appropriate only for independent bounded operations. Use concurrency limits, cancellation, timeouts, and partial-failure handling when calls can overload services or consume rate limits.
+- Never log raw request bodies, credentials, tokens, payment details, or personal data. Redact diagnostics and preserve the original error as a safe `cause` where useful rather than discarding all context.
+- Follow the repository's established formatter, linter, naming, and error conventions. Do not impose a new framework, abstraction, or style across a codebase without evidence and approval.
+- Type safety should prefer `unknown` plus validation over unbounded `any`; validate external data at trust boundaries and avoid assertions that bypass runtime checks.

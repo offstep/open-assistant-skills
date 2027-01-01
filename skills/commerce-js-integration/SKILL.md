@@ -17,13 +17,13 @@ difficulty: beginner
 
 ## Overview
 
-Commerce.js (Chec) is a headless commerce platform offering a JavaScript SDK that wraps its REST API for managing products, carts, checkouts, and orders. It is designed for developers who want to add commerce functionality to any website or JavaScript framework without the complexity of a full e-commerce platform. The SDK handles product fetching, cart lifecycle, checkout token creation, and order capture in a straightforward, promise-based API.
+Commerce.js (Chec) was a headless commerce platform with a JavaScript SDK. The Chec GitHub organization was archived in October 2024 and the SDK has not received a release in several years. This skill is retained only for legacy maintenance and migration; do not use it for a new production store.
 
 ## When to Use This Skill
 
-- When you want to add e-commerce to a static site or simple React/Vue/Svelte project quickly
-- When you don't need a complex backend and want a managed commerce API without server-side code
-- When building a portfolio project, MVP, or proof-of-concept headless store
+- When maintaining an existing Commerce.js integration that cannot yet be migrated
+- When documenting or planning a migration from a legacy Chec store
+- For new projects, select a currently maintained commerce API instead
 - When your catalog is small (under 1,000 products) and you don't need custom fulfillment logic
 - When you want a simple SDK without managing a full Shopify or commercetools environment
 
@@ -336,6 +336,14 @@ export function CartBadge() {
 | Variant selections not applied | Pass selections as the third argument to `commerce.cart.add()`: `commerce.cart.add(id, qty, {variantGroupId: optionId})` |
 | Payment gateway not configured | Enable and configure the payment gateway (Stripe, Square, etc.) in the Chec Dashboard under **Setup → Payment gateways** |
 
+## Deprecation and migration notice
+
+- The Chec/Commerce.js GitHub organization was archived on October 9, 2024, and the `@chec/commerce.js` npm package has not received a release in several years. Do not select Commerce.js for a new production store or promise ongoing security/API support.
+- Mark this integration as legacy/deprecated. For an existing installation, pin dependencies, isolate the SDK behind an adapter, audit known vulnerabilities, rotate any exposed credentials, and test checkout/fulfillment behavior before maintaining it.
+- Plan a migration to a currently maintained commerce API/provider. Inventory products, variants, customers, carts, orders, payment state, webhooks, and refund history; use an export/backup and reconcile totals before switching.
+- The public key may be intended for browser use, but private/secret API keys and payment-provider secrets must remain server-side. Do not treat the public SDK key as authorization to expose customer or order data.
+- Product descriptions returned as HTML are untrusted content. Sanitize with a strict allowlist before rendering; validate image URLs and do not use `dangerouslySetInnerHTML` on raw API content.
+- Never trust client-submitted prices, quantities, discounts, shipping, or payment status. Recalculate and verify on the server, use idempotency keys for order/payment creation, and verify signed webhooks before changing order state.
 ## Related Skills
 
 - @jamstack-storefront

@@ -8258,3 +8258,119 @@ Bottleneck : la suite de tests proposée précédemment vérifiait le focus dire
 
 #### Prochaine étape
 Rétablir un runner de navigateur fiable, puis intégrer le contrôleur responsive à une vraie page Three.js r188 et exécuter des tests reproductibles sur desktop et mobile simulé : resize, DPR, reduced motion, clavier, contexte WebGL perdu/restauré, cleanup. Ensuite axe-core, zoom/reflow et revue assistive-tech. Revue espacée : 2027-01-02.
+
+
+### Séance 32 — SEO technique et découvrabilité des sites immersifs (2027-01-01)
+
+**Statut :** recherche documentaire, architecture SEO et livrables techniques de référence réalisés. Aucun site cible déployé ni Search Console inspecté. Pas de note attribuée.
+
+#### Objectifs
+- Concevoir une architecture d'URLs indexables pour un catalogue de compétences.
+- Distinguer rendu serveur, génération statique et rendu client pour les pages publiques.
+- Définir métadonnées, canonical, robots, sitemap et données structurées.
+- Éviter que la 3D et le JavaScript bloquent la découverte du contenu.
+- Relier SEO technique, Core Web Vitals et stratégie de chargement des assets.
+
+#### Sources
+- Google Search Central, JavaScript SEO Basics : https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics — pipeline crawl/render/index, URLs, liens HTML, canonical, HTTP status, cache fingerprinting et structured data.
+- Google Search Central, Core Web Vitals : https://developers.google.com/search/docs/appearance/core-web-vitals — seuils « good » au 75e percentile : LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1.
+- Google Search Central, Build and Submit a Sitemap : https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap — URLs absolues, canonical URLs, taille et limite de 50 000 URLs / 50 MB non compressés, sitemap comme indication et non garantie d'indexation.
+- Google Search Central, Structured Data with JavaScript : https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript — JSON-LD généré en JavaScript et exigences de test.
+- MDN, Lazy loading : https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading — différer les ressources non critiques hors écran.
+- OWASP, JavaScript and TypeScript Security : https://cheatsheetseries.owasp.org/cheatsheets/JavaScript_and_TypeScript_Security_Cheat_Sheet.html — sécurité des sinks DOM, exécution dynamique et dépendances.
+
+#### Architecture SEO proposée pour Open Agent Skills
+- `/` : présentation de la bibliothèque, proposition de valeur et accès au catalogue.
+- `/skills/` : catalogue global avec filtres progressifs et liens HTML vers chaque fiche.
+- `/skills/{slug}/` : page stable par skill, avec titre, résumé, cas d'usage, prérequis, compatibilité, instructions et lien vers la source GitHub.
+- `/categories/{slug}/` : pages de catégories uniquement si elles apportent un contenu éditorial distinct ; éviter des pages quasi identiques générées pour chaque filtre.
+- `/guides/{slug}/` : guides d'utilisation et de contribution.
+- Les états de filtre et de recherche peuvent utiliser des query params ; ne pas créer des milliers d'URLs indexables de filtres redondants. Canonicaliser vers la page de catalogue ou vers une landing page éditoriale réellement distincte.
+- Préférer des liens `<a href="/skills/...">` réels aux liens pilotés uniquement par des événements JS ou des fragments `#/...`.
+- Utiliser des statuts HTTP cohérents : 200 pour une fiche existante, 404 réelle pour une fiche inexistante, redirection 301/308 si une URL est durablement déplacée.
+- SSR/SSG pour le contenu public. Hydratation JS pour filtres et interactions ; scène Three.js progressive et non bloquante.
+- Le canvas ne doit jamais contenir seul le nom, la description ou le contenu du skill.
+
+#### Exemple de métadonnées d'une fiche
+```html
+<title>Learning Academy — Skill | Open Agent Skills</title>
+<meta name="description"
+  content="Une compétence structurée pour organiser l'apprentissage, les exercices et les évaluations d'un agent IA.">
+<link rel="canonical"
+  href="https://example.org/skills/learning-academy/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning Academy — Open Agent Skills">
+<meta property="og:description"
+  content="Organiser l'apprentissage structuré d'un agent IA.">
+<meta property="og:url"
+  content="https://example.org/skills/learning-academy/">
+<meta name="twitter:card" content="summary_large_image">
+```
+Domaine `example.org` illustratif : aucun domaine de production n'est encore choisi. Chaque fiche doit avoir un titre et une description réellement uniques, descriptifs et conformes à son contenu.
+
+#### Exemple de données structurées JSON-LD
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Learning Academy",
+  "description": "Skill pour organiser l'apprentissage structuré d'un agent IA.",
+  "codeRepository": "https://github.com/offstep/open-assistant-skills",
+  "programmingLanguage": "Markdown"
+}
+</script>
+```
+Exemple indicatif à vérifier avec Schema.org et le test de résultats enrichis ; une donnée structurée n'assure ni rich result ni meilleur classement. Ne pas déclarer des évaluations, auteurs, notes ou fonctionnalités qui ne sont pas vérifiables sur la page.
+
+#### Sitemap et robots
+- Générer `sitemap.xml` depuis les routes canoniques réellement publiées ; exclure pages privées, brouillons, pages de recherche interne et URLs de filtres non destinées à l'index.
+- Inclure des URLs absolues et des dates `lastmod` uniquement quand le contenu principal change réellement.
+- Déclarer le sitemap dans `robots.txt` et l'envoyer dans Search Console après vérification de propriété.
+- `robots.txt` contrôle l'exploration, pas la désindexation à lui seul ; utiliser `noindex` pour les pages qui ne doivent pas figurer dans les résultats, tout en permettant au crawler de lire cette directive.
+- La soumission du sitemap est un signal de découverte, pas une promesse d'exploration ou d'indexation.
+
+#### Performance et expérience de page
+Seuils Core Web Vitals « good » :
+- LCP ≤ 2,5 secondes.
+- INP ≤ 200 ms.
+- CLS ≤ 0,1.
+Les mesures doivent être suivies au 75e percentile des visites réelles ; les tests synthétiques aident à diagnostiquer mais ne remplacent pas les données terrain.
+
+Décisions pour un site 3D :
+- Le contenu textuel et la navigation s'affichent avant le chargement du moteur 3D.
+- Précharger seulement l'image/ressource réellement critique pour le LCP ; ne pas appliquer `loading="lazy"` à l'image principale visible immédiatement.
+- Charger les modèles GLB, textures KTX2 et décodeurs après le rendu initial, selon visibilité ou interaction ; prévoir un poster et un état de chargement.
+- Réserver les dimensions des médias pour éviter le CLS.
+- Charger les scripts non critiques en différé, fractionner les routes et limiter le JS du thread principal.
+- Le rendu 3D ne doit pas bloquer les interactions HTML ; profiler INP et longues tâches.
+- Utiliser les métriques terrain Search Console/CrUX quand un trafic suffisant existe ; ne pas confondre le score Lighthouse d'un run avec la performance de tous les visiteurs.
+
+#### Exercice d'architecture réalisé
+Cas simulé : 800 fiches de skills, 12 catégories, recherche, filtres, 3D décorative sur la page d'accueil.
+- Pages indexables : accueil, catalogue, 12 pages catégorie si leur contenu est distinct, 800 fiches, guides publics.
+- Filtres combinatoires : état applicatif avec URL partageable ; canonical sur la page parente par défaut, indexation ciblée seulement pour quelques landing pages éditoriales avec demande démontrable.
+- Données de chaque skill : nom, slug, résumé, catégorie, contenu README normalisé, tags, date de mise à jour, URL source, licence si vérifiée.
+- Build : générer statiquement les pages de fiches depuis le dépôt ; déclencher rebuild quand le contenu change ; valider que les liens source restent corrects.
+- Fallback : le HTML contient le contenu principal ; si JS/WebGL échoue, les pages restent lisibles et navigables.
+- Risques : README du dépôt traité comme contenu non fiable ; échapper le HTML/Markdown et désactiver les scripts/iframes arbitraires dans le rendu ; valider les URLs externes ; ne pas injecter du contenu non assaini via `innerHTML`.
+
+#### Résultat et limites
+- Architecture d'URLs, règles d'indexation, métadonnées, JSON-LD, sitemap et budget Core Web Vitals définis pour le futur catalogue.
+- Les seuils et mécanismes sont documentés par Google/MDN/OWASP.
+- Cas d'architecture simulé ; aucun code de site n'a été déployé, aucun sitemap réel généré, aucune URL inspectée dans Search Console, aucun test rich results exécuté et aucun Core Web Vital mesuré sur un site cible.
+- Pas de note attribuée : livrable de conception et étude, sans exécution sur application.
+
+#### Erreurs évitées / points de vigilance
+- Google peut rendre JavaScript, mais cela ne signifie pas que tous les crawlers le feront de façon identique.
+- Le sitemap n'impose pas l'indexation ; le maillage interne reste indispensable.
+- Les fragments `#/` ne remplacent pas une architecture d'URLs propre.
+- Ne pas créer une page indexable par combinaison de filtres.
+- Les données structurées doivent refléter exactement le contenu visible et ne constituent pas une garantie de visibilité.
+- Une animation 3D lourde peut dégrader les Core Web Vitals même si la page paraît visuellement spectaculaire.
+
+#### Amélioration de méthode
+Bottleneck : la conception immersive était jusque-là évaluée surtout à partir du rendu et des interactions. Changement : ajouter dès l'architecture un budget de découvrabilité : contenu HTML initial, URL unique, metadata, canonical, sitemap et performance terrain. Critère de succès futur : chaque page publique importante doit être accessible avec JS désactivé, avoir un statut HTTP et canonical corrects, et fournir un contenu principal compréhensible sans WebGL. Statut : **nouveau contrôle de conception défini ; non encore mesuré sur le site final**.
+
+#### Prochaine étape
+Étudier sécurité applicative et supply chain d'un site 3D (CSP, XSS, dépendances, uploads, secrets, API, headers), puis établir une checklist de release et une stratégie de déploiement/observabilité avant le capstone. Revue espacée : 2027-01-02.

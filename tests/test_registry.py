@@ -219,7 +219,7 @@ class RegistryTests(unittest.TestCase):
 
         adr = read("architecture-decision-records")
         self.assertIn("Never include API keys", adr)
-        self.assertIn("does not authorize", adr)
+        self.assertIn("not authorization to implement", adr)
 
         article = read("article-writing")
         self.assertIn("Never fabricate quotes", article)

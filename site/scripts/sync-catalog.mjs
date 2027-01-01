@@ -28,6 +28,16 @@ function readDescription(markdown) {
   return "";
 }
 
+function safeHttpsUrl(value) {
+  if (typeof value !== "string") return null;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
 if (!Array.isArray(registry.skills)) throw new Error("registry.skills must be an array");
 
@@ -61,7 +71,7 @@ const skills = registry.skills.map((item) => {
     license: item.license || null,
     tests: Array.isArray(item.tests) ? item.tests : [],
     path: item.path,
-    upstream: item.upstream || null
+    upstream: safeHttpsUrl(item.upstream)
   };
 });
 

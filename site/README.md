@@ -31,8 +31,9 @@ Both `check` and `build` run `scripts/sync-catalog.mjs` first. It rejects duplic
 - `registry.json` remains the authoritative source for lifecycle, risk, category, origin, license and test references.
 - Skill frontmatter supplies the description. The page links to the original SKILL.md for full instructions.
 - React Three Fiber is an optional decorative island on the home page. Catalogue navigation is semantic HTML and does not depend on WebGL.
-- The hero observes the initial `prefers-reduced-motion` preference and renders a static scene when requested.
+- The hero listens for changes to `prefers-reduced-motion` and switches to a static render when requested.
 - Search and filters run locally over the pre-rendered catalogue.
+- External upstream links are restricted to HTTPS URLs; registry paths are constrained to the skills directory.
 
 ## Deployment
 

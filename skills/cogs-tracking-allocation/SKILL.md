@@ -211,6 +211,18 @@ async function allocateLandedCostsByValue(shipmentId: string, totalLandedCostCen
 | Cost price includes VAT but shouldn't | Enter the ex-VAT cost price; tax is a separate line in your P&L, not part of COGS |
 | Weighted average cost goes stale | Recalculate weighted average dynamically from current inventory layers — never cache it as a static field |
 
+## Accounting, inventory, and concurrency safeguards
+
+- COGS and inventory valuation are accounting policies, not just a product-field calculation. Confirm the entity's reporting framework, inventory method (FIFO, weighted average, specific identification where permitted), functional currency, tax treatment, and period-close process with the accountant/controller before changing policy.
+- Platform cost fields are operational inputs, not necessarily a complete perpetual inventory subledger. Confirm whether the accounting connector actually posts inventory relief/COGS, how it handles fulfillment, partial shipments, refunds, fees, FX, and inventory adjustments; do not assume an app automatically generates correct COGS.
+- WooCommerce core does not universally provide a purchase-cost field; the field may come from a named plugin/theme. BigCommerce and Shopify features/integrations also vary by plan, region, app, and version. Verify the exact installed integration and current vendor documentation before recommending or installing it.
+- QuickBooks Commerce/OneSaas and app names in older examples may be discontinued, renamed, or region-limited. Check current marketplace listings and vendor support status; do not direct a merchant to an archived integration.
+- Capitalize freight, duties, insurance, brokerage, and other costs into inventory only when the applicable accounting framework treats them as costs of bringing inventory to its present location/condition. Recoverable VAT/GST is generally not inventory cost; nonrecoverable taxes may be. Validate jurisdiction-specific treatment.
+- Allocate landed costs using a driver that reflects cost causation (weight, volume, value, units, or shipment-specific attribution). Do not default to value allocation for every cost type. Reconcile rounding remainders so allocated amounts equal the source invoice exactly.
+- FIFO layer consumption must be concurrency-safe: lock eligible cost layers in deterministic order (`FOR UPDATE` or an equivalent atomic reservation), validate positive integer quantities, and create COGS entries with a unique idempotency key per order line/layer. A transaction alone is not enough if concurrent reads do not lock the same layers.
+- Make landed-cost allocation transactional and auditable. Use integer minor units or decimal arithmetic, deterministic layer ordering, and explicit currency conversion; avoid binary floating-point for accounting amounts.
+- Handle partial fulfillments, returns, cancellations, damaged/obsolete stock, bundles/kits, stock adjustments, and reversals. Never silently change historic cost layers after period close; use approved adjustment journals and preserve the audit trail.
+- Do not update live cost prices, accounting mappings, inventory values, or journal entries without explicit approval and a backup/reconciliation plan.
 ## Related Skills
 
 - @inventory-tracking

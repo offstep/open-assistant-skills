@@ -152,7 +152,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
    app.get<{Params: {cartId: string}}>('/api/cart/:cartId', {
      preHandler: [requireAuth],
    }, async (request, reply) => {
-     const cart = await cartClient.getCart(request.params.cartId);
+     const cart = await cartClient.getCartForCustomer(request.params.cartId, request.user.id); // Enforce ownership server-side.
      const productIds = cart.lines.map((l: any) => l.productId);
      const inventoryMap = await inventoryClient.getBulkStock(productIds);
 
@@ -178,11 +178,15 @@ An API gateway sits between storefront clients and the set of backend commerce s
    import {verify, JwtPayload} from 'jsonwebtoken';
 
    export async function requireAuth(request: FastifyRequest, reply: FastifyReply) {
-     const token = request.headers.authorization?.replace('Bearer ', '');
+     const token = request.headers.authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
      if (!token) return reply.status(401).send({error: 'Authentication required'});
 
      try {
-       const payload = verify(token, process.env.JWT_PUBLIC_KEY!, {algorithms: ['RS256']}) as JwtPayload;
+       const payload = verify(token, process.env.JWT_PUBLIC_KEY!, {
+        algorithms: ['RS256'],
+        issuer: process.env.JWT_ISSUER!,
+        audience: process.env.JWT_AUDIENCE!,
+      }) as JwtPayload;
        request.user = {id: payload.sub!, email: payload.email, roles: payload.roles ?? []};
      } catch {
        return reply.status(401).send({error: 'Invalid token'});
@@ -201,6 +205,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
          jwks:
            - url: https://your-auth-provider/.well-known/jwks.json
          # Configure the current Router's issuer, audience, and allowed-algorithm validation for this issuer.
+         # Configure the current Router's issuer, audience, and allowed-algorithm validation for this issuer.
 
    authorization:
      require_authentication: false  # Allow public queries; subgraphs enforce per-field auth
@@ -210,7 +215,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
 
    ```typescript
    // Rate limiting with Redis token bucket
-   import {RateLimiterRedis} from 'rate-limiter-flexible';
+   import {RateLimiterRedis, RateLimiterRes} from 'rate-limiter-flexible';
    import Redis from 'ioredis';
 
    const redis = new Redis(process.env.REDIS_URL!);
@@ -340,6 +345,17 @@ const legacyProductSubschema = {
 | Subgraph schema conflict blocks deployment | Use `rover subgraph check` in CI to validate schema changes against the registry before merging |
 | Cross-origin requests blocked from the SPA | Set `CORS` origins explicitly to your storefront domains; never use wildcard `*` on an authenticated gateway |
 
+## Gateway security and failure semantics
+
+- Never trust `x-customer-id`, tenant IDs, roles, or identity headers supplied by the browser. Derive identity from a verified token/session, bind it to the cart/resource owner, and strip/overwrite identity headers before forwarding to subgraphs.
+- In the PDP example, an inventory-service failure must not become `{ available: true }`. Display `unknown` on a non-purchasable product page if appropriate; block add-to-cart/checkout until authoritative stock is available. Fail closed for inventory, price, authorization, and payment decisions.
+- `authorization.require_authentication: false` makes the router rely on every subgraph to protect every private field. Prefer authentication by default and explicitly expose a narrow public allowlist; test unauthorized direct subgraph access and cross-tenant object access.
+- Validate JWT signature, allowed algorithm, issuer, audience, expiry, not-before, and key rotation/JWKS caching. Do not forward raw client tokens or trust decoded claims without verification.
+- Cache only explicitly public, non-personalized responses. Never apply a global `PUBLIC` cache to cart, account, price-personalized, inventory-reservation, or customer-specific routes; include tenant/auth context in cache keys where private caching is permitted.
+- Rate-limit by authenticated principal and trusted client IP with route-specific budgets. Distinguish an actual rate-limit rejection from Redis/network failure; do not turn every exception into a 429. Define fail-open/fail-closed behavior by endpoint sensitivity and monitor it.
+- Add GraphQL depth/complexity/alias/batch limits, persisted-query policy, request/body limits, timeouts, circuit breakers, and per-subgraph budgets. Restrict introspection as appropriate for production without breaking approved tooling.
+- Keep subgraphs on private networks, use service identity/mTLS or signed internal context, validate forwarded headers, and terminate TLS at a trusted ingress. Binding to `0.0.0.0` is not permission to expose the service directly to the public internet.
+- Caching and partial-response behavior must preserve correctness: content/CMS may degrade to null, but inventory, pricing, authorization, and checkout must never degrade to permissive defaults.
 ## Related Skills
 
 - @composable-commerce

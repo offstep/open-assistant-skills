@@ -159,6 +159,13 @@ Drive-by cleanup across the module
 
 **Context tip:** ECC recommends keeping MCP count low. Enable `codescene` when doing substantive edits; disable when not needed.
 
+## Privacy, installation, and score interpretation
+
+- The MCP server is opt-in. Installing `npx -y` or adding an MCP config executes third-party code; inspect the package/repository, pin a reviewed version, and obtain explicit user approval before installation or enabling the server.
+- Store `CS_ACCESS_TOKEN` in a secret manager or process environment. Never put a literal token in `.mcp.json`, a repository, terminal history, logs, or an onboarding guide.
+- Before sending a private repository to CodeScene or any external analysis service, verify the current data-flow/privacy terms and obtain authorization for that codebase. Do not analyze secrets, restricted source, or paths the user has not approved.
+- Code Health scores are tool-specific structural indicators, not objective measures of correctness, security, or maintainability. Interpret deltas with the actual findings and tests; do not refactor solely to improve a score or claim that a score threshold proves quality.
+- A score regression triggers investigation and explanation, not an automatic rewrite. If the tool is unavailable, report the check as skipped and do not invent scores. Continue other checks only within the user's authorized scope.
 ## Related Skills
 
 - `coding-standards` — baseline conventions

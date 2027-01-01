@@ -244,7 +244,9 @@ def _validate_import_url(source: str) -> str:
 
 
 
-Remote import URL validation checks resolved addresses and disables redirects, but the standard URL opener does not pin the validated DNS address to the socket connection. This is not a complete DNS-rebinding defense. Use only trusted public origins and do not fetch from attacker-controlled domains.
+# Remote import URL validation checks resolved addresses and disables redirects, but the standard URL opener
+# does not pin the validated DNS address to the socket connection. This is not a complete DNS-rebinding
+# defense. Use only trusted public origins and do not fetch from attacker-controlled domains.
 
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Do not follow remote redirects; every target would need fresh SSRF validation."""

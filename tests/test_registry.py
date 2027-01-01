@@ -134,7 +134,7 @@ class RegistryTests(unittest.TestCase):
 
         harness = read("agent-harness-construction")
         self.assertIn("actual tool handler", harness)
-        self.assertIn("never let an agent call a policy-management tool", harness)
+        self.assertIn("Never let an agent call a policy-management tool", harness)
 
         introspection = read("agent-introspection-debugging")
         self.assertIn("Redact tokens", introspection)

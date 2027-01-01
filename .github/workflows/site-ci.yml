@@ -1,0 +1,50 @@
+name: Immersive site CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "registry.json"
+      - "skills/**"
+      - ".github/workflows/site-ci.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - "registry.json"
+      - "skills/**"
+      - ".github/workflows/site-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    name: Install, type-check and build static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install site dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Check Astro and TypeScript
+        run: npm run check
+
+      - name: Build static site
+        run: npm run build

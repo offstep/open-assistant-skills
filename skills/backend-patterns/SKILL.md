@@ -336,30 +336,28 @@ function isRetryableReadError(error: unknown): boolean {
 
 async function fetchWithRetry<T>(
   fn: () => Promise<T>,
-  maxRetries = 3
+  options: { maxAttempts?: number; idempotentRead: boolean }
 ): Promise<T> {
-  if (!Number.isInteger(maxRetries) || maxRetries < 1) throw new Error('maxRetries must be a positive integer')
-  let lastError: unknown
+  const maxAttempts = options.maxAttempts ?? 3
+  if (!options.idempotentRead) throw new Error('Retries require an explicitly idempotent read')
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 1) throw new Error('maxAttempts must be a positive integer')
 
-  for (let i = 0; i < maxRetries; i++) {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       return await fn()
     } catch (error) {
-      lastError = error
-      // Only retry explicitly classified transient failures on idempotent reads.
-      if (i === maxRetries - 1 || !isRetryableReadError(error)) throw error
-      const exponential = Math.min(30_000, 1_000 * (2 ** i))
+      if (attempt === maxAttempts - 1 || !isRetryableReadError(error)) throw error
+      const exponential = Math.min(30_000, 1_000 * (2 ** attempt))
       const jittered = Math.floor(exponential * (0.5 + Math.random()))
-      // In production, honor Retry-After when present and keep a hard retry budget.
+      // In production, prefer a valid Retry-After header for 429/503, within a hard retry budget.
       await new Promise(resolve => setTimeout(resolve, jittered))
     }
   }
-
-  throw lastError instanceof Error ? lastError : new Error('Request failed')
+  throw new Error('Unreachable retry state')
 }
 
-// Usage
-const data = await fetchWithRetry(() => fetchFromAPI())
+// Usage — only for an idempotent GET/read operation.
+const data = await fetchWithRetry(() => fetchFromAPI(), { maxAttempts: 3, idempotentRead: true })
 ```
 
 ## Authentication & Authorization
@@ -392,7 +390,9 @@ export function verifyToken(token: string): JWTPayload {
 }
 
 export async function requireAuth(request: Request) {
-  const token = request.headers.get('authorization')?.replace('Bearer ', '')
+  const authorization = request.headers.get('authorization') ?? ''
+  const match = authorization.match(/^Bearer\\s+(\\S+)$/i)
+  const token = match?.[1]
 
   if (!token) {
     throw new ApiError(401, 'Missing authorization token')
@@ -470,6 +470,7 @@ case review.
 ### Simple Queue Pattern
 
 ```typescript
+// Teaching example only: this in-memory queue is not durable or production-safe.
 class JobQueue<T> {
   private queue: T[] = []
   private processing = false
@@ -491,7 +492,7 @@ class JobQueue<T> {
       try {
         await this.execute(job)
       } catch (error) {
-        console.error('Job failed:', error)
+        logger.error('Job failed', redactError(error))
       }
     }
 
@@ -585,3 +586,14 @@ export async function GET(request: Request) {
 ```
 
 **Remember**: Backend patterns enable scalable, maintainable server-side applications. Choose patterns that fit your complexity level.
+
+## Production correctness and security guardrails
+
+- The in-memory `JobQueue` above is a teaching example only. It loses jobs on process restart and has no durable acknowledgements, backpressure, dead-letter handling, distributed locking, or bounded queue. Use a durable queue for production and make handlers idempotent.
+- Retry only operations known to be safe/idempotent and only for transient failures (network reset, 429, selected 5xx). Respect `Retry-After`, use exponential backoff with jitter, validate the attempt count, and never blindly retry a payment/order/create request after an uncertain timeout.
+- JWT verification must pin allowed algorithms and validate issuer, audience, expiry, not-before, and payload schema. Do not trust a role claim alone for authorization; load current permissions and enforce tenant/resource ownership server-side.
+- Never log raw tokens, request bodies, PII, database error details, or unredacted stack traces. Return sanitized client errors and send redacted diagnostics to access-controlled logs.
+- The example role matrix is application-specific. A default `user` role should not receive write/delete/admin privileges unless the product's authorization policy explicitly requires them.
+- A Supabase RPC exception should abort the transaction and surface as an error; do not catch it and return `{ success: false }` as normal JSON that callers may mistake for a successful RPC. Use explicit insert columns or a typed record mapping.
+- Sort vector-search results by descending similarity when higher scores mean closer matches. Verify the score semantics of the actual vector provider.
+- Validate cached JSON against a schema and treat cache contents as untrusted. Bound queue sizes, payload sizes, query complexity, and response sizes.

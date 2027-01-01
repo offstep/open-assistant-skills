@@ -33,7 +33,8 @@
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
 | Prochaine étape | Continuer l'audit du catalogue par le lot 10 (10 skills proposed suivants) ; pour chaque lot, lire les sources, corriger les risques, ajouter 10 cas comportementaux, tests déterministes et rapport, puis attendre Skills CI verte avant le lot suivant. Ne jamais marquer tested/accepted tant que l'évaluation comportementale indépendante n'a pas réellement été exécutée. En parallèle, poursuivre l'audit visuel mobile/desktop du site et l'optimisation du chunk HeroScene. |
-| Audit catalogue Open Agent Skills | 537 skills : 114 reviewed, 3 deprecated, 420 proposed, 0 tested, 0 accepted ; lots 04–09 documentés ; 10 scénarios ajoutés par lot ; tests déterministes et CI verts ; test LLM externe désactivé faute de secret API |\n| Dernière session | 2027-01-01 — Séance 40 : lots 04–09 du catalogue Open Agent Skills revus ; sécurité, scripts, scénarios et CI ; prochaine étape lot 10 |
+| Audit catalogue Open Agent Skills | 537 skills : 114 reviewed, 3 deprecated, 420 proposed, 0 tested, 0 accepted ; lots 04–09 documentés ; 10 scénarios ajoutés par lot ; tests déterministes et CI verts ; test LLM externe désactivé faute de secret API |
+| Dernière session | 2027-01-01 — Séance 40 : lots 04–09 du catalogue Open Agent Skills revus ; sécurité, scripts, scénarios et CI ; prochaine étape lot 10 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -9073,8 +9074,6 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 - Limite résiduelle explicitement conservée : la validation DNS de l'import distant n'épingle pas l'adresse IP à la socket et n'élimine donc pas totalement le DNS rebinding. L'import doit rester limité aux origines publiques de confiance.
 
 ### État vérifié après le lot 09
-
-<badge> </badge>
 
 - Total catalogue : **537**.
 - `reviewed` : **114**.

@@ -164,7 +164,7 @@ description: Persistent task queue for autonomous operation
 ---
 
 ## Active Tasks
-- [ ] PR #123: Review and approve if CI green
+- [ ] PR #123: Review changes and prepare a recommendation for human approval if CI is green
 - [ ] Monitor deploy: check /health every 30 min for 2 hours
 - [ ] Research: Find 5 leads in AI tooling space
 
@@ -222,7 +222,7 @@ For daily or weekly work that must survive a closed session, configure an extern
 
 ```bash
 # Bootstrap your identity and context
-claude -p "Create memory entities for: me (user profile), my projects, my key contacts. Add observations about current priorities."
+claude -p "Propose a minimal memory schema for my projects and priorities; ask before storing personal profile data or contacts."
 ```
 
 ### Step 4: Enable Computer Use (Optional)
@@ -271,3 +271,10 @@ Trigger: 30 min before each calendar event
 - CLI automation still consumes model usage and is subject to the configured provider's limits. Choose appropriate scheduler intervals.
 - Memory files should be kept concise. Archive old data rather than letting files grow unbounded.
 - Always verify that scheduled tasks completed successfully. Add error handling to cron prompts.
+
+## Additional safeguards for autonomous operation
+
+- A scheduled prompt is not a permission grant. Keep each job read-only by default and require an explicit bounded policy for any write, message, approval, deployment, payment, or third-party action.
+- Never auto-approve or merge a pull request merely because CI is green. Prepare a review and request the authorized human's approval unless a separately approved repository policy explicitly delegates that exact merge action.
+- Persistent memory and knowledge graphs can contain personal or confidential data. Ask before storing contacts, private communications, sensitive project details, or user-profile information; minimize and redact what is stored.
+- Use isolated workspaces and least-privilege credentials for dispatched agents. Set max runs, duration, token/API spend, queue depth, and a kill switch before enabling a recurring loop.

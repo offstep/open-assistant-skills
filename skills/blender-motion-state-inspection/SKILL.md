@@ -148,11 +148,11 @@ Verdict: likely backwards import or retargeting forward-axis mismatch. Fix the i
 
 ## Practical Thresholds
 
-- Assume Blender's default meter-scale units unless the scene unit scale says otherwise.
-- Treat ground penetration above 1-2 cm as visible unless the floor is soft or intentionally stylized.
-- Treat a sudden scale change above 5% as a likely rig, constraint, or transform inheritance problem.
+- Read scene unit settings and scale first; Blender's unit system may be unset or project-specific.
+- Treat ground penetration as a project-specific tolerance based on scene scale, footwear/contact style, and camera distance; 1–2 cm is only a meter-scale starting heuristic.
+- Treat sudden scale changes above a project-calibrated tolerance (5% is only a starting heuristic) as a possible rig, constraint, or transform inheritance problem.
 - Treat left/right ankle side-order flips during airborne inverted motion as leg crossover risk even if it recovers later.
-- Treat root heading jumps above 30 degrees per frame as suspicious unless the source motion includes a snap turn.
+- Measure root angular velocity in degrees/second using frame time; do not apply a fixed degrees-per-frame threshold across different frame rates.
 
 ## Anti-Patterns
 
@@ -165,3 +165,12 @@ Verdict: likely backwards import or retargeting forward-axis mismatch. Fix the i
 ## Tooling Notes
 
 If a Blender state exporter is available, prefer JSON that includes meshes, armatures, pose bones, materials, contacts, bounding boxes, and sampled animation frames. If no exporter exists, run a small Blender Python script through Blender itself, for example `blender --background scene.blend --python collect_motion_state.py`, because `bpy` is not available in a normal system Python interpreter.
+
+
+## Safe asset inspection and threshold limits
+
+- A `.blend` file and its linked libraries can contain scripts, drivers, external paths, and untrusted assets. Inspect in an isolated Blender process with no credentials or unrestricted network access; do not enable auto-execution of untrusted scripts.
+- Preserve the source file and work on a copy. Do not save, bake, apply modifiers, delete objects, or overwrite assets unless the user explicitly authorized those edits.
+- Blender's unit system may be unset or project-specific. Read `scene.unit_settings` and object scale before converting coordinates to centimeters or meters; do not assume one Blender unit is one meter without evidence.
+- Ground penetration, scale drift, and heading thresholds in this skill are heuristics, not universal acceptance criteria. Calibrate them to the asset scale, rig, animation style, frame rate, and intended render.
+- Express angular velocity in degrees/second or radians/second using frame time, not a fixed degrees-per-frame threshold that changes with FPS. Inspect neighboring frames and known snap turns before flagging a discontinuity.

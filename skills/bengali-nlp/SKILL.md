@@ -457,6 +457,12 @@ text = re.sub(r'[\u200b\ufeff]', '', scraped_html.get_text())
 - Reject empty or whitespace-only search queries before matching, or they match every document.
 - Store text as `utf8mb4` on MySQL and on a UTF-8 database on PostgreSQL — never `utf8`/`latin1`.
 
+## Language and dataset safeguards
+
+- The Unicode block U+0980–U+09FF is shared by Bengali and Assamese characters. Script detection can identify characters from the block, but it cannot reliably distinguish Bengali language from Assamese text; use language identification/context when that distinction matters.
+- Tokenizer, stop-word, Banglish, and sentiment heuristics are task- and dialect-dependent. Validate them against representative, consented data from the target region; do not treat the examples as a complete linguistic standard.
+- Preserve negation, honorifics, named entities, ZWNJ/ZWJ, punctuation, and code-switching when the task depends on meaning. Do not silently normalize away distinctions that change a user's intent.
+- For scraped or uploaded corpora, verify license, provenance, privacy, and data-use rights before training or redistribution. Remove direct identifiers and sensitive data where not necessary.
 ## Related Skills
 
 - `prompt-optimizer` — structuring system and user turns safely

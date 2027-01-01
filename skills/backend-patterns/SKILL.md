@@ -280,6 +280,14 @@ class ApiError extends Error {
   }
 }
 
+function redactError(error: unknown): Error {
+  const message = error instanceof Error ? error.message : "Unknown error"
+  const redacted = message
+    .replace(/Bearer\\s+\\S+/gi, "Bearer [REDACTED]")
+    .replace(/(api[_-]?key|token|secret)=\\S+/gi, "$1=[REDACTED]")
+  return new Error(redacted)
+}
+
 export function errorHandler(error: unknown, req: Request): Response {
   if (error instanceof ApiError) {
     return NextResponse.json({
@@ -319,6 +327,14 @@ export async function GET(request: Request) {
 ### Retry with Exponential Backoff
 
 ```typescript
+function isRetryableReadError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false
+  const status = "status" in error ? Number((error as Error & { status?: unknown }).status) : 0
+  const code = "code" in error ? String((error as Error & { code?: unknown }).code) : ""
+  return status === 429 || [500, 502, 503, 504].includes(status) ||
+    ["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN"].includes(code)
+}
+
 async function fetchWithRetry<T>(
   fn: () => Promise<T>,
   maxRetries = 3
@@ -352,6 +368,9 @@ const data = await fetchWithRetry(() => fetchFromAPI())
 
 ```typescript
 import jwt from 'jsonwebtoken'
+import { z } from 'zod'
+
+const JWTPayloadSchema = z.object({ userId: z.string().min(1), email: z.string().email(), role: z.enum(['admin', 'user']) })
 
 interface JWTPayload {
   userId: string

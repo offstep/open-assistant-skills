@@ -182,6 +182,13 @@ Hand the completed cards plus the tension plot to `competitive-report-structure`
 - **Applying generic rubric anchors without adapting.** The 1–5 anchors must be calibrated to the specific dimension and competitor set. The generic descriptions are a starting point, not a fixed standard.
 - **Running before the competitor set is scoped.** Use competitive-platform-analysis first to produce a tiered, pruned set. Scoring an unscoped list wastes effort on irrelevant competitors.
 
+## Evidence, fairness, and confidentiality controls
+
+- Use the same evidence window, source types, and scoring rubric for every competitor. Record missing evidence as unknown, not as a low score or assumed fact.
+- Distinguish a company's public claim from independently corroborated evidence. Do not infer revenue, headcount, client satisfaction, or delivery quality from visual polish or a single directory listing.
+- Scores are analyst judgments, not objective measurements. Calibrate reviewers, retain disagreement, and avoid publishing a ranking if the source coverage is not comparable.
+- Use public, lawfully accessible sources. Do not bypass logins, scrape against site terms, collect personal contact data unnecessarily, or misrepresent identity to obtain competitor information.
+- Keep client strategy, unpublished positioning, and confidential commercial data out of public reports; label client-provided assumptions and obtain approval before external sharing.
 ## Related Skills
 
 - `competitive-platform-analysis` — the prerequisite; produces the tiered competitor set this skill scores.

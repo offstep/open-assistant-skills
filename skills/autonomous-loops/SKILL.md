@@ -9,10 +9,8 @@ metadata:
 
 # Autonomous Loops Skill
 
-> Compatibility note (v1.8.0): `autonomous-loops` is retained for one release.
-> The canonical skill name is now `continuous-agent-loop`. New loop guidance
-> should be authored there, while this skill remains available to avoid
-> breaking existing workflows.
+> DEPRECATED: this legacy compatibility skill is retained only to support existing references.
+> The canonical replacement is `continuous-agent-loop`. Do not create new workflows from this file; migrate existing callers and then remove it through an approved maintenance change.
 
 Patterns, architectures, and reference implementations for running Claude Code autonomously in loops. Covers everything from simple `claude -p` pipelines to full RFC-driven multi-agent DAG orchestration.
 
@@ -617,3 +615,10 @@ These patterns compose well:
 | Continuous Claude | AnandChowdhary | credit: @AnandChowdhary |
 | NanoClaw | ECC | `/claw` command in this repo |
 | Verification Loop | ECC | `skills/verification-loop/` in this repo |
+
+## Legacy and migration boundary
+
+- This skill is retained for compatibility only. New loop design should use `continuous-agent-loop`; do not extend or newly install this legacy skill when the canonical replacement is available.
+- Never interpret `infinite` as literally unbounded execution. Require max iterations, wall-clock duration, spend, tool calls, parallel workers, and an explicit stop condition before running any loop.
+- Keep agents on isolated branches/worktrees and never auto-merge, deploy, or run destructive commands without explicit approval. Treat generated files and sub-agent outputs as untrusted until validated.
+- The skill is deprecated; preserve it only while existing references are migrated, then remove it through an explicitly approved maintenance change.

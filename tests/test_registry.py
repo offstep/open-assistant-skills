@@ -232,5 +232,55 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("incrementality", attribution)
 
 
+    def test_batch_04_credit_benchmark_and_asset_safety_regressions(self):
+        """Guard financial, automation, benchmark, and asset-inspection boundaries."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        audit = read("automation-audit-ops")
+        self.assertIn("start read-only", audit)
+        self.assertIn("explicit approval", audit)
+
+        harness = read("autonomous-agent-harness")
+        self.assertIn("Never auto-approve", harness)
+        self.assertIn("Persistent memory", harness)
+
+        loops = read("autonomous-loops")
+        self.assertIn("DEPRECATED", loops)
+        self.assertIn("continuous-agent-loop", loops)
+
+        b2b = read("b2b-commerce")
+        self.assertIn("Number.isSafeInteger", b2b)
+        self.assertIn("result.rowCount !== 1", b2b)
+        self.assertIn("DbTransaction", b2b)
+        self.assertNotIn("2147483647", b2b)
+
+        backend = read("backend-patterns")
+        self.assertIn("scoreB - scoreA", backend)
+        self.assertIn("RAISE;", backend)
+        self.assertIn("isRetryableReadError", backend)
+        self.assertIn("JWTPayloadSchema", backend)
+        self.assertIn("teaching example only", backend)
+
+        benchmark = read("benchmark")
+        self.assertIn("Do not run load tests against production", benchmark)
+        self.assertIn("project-specific", benchmark)
+
+        methodology = read("benchmark-methodology")
+        self.assertIn("missing evidence as unknown", methodology)
+        self.assertIn("public, lawfully accessible sources", methodology)
+
+        optimization = read("benchmark-optimization-loop")
+        self.assertIn("max spend", optimization)
+        self.assertIn("explicit approvals", optimization)
+
+        bengali = read("bengali-nlp")
+        self.assertIn("cannot reliably distinguish Bengali language from Assamese", bengali)
+
+        blender = read("blender-motion-state-inspection")
+        self.assertIn("do not enable auto-execution", blender)
+        self.assertIn("degrees/second", blender)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

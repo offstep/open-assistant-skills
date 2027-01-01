@@ -151,12 +151,12 @@ interface Company {
   taxId?: string;             // EIN, VAT number
   billingAddress: Address;
   paymentTerms: 'prepay' | 'net15' | 'net30' | 'net60' | 'net90';
-  creditLimitCents: number | null;  // null = no limit
+  creditLimitCents: number | null;  // null = unlimited only when explicitly approved by credit policy
   creditUsedCents: number;
   status: 'pending' | 'approved' | 'suspended';
 }
 
-// Check credit before placing an order
+// Preflight check for UX only; the conditional atomic update below is authoritative.
 async function checkCreditAvailability(
   companyId: string,
   orderTotalCents: number
@@ -178,7 +178,7 @@ async function checkCreditAvailability(
 }
 
 // Record credit usage when order is placed (in same DB transaction as order creation)
-async function consumeCredit(companyId: string, amountCents: number): Promise<void> {
+async function consumeCredit(tx: DbTransaction, companyId: string, amountCents: number): Promise<void> {
   // Atomic update prevents race condition when multiple buyers order simultaneously
   await db.raw(
     'UPDATE companies SET credit_used_cents = credit_used_cents + ? WHERE id = ? AND credit_used_cents + ? <= COALESCE(credit_limit_cents, 2147483647)',

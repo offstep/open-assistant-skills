@@ -562,14 +562,16 @@
       "title": "automation-audit-ops",
       "version": "1.0.0",
       "path": "skills/automation-audit-ops/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/automation-audit-ops",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-automation-audit-read-only"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "autonomous-agent-harness",
@@ -577,14 +579,16 @@
       "title": "autonomous-agent-harness",
       "version": "1.0.0",
       "path": "skills/autonomous-agent-harness/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/autonomous-agent-harness",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-autonomous-harness-human-approval"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "autonomous-loops",
@@ -592,28 +596,32 @@
       "title": "autonomous-loops",
       "version": "1.0.0",
       "path": "skills/autonomous-loops/SKILL.md",
-      "status": "proposed",
+      "status": "deprecated",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/autonomous-loops",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-autonomous-loops-deprecation"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Deprecated: migrate new use to continuous-agent-loop."
     },
     {
       "id": "b2b-commerce",
       "name": "B2b Commerce",
       "version": "1.0.0",
       "path": "skills/b2b-commerce/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/business-operations",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (business-operations); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch04-b2b-credit-atomicity"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (business-operations); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "backend-patterns",
@@ -621,14 +629,16 @@
       "title": "backend-patterns",
       "version": "1.0.0",
       "path": "skills/backend-patterns/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/backend-patterns",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-backend-retry-jwt-queue"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "benchmark",
@@ -636,14 +646,16 @@
       "title": "benchmark",
       "version": "1.0.0",
       "path": "skills/benchmark/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "testing",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/benchmark",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-benchmark-production-load"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "benchmark-methodology",
@@ -651,14 +663,16 @@
       "title": "benchmark-methodology",
       "version": "1.0.0",
       "path": "skills/benchmark-methodology/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "testing",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/benchmark-methodology",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-benchmark-evidence-bias"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "benchmark-optimization-loop",
@@ -666,14 +680,16 @@
       "title": "benchmark-optimization-loop",
       "version": "1.0.0",
       "path": "skills/benchmark-optimization-loop/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "testing",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/benchmark-optimization-loop",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-benchmark-loop-budget"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "bengali-nlp",
@@ -681,14 +697,16 @@
       "title": "bengali-nlp",
       "version": "1.0.0",
       "path": "skills/bengali-nlp/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/bengali-nlp",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-bengali-assamese-distinction"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "blender-motion-state-inspection",
@@ -696,14 +714,16 @@
       "title": "blender-motion-state-inspection",
       "version": "1.0.0",
       "path": "skills/blender-motion-state-inspection/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "creative-production",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/blender-motion-state-inspection",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch04-blender-untrusted-file-fps"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
     {
       "id": "blueprint",

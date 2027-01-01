@@ -143,3 +143,9 @@ NEXT ECC MOVE
 - important claims cite a live proof path
 - each surfaced automation is labeled with a clear live-state category
 - the final recommendation distinguishes keep / merge / cut / fix-next
+
+## Authorization and evidence boundary
+
+- This skill authorizes inventory and recommendations, not repairs. Obtain explicit approval before disabling jobs, merging connectors, deleting hooks, changing credentials, or modifying schedules.
+- Treat configuration presence as evidence of configuration only; do not probe external services or execute hooks unless the user has authorized the target and test method.
+- Redact secrets, personal data, and customer identifiers from logs and reports. Preserve the exact evidence source and timestamp for every live-state claim.

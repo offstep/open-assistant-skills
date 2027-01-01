@@ -144,6 +144,10 @@ and verify the deployed version against the same user-outcome definition;
 otherwise report the candidate's pre-deployment status. This skill does not
 install a scheduler or grant release authority.
 
+## Operational safeguards
+
+- This loop is intentionally bounded. Do not convert a plan into paid model calls, production load, external communication, or deployment without the explicit approvals and budgets described above.
+- Never optimize by weakening security, privacy, accessibility, correctness, or user-consent constraints. Preserve a known-good rollback point and keep failed variants in the run ledger.
 ## Related Skills and Sources
 
 Reuse related skills when available in the host's installed profile; optional

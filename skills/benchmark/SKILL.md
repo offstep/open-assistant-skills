@@ -33,8 +33,8 @@ Measures real browser metrics via browser MCP:
    - FCP (First Contentful Paint) — target < 1.8s
    - TTFB (Time to First Byte) — target < 800ms
 3. Measure resource sizes:
-   - Total page weight (target < 1MB)
-   - JS bundle size (target < 200KB gzipped)
+   - Total page weight (project-specific budget; do not treat 1MB as universal)
+   - JS bundle size (project-specific budget; do not treat 200KB gzipped as universal)
    - CSS size
    - Image weight
    - Third-party script weight
@@ -47,10 +47,10 @@ Measures real browser metrics via browser MCP:
 Benchmarks API endpoints:
 
 ```
-1. Hit each endpoint 100 times
+1. Warm up, then run a representative number of requests agreed for the environment; 100 is only a smoke-test example
 2. Measure: p50, p95, p99 latency
 3. Track: response size, status codes
-4. Test under load: 10 concurrent requests
+4. Use a staged load profile with approved concurrency/rate ceilings; 10 concurrent requests is only an example, not a production load target
 5. Compare against SLA targets
 ```
 
@@ -95,3 +95,11 @@ Stores baselines in `.ecc/benchmarks/` as JSON. Git-tracked so the team shares b
 - CI: run `/benchmark compare` on every PR
 - Pair with `/canary-watch` for post-deploy monitoring
 - Pair with `/browser-qa` for full pre-ship checklist
+
+## Measurement safety and interpretation
+
+- Core Web Vitals thresholds are field-performance targets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at the 75th percentile), not guarantees for every synthetic run. Record device, network, geography, browser, sample size, and field-vs-lab source.
+- Page-weight, bundle-size, FCP, TTFB, API p95/p99, concurrency, and build-time values in this skill are project-specific example budgets, not universal pass/fail standards. Agree targets from the product's constraints and user outcomes.
+- Do not run load tests against production or third-party endpoints without explicit authorization, a safe rate/concurrency ceiling, and a rollback/stop plan. Prefer staging and synthetic data; protect shared services from load-test impact.
+- Warm up, repeat runs, report distributions and failures, control cache state, and compare equivalent builds/environments. One run or CPU submission time is not a reliable performance claim.
+- Before committing `.ecc/benchmarks` baselines, remove credentials, raw URLs with tokens, personal data, customer IDs, and commercially sensitive traffic details. Obtain approval before adding tracked benchmark artifacts.

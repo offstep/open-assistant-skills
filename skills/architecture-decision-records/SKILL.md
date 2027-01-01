@@ -180,3 +180,10 @@ proposed → accepted → [deprecated | superseded by ADR-NNNN]
 
 - **Planner agent**: when the planner proposes architecture changes, suggest creating an ADR
 - **Code reviewer agent**: flag PRs that introduce architectural changes without a corresponding ADR
+
+## Confidentiality and decision integrity
+
+- ADRs are durable decision records, not authorization to implement a decision or a substitute for security review. Keep proposed and accepted decisions distinct.
+- Never include API keys, credentials, private customer data, personal contact details, or confidential incident payloads in ADRs. Link to access-controlled evidence instead.
+- Record decision owner, date, scope, alternatives, assumptions, consequences, and review triggers. If a decision is based on a time-sensitive vendor feature or price, include the source date and revisit it when the vendor changes.
+- Do not backdate an ADR or imply consensus that was not obtained. Preserve dissent and unresolved risks accurately.

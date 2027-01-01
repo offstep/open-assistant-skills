@@ -524,3 +524,13 @@ Before shipping a new endpoint:
 - [ ] Response does not leak internal details (stack traces, SQL errors)
 - [ ] Consistent naming with existing endpoints (camelCase vs snake_case)
 - [ ] Documented (OpenAPI/Swagger spec updated)
+
+## Production security and contract guardrails
+
+- The rate-limit numbers above are illustrative starting points, not universal standards. Set limits from abuse risk, tenant plan, cost, capacity, and legitimate traffic; return `Retry-After` where appropriate.
+- Use a stable unique ordering for cursor pagination (for example `created_at, id`) and encode all ordering fields in an opaque, integrity-protected cursor. A cursor based only on a non-unique timestamp or ID can skip or duplicate rows.
+- Use idempotency keys for retryable non-idempotent operations such as payment, order creation, and external provisioning. Scope the key to the authenticated principal and operation, persist the result, and reject key reuse with a different payload.
+- Authenticate and authorize every resource access and mutation at the server boundary; never rely on client-side route guards or a user-supplied ID. Check tenant ownership before revealing whether a resource exists where enumeration is a risk.
+- Treat the six-month deprecation notice and two-version limit as example policy, not HTTP requirements. Publish a version lifecycle, migration window, compatibility policy, and sunset date appropriate to the API's consumers and legal obligations.
+- Validate content type, body size, pagination limits, sort/filter allowlists, and query complexity. Never interpolate user-supplied field names or sort expressions into SQL.
+- For DELETE, the operation's state effect should be idempotent even if repeated requests return 404 or 204 according to the documented contract.

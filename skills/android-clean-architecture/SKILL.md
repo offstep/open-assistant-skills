@@ -227,7 +227,15 @@ class ItemRemoteDataSource(private val client: HttpClient) {
 // HttpClient setup with content negotiation
 val httpClient = HttpClient {
     install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
-    install(Logging) { level = LogLevel.HEADERS }
+    install(Logging) {
+        level = LogLevel.HEADERS
+        sanitizeHeader { header ->
+            header.equals(HttpHeaders.Authorization, ignoreCase = true) ||
+            header.equals(HttpHeaders.Cookie, ignoreCase = true) ||
+            header.equals(HttpHeaders.SetCookie, ignoreCase = true) ||
+            header.equals("X-API-Key", ignoreCase = true)
+        }
+    }
     defaultRequest { url("https://api.example.com/") }
 }
 ```
@@ -340,3 +348,11 @@ plugins { id("kmp-library") }
 
 See skill: `compose-multiplatform-patterns` for UI patterns.
 See skill: `kotlin-coroutines-flows` for async patterns.
+
+## Platform and security guardrails
+
+- Pin compatible Kotlin, Ktor, Room, SQLDelight, Koin/Hilt, and Android Gradle Plugin versions from the project's version catalog; do not assume every annotation/API exists in every version. Room `@Upsert` requires a compatible Room release (2.5.0 or later).
+- Never log authorization, cookie, session, API-key, or personal-data headers. If Ktor header logging is enabled for debugging, configure `sanitizeHeader` and disable verbose logging in production.
+- Treat persisted enum strings and remote DTO values as untrusted. Map unknown values to an explicit fallback or a typed error; do not let `valueOf()` crash the app on forward-compatible server data.
+- Keep credentials in platform-secure storage and server-side secrets out of the APK. A repository layer is not a security boundary; enforce authorization at the API/server too.
+- Test offline, cancellation, stale cache, partial failures, migration, and concurrent writes. Do not silently convert all failures to success or discard the cause.

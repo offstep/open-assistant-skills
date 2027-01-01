@@ -17,7 +17,7 @@ difficulty: intermediate
 
 ## Overview
 
-Implement a robust analytics stack for e-commerce using Google Analytics 4 (GA4), Meta Pixel, and Google Tag Manager (GTM). Covers structured data layer design for product and checkout events, server-side tagging via GTM server containers to improve data accuracy and bypass browser restrictions, and Meta Conversions API for reliable ad attribution.
+Implement a robust analytics stack for e-commerce using Google Analytics 4 (GA4), Meta Pixel, and Google Tag Manager (GTM). Covers structured data layer design for product and checkout events, server-side tagging via GTM server containers to improve data governance and measurement resilience while respecting browser privacy controls and user consent, and Meta Conversions API for reliable ad attribution.
 
 ## When to Use This Skill
 
@@ -33,7 +33,7 @@ Implement a robust analytics stack for e-commerce using Google Analytics 4 (GA4)
 
 | Platform | Recommended Analytics Setup | Key Actions |
 |----------|---------------------------|------------|
-| **Shopify** | Built-in GA4 integration + GTM app | Connect GA4 in **Online Store → Preferences → Google Analytics**; install **GTM4WP** or the official **Google & YouTube** channel app for Meta Pixel |
+| **Shopify** | Built-in GA4 integration + GTM app | Install the **Google & YouTube** sales channel and follow Shopify's current GA4 tag setup; install **GTM4WP** or the official **Google & YouTube** channel app for Meta Pixel |
 | **WooCommerce** | MonsterInsights plugin for GA4 + GTM | Install **MonsterInsights** (free tier or Pro from $99/yr) for GA4; install **WooCommerce Google Analytics Integration** (free) for enhanced e-commerce events |
 | **BigCommerce** | Native GA4 integration + channel manager | Connect GA4 in **Advanced Settings → Data Solutions → Google Analytics**; use **BigCommerce's Meta Pixel integration** under the Channel Manager |
 | **Custom / Headless** | GTM container + server-side container + custom data layer | Implement a canonical data layer, deploy GTM server container on Cloud Run or Vercel, and add Meta Conversions API from your backend |
@@ -46,10 +46,10 @@ Implement a robust analytics stack for e-commerce using Google Analytics 4 (GA4)
 
 **Connect GA4 (built-in, no code required):**
 
-1. Go to **Online Store → Preferences → Google Analytics**
-2. Click **Connect your Google account** and select your GA4 property
-3. Shopify sends all standard e-commerce events automatically: `page_view`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase`
-4. In **Google Analytics → Configure → Events**, mark the `purchase` event as a conversion
+1. Install the **Google & YouTube** sales channel in Shopify.
+2. Follow the current Google tag setup and connect the intended GA4 web data stream.
+3. Verify which ecommerce events are actually sent for the store, theme, checkout extensibility, and consent configuration; do not assume every event is automatic.
+4. In GA4, mark the appropriate `purchase` key event and validate it in DebugView.
 
 **Track checkout funnel with GA4 Explorations:**
 
@@ -182,7 +182,7 @@ import { ServerEvent, EventRequest, UserData, CustomData } from 'facebook-nodejs
 
 export async function sendMetaPurchase(order, eventId, userAgent, ipAddress) {
   const userData = new UserData()
-    .setEmail(order.customerEmail)  // Automatically hashed by SDK
+    .setEmail(order.customerEmail)  // Hashed by SDK where supported; still personal data and requires a valid basis/consent
     .setClientIpAddress(ipAddress)
     .setClientUserAgent(userAgent);
 
@@ -205,7 +205,7 @@ export async function sendMetaPurchase(order, eventId, userAgent, ipAddress) {
 }
 ```
 
-**Initialize Google Consent Mode v2 (required for EU traffic as of March 2024):**
+**Initialize Google Consent Mode v2 where applicable:** obtain user choices through a real CMP/consent UI, set region-appropriate defaults before tags fire, and update states when choices change.
 
 ```javascript
 // Must run BEFORE GTM or gtag.js loads
@@ -253,7 +253,7 @@ curl -X POST \
 | Duplicate purchase events in GA4 | Check `sessionStorage.getItem('purchase_fired_' + order.id)` before pushing; set it after the push fires |
 | Items array empty in GTM | Forgot to push `{ ecommerce: null }` before the event — GTM caches the previous items array |
 | Meta Pixel and Conversions API both counting conversions | Pass matching `eventID` (browser) and `event_id` (server) — Meta deduplicates on this field |
-| Shopify GA4 funnel shows no data | Verify the GA4 Measurement ID in **Online Store → Preferences** matches your property; check GA4 DebugView to confirm events are firing |
+| Shopify GA4 funnel shows no data | Verify the GA4 Measurement ID in **Google & YouTube sales channel setup** matches your property; check GA4 DebugView to confirm events are firing |
 | MonsterInsights not tracking WooCommerce orders | Ensure the Pro license is active (Enhanced eCommerce requires Pro); clear any caching plugins after installation |
 
 ## Related Skills

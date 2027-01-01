@@ -116,6 +116,14 @@ src/integrations/
 - [ ] tests mirror the host repo's style
 - [ ] docs/examples are updated if expected by the repo
 
+## Connector security and operational boundaries
+
+- Store credentials in the host's approved secret manager; never commit tokens, log Authorization headers, or forward the entire process environment to a connector subprocess.
+- Validate outbound destinations against an explicit host allowlist. Defend against SSRF, redirects to private/link-local addresses, DNS rebinding, and user-controlled URLs; revalidate every redirect hop or disable redirects.
+- Apply least-privilege scopes, tenant/resource authorization, pagination bounds, response-size limits, timeouts, and rate limits. Treat API responses and webhook payloads as untrusted.
+- For writes, define idempotency, retries, deduplication, reconciliation, and rollback/compensation semantics. Do not blindly retry a non-idempotent request after a timeout.
+- Separate read-only connector methods from consequential write methods. Require explicit user authorization for external messages, financial actions, permission changes, and destructive operations.
+- Test authentication failure, expired credentials, 429/Retry-After, malformed responses, pagination loops, SSRF attempts, and duplicate webhook delivery.
 ## Related Skills
 
 - `backend-patterns`

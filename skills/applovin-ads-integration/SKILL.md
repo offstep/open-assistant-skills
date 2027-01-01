@@ -58,11 +58,13 @@ Initialize in `AppDelegate.swift`:
 import AppLovinSDK
 
 func application(_ app: UIApplication, didFinishLaunchingWithOptions opts: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-  ALSdk.shared().mediationProvider = "max"
-  ALSdk.shared().userIdentifier = currentUser?.id ?? ""
-  ALSdk.shared().initializeSdk { sdkConfig in
-    // SDK ready — load your first ad
-  }
+  let initConfig = ALSdkInitializationConfiguration(sdkKey: "<APPLOVIN_SDK_KEY>") { builder in
+  builder.mediationProvider = ALMediationProviderMAX
+}
+// Set a publisher user ID only when necessary and permitted by your privacy/consent policy.
+ALSdk.shared().initialize(with: initConfig) { sdkConfig in
+  // SDK ready — load your first ad
+}
   return true
 }
 ```
@@ -72,24 +74,25 @@ func application(_ app: UIApplication, didFinishLaunchingWithOptions opts: [UIAp
 In `app/build.gradle`:
 ```groovy
 dependencies {
-    implementation 'com.applovin:applovin-sdk:+'
-    implementation 'com.applovin.mediation:google-adapter:+'
-    implementation 'com.applovin.mediation:facebook-adapter:+'
+    implementation 'com.applovin:applovin-sdk:13.7.1'
+    implementation 'com.applovin.mediation:google-adapter:<compatible-pinned-version>'
+    implementation 'com.applovin.mediation:facebook-adapter:<compatible-pinned-version>'
 }
 ```
 
 In `Application.onCreate()`:
 ```kotlin
-AppLovinSdk.getInstance(this).apply {
-    mediationProvider = "max"
-    userIdentifier = currentUser?.id ?: ""
-    initializeSdk { /* SDK ready */ }
+val initConfig = AppLovinSdkInitializationConfiguration.builder("<APPLOVIN_SDK_KEY>")
+    .setMediationProvider(AppLovinMediationProvider.MAX)
+    .build()
+AppLovinSdk.getInstance(this).initialize(initConfig) { sdkConfig ->
+    // SDK ready — load your first ad
 }
 ```
 
 ### Step 3: Set up a Mobile Measurement Partner (MMP) — do this before running campaigns
 
-**Do not run AppLovin campaigns without an MMP.** Direct postbacks miss cross-device attribution and SKAdNetwork decoding. Use one of:
+**Consider an MMP when cross-network attribution, SKAdNetwork workflows, or independent measurement require it.** It is not a universal prerequisite for every AppLovin campaign. Evaluate the integration and data-sharing terms before selecting one:
 
 - **Adjust** (adjust.com) — most widely used, strong AppLovin integration
 - **AppsFlyer** (appsflyer.com) — industry standard, good for multi-network attribution
@@ -154,8 +157,8 @@ In AppLovin's advertising dashboard at manage.applovin.com:
 2. Configure:
    - **Campaign Type**: App Install (iOS or Android)
    - **Optimization Goal**: Purchase (ROAS optimization)
-   - **Bid Strategy**: Target ROAS — start at 200%, increase after 50+ purchases/day
-   - **Daily Budget**: minimum $200/day for ROAS campaigns (algorithm needs data volume)
+   - **Bid Strategy**: Target ROAS — set from contribution margin, cohort economics, and measured conversion volume; do not use a universal target ROAS or purchase threshold
+   - **Daily Budget**: set a test budget from the approved experiment budget and expected sample size; there is no universal minimum daily budget
    - **Targeting**: Tier-1 countries (US, CA, GB, AU) for highest ROAS; age 25–54
 3. Upload creative assets: 15s and 30s video ads, playable ads, and static banners
 4. Under **Audience Signals**, upload a lookalike audience based on your top purchasers (export from your MMP)
@@ -222,7 +225,7 @@ Configure the identical schema in AppLovin's SKAN configuration panel (**MAX →
 
 ## Best Practices
 
-- **Always use an MMP** — direct postbacks miss cross-device attribution and SKAdNetwork decoding; MMPs handle this automatically
+- **Use an MMP when justified** by the attribution requirements; verify the current integration and consent/data-sharing behavior
 - **Set revenue postbacks server-side** — client-side events can be spoofed; server postbacks give AppLovin reliable ROAS signal
 - **Preload ads before they are needed** — call `load()` immediately after `didHide` to have an ad ready for the next impression
 - **Use in-app bidding for all placements** — simultaneous auction outperforms sequential waterfall by 15–30% eCPM
@@ -240,6 +243,15 @@ Configure the identical schema in AppLovin's SKAN configuration panel (**MAX →
 | Rewarded ad not loading after first show | Call `load()` in `didHide` callback, not `didDisplay` |
 | Android GAID missing in postbacks | Request `AD_ID` permission on Android 13+; user may have limited ad tracking in device settings |
 
+## Current SDK, consent, and campaign guardrails
+
+- Pin an exact SDK and adapter version set in production rather than using Gradle `+`; check the current AppLovin release notes and adapter compatibility before upgrading. The Android release feed currently lists 13.7.1; verify again at implementation time.
+- Use AppLovin's current initialization configuration APIs. On iOS, initialize with `ALSdkInitializationConfiguration`; on Android, use `AppLovinSdkInitializationConfiguration`. Do not copy legacy one-line initialization examples without checking the current platform guide.
+- `userIdentifier`, email, phone, advertising IDs, and MMP identifiers are data disclosures. Pass only when necessary, with the required user rights/consent, privacy-policy disclosure, age controls, and regional consent settings. Hashed identifiers remain linkable data.
+- An MMP can be valuable for cross-network attribution and SKAdNetwork workflows, but it is not a universal prerequisite for every AppLovin campaign. Choose it based on measurement needs and validate the current partner integration.
+- Do not prescribe a universal $200/day minimum budget, 200% target ROAS, or 50 purchases/day threshold. Set bids and budgets from the merchant's margin, cash constraints, learning volume, market, and controlled experiments; never guarantee ROAS.
+- Do not upload customer lists or lookalikes until data provenance, permissions, consent, platform policy, retention, and suppression lists are verified. Exclude children and sensitive-category targeting as required by law and platform policy.
+- Treat postback tokens and device IDs as secrets/sensitive identifiers. Use the current official server-to-server event specification, redact query strings from logs, authenticate the sender where supported, validate server-side order state, and deduplicate by transaction/event ID.
 ## Related Skills
 
 - @tiktok-ads-integration

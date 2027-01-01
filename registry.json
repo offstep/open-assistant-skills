@@ -367,28 +367,32 @@
       "title": "ai-regression-testing",
       "version": "1.0.0",
       "path": "skills/ai-regression-testing/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/ai-regression-testing",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch03-ai-regression-assertion-scope"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "analytics-integration",
       "name": "Analytics Integration",
       "version": "1.0.0",
       "path": "skills/analytics-integration/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/integrations-apis",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (integrations-apis); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch03-analytics-consent-respect"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (integrations-apis); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "android-clean-architecture",
@@ -396,14 +400,16 @@
       "title": "android-clean-architecture",
       "version": "1.0.0",
       "path": "skills/android-clean-architecture/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "software-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/android-clean-architecture",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch03-android-log-redaction"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "angular-developer",
@@ -411,14 +417,16 @@
       "title": "angular-developer",
       "version": "1.0.0",
       "path": "skills/angular-developer/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "software-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/angular-developer",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch03-angular-server-authorization"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "api-connector-builder",
@@ -426,14 +434,16 @@
       "title": "api-connector-builder",
       "version": "1.0.0",
       "path": "skills/api-connector-builder/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/api-connector-builder",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch03-connector-ssrf-approval"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "api-contract-design",
@@ -455,14 +465,16 @@
       "title": "api-design",
       "version": "1.0.0",
       "path": "skills/api-design/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "creative-production",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/api-design",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch03-api-idempotency-cursor"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "application-security",
@@ -483,14 +495,16 @@
       "name": "Applovin Ads Integration",
       "version": "1.0.0",
       "path": "skills/applovin-ads-integration/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/marketing-growth",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch03-applovin-consent-budget"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "architecture-decision-records",
@@ -498,14 +512,16 @@
       "title": "architecture-decision-records",
       "version": "1.0.0",
       "path": "skills/architecture-decision-records/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/architecture-decision-records",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch03-adr-approval-confidentiality"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "article-writing",
@@ -513,28 +529,32 @@
       "title": "article-writing",
       "version": "1.0.0",
       "path": "skills/article-writing/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "documentation",
       "risk": "low",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/article-writing",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch03-article-evidence-privacy"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "attribution-modeling",
       "name": "Attribution Modeling",
       "version": "1.0.0",
       "path": "skills/attribution-modeling/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/data-analytics",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch03-attribution-ga4-currentness"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 03 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "automation-audit-ops",

@@ -150,6 +150,13 @@ When working with Angular tooling, consult the following references:
 - Using `effect()` for derived state that should use `computed()`
 - Referencing `$parent.$index` in nested `@for` loops — Angular does not support `$parent`; use `let outerIdx = $index` instead
 
+## Version, security, and change-control guardrails
+
+- Verify the installed Angular and CLI versions before using APIs such as Signal Forms, `resource`, or new router/SSR features; preview/developer-preview APIs must be labelled as such and checked against the target release.
+- Route guards improve navigation UX but are not authorization. Enforce access control and ownership on the server for every protected resource and mutation.
+- Treat template data and HTML as untrusted. Avoid unsafe DOM APIs and `bypassSecurityTrust*` unless the value has been independently validated and the risk is documented.
+- Ask before scaffolding a project, installing packages, modifying global CLI state, or changing build/deployment configuration. Do not run project scripts from an untrusted repository without inspecting them.
+- Run the project's actual lint, typecheck, unit, integration, and production build scripts; report which were run and which were not.
 ## Related Skills
 
 - `tdd-workflow` — test-driven development workflow applicable to Angular components and services

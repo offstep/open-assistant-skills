@@ -177,5 +177,60 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("explicit approval", ai_first)
 
 
+    def test_batch_03_privacy_api_and_attribution_regressions(self):
+        """Guard current platform guidance and core security boundaries."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        regression = read("ai-regression-testing")
+        self.assertIn("if (body !== undefined)", regression)
+        self.assertIn("Test requests must stay on localhost", regression)
+        self.assertIn("does not prove", regression)
+        self.assertNotIn("cannot happen again", regression)
+
+        analytics = read("analytics-integration")
+        self.assertIn("not a way to bypass browser restrictions", analytics)
+        self.assertIn("ad_user_data", analytics)
+        self.assertIn("ad_personalization", analytics)
+        self.assertIn("Google & YouTube", analytics)
+
+        android = read("android-clean-architecture")
+        self.assertIn("sanitizeHeader", android)
+        self.assertIn("HttpHeaders.Authorization", android)
+        self.assertIn("unknown values", android)
+
+        angular = read("angular-developer")
+        self.assertIn("Route guards improve navigation UX but are not authorization", angular)
+        self.assertIn("server", angular.lower())
+
+        connector = read("api-connector-builder")
+        self.assertIn("SSRF", connector)
+        self.assertIn("explicit user authorization", connector)
+
+        api = read("api-design")
+        self.assertIn("idempotency keys", api)
+        self.assertIn("integrity-protected cursor", api)
+
+        applovin = read("applovin-ads-integration")
+        self.assertIn("applovin-sdk:13.7.1", applovin)
+        self.assertIn("trackingConsentGranted", applovin)
+        self.assertNotIn("minimum $200/day", applovin)
+        self.assertNotIn("start at 200%", applovin)
+
+        adr = read("architecture-decision-records")
+        self.assertIn("Never include API keys", adr)
+        self.assertIn("does not authorize", adr)
+
+        article = read("article-writing")
+        self.assertIn("Never fabricate quotes", article)
+        self.assertIn("verify claims against current primary sources", article)
+
+        attribution = read("attribution-modeling")
+        self.assertIn("deprecated in November 2023", attribution)
+        self.assertIn("Google Ads has separate data-volume recommendations", attribution)
+        self.assertNotIn("400+ conversions per month to activate", attribution)
+        self.assertIn("incrementality", attribution)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

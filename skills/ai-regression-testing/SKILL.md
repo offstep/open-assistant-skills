@@ -45,7 +45,7 @@ Fix 3: Changed to SELECT *
 Fix 4: Test caught it instantly on first run PASS:
 ```
 
-The pattern: **sandbox/production path inconsistency** is the #1 AI-introduced regression.
+This example illustrates a recurring failure class in the observed project; it is not a universal ranking or frequency estimate.
 
 ## Sandbox-Mode API Testing
 
@@ -97,7 +97,8 @@ export function createTestRequest(
   },
 ): NextRequest {
   const { method = "GET", body, headers = {}, sandboxUserId } = options || {};
-  const fullUrl = url.startsWith("http") ? url : `http://localhost:3000${url}`;
+  const fullUrl = new URL(url, "http://localhost:3000");
+  if (fullUrl.origin !== "http://localhost:3000") throw new Error("Test requests must stay on localhost");
   const reqHeaders: Record<string, string> = { ...headers };
 
   if (sandboxUserId) {
@@ -109,12 +110,12 @@ export function createTestRequest(
     headers: reqHeaders,
   };
 
-  if (body) {
+  if (body !== undefined) {
     init.body = JSON.stringify(body);
     reqHeaders["content-type"] = "application/json";
   }
 
-  return new NextRequest(fullUrl, init);
+  return new NextRequest(fullUrl.toString(), init);
 }
 
 export async function parseResponse(response: Response) {
@@ -294,7 +295,7 @@ const { data } = await supabase
 return { data: { ...data, notification_settings: data.notification_settings } };
 // → notification_settings is always undefined
 
-// PASS: Use SELECT * or explicitly include new columns
+// PASS: Prefer an explicit field allowlist and include the new column; use SELECT * only deliberately
 const { data } = await supabase
   .from("users")
   .select("*")
@@ -358,7 +359,7 @@ No bug in /api/user/notifications  → Don't write test (yet)
 
 1. AI tends to make the **same category of mistake** repeatedly
 2. Bugs cluster in complex areas (auth, multi-path logic, state management)
-3. Once tested, that exact regression **cannot happen again**
+3. A regression test guards the exact assertion it covers; it does not prove the same root cause or adjacent defects can never recur
 4. Test count grows organically with bug fixes — no wasted effort
 
 ## Quick Reference
@@ -386,3 +387,11 @@ No bug in /api/user/notifications  → Don't write test (yet)
 - Skip sandbox path testing because "it's just mock data"
 - Write integration tests when unit tests suffice
 - Aim for coverage percentage — aim for regression prevention
+
+## Reliability and test-security guardrails
+
+- Regression tests protect only the assertions they actually make; they do not prove that a defect can never recur or that adjacent behavior is correct. Avoid universal frequency claims from a small incident sample.
+- Prefer explicit response-field allowlists over `SELECT *` for public APIs. Add the new field to the query, types, and both sandbox/production contracts, then test the intended shape.
+- Sandbox identity headers such as `x-sandbox-user-id` must be accepted only in a test-only environment and must never act as production authentication or authorization.
+- Do not expose real credentials or personal data in fixtures. Use synthetic records and isolated test credentials; fail closed if a sandbox flag is enabled in production.
+- Test failure paths, retries, idempotency, stale-state rollback, and sandbox/production parity. A green unit test is not a substitute for integration or production smoke tests.

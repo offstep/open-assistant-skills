@@ -80,3 +80,10 @@ Before delivering:
 - the voice matches the supplied examples or the agreed `VOICE PROFILE`
 - every section adds something new
 - formatting matches the intended medium
+
+## Evidence, privacy, and attribution
+
+- Never fabricate quotes, named sources, statistics, case studies, credentials, or first-person experience. Distinguish verified fact, estimate, inference, and opinion.
+- Do not imitate a living person's distinctive voice without permission; describe high-level tone traits instead. Respect supplied brand guidelines and copyright limits.
+- Remove secrets, personal information, and confidential material from examples and source notes unless the user has explicitly authorized their use and disclosure.
+- For factual or time-sensitive articles, verify claims against current primary sources and retain links/date context. A polished narrative is not evidence of truth.

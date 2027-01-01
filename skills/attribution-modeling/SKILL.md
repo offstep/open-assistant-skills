@@ -45,7 +45,7 @@ This skill guides you through setting up first-party attribution on your platfor
 
 ### Step 2: Set up UTM tracking correctly across all channels
 
-Good attribution starts with consistent UTM parameters. Without them, 40–60% of traffic appears as "direct" (dark traffic).
+Good attribution starts with consistent UTM parameters. Without them, some campaign visits may be classified as direct or unassigned; the proportion depends on channel mix, consent, redirects, and analytics configuration.
 
 **UTM naming conventions to enforce across your team:**
 
@@ -73,7 +73,7 @@ Good attribution starts with consistent UTM parameters. Without them, 40–60% o
 1. Go to **Analytics → Reports → Sessions over time**
 2. Filter by **Referral source** to see which UTM sources drove sessions
 3. Go to **Analytics → Reports → Sales by traffic source** for revenue by channel (last-click attribution)
-4. Limitation: Shopify's built-in attribution is last-click only with a 30-day window; it cannot show multi-touch paths
+4. Review the current Shopify attribution reports and their documented lookback windows; do not assume a fixed model or window across all report types.
 
 **Option B: Triple Whale (recommended for DTC brands spending $50K+/mo on ads)**
 
@@ -100,8 +100,8 @@ Good attribution starts with consistent UTM parameters. Without them, 40–60% o
 3. In Metorik, go to **Reports → UTM** to see orders and revenue by utm_source, utm_medium, and utm_campaign (last-click)
 4. For multi-touch attribution, pair Metorik with **Google Analytics 4:**
    - Install GA4 via **Site Kit by Google** or **MonsterInsights** plugin
-   - In GA4, go to **Advertising → Attribution** to configure the attribution model (last click, first click, linear, data-driven)
-   - GA4's data-driven attribution requires 400+ conversions per month to activate
+   - In GA4, go to **Advertising → Attribution**. Current reports offer data-driven attribution, paid and organic last click, and Google paid channels last click; first click, linear, time decay, and position-based models were deprecated in November 2023. Build custom alternatives in your warehouse if needed.
+   - GA4 data-driven attribution does not use the stated 400-conversions-per-month activation threshold; Google Ads has separate data-volume recommendations.
 
 **Alternative: WooCommerce Google Analytics plugin (free)**
 
@@ -138,7 +138,7 @@ function captureUTMTouchpoint() {
     touchedAt: new Date().toISOString(),
     landingPage: window.location.pathname,
   });
-  // Keep last 10 touchpoints (30-day look-back)
+  // Keep a bounded number of consent-authorized touchpoints; use a documented TTL based on the property's configured lookback window
   localStorage.setItem('utm_touchpoints', JSON.stringify(touchpoints.slice(-10)));
 }
 ```
@@ -162,10 +162,10 @@ Run these comparisons monthly to guide budget decisions:
 | What to compare | How to interpret |
 |-----------------|-----------------|
 | Platform ROAS vs. first-party ROAS | If platform ROAS is 5x but first-party is 2x, the channel is getting over-credited from view-through attribution |
-| Last-click vs. linear (all-touch) | Channels that appear stronger under linear are likely assisting conversions that get credited elsewhere under last-click |
+| Last-click vs. a custom multi-touch model (if implemented outside GA4) | Channels that receive more credit under a custom multi-touch model may be assisting conversions credited elsewhere under last-click; this remains attribution, not causal proof |
 | First-touch vs. last-touch | First-touch shows which channels drive awareness; last-touch shows which channels close sales |
 
-**Rule of thumb:** If Meta claims $200K in attributed revenue and Google claims $180K, but your total revenue was $250K, you have significant attribution overlap. Use a first-party tool (Triple Whale, Rockerbox) to de-duplicate and get a realistic picture.
+**Rule of thumb:** If Meta and Google each claim more revenue than the order system records, expect attribution overlap, different lookback windows, modeled conversions, and duplicate event delivery. Reconcile by order ID and document the differences; a first-party tool does not automatically establish causal lift.
 
 ## Best Practices
 

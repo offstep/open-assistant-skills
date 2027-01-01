@@ -209,7 +209,7 @@ An API gateway sits between storefront clients and the set of backend commerce s
          # Configure the current Router's issuer, audience, and allowed-algorithm validation for this issuer.
 
    authorization:
-     require_authentication: false  # Allow public queries; subgraphs enforce per-field auth
+     require_authentication: true  # Require authentication by default; expose only an explicit public-operation allowlist
    ```
 
 5. **Implement rate limiting and response caching**
@@ -341,7 +341,7 @@ const legacyProductSubschema = {
 | Problem | Solution |
 |---------|----------|
 | N+1 queries when resolving entity references | Use Apollo Federation's `@key` and batch-resolving (DataLoader pattern) to fetch all referenced entities in one call per service |
-| Auth token not forwarded to subgraphs | Configure Apollo Router's `headers.all` propagation to forward `Authorization` and `x-customer-id` headers to all subgraphs |
+| Auth token not forwarded to subgraphs | Forward only gateway-validated, signed internal identity context to subgraphs; never trust a browser-supplied `x-customer-id` header |
 | Gateway becomes a bottleneck under load | Deploy Apollo Router as a horizontally scaled stateless service behind a load balancer; it has a Rust core and handles thousands of RPS per instance |
 | Subgraph schema conflict blocks deployment | Use `rover subgraph check` in CI to validate schema changes against the registry before merging |
 | Cross-origin requests blocked from the SPA | Set `CORS` origins explicitly to your storefront domains; never use wildcard `*` on an authenticated gateway |

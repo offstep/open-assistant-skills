@@ -21,28 +21,32 @@
       "name": "Ab Testing Ecommerce",
       "version": "1.0.0",
       "path": "skills/ab-testing-ecommerce/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/data-analytics",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch01-ab-testing-sample-size"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (data-analytics); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "ab-testing-pricing",
       "name": "Ab Testing Pricing",
       "version": "1.0.0",
       "path": "skills/ab-testing-pricing/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/pricing-promotions",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (pricing-promotions); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch01-pricing-test-safety"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (pricing-promotions); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "accessibility",
@@ -50,84 +54,96 @@
       "title": "accessibility",
       "version": "1.0.0",
       "path": "skills/accessibility/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/accessibility",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch01-accessibility-no-certification"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "accessibility-commerce",
       "name": "Accessibility Commerce",
       "version": "1.0.0",
       "path": "skills/accessibility-commerce/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/storefront-ui",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (storefront-ui); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch01-commerce-overlay"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (storefront-ui); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "account-security",
       "name": "Account Security",
       "version": "1.0.0",
       "path": "skills/account-security/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/security-compliance",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (security-compliance); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch01-account-security-alias"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (security-compliance); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "accounts-payable-management",
       "name": "Accounts Payable Management",
       "version": "1.0.0",
       "path": "skills/accounts-payable-management/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/business-operations",
       "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (business-operations); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch01-ap-payment-approval"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (business-operations); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "accounts-receivable-automation",
       "name": "Accounts Receivable Automation",
       "version": "1.0.0",
       "path": "skills/accounts-receivable-automation/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/payments-checkout",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch01-ar-dunning-verification"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "affiliate-program",
       "name": "Affiliate Program",
       "version": "1.0.0",
       "path": "skills/affiliate-program/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ecommerce/marketing-growth",
       "risk": "low",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch01-affiliate-redirect-payout"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-architecture-audit",
@@ -135,14 +151,16 @@
       "title": "agent-architecture-audit",
       "version": "1.0.0",
       "path": "skills/agent-architecture-audit/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-architecture-audit",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch01-agent-audit-untrusted-instructions"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-eval",
@@ -150,14 +168,16 @@
       "title": "agent-eval",
       "version": "1.0.0",
       "path": "skills/agent-eval/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-eval",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch01-agent-eval-sandbox"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-harness-construction",

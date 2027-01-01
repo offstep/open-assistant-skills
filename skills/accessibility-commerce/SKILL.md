@@ -219,6 +219,12 @@ return (
 | Form errors not announced | Add `role="alert"` to error summary or `aria-invalid="true"` + `aria-describedby` on each failing field |
 | Overlay accessibility apps cause conflicts | Test thoroughly after installing any overlay app — they sometimes break custom theme JavaScript; validate with axe before and after |
 
+## Safety, scope, and verification limits
+
+- Accessibility overlays and automated widgets are not substitutes for fixing the underlying DOM, keyboard behavior, focus order, form labels, contrast, and screen-reader announcements. Do not promise an overlay makes a store WCAG-compliant or eliminates legal risk.
+- Use WCAG 2.2 AA as the default audit target unless the user specifies a jurisdictional or contractual standard. Record the exact version and criteria tested.
+- Automated scans are triage, not certification. Test full purchase flows with keyboard and screen readers, including cart updates, errors, modals, variant selection, and checkout.
+- Never claim legal compliance or certification from an automated scan, theme choice, or accessibility app alone.
 ## Related Skills
 
 - @responsive-storefront

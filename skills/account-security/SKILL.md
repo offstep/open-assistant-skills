@@ -204,8 +204,15 @@ Always notify customers via email when:
 | Admin account compromised via credential stuffing | Enable 2FA for all admin users; use strong, unique passwords for each admin; never reuse admin credentials across services |
 | TOTP codes working indefinitely (custom builds) | Use `window: 1` in otplib to accept only ±30-second drift; never accept codes older than 90 seconds |
 | Refresh token stored in localStorage | Store refresh tokens in `httpOnly` cookies only; `localStorage` is accessible to JavaScript and vulnerable to XSS |
-| Rate limit bypass by rotating email variations | Normalize email addresses (lowercase, strip `+` aliases before the `@`) before applying per-account rate limiting |
+| Rate limit bypass by rotating email variations | Use a documented, provider-aware account identity key for throttling; do not strip plus-addressing aliases or otherwise merge distinct addresses by assumption |
 
+## Safety and implementation guardrails
+
+- Do not strip plus-addressing tags or rewrite mailbox local-parts as a universal identity-normalization rule. Email equivalence is provider-specific; preserve the address as supplied and use a deliberate, documented account-identity policy.
+- Avoid account lockout policies that let an attacker deny service to a victim. Combine account-aware throttling, IP/device/network signals, progressive delays, abuse detection, and a safe recovery path; do not rely on IP-only controls.
+- Benchmark password-hashing parameters on the target server and use a maintained Argon2id implementation. Never log passwords, MFA seeds, recovery codes, session tokens, or authentication secrets.
+- Rotate session identifiers after authentication and privilege changes; use short, risk-appropriate lifetimes and server-side revocation. SameSite is defense in depth, not a complete CSRF solution.
+- Require explicit authorization before changing production authentication settings, disabling MFA, locking accounts, or sending security notifications.
 ## Related Skills
 
 - @secure-checkout

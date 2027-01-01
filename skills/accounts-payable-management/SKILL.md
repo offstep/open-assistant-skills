@@ -82,7 +82,7 @@ Accounts payable (AP) management covers ingesting supplier invoices, matching th
 1. **Invoice capture:** Forward supplier invoices to your BILL inbox email or have suppliers submit directly via a BILL supplier portal link
 2. **AP inbox in BILL:** Review captured invoices at BILL → Payables → Inbox; BILL's OCR extracts vendor name, invoice number, date, amount, and due date
 3. **Approval routing:** Go to BILL → Settings → Approval Policies to configure amount-based routing:
-   - Under $500: auto-approve
+   - Under $500: route through the documented low-value approval policy; do not release payment automatically
    - $500–$5,000: AP Manager approval
    - $5,000–$50,000: Controller approval
    - Over $50,000: CFO approval
@@ -197,6 +197,13 @@ function findEarlyPaymentOpportunities(
 | AP aging report shows negative balances | Vendor credits and credit memos can create negative balances; ensure credits are applied against open invoices as part of your payment run |
 | Vendor disputes payment amount | Always store the PO, goods receipt, and invoice together with your matching result; this is your paper trail for disputes |
 
+## Payment safety and approval controls
+
+- OCR extraction and purchase-order matching are evidence for review, not authorization to pay. Flag duplicate invoice numbers, bank-detail changes, amount/currency mismatches, missing goods receipts, and unusual vendor changes.
+- Do not configure an AI agent to auto-approve or release a bank transfer solely because an invoice is below a dollar threshold. Approval thresholds must come from documented policy and named approvers.
+- Separate invoice capture, approval, payment preparation, payment release, and reconciliation. Use dual control / maker-checker for payment release and verify vendor bank-detail changes out of band.
+- A payment API call, ACH/check transfer, or vendor bank change is an external financial action: do not execute it without explicit authorization covering the action or a clearly pre-approved bounded workflow.
+- Keep immutable audit evidence for source invoice, matching result, approver, payment instruction, idempotency key, and reconciliation outcome.
 ## Related Skills
 
 - @vendor-management

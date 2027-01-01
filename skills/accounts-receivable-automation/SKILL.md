@@ -164,6 +164,13 @@ Before accepting new orders from a B2B customer on net terms, check that their c
 | Month-end AR balance does not reconcile with accounting | Use a single integration between your ecommerce platform and accounting system (QuickBooks or Xero); avoid manual data entry that creates discrepancies |
 | Customer disputes invoice amount after 60 days | Require PO number at order creation for B2B; send invoice immediately at shipment; document customer email acknowledgment |
 
+## Customer-contact and credit-control guardrails
+
+- Before sending an invoice or dunning message, verify invoice identity, amount, currency, due date, delivery status, payment state, disputes, credits, and recipient. Suppress reminders for paid or disputed invoices.
+- Sending messages, escalating to collections, placing credit holds, or changing customer order permissions affects third parties. Execute only within an explicitly approved policy/workflow; otherwise prepare a draft and request approval.
+- Do not treat a fixed reminder cadence or 30/45/60-day threshold as universally appropriate. Base it on contract terms, jurisdiction, dispute status, customer policy, and applicable law.
+- Protect invoice links and customer data; use authenticated, scoped payment links and never expose another customer's invoice.
+- DSO improvement figures are hypotheses, not guaranteed outcomes. Measure a baseline and comparable post-implementation cohort before claiming impact.
 ## Related Skills
 
 - @invoice-generation-automation

@@ -147,3 +147,12 @@ judge:
 ## Links
 
 - Repository: [github.com/joaquinhuigomez/agent-eval](https://github.com/joaquinhuigomez/agent-eval)
+
+
+## Execution isolation and evaluation integrity
+
+- A Git worktree isolates file changes; it is not a security sandbox. Untrusted agent-generated code can still read host files, use credentials, access the network, spawn processes, or consume resources.
+- Run untrusted agents in disposable containers or VMs with no production credentials, least-privilege filesystem access, network disabled by default, resource/time limits, and a clean workspace. If that isolation is unavailable, do not execute untrusted tasks.
+- Inspect task YAML and judge commands before execution. Do not allow arbitrary task-supplied shell commands, repo paths, network endpoints, or secret references without validation.
+- Require explicit approval for paid model/API runs and define a spend ceiling. Record model/version, prompt, commit, dependencies, environment, judge versions, retries, cost source, and failure logs.
+- Use deterministic tests as primary evidence; an LLM judge is supplementary and must not be the sole acceptance gate. Report variance when repeated trials support it; do not infer superiority from one run.

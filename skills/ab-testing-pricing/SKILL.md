@@ -47,7 +47,7 @@ Before setting up any tool, define these parameters:
 2. **Primary metric** — Revenue per visitor (RPV), not just conversion rate. A lower price converts better but may earn less per order
 3. **Traffic split** — 50/50 is standard; never run more than 2 variants simultaneously on the same product
 4. **Minimum duration** — At least 7 days to capture weekday/weekend variation; ideally 14 days
-5. **Minimum sample size** — Calculate using a significance calculator (use [abtestguide.com](https://abtestguide.com/abtestsize/)). Aim for at least 100 conversions per variant before declaring a winner
+5. **Minimum sample size** — Calculate using a significance calculator (use [abtestguide.com](https://abtestguide.com/abtestsize/)). Calculate required sample size per variant from baseline conversion, minimum detectable effect, alpha, power, allocation, and the chosen primary metric; a fixed conversion count is not a universal stopping rule
 6. **Exclusion rules** — Existing customers who paid the old price should not be shown the new price mid-experiment
 
 ### Step 3: Platform-specific setup
@@ -202,7 +202,7 @@ Track these metrics during the experiment:
 
 **Declare a winner only when:**
 - You have reached the pre-calculated minimum sample size (not before)
-- The p-value is below 0.05
+- The pre-registered statistical decision rule is met (for a fixed-horizon frequentist test, the planned sample and alpha threshold are both satisfied)
 - The experiment has run for at least 7 days
 
 After declaring a winner, update the product price permanently and end the experiment.

@@ -36,7 +36,7 @@ This skill guides you through running A/B tests on your specific platform, choos
 
 | Platform | Recommended Tool | Why |
 |----------|-----------------|-----|
-| **Shopify** | Google Optimize (free, sunsetting) → **Convert.com** or **Intelligems** | Intelligems is built specifically for Shopify and supports pricing tests with sticky assignment; Convert integrates via Shopify's theme |
+| **Shopify** | **Convert.com**, **VWO**, or **Optimizely** (verify current Shopify integration and plan limits) | Intelligems is built specifically for Shopify and supports pricing tests with sticky assignment; Convert integrates via Shopify's theme |
 | **Shopify** (pricing tests) | **Intelligems** | The only tool that does true server-side price testing on Shopify without flickering |
 | **WooCommerce** | **Nelio A/B Testing** plugin or **Google Optimize** | Nelio integrates natively with WordPress/WooCommerce; tracks WooCommerce conversion events automatically |
 | **BigCommerce** | **Convert.com** or **VWO** (via script injection) | Both integrate via the BigCommerce storefront script manager |
@@ -53,7 +53,7 @@ Use the free calculator at [https://www.evanmiller.org/ab-testing/sample-size.ht
 - **Statistical power:** 80% is standard
 - **Significance level:** 95% confidence (alpha = 0.05)
 
-**Example:** A Shopify store with 2.5% CVR wanting to detect a 0.3pp lift needs approximately 8,600 sessions per variant. At 500 sessions/day, that is 17 days per variant minimum.
+**Worked approximation:** detecting an absolute change from 2.5% to 2.8% (0.3 percentage points), with two-sided alpha 0.05 and 80% power, requires approximately **45,000 visitors per variant** under a standard two-proportion normal approximation. At 500 total eligible visitors/day split 50/50, that is roughly 180 days. Use a validated calculator or statistical package for the actual design; adjust for allocation, clustering, multiple comparisons, exclusions, and expected attrition.
 
 Write down the required sample size before the test starts. This is your mandatory stopping rule.
 
@@ -63,7 +63,7 @@ Write down the required sample size before the test starts. This is your mandato
 
 #### Shopify
 
-**Option A: Theme-based tests with Convert.com**
+**Option A: Theme-based tests with a currently supported provider**
 
 1. Install Convert.com and add the tracking script via **Online Store → Themes → Edit code → theme.liquid**
 2. In Convert.com, go to **Experiences → Create Experience → A/B Test**
@@ -101,11 +101,7 @@ Write down the required sample size before the test starts. This is your mandato
 5. Nelio tracks statistical significance in real time — do not stop early just because significance is reached; wait for your pre-calculated sample size
 6. View results at **Nelio A/B Testing → Results**
 
-**Alternative: Google Optimize (free, requires Google Analytics 4)**
-1. Create a Google Optimize account and link it to your GA4 property
-2. Add the Optimize container ID to your WordPress site via **MonsterInsights** plugin (simplest method) or manually in the `<head>`
-3. Create an A/B test in Optimize pointing to your WooCommerce product or checkout URLs
-4. Set objectives using GA4 events (e.g., `purchase`)
+**Alternative providers:** evaluate currently supported integrations such as VWO, AB Tasty, Optimizely, or Convert.com. Confirm current WooCommerce compatibility, consent behavior, checkout coverage, and GA4 integration before installation. Google Optimize was discontinued on September 30, 2023.
 
 ---
 
@@ -168,7 +164,7 @@ When reviewing results:
 
 1. **Wait for the pre-calculated sample size** — do not stop because it "looks significant"
 2. **Check revenue per visitor, not just CVR** — a checkout test might increase CVR but decrease AOV; measure both
-3. **Run for at least 2 full weeks** — day-of-week effects distort 7-day tests
+3. **Cover complete business cycles** — duration should capture relevant weekday/weekend patterns, but a calendar minimum does not replace the pre-registered sample size and stopping rule
 4. **Look at guardrail metrics** — even if your primary metric improved, check return rates and customer service ticket volume
 
 | Metric | What to Check |
@@ -185,7 +181,7 @@ When reviewing results:
 - **Never run more than 3–4 experiments on the same page simultaneously** — interaction effects between experiments contaminate all results
 - **Exclude internal team traffic** — add your office IP to an exclusion list in your testing tool to prevent internal browsing from polluting results
 - **Document the hypothesis before starting** — write down what you expect to happen and why; post-hoc hypothesis generation leads to confirmation bias
-- **Run experiments for at least 2 full business weeks** — account for day-of-week and weekend shopping pattern differences
+- **Cover complete business cycles** — account for weekday/weekend variation without treating two weeks as a universal statistical guarantee
 
 ## Common Pitfalls
 

@@ -137,7 +137,10 @@ export async function trackAffiliateClick(req: Request, res: Response) {
     sameSite: 'lax',
   });
 
-  return res.redirect(req.query.redirect as string ?? '/');
+  const requested = typeof req.query.redirect === 'string' ? req.query.redirect : '/';
+  // Allow only a same-origin relative path; never accept an arbitrary external URL.
+  const safePath = requested.startsWith('/') && !requested.startsWith('//') && !requested.includes('\\') ? requested : '/';
+  return res.redirect(safePath);
 }
 
 // Attribute order and calculate commission
@@ -153,12 +156,12 @@ async function attributeOrderToAffiliate(orderId: string, affiliateCookieId: str
   }
 
   const commissionRate = { bronze: 0.10, silver: 0.12, gold: 0.15 }[affiliate.tier];
-  const commission = (order.subtotalCents / 100) * commissionRate;
+  const commissionCents = Math.round(order.subtotalCents * commissionRate);
 
   await db.affiliateConversions.create({
     orderId,
     affiliateId: affiliate.id,
-    commissionAmount: commission,
+    commissionAmountCents: commissionCents,
     status: 'pending', // hold for 30-day refund window
   });
 }
@@ -215,6 +218,13 @@ Track these metrics in your affiliate app's dashboard:
 | Tier not downgrading when affiliate volume drops | Review tier assignments monthly; most apps support manual tier adjustments |
 | High refund rate from one affiliate | Pause the affiliate and review recent orders; if pattern continues, terminate partnership |
 
+## Fraud, redirect, and payout safety
+
+- Never redirect directly to a raw user-controlled `redirect` or `returnTo` parameter. Prefer an internal route identifier or validate a parsed same-origin path / explicit host allowlist; reject protocol-relative URLs, userinfo, and ambiguous encodings.
+- Keep monetary amounts in integer minor units. If `subtotalCents` is cents, calculate commission cents as `Math.round(subtotalCents * rate)`; do not divide by 100 unless converting for display.
+- Validate affiliate identity, tier, rate, currency, order status, refund/chargeback state, and idempotency before recording a commission. Never trust a tier or affiliate ID supplied by the browser.
+- A payout is an external financial action. Require an approved payout batch, verified recipient/KYC state where applicable, reconciliation, idempotency, and explicit authorization before releasing funds.
+- Tax reporting thresholds and forms vary by jurisdiction and year; do not assume US 1099 rules apply globally.
 ## Related Skills
 
 - @influencer-tracking

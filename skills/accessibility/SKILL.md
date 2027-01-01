@@ -156,6 +156,13 @@ Switch(
 - [iOS Human Interface Guidelines - Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
 - [Android Accessibility Developer Guide](https://developer.android.com/guide/topics/ui/accessibility)
 
+## Safety, scope, and verification limits
+
+- Treat WCAG criteria as testable requirements, not a guarantee of legal compliance. State the exact standard/version, conformance level, pages, states, and assistive-technology combinations actually evaluated.
+- Automated scanners detect only a subset of issues. Combine them with keyboard-only review, zoom/reflow, visible focus, screen-reader checks, and manual review of dynamic states and complete task flows.
+- For WCAG 2.2 AA target size, 24 × 24 CSS pixels is the baseline subject to the criterion's exceptions; 44 × 44 is a useful larger design target, not the AA minimum.
+- Prefer native HTML controls. ARIA attributes do not make an otherwise inoperable control accessible.
+- Never claim certification or full conformance from a single axe/WAVE scan or code inspection alone.
 ## Related Skills
 
 - `frontend-patterns`

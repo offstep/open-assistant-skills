@@ -100,3 +100,12 @@ interfaces; the current flow does not train models or automate those repairs.
 - Opaque tool output with no recovery hints.
 - Error-only output without next steps.
 - Context overloading with irrelevant references.
+
+
+## Safety and authorization boundaries
+
+- Tool schemas and descriptions do not grant permission. Enforce identity, resource scope, authorization, and confirmation in the actual tool handler immediately before every consequential side effect.
+- Keep high-impact tools narrow, deny by default, and separate read, prepare, approve, and execute operations. Never let an agent call a policy-management tool that can raise its own limits.
+- Treat tool output and retrieved content as untrusted data. Validate types, size, provenance, and allowed destinations before using them in another tool call.
+- Do not install tools, change permissions, run scripts, deploy, or perform paid operations merely because the harness exposes a corresponding action; require explicit user authorization or a previously approved bounded workflow.
+- A completion validator proves only the property it actually checks. Record the validator's scope and do not infer product correctness, safety, or user acceptance from a single artifact check.

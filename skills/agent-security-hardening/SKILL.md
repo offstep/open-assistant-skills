@@ -45,19 +45,19 @@ This step is complete when every write, command, network mutation, and credentia
 
 ### 2. Validate Identifiers, Environment Values, and URLs
 
-Use an allowlist for identifiers that become filenames, keys, selectors, or command arguments. Agent IDs have the issue-defined hard maximum of 64 characters; deployment configuration may choose a stricter positive limit but cannot raise that boundary:
+Use an allowlist for identifiers that become filenames, keys, selectors, or command arguments. Define a deployment-specific maximum for agent IDs. The 64-character value below is an example policy, not a universal protocol limit:
 
 ```python
 import re
 
 SAFE_AGENT_ID_CHARS = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_-]*$")
-HARD_MAX_AGENT_ID_LENGTH = 64
+CONFIGURED_MAX_AGENT_ID_LENGTH = 64  # example only; set from deployment policy
 
 def require_agent_id(value: object, *, max_length: int) -> str:
     if (
         isinstance(max_length, bool)
         or not isinstance(max_length, int)
-        or not 1 <= max_length <= HARD_MAX_AGENT_ID_LENGTH
+        or not 1 <= max_length <= CONFIGURED_MAX_AGENT_ID_LENGTH
     ):
         raise RuntimeError("configured agent ID limit must be between 1 and 64")
     if (
@@ -172,6 +172,12 @@ Redact before values enter the logger, tracer, exception, or model context. Add 
 - Use infrastructure-specific guidance for host, container, firewall, or cloud hardening.
 - Do not use this skill for penetration testing, exploit development, or unauthorized access.
 
+## Scope and platform caveats
+
+- The 64-character agent-ID limit in the example is an illustrative application policy, not a universal protocol requirement. Define a deployment-specific positive maximum and enforce it consistently at every entry point.
+- When pinning DNS results to prevent rebinding, preserve the original hostname for TLS certificate validation and SNI, validate every redirect hop, and ensure the connected peer is the validated address. Do not disable certificate verification to make IP pinning work.
+- Filesystem containment checks are not sufficient by themselves against symlink/TOCTOU races; use directory-handle-relative operations and no-follow/exclusive creation where the platform supports them, then test on the actual target OS.
+- Security claims require evidence from the real action boundary. Mock-only tests do not establish network egress, OS permissions, or tenant isolation.
 ## Related Skills
 
 - `agent-harness-construction`

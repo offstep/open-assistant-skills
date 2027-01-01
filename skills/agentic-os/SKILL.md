@@ -388,3 +388,13 @@ Keep routing declarative in `CLAUDE.md` markdown tables. It is inspectable, edit
 - [ ] Scheduled tasks use external cron (LaunchAgent, systemd, pm2), not Claude Code's session cron
 - [ ] Cost tracking: log API spend per session in `data/logs/<date>-costs.json`
 - [ ] One project = one Agentic OS. Do not share a single `CLAUDE.md` across unrelated projects.
+
+
+## Security, privacy, and automation guardrails
+
+- This is an architecture pattern, not a guarantee that Claude Code or another runtime automatically loads every file, preserves state, or runs scheduled tasks. Verify the behavior of the installed runtime/version.
+- Treat `CLAUDE.md`, agent prompts, commands, and cron scripts as guidance/configuration, not a security boundary. Enforce least privilege in the actual tools and operating-system permissions.
+- Keep secrets, session traces, contact records, customer data, and sensitive project logs out of Git. Prefer a private runtime data directory; commit only sanitized decisions, templates, and non-sensitive project state after review.
+- Scheduled tasks must have an explicit owner, purpose, scope, time window, budget, logging policy, and kill switch. Do not schedule outreach, job applications, purchases, data exports, production changes, or messages without explicit approval covering that automation.
+- Use separate credentials and least-privilege identities for each agent. Do not give every specialist full filesystem, Git, shell, and MCP access by default.
+- Before enabling a daemon or cron job, inspect the script, test it in an isolated environment, verify cleanup and duplicate-run behavior, and document how to disable it.

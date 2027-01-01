@@ -186,6 +186,13 @@ FAIL: "Score: 3. I don't like Python decorators."
 - **Use tool outputs as evidence.** If tests passed, cite them. If lint is clean, cite it. Don't guess — grep for the proof.
 - **If you can't find any gaps, try harder.** A perfect score across all 5 axes is rare. Ask: "If I were the user, what would annoy me about this output?"
 
+## Score integrity and limits
+
+- A self-score is a reflective estimate, not an independent assessment, objective quality metric, or pass/fail gate. Label it as self-assessed and cite the evidence available for each axis.
+- Do not award a 5 merely because no defect was noticed. A 5 requires a deliberate search for counterexamples and strong evidence that the criterion is satisfied within the requested scope.
+- Separate output quality from process effort. Tool calls, iteration count, confidence, and polished presentation are not evidence of correctness.
+- Never claim an independent evaluator participated unless a genuinely separate evaluator returned a review. Do not fabricate user satisfaction, test results, or verification evidence.
+- Stop self-evaluation from becoming a repetitive ritual: run it when useful, preserve material gaps, and prioritize fixing critical correctness or safety defects over producing a scorecard.
 ## Related Skills
 
 - `agent-eval` — Head-to-head comparison of different coding agents on benchmark tasks

@@ -78,6 +78,12 @@ Return a short report with:
 
 Keep account details, credential values, personal paths, public tunnel URLs, and raw private logs out of the report. Keep the source operator notes local.
 
+## Additional tunnel and runtime safeguards
+
+- Treat a temporary tunnel as a public network exposure. Use a short-lived authenticated route, least-privilege test credentials, rate limits, and an explicit allowlist; never expose an admin/debug endpoint or bind secrets into the public URL.
+- Confirm the local service listens only on the intended interface, that authentication is enforced at the application boundary, and that the anonymous probe cannot reach private data or write actions.
+- Record the exact original route and configuration securely; do not place private hostnames, tunnel URLs, tokens, or raw logs in a shared report.
+- If cleanup or route restoration fails, stop further test traffic, preserve redacted evidence, and escalate. Do not attempt speculative production repair.
 ## Related Skills
 
 - `hermes-imports` for sanitizing a local workflow before sharing it.

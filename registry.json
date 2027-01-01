@@ -185,14 +185,16 @@
       "title": "agent-harness-construction",
       "version": "1.0.0",
       "path": "skills/agent-harness-construction/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-harness-construction",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-harness-tool-authority"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-introspection-debugging",
@@ -200,14 +202,16 @@
       "title": "agent-introspection-debugging",
       "version": "1.0.0",
       "path": "skills/agent-introspection-debugging/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-introspection-debugging",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-introspection-redaction-retry"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-payment-x402",
@@ -215,14 +219,16 @@
       "title": "agent-payment-x402",
       "version": "1.0.0",
       "path": "skills/agent-payment-x402/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "high",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-payment-x402",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-x402-challenge-approval"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-runtime-gateway-smoke-test",
@@ -230,14 +236,16 @@
       "title": "agent-runtime-gateway-smoke-test",
       "version": "1.0.0",
       "path": "skills/agent-runtime-gateway-smoke-test/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-runtime-gateway-smoke-test",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-gateway-production-isolation"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-security-hardening",
@@ -245,14 +253,16 @@
       "title": "agent-security-hardening",
       "version": "1.0.0",
       "path": "skills/agent-security-hardening/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "security",
       "risk": "high",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-security-hardening",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-security-untrusted-secret"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-self-evaluation",
@@ -260,14 +270,16 @@
       "title": "agent-self-evaluation",
       "version": "1.0.0",
       "path": "skills/agent-self-evaluation/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-self-evaluation",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-self-eval-evidence"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agent-sort",
@@ -275,14 +287,16 @@
       "title": "agent-sort",
       "version": "1.0.0",
       "path": "skills/agent-sort/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-sort",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-sort-install-approval"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agentic-engineering",
@@ -290,14 +304,16 @@
       "title": "agentic-engineering",
       "version": "1.0.0",
       "path": "skills/agentic-engineering/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agentic-engineering",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-agentic-engineering-spend-deploy"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "agentic-os",
@@ -305,14 +321,16 @@
       "title": "agentic-os",
       "version": "1.0.0",
       "path": "skills/agentic-os/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agentic-os",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-agentic-os-scheduled-outreach"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "ai-agent-engineering",
@@ -332,14 +350,16 @@
       "title": "ai-first-engineering",
       "version": "1.0.0",
       "path": "skills/ai-first-engineering/SKILL.md",
-      "status": "proposed",
+      "status": "reviewed",
       "category": "ai-engineering",
       "risk": "medium",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/ai-first-engineering",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch02-ai-first-human-review"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
     {
       "id": "ai-regression-testing",

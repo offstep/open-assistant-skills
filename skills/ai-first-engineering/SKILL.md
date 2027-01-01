@@ -52,3 +52,11 @@ Raise testing bar for generated code:
 - required regression coverage for touched domains
 - explicit edge-case assertions
 - integration checks for interface boundaries
+
+
+## Governance and release boundaries
+
+- AI-generated code still requires accountable human ownership. Assign reviewers for security-sensitive, data-critical, financial, and production-facing changes.
+- Evaluation coverage is evidence only for the tested cases and model/runtime version. It does not prove general correctness, security, or absence of regressions.
+- Require explicit approval before production deployment, destructive migration, external communication, financial action, or permission escalation. Keep approval separate from the agent's implementation role.
+- Record model/provider, prompt or task version, repository commit, tests, and known limitations for consequential generated changes. Redact secrets and personal data from evaluation artifacts.

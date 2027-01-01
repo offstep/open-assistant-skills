@@ -216,3 +216,12 @@ INSTALL PLAN
 VERIFICATION
 - checks run and remaining gaps
 ```
+
+
+## Authorization and safe execution
+
+- Start with a read-only inventory and proposed DAILY/LIBRARY plan. Evidence-backed classification does not authorize installation, deletion, or configuration changes.
+- Obtain explicit user approval before creating, editing, moving, or deleting project files; installing skills, commands, rules, or hooks; changing startup behavior; or running scripts from the target repository.
+- Review every hook/script and its permissions before proposing activation. Never execute an untrusted install script merely to discover what it does.
+- Do not place secrets, private logs, customer records, or personal contact data into generated routers or version-controlled files. Preserve provenance and licensing for every copied surface.
+- Report proposed actions separately from actions actually completed and verified.

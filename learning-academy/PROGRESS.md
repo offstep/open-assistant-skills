@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 26 : chargement, décodage et rendu réels des assets Khronos Draco, Meshopt EXT et KTX2 avec Three.js r188).
+> **Dernière mise à jour :** 2027-01-01 (séance 27 : protocole de benchmark CPU/chargement, percentiles et limites GPU/réseau).
 
 ## Règles permanentes de la formation
 
@@ -27,13 +27,13 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (26 séances documentées ; intégrations réelles Three.js r188 et GLTFLoader compressé (Draco, EXT_meshopt, KTX2) validées sur assets Khronos ; comparaison statique des tailles et premier test runtime ; benchmark multi-répétitions sur matériel réel, audits responsive/accessibilité/performance/SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 26 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes en WebGL2, sans erreur GL ; animation BrainStem et textures compressées KTX2 vérifiées ; timings d'une exécution sur SwiftShader uniquement, pas de benchmark matériel réel, pas de mesure réseau fiable ni de FPS/GPU réel ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (27 séances documentées ; intégrations réelles Three.js r188 et GLTFLoader compressé validées ; protocole de mesure établi, premier échantillon de 60 soumissions de rendu par asset ; timer GPU indisponible dans l'environnement et mesures physiques encore à faire ; audits responsive/accessibilité/SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 27 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire dans Chrome 159 / SwiftShader, 60 soumissions render() par modèle après 10 échauffements, percentiles CPU ; extension GPU timer query indisponible, mesures p50/p95 trop quantifiées pour conclure sur la fluidité, Resource Timing cross-origin à zéro sans Timing-Allow-Origin ; aucun GPU mobile/desktop physique testé ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Réaliser un benchmark reproductible multi-répétitions et, si possible, sur un appareil physique : cache froid/chaud, transfert HTTP autorisé par Timing-Allow-Origin, p50/p95, mémoire et performances mobiles ; puis audits responsive, accessibilité, performance, SEO et sécurité. Préparer ensuite le capstone/examen final : site web immersif complet pour Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
-| Dernière session | 2027-01-01 — Séance 26 : chargement/décodage/rendu des trois variantes compressées via GLTFLoader r188, WebGL2, animation BrainStem et KTX2 vérifiés ; timings exploratoires sur SwiftShader, pas de benchmark matériel réel ; pas de note |
+| Prochaine étape | Passer à l'audit responsive et accessibilité d'une scène 3D immersive : breakpoints réels, DPR adaptatif, interaction tactile/clavier, alternatives HTML, reduced motion, WebGL indisponible et budgets de rendu. Conserver le benchmark comme protocole à compléter sur GPU physique et avec timer queries lorsque disponibles ; puis audits SEO/sécurité et capstone Open Agent Skills. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Dernière session | 2027-01-01 — Séance 27 : benchmark exploratoire de 60 appels render() par asset, p50/p95 CPU, diagnostic TAO et absence de timer GPU ; pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -7516,3 +7516,91 @@ Bottleneck précédent : import ESM et récupération des résultats de test dan
 
 #### Prochaine étape
 Construire un benchmark reproductible avec plusieurs répétitions, séparer cache froid et chaud, mesurer les transferts sur une origine autorisant Timing-Allow-Origin, et tester sur un vrai appareil physique si disponible. Ensuite, terminer les audits responsive, accessibilité, performance, SEO et sécurité avant l'examen capstone Open Agent Skills. Revue espacée : 2027-01-02.
+
+
+### Séance 27 — Benchmark de scènes 3D : chargement, soumission CPU, GPU et fluidité (2027-01-01)
+
+**Statut :** protocole pratique exécuté sur les trois assets compressés de la séance 26. Résultats exploratoires enregistrés, sans note : environnement SwiftShader, un seul passage par asset, absence de timer GPU et absence de matériel physique.
+
+#### Objectifs observables
+- Distinguer le temps de téléchargement/parsing/décodage du temps du premier rendu.
+- Distinguer la durée de l'appel JavaScript `renderer.render()` de la durée réelle d'exécution GPU.
+- Calculer des percentiles sur un échantillon de rendus répétés.
+- Vérifier la disponibilité d'un timer GPU WebGL2.
+- Diagnostiquer les restrictions cross-origin de Resource Timing.
+- Éviter les conclusions de performance qui ne sont pas supportées par les mesures.
+
+#### Sources consultées
+- MDN, `PerformanceResourceTiming.transferSize` : https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/transferSize — la valeur est 0 pour une ressource cross-origin sans autorisation Timing-Allow-Origin, mais aussi dans certains cas de cache ; le zéro seul ne prouve donc pas un cache hit.
+- MDN, `Timing-Allow-Origin` : https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Timing-Allow-Origin — en-tête distinct de CORS, nécessaire pour exposer les métriques Resource Timing restreintes cross-origin.
+- MDN, Resource Timing : https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Resource_timing — propriétés limitées cross-origin et buffer d'entrées.
+- Three.js, WebGLRenderer : https://threejs.org/docs/pages/WebGLRenderer.html — renderer.info expose calls, triangles, géométries et textures pour diagnostic ; ce ne sont pas des mesures de FPS ou de temps GPU.
+- Chrome DevTools, Performance : https://developer.chrome.com/docs/devtools/performance — enregistrement de l'activité d'exécution, des frames et des pistes renderer/GPU.
+- Chrome DevTools, Rendering performance : https://developer.chrome.com/docs/devtools/rendering/performance/ — Frame Rendering Stats pour estimer FPS et frames perdues.
+- MDN, EXT_disjoint_timer_query : https://developer.mozilla.org/en-US/docs/Web/API/EXT_disjoint_timer_query — requêtes asynchrones de durée GPU ; extension WebGL2 spécifique.
+- Khronos, EXT_disjoint_timer_query_webgl2 : https://registry.khronos.org/webgl/extensions/EXT_disjoint_timer_query_webgl2/ — mesures asynchrones TIME_ELAPSED et drapeau GPU_DISJOINT.
+
+#### Modèle mental de mesure
+1. **Chargement/décodage** : `loadAsync()` couvre plusieurs étapes agrégées : réseau, parsing, décodeurs et préparation des ressources. Il ne permet pas d'isoler chaque étape sans instrumentation complémentaire.
+2. **Premier rendu** : temps mural autour du premier `renderer.render()`; peut inclure compilation de programmes, upload de ressources et soumission. Ce n'est pas un temps GPU pur.
+3. **Soumission CPU** : temps mural de l'appel `renderer.render()` lors de rendus suivants. La soumission peut être asynchrone par rapport à l'exécution GPU ; un appel court ne garantit pas que le GPU ait fini.
+4. **Temps GPU** : nécessite une instrumentation GPU appropriée, par exemple `EXT_disjoint_timer_query_webgl2` si elle est disponible et non disjointe. Il faut interroger le résultat plus tard, sans bloquer le pipeline.
+5. **Fluidité** : observer les intervalles requestAnimationFrame / les frames présentées et les pertes, sur l'appareil cible. Une moyenne FPS ne suffit pas à caractériser les saccades ; p95/p99 des intervalles de frame et les frames perdues sont utiles.
+6. **Ressources** : renderer.info.render.calls et triangles décrivent le travail envoyé par frame ; renderer.info.memory.geometries/textures sont des compteurs de diagnostic, pas des octets de mémoire GPU.
+
+Repères de budget calculés :
+- 60 FPS correspondent à 16,67 ms par frame.
+- 30 FPS correspondent à 33,33 ms par frame.
+Ces valeurs sont des budgets théoriques de frame entière, pas des objectifs de temps CPU pour un seul appel render().
+
+#### Exercice pratique effectué — banc de test Three.js r188
+Environnement : Chrome 159 distant sous Linux x86_64, WebGL2, ANGLE / Vulkan / SwiftShader (rendu logiciel). Viewport 320 × 240, DPR 1. Pour chaque asset : `loadAsync`, cadrage, premier rendu, 10 rendus d'échauffement, puis 60 appels `renderer.render()` chronométrés avec `performance.now()`. Percentiles calculés sur les 60 échantillons. Un seul passage par modèle.
+
+| Asset | loadAsync (ms) | premier render() (ms) | p50 soumission CPU (ms) | p95 soumission CPU (ms) | max (ms) | draw calls | triangles |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Duck Draco | 234 | 24,2 | 0,0 | 0,1 | 0,2 | 1 | 4 212 |
+| BrainStem EXT_meshopt | 485,5 | 25,8 | 0,1 | 0,2 | 1,6 | 49 | 61 666 |
+| FlightHelmet KTX2 | 4 336,1 | 131 | 0,1 | 0,5 | 2,4 | 11 | 94 722 |
+
+- Trois modèles ont été chargés et rendus ; WebGL2 actif ; gl.getError() = 0 pour les trois.
+- Le premier rendu FlightHelmet a été le plus coûteux dans ce passage, mais son asset possède aussi beaucoup plus de textures et une complexité différente. On ne peut pas attribuer ce résultat au seul format KTX2.
+- Les valeurs p50/p95 de soumission CPU sont très petites et quantifiées par la résolution de l'horloge disponible ; les zéros et dixièmes de milliseconde ne permettent pas de conclure à une différence de performance fiable entre assets.
+- Les 60 appels sont des rendus synchrones commandés par le script, pas 60 frames présentées à l'écran via requestAnimationFrame. Aucun FPS n'est déduit de ces chiffres.
+- Le champ `renderer.info.memory.textures` a montré des compteurs variant d'un asset à l'autre, mais le test n'a pas isolé une mémoire GPU en octets ni démontré une empreinte par asset ; ne pas utiliser ce champ comme mesure de mémoire réelle.
+
+#### Diagnostic GPU timer et réseau
+- `gl.getExtension("EXT_disjoint_timer_query_webgl2")` a renvoyé `null` dans cet environnement. Aucun temps GPU matériel ne peut donc être fourni à partir de ce test.
+- Resource Timing a montré `transferSize=0` et `encodedBodySize=0` pour les ressources cross-origin GitHub. Selon MDN, ce résultat est attendu si Timing-Allow-Origin n'autorise pas l'origine de la page ; il ne permet pas de connaître les octets transférés.
+- Les fichiers du transcoder Basis servis depuis le CDN exposaient des tailles (par exemple JS : transferSize 13 999 o ; WASM : 203 905 o), mais ces seules ressources ne représentent pas le poids complet du modèle.
+- Le contexte était neuf, mais la politique de cache réseau n'a pas été contrôlée explicitement. Le test n'est donc pas qualifié de « cache froid certifié ».
+- Aucun test sur téléphone, GPU desktop physique, Safari ou Android natif ; pas de mesures thermiques, énergétiques, de mémoire GPU réelle ou de p95 des frames affichées.
+
+#### Exemple de percentile utilisé
+```ts
+function percentile(values: number[], q: number): number {
+  if (values.length === 0) throw new Error("No samples");
+  const sorted = [...values].sort((a, b) => a - b);
+  const index = Math.ceil(q * sorted.length) - 1;
+  return sorted[Math.max(0, Math.min(index, sorted.length - 1))];
+}
+
+const p50 = percentile(renderSubmissionMs, 0.50);
+const p95 = percentile(renderSubmissionMs, 0.95);
+```
+Pour des mesures publiables, documenter la méthode de percentile, la taille de l'échantillon, les échauffements, le matériel, le navigateur, le DPR, la résolution, les extensions et l'état du cache.
+
+#### Interprétation et erreurs évitées
+- Erreur évitée : appeler p95 de `renderer.render()` « temps GPU ». C'est une mesure CPU/wall-time de l'appel et de la soumission.
+- Erreur évitée : déduire FPS à partir de durées de rendu appelées en boucle hors requestAnimationFrame.
+- Erreur évitée : interpréter `transferSize=0` comme preuve de cache hit. L'absence de Timing-Allow-Origin peut également produire zéro.
+- Erreur évitée : comparer les durées de modèles différents comme s'ils avaient le même nombre de meshes, de textures, de triangles et les mêmes shaders.
+- Limite restante : pour obtenir un vrai profil GPU, le timer query doit être disponible ; il faut ensuite vérifier GPU_DISJOINT et lire le résultat de manière asynchrone. Si l'extension est absente, utiliser les outils de profilage du navigateur et des mesures de frame sur appareil réel.
+
+#### Évaluation
+**Non notée.** L'apprenant a exécuté un banc de test de 3 assets, 180 appels chronométrés après échauffement, calculé p50/p95, testé la disponibilité du timer GPU et vérifié le comportement cross-origin de Resource Timing. Le protocole est utile pour distinguer les métriques, mais la plateforme SwiftShader, l'horloge quantifiée, l'absence de répétitions indépendantes et l'absence d'appareil physique empêchent une évaluation fiable de la performance réelle. Aucun examinateur indépendant n'a été mobilisé.
+
+#### Amélioration de méthode
+Bottleneck : confusion possible entre temps de soumission CPU, temps GPU et fluidité perçue. Changement appliqué : classer chaque métrique par couche, mesurer p50/p95 sur 60 échantillons après échauffement, puis tester explicitement le support GPU timer et les restrictions TAO avant de conclure. Critère de succès : aucun rapport futur ne nomme un temps CPU « temps GPU » et aucune comparaison de transfert ne repose sur un zéro cross-origin sans vérifier les en-têtes. Résultat : **amélioration de rigueur méthodologique démontrée sur cette séance** ; la performance réelle reste non mesurée.
+
+#### Prochaine étape
+Commencer l'audit responsive et accessibilité d'une scène 3D immersive : adaptation de la résolution et du DPR, interaction tactile/clavier, alternatives HTML, reduced motion, absence de WebGL, et budgets visuels/performance. Garder le benchmark comme protocole à compléter sur GPU physique et timer query lorsque disponible. Revue espacée : 2027-01-02.

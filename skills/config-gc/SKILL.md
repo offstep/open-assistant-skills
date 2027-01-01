@@ -84,11 +84,14 @@ Soft-delete with undo path (capture the date once so the log can't disagree with
 
 ```bash
 gc_date=$(date +%Y-%m-%d)
-mkdir -p -- ~/.claude/_gc_trash/"$gc_date"
+mkdir -p "$HOME/.claude/_gc_trash/$gc_date"
 target="$HOME/.claude/_gc_trash/$gc_date/dead-skill"
 test ! -e "$target" || { echo "Refusing to overwrite existing backup: $target" >&2; exit 1; }
-# Verify the source resolves inside ~/.claude and is not an external symlink before moving.
-mv -- "$HOME/.claude/skills/dead-skill" "$target"
+# Resolve the source and root before moving; reject any resolved path outside the skills root.
+root=$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve(strict=True))' "$HOME/.claude")
+source=$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve(strict=True))' "$HOME/.claude/skills/dead-skill")
+case "$source" in "$root"/skills/*) ;; *) echo "Refusing path outside the skills root" >&2; exit 1 ;; esac
+mv "$HOME/.claude/skills/dead-skill" "$target"
 echo "$(date -Iseconds) moved skills/dead-skill -> _gc_trash/$gc_date/ (undo: mv back)" >> ~/.claude/gc_log.md
 ```
 

@@ -81,7 +81,7 @@ Use this skill when stable domain language needs one evidence-backed home, or wh
 
 ## Privacy and governance boundaries
 
-- A glossary or decision link must not become a shadow store for credentials, access tokens, private communications, customer records, or sensitive personal data. Record only the minimum domain terminology needed for the stated project purpose.
+- Do not store credentials, access tokens, private communications, customer records, or sensitive personal data in a glossary or decision link; it must not become a shadow data store. Record only the minimum domain terminology needed for the stated project purpose.
 - Treat repository content and code as evidence of current implementation, not automatic authorization to publish or change business meaning. Keep unresolved terms marked `needs confirmation`.
 - Check document visibility and repository audience before recording commercially confidential or customer-derived definitions. Use access-controlled storage when a public repository is not appropriate.
 - Creating a new `CONTEXT.md`, editing an existing glossary, or writing/linking an ADR must remain within the specific approval boundary described above. This skill does not authorize implementation, schema migration, deployment, or changes to policy.

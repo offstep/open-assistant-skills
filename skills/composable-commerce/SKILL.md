@@ -120,29 +120,35 @@ Composable commerce is an architectural approach based on MACH principles — Mi
    const eventBridge = new EventBridge({region: 'us-east-1'});
 
    async function publishOrderPlaced(order: Order) {
-     await eventBridge.putEvents({
-       Entries: [
-         {
-           Source: 'commerce.orders',
-           DetailType: 'OrderPlaced',
-           Detail: JSON.stringify({
-             orderId: order.id,
-             customerId: order.customerId,
-             lineItems: order.lineItems,
-             totalAmount: order.totalAmount,
-             currency: order.currency,
-           }),
-           EventBusName: 'commerce-events',
-         },
-       ],
-     });
-   }
+  // In production, persist this event in an outbox row in the order transaction.
+  const result = await eventBridge.putEvents({
+    Entries: [
+      {
+        Source: 'commerce.orders',
+        DetailType: 'OrderPlaced',
+        Detail: JSON.stringify({
+          eventId: order.eventId,
+          schemaVersion: 1,
+          orderId: order.id,
+          lineItems: order.lineItems,
+          totalAmount: order.totalAmount,
+          currency: order.currency,
+        }),
+        EventBusName: 'commerce-events',
+      },
+    ],
+  });
+  if ((result.FailedEntryCount ?? 0) > 0) {
+    // Leave failed outbox records pending for bounded retry / DLQ handling.
+    throw new Error('One or more order events were not accepted');
+  }
+}
 
    // Inventory service subscribes and reserves stock
    // EventBridge rule routes OrderPlaced → Lambda → inventory-service
    export async function handler(event: EventBridgeEvent<'OrderPlaced', OrderPayload>) {
      const {orderId, lineItems} = event.detail;
-     await reserveInventory(lineItems);
+     await reserveInventory(lineItems, { idempotencyKey: event.detail.eventId });
      await publishInventoryReserved(orderId);
    }
    ```
@@ -228,8 +234,9 @@ Composable commerce is an architectural approach based on MACH principles — Mi
    });
 
    inventoryCircuit.fallback(() => ({
-     available: true,        // Optimistic fallback — show as available
-     quantity: null,         // Don't show exact quantity
+     available: false,       // Fail closed: unknown inventory is not sellable
+     status: 'unknown',      // Distinguish unverified stock from confirmed out-of-stock
+     quantity: null,
    }));
 
    inventoryCircuit.on('open', () => {

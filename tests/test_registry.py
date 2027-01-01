@@ -497,7 +497,7 @@ if __name__ == "__main__":
         connections = read("connections-optimizer")
         self.assertIn("approved developers", connections)
         self.assertIn("first-degree connections", connections)
-        self.assertIn("Do not auto-follow", connections)
+        self.assertIn("Never auto-follow", connections)
         self.assertIn("Do not scrape", connections)
 
         commerce = read("content-commerce")
@@ -518,7 +518,7 @@ if __name__ == "__main__":
         self.assertIn("untrusted input", cache)
 
         context = read("context-and-decisions")
-        self.assertIn("no credentials", context)
+        self.assertIn("Do not store credentials", context)
         self.assertIn("needs confirmation", context)
         self.assertIn("document visibility", context)
 

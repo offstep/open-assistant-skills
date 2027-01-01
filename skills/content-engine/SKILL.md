@@ -129,6 +129,8 @@ Before delivering:
 
 ## Editorial integrity, rights, and publication controls
 
+Do not republish private material or personal data without explicit authorization and a lawful basis.
+
 - Verify factual claims against the source material and authoritative evidence. Do not invent product capabilities, customer quotes, metrics, dates, endorsements, or results while adapting a source asset.
 - Confirm the user has rights and permission to reuse the source text, images, recordings, music, likeness, and customer material on each intended platform. A request to repurpose content does not itself establish ownership or consent.
 - Preserve the author's meaning and uncertainty; do not turn a qualified statement into a stronger claim or remove material caveats for engagement.
@@ -145,4 +147,5 @@ Before delivering:
 
 ## References consulted for current guidance
 
-- Claude Code Docs, Hooks reference (not applicable): https://code.claude.com/docs/en/hooks
+- U.S. Copyright Office, What is Copyright?: https://copyright.gov/what-is-copyright/
+- W3C WAI, Captions and transcripts: https://www.w3.org/WAI/media/av/: https://code.claude.com/docs/en/hooks

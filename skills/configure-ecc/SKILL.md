@@ -86,7 +86,7 @@ node "$CLAUDE_PLUGIN_ROOT/scripts/setup.js" --mode claude-plugin \
 If `$CLAUDE_PLUGIN_ROOT` is unavailable, use the published npm package:
 
 ```bash
-npx --yes --package ecc-universal@<verified-exact-version> ecc setup --mode claude-plugin \
+npx --yes --package "ecc-universal@${ECC_VERSION}" ecc setup --mode claude-plugin \
   --scope <scope> --hooks <hooks> [--move-scope] --dry-run --json
 ```
 
@@ -108,7 +108,7 @@ node "$CLAUDE_PLUGIN_ROOT/scripts/setup.js" --mode claude-plugin \
 Fallback:
 
 ```bash
-npx --yes --package ecc-universal ecc setup --mode claude-plugin \
+npx --yes --package "ecc-universal@${ECC_VERSION}" ecc setup --mode claude-plugin \
   --scope <scope> --hooks <hooks> [--move-scope] --yes --json
 ```
 
@@ -187,7 +187,7 @@ State the capability summary before confirmation: destination
 Claude scope or hook-mode questions. Preview first:
 
 ```bash
-npx --yes --package ecc-universal@<verified-exact-version> ecc install --profile core --target kimi --dry-run
+npx --yes --package "ecc-universal@${ECC_VERSION}" ecc install --profile core --target kimi --dry-run
 ```
 
 Show one confirmation for that project destination, then apply the identical
@@ -208,7 +208,7 @@ Do not claim that Kimi installed or configured ECC lifecycle hooks.
 
 ## Supply-chain and mutation gates
 
-- Prefer the already installed, provider-reported plugin bundle when its path and version are verified. Do not execute a package fetched from an unpinned registry version. If the npm fallback is necessary, verify the official package identity and trusted release, pin an exact version (and integrity where the package manager supports it), and show that version in the preview before execution.
+- Prefer the already installed, provider-reported plugin bundle when its path and version are verified. Do not execute a package fetched from an unpinned registry version. If the npm fallback is necessary, set `ECC_VERSION` to the verified exact release after checking the official package identity and trusted release, pin it in every command, and show that version in the preview before execution. Do not leave the placeholder unset or use `latest`.
 - Treat marketplace add, marketplace upgrade, scope migration, hook changes, and plugin installation as separate mutations. Inventory and preview them first; obtain explicit approval for every mutation that the preview includes. Do not add or upgrade a marketplace merely because it is missing while still describing the step as read-only inventory.
 - Never use `--yes` or a non-interactive apply command before the user has approved the exact package version, scope, hook mode, marketplace changes, and destination.
 - Verify the resulting install using provider JSON and the exact selected scope. If output is ambiguous, multiple installs exist, or the version cannot be verified, stop and report rather than guessing which installation to remove.

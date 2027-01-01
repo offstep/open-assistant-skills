@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 36 : dossier d'implémentation du capstone Astro/React/R3F ; aucun code applicatif créé).
+> **Dernière mise à jour :** 2027-01-01 (séance 37 : première implémentation du capstone Astro/React Three Fiber dans `site/` ; validation statique du registre effectuée, build et audits navigateur non exécutés).
 
 ## Règles permanentes de la formation
 
@@ -27,12 +27,12 @@
 |---|---|
 | Filière précédente | POD/dropshipping/IA : clôturée à la demande du directeur ; 17 leçons/modules étudiés, cycle approfondi incomplet ; résultats majoritairement autoévalués |
 | Bloc actif | Création de sites web immersifs |
-| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (36 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; implémentation capstone et validations terrain restent à faire ; Module 01 toujours en cours) |
-| Leçons étudiées | Nouvelle filière : 31 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; séance 31 : audit clavier/focus/reflow et plan de test séquentiel spécifiés, non exécutés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
+| Leçon du bloc actif | Parcours 3D prioritaire : langages, CSS 3D/TypeScript, animations JS/TS, Three.js, GLSL, TSL, Blender→glTF/GLB et optimisation (37 séances documentées ; intégrations Three.js r188 et GLTFLoader compressé validées ; benchmark CPU exploratoire ; séance 28 : politique DPR bornée, resize responsive, reduced motion, contrôles clavier/tactiles et fallback sans WebGL vérifiés dans un banc DOM avec renderer simulé ; séance 29 : audit WCAG 2.2 et suite Playwright/axe-core rédigée, non exécutée ; séance 30 : contrôleur responsive Three.js r188 rédigé, validation navigateur bloquée par runner Playwright absent ; séance 31 : parcours clavier, focus visible/non masqué, alternatives au drag, reflow et tests Playwright/axe-core spécifiés, non exécutés ; aucun audit physique mobile ni audit complet WCAG ; SEO, sécurité et architecture du capstone étudiés ; première implémentation du capstone sous `site/` créée ; build, tests navigateur, audit accessibilité/performance et validation terrain restent à faire ; Module 01 toujours en cours) |
+| Leçons étudiées | Nouvelle filière : 32 séances techniques documentées ; tests WebGL2 réels précédents : cycle de contexte, HologramShell/bloom, Points/InstancedMesh, sprites, profondeur, shader post-process, TSL, Duck.glb et CesiumMan.glb ; séance 25 : mesures statiques Khronos Duck Draco −75,3 % dossier (buffer −89,8 %), BrainStem EXT_meshopt −87,1 %, FlightHelmet KTX2 −29,8 % dossier ; séance 26 : GLTFLoader Three.js r188 a chargé/décodé/rendu les trois variantes, animation BrainStem et textures KTX2 vérifiées ; séance 27 : benchmark exploratoire Chrome 159 / SwiftShader, 60 soumissions render() par modèle, timer GPU indisponible ; séance 28 : tests navigateur DOM responsive et accessibilité, breakpoints desktop/mobile, politique DPR max 1,5 et budget 4 MP, commandes 44×44, clavier, reduced motion, fallback WebGL simulé ; séance 29 : grille d'audit WCAG 2.2, exemple Playwright + axe-core, analyse des limites de l'automatisation, calculs de contraste vérifiés ; séance 31 : audit clavier/focus/reflow et plan de test séquentiel spécifiés, non exécutés ; pas d'audit réel d'une application, pas de lecteur d'écran physique ni certification ; SEO/sécurité et capstone restent à faire ; Module 01 toujours en cours ; POD clôturé après 17 leçons/modules étudiés |
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Obtenir l'autorisation explicite de créer les fichiers sous site/ dans offstep/open-assistant-skills ; construire le site Astro/React/R3F, exécuter build/tests/audits et corriger ; demander une autorisation séparée avant déploiement. Aucun fichier applicatif du dépôt ne doit être modifié avant cette phase. |
+| Prochaine étape | Installer les dépendances dans un environnement Node, exécuter `npm run check` et `npm run build` depuis `site/`, corriger toutes les erreurs ; ensuite tester les routes, filtres, responsive, WebGL fallback, reduced motion, clavier, axe-core et Core Web Vitals ; demander une autorisation séparée avant toute configuration de déploiement. |
 | Dernière session | 2027-01-01 — Séance 36 : dossier d'implémentation capstone Astro/React/R3F ; aucun code applicatif, pas de note |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
@@ -8885,3 +8885,61 @@ Le type runtime doit traiter les champs optionnels réellement absents ; le type
 
 #### Prochaine étape
 Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offstep/open-assistant-skills`, puis construire un prototype complet, exécuter les tests et corriger les défauts. Le déploiement devra être autorisé séparément.
+
+
+### Séance 37 — Première implémentation du capstone Open Assistant Skills (2027-01-01)
+
+**Statut :** première version applicative créée sous `site/`; non validée en build, non déployée ; aucune note attribuée.
+
+#### Autorisation et périmètre
+- Le directeur a explicitement autorisé la création et la modification des fichiers applicatifs dans `site/` du dépôt `offstep/open-assistant-skills`.
+- Les modifications sont limitées à ce dossier. Aucun fichier du registre, des skills, des tests existants, des workflows ou de la configuration de déploiement n'a été modifié.
+- Aucun déploiement ni lancement de workflow n'a été effectué. La mise en production requiert une autorisation distincte.
+
+#### Inspection initiale
+- Dépôt lu : README, `registry.json`, structure Git et dossiers applicatifs.
+- Le registre demeure la source de vérité : IDs, noms, statut, catégorie, risque, origine, licence, références de tests et chemin du skill.
+- Les descriptions sont lues depuis le frontmatter de chaque `SKILL.md`, sans les inventer.
+- Les statuts `proposed`, `reviewed`, `tested`, `accepted`, `rejected` et `deprecated` restent distincts. L'interface rappelle qu'un statut n'est pas une certification.
+- Les licences absentes sont affichées « Not specified » ; aucune licence globale du dépôt n'est supposée.
+
+#### Livrables créés dans `site/`
+- Projet Astro 5 en génération statique, intégration React, React Three Fiber, Drei et sitemap.
+- Direction artistique sombre et technique : fond nuit, cyan/violet, typographie Manrope + DM Mono, cartes, grilles, hiérarchie et responsive.
+- Accueil avec indicateurs dérivés du registre, sélection de skills et scène 3D décorative (icosaèdre, anneau, réseau de points, éclairage et étoiles).
+- Catalogue complet avec recherche locale et filtres catégorie/statut/risque ; cartes utilisables sans JavaScript pour la navigation (les filtres nécessitent JavaScript).
+- Pages statiques par skill avec statut, risque, catégorie, origine, version, licence, références de tests, extrait, provenance et lien vers le SKILL.md source.
+- Répertoire des catégories, page de méthodologie/gouvernance, guide de contribution et page 404.
+- Layout partagé avec navigation, lien d'évitement, métadonnées SEO, URL canonique, sitemap et pied de page.
+- Scène 3D chargée avec `client:visible`, décorative (`aria-hidden`), DPR borné à 1.35 ; `prefers-reduced-motion` arrête l'animation et réagit aux changements de préférence. Le catalogue et les liens restent indépendants de WebGL.
+- Script `scripts/sync-catalog.mjs` : lit le registre et les SKILL.md, vérifie les IDs uniques, les chemins sous `skills/`, l'existence des fichiers, construit les catégories et compte les statuts/risques/tests/licences. Les liens upstream sont limités à HTTPS. Le JSON généré est ignoré par Git.
+- Documentation locale : installation, développement, contrôle, build, architecture et limites de validation.
+
+#### Validation réellement effectuée
+- Parsing JSON du `package.json` réussi.
+- Audit statique de `registry.json` et de l'arbre Git : **537 entrées**, **537 IDs uniques**, **37 catégories**, **0 ID dupliqué**, **0 chemin de skill absent** dans l'arbre du dépôt.
+- Comparaison Git entre le commit initial et la tête courante : les **18 fichiers ajoutés** se trouvent tous sous `site/`. Aucun autre fichier du dépôt n'est modifié.
+- Les workflows existants ne se déclenchent pas sur les changements sous `site/` (leurs filtres de chemins couvrent les skills, le registre, tests/scripts et leur propre workflow). Aucun workflow n'a été modifié ni déclenché.
+
+#### Ce qui n'a PAS été validé
+- Les dépendances npm n'ont pas été installées dans un environnement Node pour ce capstone.
+- `npm run check`, `npm run build` et `npm run preview` n'ont pas été exécutés.
+- Aucun test Playwright, axe-core, Lighthouse, audit SEO effectif, test multi-navigateur, test WebGL réel de ce site, mesure Core Web Vitals ou essai sur appareil mobile physique.
+- Aucune capture du rendu final n'a été vérifiée. La direction artistique est une première implémentation, pas une validation visuelle.
+- Pas de lockfile npm à ce stade ; la reproductibilité des dépendances doit être améliorée avant release.
+- Le workflow de publication GitHub Pages n'existe pas dans ce dossier et aucune configuration de déploiement n'a été ajoutée.
+
+#### Historique Git et vérification
+- Commits d'implémentation successifs : `73c42abd2472bce0e2ac1ed451e76560147d993f`, `03fb296652b3b6c316821c625731d8627f8226a4`, `336ecd4eb3c7b0f0a7164708df05a85060ee27fc`, `b2c450b67683b634830a9cf8e287e264a3fbf1d8`, `8365c460a4594eb0f2607056d09779898dce00b1`.
+- Tête de branche vérifiée : `main` → `8365c460a4594eb0f2607056d09779898dce00b1`.
+- Comparaison de commits vérifiée : 18 fichiers ajoutés, tous sous `site/`.
+
+#### Lacunes et prochaine action
+1. Obtenir un environnement Node/npm et installer les dépendances ; générer puis committer un lockfile sous `site/`.
+2. Exécuter `npm run check` et `npm run build`; corriger les erreurs jusqu'à un build propre.
+3. Ouvrir le site construit et tester accueil, 537 pages de skills, liens, filtres et query de catégorie.
+4. Tests responsive 320/390/768/1280/1440, clavier, focus, reflow, reduced motion, fallback WebGL, axe-core et SEO.
+5. Mesurer les performances et vérifier que l'île 3D ne dégrade pas LCP/INP/CLS.
+6. Faire une revue visuelle et sécurité, puis seulement demander l'autorisation distincte de déployer.
+
+**Évaluation :** non notée. Écrire du code et vérifier le registre ne prouve pas que le projet compile, se rend correctement ou satisfait WCAG/performance. Le capstone n'est pas terminé.

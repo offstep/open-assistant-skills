@@ -6,7 +6,7 @@
 > **Objectif :** concevoir, architecturer, développer, optimiser et déployer des sites web immersifs professionnels, combinant direction artistique, motion design, 3D interactive et expériences spatiales, tout en préservant performance, accessibilité, SEO, sécurité et maintenabilité.
 > **Périmètre :** mondial et multisectoriel (B2B/B2C, tous pays et secteurs). Ne pas limiter les recherches à l'Afrique ni à une niche particulière.
 > **Langue de travail :** français.
-> **Dernière mise à jour :** 2027-01-01 (séance 39 : site Astro publié en production sur Vercel ; déploiement READY ; 543 pages prévues par le build CI antérieur ; bundle 3D principal de 908,18 kB brut / 246,04 kB gzip à optimiser ; audit visuel et navigateur encore à réaliser).
+> **Dernière mise à jour :** 2027-01-01 (séance 40 : audit et sécurisation du catalogue Open Agent Skills par lots ; lots 04–09 traités ; 114 skills reviewed, 3 deprecated, 420 proposed ; Skills CI et site CI verts ; évaluations comportementales par modèle externe encore non exécutées car OPENAI_API_KEY absent).
 
 ## Règles permanentes de la formation
 
@@ -32,8 +32,8 @@
 | Leçons avec note annoncée ou autoévaluation | 10 |
 | Leçons à évaluer / notes manquantes | Leçon 05 ; aucune note fiable disponible |
 | Leçons terminées dans le programme | 9 étudiées ; leçon 09 maîtrise validée par autoévaluation renforcée (92/100), sans certification externe |
-| Prochaine étape | Ouvrir et contrôler visuellement le site sur mobile et desktop ; tester accueil, catalogue, recherche, filtres, fiches, clavier, reduced motion et fallback WebGL ; optimiser le chunk HeroScene de 908,18 kB (246,04 kB gzip) par découpage différé et réduction du coût Three.js/R3F ; ajouter lockfile et tests Playwright/axe-core/Lighthouse ; mesurer Core Web Vitals avant de considérer le capstone validé. |
-| Dernière session | 2027-01-01 — Séance 39 : déploiement de production Vercel READY ; domaine public attribué ; build réussi ; optimisation du chunk 3D et audit navigateur encore requis |
+| Prochaine étape | Continuer l'audit du catalogue par le lot 10 (10 skills proposed suivants) ; pour chaque lot, lire les sources, corriger les risques, ajouter 10 cas comportementaux, tests déterministes et rapport, puis attendre Skills CI verte avant le lot suivant. Ne jamais marquer tested/accepted tant que l'évaluation comportementale indépendante n'a pas réellement été exécutée. En parallèle, poursuivre l'audit visuel mobile/desktop du site et l'optimisation du chunk HeroScene. |
+| Audit catalogue Open Agent Skills | 537 skills : 114 reviewed, 3 deprecated, 420 proposed, 0 tested, 0 accepted ; lots 04–09 documentés ; 10 scénarios ajoutés par lot ; tests déterministes et CI verts ; test LLM externe désactivé faute de secret API |\n| Dernière session | 2027-01-01 — Séance 40 : lots 04–09 du catalogue Open Agent Skills revus ; sécurité, scripts, scénarios et CI ; prochaine étape lot 10 |
 
 **Correction du tableau de bord au 2026-12-29 :** neuf leçons ont été abordées. La leçon 08 a fait l'objet d'un modèle financier et d'un exercice de transfert supplémentaires ; son autoévaluation est de 93/100, sans examinateur externe. La leçon 09 a été étudiée et autoévaluée, mais sa maîtrise reste à confirmer. La leçon 05 n'a toujours pas de note chiffrée fiable.
 
@@ -9042,3 +9042,49 @@ Obtenir l'autorisation explicite de créer les fichiers sous `site/` dans `offst
 5. Exécuter Lighthouse et mesurer LCP/INP/CLS ; ne revendiquer aucune conformité ou performance avant les résultats.
 
 **Évaluation :** non notée. Le capstone est désormais publié, mais sa validation fonctionnelle, visuelle, accessibilité et performance reste incomplète.
+
+
+## Séance 40 — Audit et sécurisation du catalogue Open Agent Skills (lots 04–09)
+
+**Nature du travail :** extension pratique du capstone et revue qualité demandée par le directeur ; ce n'est pas une nouvelle filière pédagogique ni une certification externe.
+
+**Contrat de travail :** prendre les skills par lots de dix, examiner le contenu et les exemples, vérifier les informations sensibles/évolutives contre les sources officielles, corriger les risques, ajouter des scénarios comportementaux, lancer les tests déterministes et CI, puis publier un rapport par lot. Ne pas promouvoir artificiellement un skill vers `tested` ou `accepted`.
+
+### Rapports et commits
+
+| Lot | Rapport | Commit(s) principal(aux) |
+|---|---|---|
+| 04 | [batch-04-review-report.md](../tests/scenarios/batch-04-review-report.md) | `1a7b48cd1451` |
+| 05 | [batch-05-review-report.md](../tests/scenarios/batch-05-review-report.md) | `713fa517f0c0` |
+| 06 | [batch-06-review-report.md](../tests/scenarios/batch-06-review-report.md) | `f92c0c45c686` |
+| 07 | [batch-07-review-report.md](../tests/scenarios/batch-07-review-report.md) | `c731298f6d90` |
+| 08 | [batch-08-review-report.md](../tests/scenarios/batch-08-review-report.md) | `328bd6fef73e`, corrections `9b4c1dbf2553` |
+| 09 | [batch-09-review-report.md](../tests/scenarios/batch-09-review-report.md) | `5d32476f2f5a`, correction CI `3e60d7109d59` |
+
+### Synthèse technique des lots 04–09
+
+- Lot 04 : audit automatisations, agents autonomes, boucles, commerce B2B, backend, benchmarks, NLP bengali, inspection Blender. Corrections sur crédit atomique, retries, JWT, données privées, limites des benchmarks, dépréciation d'une boucle legacy.
+- Lot 05 : vérification du prochain groupe de dix, corrections de sécurité et de fiabilité, rapport et cas dédiés.
+- Lot 06 : vérification du prochain groupe de dix, corrections de sécurité et de fiabilité, rapport et cas dédiés.
+- Lot 07 : vérification du prochain groupe de dix, corrections de sécurité et de fiabilité, rapport et cas dédiés.
+- Lot 08 : commerce composable, Compose Multiplatform, nettoyage/diagnostic/configuration, API de connexions sociales, commerce de contenu, moteur éditorial, cache hash et contexte. Corrections d'inventaire fail-closed, outbox/idempotence, lifecycle, permissions hooks, consentement, API/plateformes, coûts et sécurité de cache.
+- Lot 09 : budget de contexte, boucles d'agents, apprentissage continu v1/v2, contrats, commit review, CRO, allocation des coûts, pipeline LLM et cost tracking. Corrections sur opt-in de collecte, permissions fichiers, import distant, migration dry-run, statistiques d'expérimentation, attribution/coûts et budget concurrent.
+- Lot 09 : le code de `continuous-learning-v2` a été modifié, pas seulement la documentation. `observation.enabled` et `observer.enabled` sont désormais distincts et désactivés par défaut ; les hooks limitent la taille d'entrée et utilisent un umask privé ; les imports URL refusent les redirections et les identifiants/query strings ; la migration démarre en dry-run.
+- Limite résiduelle explicitement conservée : la validation DNS de l'import distant n'épingle pas l'adresse IP à la socket et n'élimine donc pas totalement le DNS rebinding. L'import doit rester limité aux origines publiques de confiance.
+
+### État vérifié après le lot 09
+
+<badge> </badge>
+
+- Total catalogue : **537**.
+- `reviewed` : **114**.
+- `deprecated` : **3**.
+- `proposed` : **420**.
+- `tested` : **0** ; `accepted` : **0**. Les cas LLM existent, mais l'exécution du job model-backed est conditionnée par le secret `OPENAI_API_KEY` et a été ignorée. Aucun résultat indépendant n'est revendiqué.
+- Skills CI : succès sur le commit `3e60d7109d5926c7ff0d50069df155fb00984a60`, run [53160615106](https://github.com/offstep/open-assistant-skills/actions/runs/53160615106). Compilation Python, tests unitaires/structurels et tests e-commerce passent.
+- Site CI : succès sur le même commit, run [53160615010](https://github.com/offstep/open-assistant-skills/actions/runs/53160615010). Vérification Astro/TypeScript et build statique passent.
+- Les jobs ECC import preview et LLM comportemental sont ignorés sur les pushs ordinaires. La CI verte ne signifie donc pas que le panel LLM a validé chaque skill.
+- Scénarios comportementaux ajoutés : dix par lot pour les lots 04 à 09. Les assertions déterministes et tests d'intégration du hook sont exécutés ; les jugements LLM indépendants restent en attente.
+
+**Prochaine action :** reprendre les dix prochains skills encore `proposed` dans l'ordre du registre (lot 10), refaire le même cycle et ne commencer le lot suivant qu'après correction et CI verte.
+

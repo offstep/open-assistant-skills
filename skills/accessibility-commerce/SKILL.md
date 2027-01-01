@@ -17,7 +17,7 @@ difficulty: advanced
 
 ## Overview
 
-WCAG 2.1 Level AA compliance covers screen reader announcements for dynamic cart updates, keyboard navigation for interactive components (carousels, quantity steppers, modals), focus management, and color contrast requirements. Accessible stores reduce legal risk under ADA, AODA, and EAA, and typically convert better across all users.
+WCAG 2.2 Level AA guidance covers screen reader announcements for dynamic cart updates, keyboard navigation for interactive components (carousels, quantity steppers, modals), focus management, and color contrast requirements. Accessibility work can reduce barriers, but legal obligations depend on jurisdiction and cannot be inferred from a theme or automated scan.
 
 ## When to Use This Skill
 
@@ -33,7 +33,7 @@ WCAG 2.1 Level AA compliance covers screen reader announcements for dynamic cart
 
 | Platform | Recommended Approach | Why |
 |----------|---------------------|-----|
-| **Shopify** | Use a WCAG-compliant theme (Dawn, Sense) from the Theme Store; install AccessiBe or EqualWeb app for automated overlays; edit Liquid for custom fixes | Shopify's built-in themes have improved a11y significantly; theme editor + Liquid edits handle most issues |
+| **Shopify** | Start with a well-maintained theme, then inspect and fix the rendered components and checkout flow; do not rely on overlays as compliance remediation | Shopify's built-in themes have improved a11y significantly; theme editor + Liquid edits handle most issues |
 | **WooCommerce** | Choose an accessible theme (Astra, Kadence); install WP Accessibility plugin (free) for skip links, ARIA roles, and form labels | WP Accessibility adds critical fixes without code; Gutenberg blocks have reasonable built-in accessibility |
 | **BigCommerce** | Use Cornerstone theme (most accessible); enable the built-in accessibility checker in the Theme Editor; install ADA accessibility apps from the marketplace | Cornerstone meets most WCAG AA requirements out of the box |
 | **Custom / Headless** | Implement ARIA patterns manually using the techniques in Step 4; test with NVDA+Firefox and VoiceOver+Safari | Full control requires full responsibility — use the component patterns below |
@@ -90,9 +90,7 @@ For color swatches in variant selectors, wrap in a `<fieldset>` with `<legend>`:
 </fieldset>
 ```
 
-**App options:**
-- **AccessiBe** (Shopify App Store, ~$49/mo) — automated WCAG 2.1 AA overlay; adds screen reader adjustments and keyboard navigation without theme edits
-- **EqualWeb** — similar overlay approach with a free tier
+**App selection:** choose testing or remediation tools only after reviewing their scope, data handling, and evidence. An overlay cannot repair all underlying semantic, keyboard, focus, or checkout defects and must not be represented as a compliance shortcut.
 
 ---
 
@@ -128,7 +126,7 @@ add_filter('woocommerce_checkout_fields', function($fields) {
 1. **Start with Cornerstone theme** — it has the best baseline accessibility of all BigCommerce themes
 2. Go to **Storefront → My Themes → Customize** and enable the accessibility settings panel
 3. For color contrast: in Theme Editor, set button background color with sufficient contrast against white text (minimum 4.5:1 ratio)
-4. Install an accessibility app from the **BigCommerce App Marketplace** (search "accessibility") for overlay-style fixes
+4. Use automated accessibility tools for issue discovery, then fix the underlying theme/components and retest the full purchase flow.
 
 ---
 
@@ -217,7 +215,7 @@ return (
 | Color swatch selection not announced | Use `<input type="radio">` with `<fieldset>/<legend>` wrapping the swatch group; div/span click handlers are invisible to screen readers |
 | Modal focus not trapped | Use the native `<dialog>` element (96%+ browser support) which provides focus trapping for free |
 | Form errors not announced | Add `role="alert"` to error summary or `aria-invalid="true"` + `aria-describedby` on each failing field |
-| Overlay accessibility apps cause conflicts | Test thoroughly after installing any overlay app — they sometimes break custom theme JavaScript; validate with axe before and after |
+| An overlay is proposed as a compliance fix | Treat it only as an optional supplementary tool; repair underlying defects and test keyboard/screen-reader flows independently |
 
 ## Safety, scope, and verification limits
 

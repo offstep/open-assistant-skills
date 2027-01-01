@@ -175,7 +175,7 @@ response.cookies.set('session_token', token, {
   httpOnly: true,    // Not accessible to JavaScript — prevents XSS theft
   secure: true,      // HTTPS only
   sameSite: 'strict', // CSRF protection
-  maxAge: 30 * 24 * 60 * 60,
+  maxAge: 30 * 60, // Example 30-minute session; choose lifetime by risk and rotate/revoke server-side
   path: '/',
 });
 ```

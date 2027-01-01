@@ -138,7 +138,10 @@ function assignVariant(
   experimentId: string,
   sessionId: string,
   variants: { id: string; weight: number }[]  // weights must sum to 100
-): string {
+ ): string {
+  if (!experimentId || !sessionId || variants.length < 2) throw new Error('Invalid experiment inputs');
+  if (new Set(variants.map(v => v.id)).size !== variants.length) throw new Error('Variant IDs must be unique');
+  if (variants.some(v => !v.id || !Number.isFinite(v.weight) || v.weight <= 0) || Math.abs(variants.reduce((s, v) => s + v.weight, 0) - 100) > 1e-9) throw new Error('Variant weights must be positive and sum to 100');
   const hash = parseInt(
     crypto.createHash('sha256')
       .update(`${experimentId}:${sessionId}`)
@@ -152,7 +155,7 @@ function assignVariant(
     cumulative += variant.weight;
     if (hash < cumulative) return variant.id;
   }
-  return variants[variants.length - 1].id;
+  throw new Error('Variant weights did not cover the assignment bucket');
 }
 
 // Usage: get the price for a visitor
@@ -169,12 +172,22 @@ Track conversions and calculate statistical significance:
 
 ```typescript
 // Two-proportion z-test for statistical significance
+function normalCDF(x: number): number {
+  // Abramowitz-Stegun erf approximation; use a validated stats library for production decisions.
+  const sign = x < 0 ? -1 : 1;
+  const z = Math.abs(x) / Math.sqrt(2);
+  const t = 1 / (1 + 0.3275911 * z);
+  const erf = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-z * z);
+  return 0.5 * (1 + sign * erf);
+}
+
 function zTest(
   controlConversions: number,
   controlVisitors: number,
   treatmentConversions: number,
   treatmentVisitors: number
 ): { pValue: number; significant: boolean } {
+  if (![controlConversions, controlVisitors, treatmentConversions, treatmentVisitors].every(Number.isFinite) || controlVisitors <= 0 || treatmentVisitors <= 0 || controlConversions < 0 || treatmentConversions < 0 || controlConversions > controlVisitors || treatmentConversions > treatmentVisitors) throw new Error('Invalid experiment counts');
   const p1 = controlConversions / controlVisitors;
   const p2 = treatmentConversions / treatmentVisitors;
   const pPooled = (controlConversions + treatmentConversions) / (controlVisitors + treatmentVisitors);

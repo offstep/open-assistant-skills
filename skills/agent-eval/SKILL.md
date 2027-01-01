@@ -50,7 +50,7 @@ commit: "abc1234"  # pin to specific commit for reproducibility
 
 ### Git Worktree Isolation
 
-Each agent run gets its own git worktree — no Docker required. This provides reproducibility isolation so agents cannot interfere with each other or corrupt the base repo.
+Each agent run can use its own git worktree to isolate file changes and improve reproducibility. A worktree is not a security boundary: processes still share the host, credentials, network, and operating-system privileges unless separately sandboxed.
 
 ### Metrics Collected
 

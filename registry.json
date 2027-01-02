@@ -7143,7 +7143,7 @@
       "path": "skills/stripe-integration/SKILL.md",
       "status": "proposed",
       "category": "ecommerce/payments-checkout",
-      "risk": "critical",
+      "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",

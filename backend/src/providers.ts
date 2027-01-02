@@ -42,28 +42,30 @@ export async function listProviders(db: Pool) {
   return result.rows;
 }
 
-export async function createProvider(db: Pool, input: { name: string; baseUrl: string; model: string; apiKey: string }) {
+export async function createProvider(db: Pool, input: { name: string; baseUrl: string; model?: string; apiKey: string }) {
   const id = randomUUID();
   const baseUrl = validateProviderUrl(input.baseUrl);
+  const model = input.model ?? "pending-selection";
   const encrypted = encryptSecret(input.apiKey);
   await db.query(
     `INSERT INTO providers (id, name, protocol, base_url, model, encrypted_api_key)
      VALUES ($1, $2, 'openai-compatible', $3, $4, $5)`,
-    [id, input.name, baseUrl, input.model, encrypted]
+    [id, input.name, baseUrl, model, encrypted]
   );
-  return { id, name: input.name, protocol: "openai-compatible", baseUrl, model: input.model, isActive: false };
+  return { id, name: input.name, protocol: "openai-compatible", baseUrl, model, isActive: false };
 }
 
 export async function activateProvider(db: Pool, id: string) {
   const client = await db.connect();
   try {
     await client.query("BEGIN");
-    const found = await client.query("SELECT id FROM providers WHERE id = $1 FOR UPDATE", [id]);
-    if (!found.rowCount) { await client.query("ROLLBACK"); return false; }
+    const found = await client.query("SELECT id, model FROM providers WHERE id = $1 FOR UPDATE", [id]);
+    if (!found.rowCount) { await client.query("ROLLBACK"); return "not_found" as const; }
+    if (found.rows[0].model === "pending-selection") { await client.query("ROLLBACK"); return "model_required" as const; }
     await client.query("UPDATE providers SET is_active = FALSE, updated_at = NOW() WHERE is_active = TRUE");
     await client.query("UPDATE providers SET is_active = TRUE, updated_at = NOW() WHERE id = $1", [id]);
     await client.query("COMMIT");
-    return true;
+    return "activated" as const;
   } catch (cause) {
     await client.query("ROLLBACK");
     throw cause;

@@ -30,7 +30,7 @@ export async function runSkillRemotely(db: Pool, input: {
 
   const skill = await getSkill(input.skillId, false);
   if (!skill) throw new GatewayError("SKILL_NOT_AVAILABLE", "The skill is not accepted for production use.", 404);
-  const provider = await activeProvider(db);
+  const provider = await activeProvider(db, "execution");
   if (!provider) throw new GatewayError("MODEL_PROVIDER_NOT_CONFIGURED", "No active model provider is configured.", 503);
 
   const runId = randomUUID();

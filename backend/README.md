@@ -9,7 +9,7 @@ A separate Node.js service for the Open Assistant Skills catalogue. The Astro si
 - **MCP:** Streamable HTTP endpoint at `/mcp`, exposing `request_skill` (natural-language skill selection), `search_skills`, `get_skill_instructions` and `run_skill_remotely`.
 - **Recursive improvement:** the selected model analyses a skill and its anonymized 30-day run counts, creates a version-pinned proposal and test plan, then waits for explicit human approval. Approved proposals are marked for export; they do not silently overwrite the catalogue.
 - **REST:** management API for the future glass dashboard, connector keys, provider profiles, metrics and activity events.
-- **Observability:** persisted events with a Server-Sent Events stream for the live activity screen.
+- **Observability:** persisted events with a Server-Sent Events stream for the live activity screen. External agents can report start/step/completion/failure events through `report_skill_activity` or `POST /v1/activity`, making their local execution visible too.
 - **Persistence:** PostgreSQL for connectors, hashed API keys, encrypted provider credentials, runs and events.
 
 ## Trust model

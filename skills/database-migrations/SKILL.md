@@ -31,13 +31,13 @@ Safe, reversible database schema changes for production systems.
 
 Before applying any migration:
 
-- [ ] Migration has both UP and DOWN (or is explicitly marked irreversible)
+- [ ] Define recovery separately for each environment: reversible DOWN scripts may be useful in disposable development/test databases, but do not run a DOWN migration as the default production rollback.
 - [ ] Lock modes and expected hold times reviewed; use concurrent operations where supported
 - [ ] On populated tables, new columns are nullable or have defaults compatible with their constraints
 - [ ] Indexes created concurrently (not inline with CREATE TABLE for existing tables)
 - [ ] Data backfill is a separate migration from schema change
 - [ ] Tested against a copy of production data
-- [ ] Rollback plan documented
+- [ ] Production recovery plan documented and reviewed: prefer a corrective forward migration for schema/data changes; use a verified restore only when its data-loss window, recovery point, and service impact are accepted. Never assume a DOWN script is safe after production traffic has written new data.
 
 ## PostgreSQL Patterns
 

@@ -78,14 +78,14 @@ WooCommerce's built-in login form has no rate limiting, MFA, or advanced securit
 1. Install and activate **Wordfence Security** from the WordPress plugin directory
 2. Go to **Wordfence → Login Security**
 3. Enable **Brute Force Protection**:
-   - Lock out after X failed attempts (default: 20)
-   - Lock out duration (default: 4 hours)
-   - Count failures over X minutes (default: 5 minutes)
+   - Inspect the installed Wordfence version and its current documentation; do not assume defaults or copy example thresholds blindly.
+   - Choose thresholds using the threat model, shared-IP/NAT behavior, recovery requirements, and denial-of-service risk.
+   - Test lockout, notification, allowlist, and account-recovery behavior with a dedicated test account before production.
 4. Enable **Two-Factor Authentication** for admin users (Wordfence supports authenticator app TOTP)
 
 **Limit Login Attempts Reloaded (free alternative for just rate limiting):**
 1. Install **Limit Login Attempts Reloaded**
-2. Configure: lockout after 4 failures, lock for 20 minutes, notify by email after 4 lockouts
+2. Configure thresholds only after reviewing the installed version's current documentation and the site's traffic/recovery needs; the values shown by the plugin are not universal security recommendations.
 
 **Customer-facing 2FA:**
 1. Install **miniOrange 2 Factor Authentication** or **WP 2FA** plugin

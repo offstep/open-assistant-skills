@@ -3,7 +3,7 @@ version: 1.0.0
 name: email-marketing-automation
 description: "Build automated email flows for welcome series, post-purchase follow-ups, win-back campaigns, and browse abandonment to drive repeat revenue"
 category: marketing-growth
-risk: safe
+risk: high
 source: curated
 date_added: "2026-03-12"
 tags: [email, automation, klaviyo, sendgrid, welcome-series, post-purchase, win-back, browse-abandonment, lifecycle]
@@ -17,7 +17,7 @@ difficulty: intermediate
 
 ## Overview
 
-Triggered email flows automatically send personalized messages based on customer behavior and lifecycle stage, achieving 3–5x higher open rates than broadcast campaigns. Klaviyo (for Shopify/BigCommerce) and AutomateWoo or Klaviyo plugin (for WooCommerce) provide pre-built flow templates for the four critical flows: welcome series, post-purchase nurture, win-back campaigns, and browse abandonment. Most merchants can set these up without writing any code.
+Triggered email flows send personalized messages based on customer behavior and lifecycle stage. Their performance varies by audience, consent quality, deliverability, offer, timing, and measurement method; do not promise a fixed uplift without current, comparable evidence. Klaviyo (for Shopify/BigCommerce) and AutomateWoo or a Klaviyo integration (for WooCommerce) may provide templates for welcome, post-purchase, win-back, and browse-abandonment flows; verify current platform support and plan requirements before implementation.
 
 ## When to Use This Skill
 
@@ -26,6 +26,19 @@ Triggered email flows automatically send personalized messages based on customer
 - When recovering revenue from customers who browsed but did not purchase
 - When re-engaging lapsed customers who have not ordered in 60–180 days
 - When personalizing post-purchase communication to reduce returns and increase LTV
+
+## Consent, compliance, and live-send safety
+
+Before designing or activating a flow:
+
+- Confirm the applicable jurisdiction and lawful basis/consent requirements for each message type; do not assume a purchase permits promotional email.
+- Enforce unsubscribe, suppression, bounce, complaint, and do-not-contact states at send time, not only when the audience is created.
+- Set and respect frequency caps, quiet hours where required, retention limits, and audience exclusions; avoid sensitive-trait inference or targeting.
+- Separate transactional messages from marketing content and do not add promotional material to a transactional message unless the applicable rules and user consent permit it.
+- Verify sender identity and domain authentication using current provider documentation; send test messages and inspect rendering, links, personalization, and unsubscribe behavior.
+- Treat discounts, free shipping, and other incentives as commercial decisions: calculate margin impact and obtain the store owner's approval before configuring an offer.
+- Creating a flow or draft is not permission to activate it. Require explicit human approval of the audience, content, schedule, offer, and sending account before any live campaign or customer-facing message is enabled.
+- Re-check the current provider UI, API, pricing tier, and feature documentation; menu paths and capabilities in examples may change.
 
 ## Core Instructions
 

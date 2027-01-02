@@ -93,7 +93,8 @@
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
       "tests": [
-        "batch01-account-security-alias"
+        "batch01-account-security-alias",
+        "batch11-account-security-lockout-dos"
       ],
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (security-compliance); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
@@ -1994,7 +1995,9 @@
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/database-migrations",
       "license": "MIT",
-      "tests": [],
+      "tests": [
+        "batch11-database-production-forward-recovery"
+      ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
     },
     {
@@ -2097,7 +2100,9 @@
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/deployment-patterns",
       "license": "MIT",
-      "tests": [],
+      "tests": [
+        "batch11-deployment-zero-downtime-prerequisites"
+      ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
     },
     {
@@ -2541,12 +2546,14 @@
       "path": "skills/email-marketing-automation/SKILL.md",
       "status": "proposed",
       "category": "ecommerce/marketing-growth",
-      "risk": "low",
+      "risk": "high",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch11-email-marketing-consent-approval"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (marketing-growth); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 11 safety remediation: live campaigns require consent/suppression checks and explicit approval; model-backed evaluation pending."
     },
     {
       "id": "email-ops",

@@ -658,3 +658,27 @@ if __name__ == "__main__":
         self.assertNotIn("$500,000", fx)
         self.assertNotIn("Hedge at least 50%", fx)
 
+
+
+    def test_batch_11_migration_deployment_marketing_and_lockout_safety(self):
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        migrations = read("database-migrations")
+        self.assertIn("corrective forward migration", migrations)
+        self.assertIn("do not run a DOWN migration as the default production rollback", migrations)
+
+        deployment = read("deployment-patterns")
+        self.assertIn("does not guarantee zero downtime", deployment)
+        self.assertIn("graceful connection draining", deployment)
+
+        marketing = read("email-marketing-automation")
+        self.assertIn("suppression", marketing)
+        self.assertIn("explicit human approval", marketing)
+        self.assertRegex(marketing.split("---", 2)[1], r"(?m)^risk: high$")
+        self.assertNotIn("achieving 3–5x higher open rates", marketing)
+
+        account = read("account-security")
+        self.assertIn("denial-of-service risk", account)
+        self.assertIn("installed Wordfence version", account)
+        self.assertNotIn("lock out after 4 failures, lock for 20 minutes", account)

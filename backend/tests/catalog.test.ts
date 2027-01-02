@@ -13,3 +13,11 @@ test("rejects traversal and non-canonical skill paths", () => {
     assert.throws(() => resolveSkillPath(root, path));
   }
 });
+
+import { rankSkills } from "../src/catalog.js";
+
+test("preview router can rank eligible skills by task vocabulary", async () => {
+  const matches = await rankSkills("React frontend component engineering", true, 10);
+  assert.ok(matches.length > 0);
+  assert.ok(matches.some((skill) => skill.id.includes("react") || skill.name.toLowerCase().includes("react")));
+});

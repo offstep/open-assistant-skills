@@ -40,9 +40,9 @@ Instance 2: v2
 Instance 3: v1 → v2  (update last)
 ```
 
-**Pros:** Zero downtime, gradual rollout
+**Pros:** Gradual rollout; can achieve low or no downtime when capacity, readiness, health checks, graceful shutdown, traffic routing, and backward-compatible application/database changes are all verified.
 **Cons:** Two versions run simultaneously — requires backward-compatible changes
-**Use when:** Standard deployments, backward-compatible changes
+**Use when:** Standard deployments after verifying spare capacity, readiness/liveness behavior, graceful connection draining, load-balancer health checks, and backward-compatible schema/API changes. A rolling strategy alone does not guarantee zero downtime.
 
 ### Blue-Green Deployment
 
@@ -57,7 +57,7 @@ Blue  (v1)   idle (becomes standby)
 Green (v2) ← traffic
 ```
 
-**Pros:** Instant rollback (switch back to blue), clean cutover
+**Pros:** Fast traffic switch and a potential rollback path when the previous environment remains healthy and compatible. Stateful dependencies, database changes, queues, and external side effects may prevent an instant or safe rollback.
 **Cons:** Requires 2x infrastructure during deployment
 **Use when:** Critical services, zero-tolerance for issues
 

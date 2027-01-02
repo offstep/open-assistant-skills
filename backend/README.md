@@ -6,7 +6,7 @@ A separate Node.js service for the Open Assistant Skills catalogue. The Astro si
 
 - **Instruction delivery:** returns full skill instructions, version, immutable catalogue commit and SHA-256 content digest to an external agent.
 - **Remote execution:** sends an accepted skill plus a task to the owner's active OpenAI-compatible model provider. V1 is model-only: it has no browser, shell, arbitrary HTTP tools or authority to perform external side effects.
-- **MCP:** Streamable HTTP endpoint at `/mcp`, exposing `search_skills`, `get_skill_instructions` and `run_skill_remotely`.
+- **MCP:** Streamable HTTP endpoint at `/mcp`, exposing `request_skill` (natural-language skill selection), `search_skills`, `get_skill_instructions` and `run_skill_remotely`.
 - **REST:** management API for the future glass dashboard, connector keys, provider profiles, metrics and activity events.
 - **Observability:** persisted events with a Server-Sent Events stream for the live activity screen.
 - **Persistence:** PostgreSQL for connectors, hashed API keys, encrypted provider credentials, runs and events.
@@ -44,6 +44,7 @@ The service listens on port 8788 by default. Set `OA_CATALOGUE_ROOT` if the serv
 - `GET /healthz` — health check.
 - `GET /v1/overview` — owner dashboard metrics.
 - `GET /v1/skills` and `GET /v1/skills/:skillId` — catalogue discovery and direct skill delivery.
+- `POST /v1/skills/request` — central model selects the best eligible skill from a natural-language request, then returns instructions or executes remotely.
 - `POST /v1/skills/:skillId/deliver` — `instructions` or `remote` mode. Remote requests require `skills:execute` and an `Idempotency-Key`.
 - `GET /v1/events` and `GET /v1/events/stream` — persisted activity and SSE.
 - `GET/POST /v1/providers`, `POST /v1/providers/:providerId/activate` — owner model-provider management.

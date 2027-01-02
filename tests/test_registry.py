@@ -658,3 +658,30 @@ if __name__ == "__main__":
         self.assertNotIn("$500,000", fx)
         self.assertNotIn("Hedge at least 50%", fx)
 
+
+
+    def test_batch_12_commerce_finance_fraud_and_privacy_safety(self):
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        ap = read("accounts-payable-management")
+        self.assertIn("out of band", ap.lower())
+        self.assertIn("maker-checker", ap)
+        self.assertNotIn("$500–$5,000: AP Manager approval", ap)
+
+        coupons = read("coupon-management")
+        self.assertIn("explicit human approval", coupons)
+        self.assertIn("maximum liability", coupons)
+
+        pricing = read("dynamic-pricing")
+        self.assertIn("recommendation-only", pricing)
+        self.assertIn("pending_review", pricing)
+        self.assertNotIn("await platformApi.updatePrice(product.id, priceCents)", pricing)
+
+        fraud = read("fraud-detection")
+        self.assertIn("automatic cancellation requires explicit merchant authorization", fraud)
+
+        privacy = read("gdpr-ecommerce")
+        self.assertIn("no universal 7-year rule", privacy)
+        self.assertIn("without undue delay", privacy)
+        self.assertIn("generally within one month", privacy)

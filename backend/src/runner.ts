@@ -14,11 +14,6 @@ export async function runSkillRemotely(db: Pool, input: {
   if (input.task.length < 1 || input.task.length > 20_000) throw new GatewayError("INVALID_TASK", "Task must contain 1–20000 characters.", 422);
   if (input.idempotencyKey.length < 8 || input.idempotencyKey.length > 128) throw new GatewayError("INVALID_IDEMPOTENCY_KEY", "A valid Idempotency-Key is required.", 400);
 
-  const skill = await getSkill(input.skillId, false);
-  if (!skill) throw new GatewayError("SKILL_NOT_AVAILABLE", "The skill is not accepted for production use.", 404);
-  const provider = await activeProvider(db);
-  if (!provider) throw new GatewayError("MODEL_PROVIDER_NOT_CONFIGURED", "No active model provider is configured.", 503);
-
   const requestHash = createHash("sha256").update(JSON.stringify({ skillId: input.skillId, task: input.task })).digest("hex");
   const existing = await db.query(
     `SELECT id, request_hash AS "requestHash", status, output_text AS "outputText", error_code AS "errorCode"
@@ -32,6 +27,11 @@ export async function runSkillRemotely(db: Pool, input: {
     if (row.status === "running") throw new GatewayError("RUN_ALREADY_IN_PROGRESS", "A request with this Idempotency-Key is already running.", 409);
     throw new GatewayError(row.errorCode ?? "PREVIOUS_RUN_FAILED", "The previous run failed; use a new Idempotency-Key after reviewing the failure.", 409);
   }
+
+  const skill = await getSkill(input.skillId, false);
+  if (!skill) throw new GatewayError("SKILL_NOT_AVAILABLE", "The skill is not accepted for production use.", 404);
+  const provider = await activeProvider(db);
+  if (!provider) throw new GatewayError("MODEL_PROVIDER_NOT_CONFIGURED", "No active model provider is configured.", 503);
 
   const runId = randomUUID();
   const inserted = await db.query(

@@ -12,6 +12,16 @@ Base path: `/v1`. JSON responses use UTF-8. All endpoints except `/healthz` requ
 - `events:read`: read event history and SSE.
 - Owner scopes: `admin:read`, `admin:providers`, `admin:connectors`.
 
+## Automatic skill routing
+
+`POST /v1/skills/request` accepts a natural-language capability request and a delivery mode. The gateway first ranks eligible catalogue entries, then asks the configured routing model to choose among those candidates. The chosen ID is validated against the candidate set before any skill content is returned or executed.
+
+```json
+{ "request": "I need to audit a React application for accessibility and performance.", "mode": "instructions" }
+```
+
+For `mode: "remote"`, include `idempotencyKey` and grant the connector `skills:execute`. The same routing model is used for selection and the configured execution model runs the chosen skill.
+
 ## Delivery modes
 
 ### Direct instruction delivery
@@ -39,6 +49,7 @@ Returns a run ID, status and model output. The v1 execution engine is model-only
 ## Other resources
 
 - `GET /v1/skills?q=&category=&limit=&preview=true`
+- `POST /v1/skills/request`
 - `GET /v1/events?after=0&limit=50`
 - `GET /v1/events/stream?after=0` (SSE)
 - `GET/POST /v1/providers`, `GET /v1/providers/{id}/models`, `POST /v1/providers/{id}/test`, `PUT /v1/providers/{id}/model`, `POST /v1/providers/{id}/activate`

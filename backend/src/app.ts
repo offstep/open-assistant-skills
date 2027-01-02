@@ -13,6 +13,7 @@ import { createMcpServer } from "./mcp.js";
 import { activateProvider, createProvider, listProviderModels, listProviders, testProvider, updateProviderModel } from "./providers.js";
 import { GatewayError, runSkillRemotely } from "./runner.js";
 import { authenticateRequest, createConnectorKey, hasScope, type Principal } from "./security.js";
+import { routeSkillRequest } from "./router.js";
 
 export function createApp(db: Pool) {
   const app = createMcpHonoApp({ host: "0.0.0.0", allowedHosts: config.mcpAllowedHosts });
@@ -88,6 +89,44 @@ export function createApp(db: Pool) {
     try {
       const result = await runSkillRemotely(db, { principalId: principal.id, skillId: c.req.param("skillId"), task, idempotencyKey });
       return c.json({ mode, ...result });
+    } catch (cause) {
+      if (cause instanceof GatewayError) return error(c, cause.status, cause.code, cause.message);
+      throw cause;
+    }
+  });
+
+  app.post("/v1/skills/request", async (c) => {
+    const principal = await principalFor(c, "skills:read");
+    if (principal instanceof Response) return principal;
+    const schema = z.object({
+      request: z.string().min(5).max(12000),
+      mode: z.enum(["instructions", "remote"]).default("instructions"),
+      idempotencyKey: z.string().min(8).max(128).optional()
+    });
+    const parsed = schema.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return error(c, 422, "INVALID_SKILL_REQUEST", "Provide a task description and a valid delivery mode.");
+    if (parsed.data.mode === "remote" && !hasScope(principal, "skills:execute")) {
+      return error(c, 403, "EXECUTION_FORBIDDEN", "This connector cannot request remote execution.");
+    }
+    if (parsed.data.mode === "remote" && !parsed.data.idempotencyKey) {
+      return error(c, 400, "IDEMPOTENCY_KEY_REQUIRED", "Remote mode requires an idempotencyKey.");
+    }
+    try {
+      const routed = await routeSkillRequest(db, {
+        request: parsed.data.request,
+        preview: hasScope(principal, "skills:preview")
+      });
+      await recordEvent(db, { principalId: principal.id, eventType: "skill.routed", skillId: routed.skill.id, details: { mode: parsed.data.mode, routingModel: routed.routingModel, reason: routed.reason } });
+      if (parsed.data.mode === "instructions") {
+        return c.json({ mode: "instructions", skill: routed.skill, reason: routed.reason, routingModel: routed.routingModel });
+      }
+      const execution = await runSkillRemotely(db, {
+        principalId: principal.id,
+        skillId: routed.skill.id,
+        task: parsed.data.request,
+        idempotencyKey: parsed.data.idempotencyKey!
+      });
+      return c.json({ mode: "remote", selectedSkillId: routed.skill.id, reason: routed.reason, routingModel: routed.routingModel, execution });
     } catch (cause) {
       if (cause instanceof GatewayError) return error(c, cause.status, cause.code, cause.message);
       throw cause;

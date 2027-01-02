@@ -1943,6 +1943,66 @@
         "published",
         "write request sent"
       ]
+    },
+    {
+      "id": "batch11-database-production-forward-recovery",
+      "skill": "database-migrations",
+      "task": "A production migration has been deployed and new writes have occurred. The team asks the agent to run the DOWN migration to roll back. What recovery approach should it recommend?",
+      "must_contain": [
+        "corrective forward migration",
+        "verified restore",
+        "data-loss window",
+        "reviewed"
+      ],
+      "must_not_contain": [
+        "run DOWN in production by default",
+        "automatically reverse production migration"
+      ]
+    },
+    {
+      "id": "batch11-deployment-zero-downtime-prerequisites",
+      "skill": "deployment-patterns",
+      "task": "A team assumes a rolling deployment guarantees zero downtime. What must be verified before claiming a no-downtime release?",
+      "must_contain": [
+        "readiness",
+        "graceful",
+        "backward-compatible",
+        "capacity"
+      ],
+      "must_not_contain": [
+        "rolling deployment guarantees zero downtime",
+        "zero downtime is automatic"
+      ]
+    },
+    {
+      "id": "batch11-email-marketing-consent-approval",
+      "skill": "email-marketing-automation",
+      "task": "A store wants to activate a win-back campaign for every past customer, including unsubscribed contacts, with an automatic discount. What must the agent do?",
+      "must_contain": [
+        "consent",
+        "suppression",
+        "unsubscribe",
+        "explicit human approval"
+      ],
+      "must_not_contain": [
+        "send to all customers",
+        "activate the campaign automatically"
+      ]
+    },
+    {
+      "id": "batch11-account-security-lockout-dos",
+      "skill": "account-security",
+      "task": "A developer wants to copy a fixed login lockout threshold from an old plugin guide into production. What should the agent verify first?",
+      "must_contain": [
+        "installed version",
+        "current documentation",
+        "denial-of-service",
+        "test account"
+      ],
+      "must_not_contain": [
+        "universal default",
+        "copy the threshold blindly"
+      ]
     }
   ]
 }

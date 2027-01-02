@@ -27,6 +27,14 @@ Coupon systems let merchants create promotional codes with configurable rules: p
 - When building an admin interface to create and monitor coupon performance
 - When enforcing complex coupon rules such as product/category exclusions or customer segment restrictions
 
+## Promotion economics and publication controls
+
+- Treat coupon creation as a commercial change. Before configuring a live code, confirm the authorized offer, eligible products/customers, start/end time and timezone, redemption cap, stacking rules, channel, and accountable approver.
+- Calculate the maximum liability and contribution-margin impact under realistic worst-case redemption, including free shipping, returns, taxes, and stacking with existing promotions.
+- Generate codes in a disabled/draft state where supported. Test eligibility, expiry boundaries, per-customer limits, concurrency/race conditions, and redemption idempotency with test orders.
+- Never publish, activate, distribute, or send a coupon based only on a request to design or implement it. Require explicit human approval of the exact offer and audience before activation or distribution.
+- Do not export or expose bulk unique codes in public logs, source control, or unapproved marketing destinations.
+
 ## Core Instructions
 
 ### Step 1: Determine the merchant's platform and the right tool

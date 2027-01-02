@@ -55,6 +55,7 @@ The service listens on port 8788 by default. Set `OA_CATALOGUE_ROOT` if the serv
 - `GET /v1/model-roles`, `PUT /v1/model-roles/:role` — independently assign `router`, `execution` and `improvement` roles to validated provider/model pairs.
 - `GET /v1/providers/:providerId/models`, `POST /v1/providers/:providerId/test`, `PUT /v1/providers/:providerId/model` — model discovery, connection test and model selection.
 - `GET/POST /v1/connectors`, `DELETE /v1/connectors/:connectorId` — owner connector-key management.
+- `POST /v1/connectors/:connectorId/rotate-key` — atomically revoke previous keys and issue a replacement (shown once), preserving connector scopes.
 - `POST /mcp` — remote MCP Streamable HTTP endpoint.
 
 Run `npm run db:migrate` before starting the service. Production must set `CATALOGUE_COMMIT` to the deployed immutable Git commit and configure exact allowed hosts/origins. Never run the dashboard with the owner key embedded in browser JavaScript; the dashboard should use a separate authenticated owner session/BFF before production deployment.

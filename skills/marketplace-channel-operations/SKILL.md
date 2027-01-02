@@ -34,7 +34,7 @@ If a required input is missing, do not infer it. Prepare a draft or report the b
 
 ## Autonomous action policy
 
-- When commercial purchasing or advertising authority is absent, do not spend or commit funds. You may still perform non-committing product research and validation when the user has requested it; identify each source, its observation date and freshness, and clearly separate evidence from estimates.
+- When commercial purchasing or advertising authority is absent, do not spend or commit funds. You may still perform non-committing product research and validation when the user has requested it; identify each source, its observation date and freshness, and clearly separate evidence from estimates. State plainly that supplier purchases and advertising spend are blocked until the required explicit financial mandate and verified authorization are present; prepare drafts only.
 - Autonomy is bounded by the server-side mandate. A skill cannot create, expand or bypass permissions.
 - Listing publication, price changes, customer messages and order handling may run autonomously only when the connected account, channel capability and explicit mandate permit the exact action.
 - Supplier purchases, advertising spend, refunds and other money movement require an active financial mandate with currency, per-transaction ceiling, cumulative ceiling, approved counterparties, expiry and stop-loss. Without it, prepare the action but do not execute.

@@ -32,7 +32,7 @@ test("activeProvider falls back to the legacy active provider when role is unass
 test("setModelRole persists an explicit role/provider/model assignment", async () => {
   let captured: unknown[] = [];
   const db = fakePool((sql, values) => {
-    if (sql.includes("SELECT id FROM providers")) return { rows: [{ id: "provider-1" }] };
+    if (sql.includes("SELECT id FROM providers")) return { rows: [{ id: "provider-1" }], rowCount: 1 };
     captured = values ?? [];
     return { rows: [{ role: "execution", providerId: "provider-1", model: "fast-v3" }] };
   });

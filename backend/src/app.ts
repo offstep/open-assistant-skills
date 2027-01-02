@@ -407,6 +407,60 @@ export function createApp(db: Pool) {
     return c.json({ id: key.id, name: parsed.data.name, scopes: parsed.data.scopes, apiKey: key.secret, warning: "This API key is shown once. Store it securely." }, 201);
   });
 
+  app.post("/v1/connectors/:connectorId/rotate-key", async (c) => {
+    const principal = await principalFor(c, "admin:connectors");
+    if (principal instanceof Response) return principal;
+    const connectorId = c.req.param("connectorId");
+    const key = createConnectorKey();
+    const client = await db.connect();
+    let scopes: string[] | undefined;
+    try {
+      await client.query("BEGIN");
+      const connector = await client.query(
+        "SELECT id FROM connectors WHERE id=$1 AND status='active' FOR UPDATE",
+        [connectorId]
+      );
+      if (!connector.rowCount) {
+        await client.query("ROLLBACK");
+        return error(c, 404, "CONNECTOR_NOT_FOUND", "Active connector not found.");
+      }
+      const existing = await client.query(
+        "SELECT scopes FROM api_keys WHERE connector_id=$1 AND revoked_at IS NULL ORDER BY created_at DESC LIMIT 1",
+        [connectorId]
+      );
+      if (!existing.rowCount) {
+        await client.query("ROLLBACK");
+        return error(c, 409, "NO_ACTIVE_CONNECTOR_KEY", "No active key exists to rotate.");
+      }
+      scopes = existing.rows[0].scopes as string[];
+      await client.query(
+        "UPDATE api_keys SET revoked_at=NOW() WHERE connector_id=$1 AND revoked_at IS NULL",
+        [connectorId]
+      );
+      await client.query(
+        "INSERT INTO api_keys (id, connector_id, name, key_hash, scopes) VALUES ($1, $2, $3, $4, $5)",
+        [key.id, connectorId, String(connectorId), key.hash, scopes]
+      );
+      await client.query("COMMIT");
+    } catch (cause) {
+      await client.query("ROLLBACK");
+      throw cause;
+    } finally {
+      client.release();
+    }
+    await recordEvent(db, {
+      principalId: principal.id,
+      eventType: "connector.key.rotated",
+      details: { connectorId, scopes }
+    });
+    return c.json({
+      connectorId,
+      apiKey: key.secret,
+      scopes,
+      warning: "The previous key has been revoked. This new key is shown once; store it securely."
+    }, 201);
+  });
+
   app.delete("/v1/connectors/:connectorId", async (c) => {
     const principal = await principalFor(c, "admin:connectors");
     if (principal instanceof Response) return principal;

@@ -34,11 +34,25 @@ export async function runSkillRemotely(db: Pool, input: {
   }
 
   const runId = randomUUID();
-  await db.query(
+  const inserted = await db.query(
     `INSERT INTO skill_runs (id, principal_id, idempotency_key, request_hash, skill_id, skill_version, catalogue_commit, status, task)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, 'running', $8)`,
+     VALUES ($1, $2, $3, $4, $5, $6, $7, 'running', $8)
+     ON CONFLICT (principal_id, idempotency_key) DO NOTHING
+     RETURNING id`,
     [runId, input.principalId, input.idempotencyKey, requestHash, skill.id, skill.version, skill.catalogueCommit, input.task]
   );
+  if (!inserted.rowCount) {
+    const raced = await db.query(
+      `SELECT id, request_hash AS "requestHash", status, output_text AS "outputText", error_code AS "errorCode"
+         FROM skill_runs WHERE principal_id = $1 AND idempotency_key = $2 LIMIT 1`,
+      [input.principalId, input.idempotencyKey]
+    );
+    const row = raced.rows[0];
+    if (!row) throw new GatewayError("IDEMPOTENCY_RACE", "Could not safely claim this request key.", 409);
+    if (row.requestHash !== requestHash) throw new GatewayError("IDEMPOTENCY_CONFLICT", "This Idempotency-Key was already used for a different request.", 409);
+    if (row.status === "succeeded") return { runId: row.id, status: row.status, output: row.outputText, replayed: true };
+    throw new GatewayError("RUN_ALREADY_IN_PROGRESS", "A request with this Idempotency-Key is already running or has failed.", 409);
+  }
   await recordEvent(db, { principalId: input.principalId, eventType: "skill.run.started", skillId: skill.id, runId, details: { mode: "remote", model: provider.model } });
 
   try {

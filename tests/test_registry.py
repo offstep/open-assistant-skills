@@ -762,3 +762,24 @@ if __name__ == "__main__":
         self.assertIn("verifiable, unexpired, single-use approval", mcp)
         self.assertIn("cross-tenant access", mcp)
         self.assertIn("Transport authentication alone does not authorize", mcp)
+
+
+    def test_batch_17_scraper_and_stripe_production_boundaries(self):
+        """Guard unattended scraping and payment side-effect integrity."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        scraper = read("data-scraper-agent")
+        self.assertIn("DNS rebinding", scraper)
+        self.assertIn("Disable redirects by default", scraper)
+        self.assertIn("contents: read", scraper)
+        self.assertIn("Do not grant repository write access", scraper)
+        self.assertIn("Provider free tiers, model IDs, rate limits, and prices change", scraper)
+        self.assertNotIn("?key={api_key}", scraper)
+
+        stripe = read("stripe-integration")
+        self.assertIn("Recalculate the payable amount from the persisted order", stripe)
+        self.assertIn("Stripe idempotency keys", stripe)
+        self.assertIn("unique constraint", stripe)
+        self.assertIn("Return 2xx only after the receipt and job are committed", stripe)
+        self.assertIn("late payment-failed event", stripe)

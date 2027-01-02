@@ -134,6 +134,27 @@ export function createApp(db: Pool) {
     }
   });
 
+  app.post("/v1/activity", async (c) => {
+    const principal = await principalFor(c, "events:write");
+    if (principal instanceof Response) return principal;
+    const parsed = z.object({
+      skillId: z.string().min(1).max(120),
+      runId: z.string().uuid().optional(),
+      event: z.enum(["started", "step", "completed", "failed"]),
+      action: z.string().min(1).max(160),
+      message: z.string().max(1000).optional()
+    }).safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return error(c, 422, "INVALID_ACTIVITY_EVENT", "Provide a skillId, event type and short action description.");
+    await recordEvent(db, {
+      principalId: principal.id,
+      eventType: `agent.skill.${parsed.data.event}`,
+      skillId: parsed.data.skillId,
+      runId: parsed.data.runId,
+      details: { action: parsed.data.action, message: parsed.data.message ?? "", source: "external-agent" }
+    });
+    return c.json({ accepted: true }, 202);
+  });
+
   app.get("/v1/events", async (c) => {
     const principal = await principalFor(c, "events:read");
     if (principal instanceof Response) return principal;
@@ -325,7 +346,7 @@ export function createApp(db: Pool) {
     if (principal instanceof Response) return principal;
     const schema = z.object({
       name: z.string().min(1).max(100),
-      scopes: z.array(z.enum(["skills:read", "skills:preview", "skills:execute", "events:read"])).min(1).max(4)
+      scopes: z.array(z.enum(["skills:read", "skills:preview", "skills:execute", "events:read", "events:write"])).min(1).max(4)
     });
     const parsed = schema.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return error(c, 422, "INVALID_CONNECTOR", "A connector name and at least one valid scope are required.");

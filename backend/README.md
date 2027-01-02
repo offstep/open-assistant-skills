@@ -7,6 +7,7 @@ A separate Node.js service for the Open Assistant Skills catalogue. The Astro si
 - **Instruction delivery:** returns full skill instructions, version, immutable catalogue commit and SHA-256 content digest to an external agent.
 - **Remote execution:** sends an accepted skill plus a task to the owner's active OpenAI-compatible model provider. V1 is model-only: it has no browser, shell, arbitrary HTTP tools or authority to perform external side effects.
 - **MCP:** Streamable HTTP endpoint at `/mcp`, exposing `request_skill` (natural-language skill selection), `search_skills`, `get_skill_instructions` and `run_skill_remotely`.
+- **Recursive improvement:** the selected model analyses a skill and its anonymized 30-day run counts, creates a version-pinned proposal and test plan, then waits for explicit human approval. Approved proposals are marked for export; they do not silently overwrite the catalogue.
 - **REST:** management API for the future glass dashboard, connector keys, provider profiles, metrics and activity events.
 - **Observability:** persisted events with a Server-Sent Events stream for the live activity screen.
 - **Persistence:** PostgreSQL for connectors, hashed API keys, encrypted provider credentials, runs and events.

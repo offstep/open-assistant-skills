@@ -3,7 +3,7 @@ version: 1.0.0
 name: stripe-integration
 description: "Build secure payment flows with Stripe — Payment Intents, subscription billing, webhook handling, and European SCA compliance for card payments"
 category: payments-checkout
-risk: critical
+risk: high
 source: curated
 date_added: "2026-03-12"
 tags: [stripe, payments, checkout, webhooks, sca, pci, subscriptions]

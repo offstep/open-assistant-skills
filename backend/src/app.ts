@@ -11,6 +11,7 @@ import { config } from "./config.js";
 import { readEvents, recordEvent } from "./events.js";
 import { createImprovementProposal, getImprovementProposal, ImprovementError, listImprovementProposals, reviewImprovementProposal } from "./improvements.js";
 import { createMcpServer } from "./mcp.js";
+import { rotateConnectorKey } from "./connectors.js";
 import { activateProvider, createProvider, listModelRoles, listProviderModels, listProviders, setModelRole, testProvider, updateProviderModel } from "./providers.js";
 import { GatewayError, runSkillRemotely } from "./runner.js";
 import { authenticateRequest, createConnectorKey, hasScope, type Principal } from "./security.js";
@@ -411,52 +412,14 @@ export function createApp(db: Pool) {
     const principal = await principalFor(c, "admin:connectors");
     if (principal instanceof Response) return principal;
     const connectorId = c.req.param("connectorId");
-    const key = createConnectorKey();
-    const client = await db.connect();
-    let scopes: string[] | undefined;
-    try {
-      await client.query("BEGIN");
-      const connector = await client.query(
-        "SELECT id, name FROM connectors WHERE id=$1 AND status='active' FOR UPDATE",
-        [connectorId]
-      );
-      if (!connector.rowCount) {
-        await client.query("ROLLBACK");
-        return error(c, 404, "CONNECTOR_NOT_FOUND", "Active connector not found.");
-      }
-      const existing = await client.query(
-        "SELECT scopes FROM api_keys WHERE connector_id=$1 AND revoked_at IS NULL ORDER BY created_at DESC LIMIT 1",
-        [connectorId]
-      );
-      if (!existing.rowCount) {
-        await client.query("ROLLBACK");
-        return error(c, 409, "NO_ACTIVE_CONNECTOR_KEY", "No active key exists to rotate.");
-      }
-      scopes = existing.rows[0].scopes as string[];
-      await client.query(
-        "UPDATE api_keys SET revoked_at=NOW() WHERE connector_id=$1 AND revoked_at IS NULL",
-        [connectorId]
-      );
-      await client.query(
-        "INSERT INTO api_keys (id, connector_id, name, key_hash, scopes) VALUES ($1, $2, $3, $4, $5)",
-        [key.id, connectorId, String(connector.rows[0].name), key.hash, scopes]
-      );
-      await client.query("COMMIT");
-    } catch (cause) {
-      await client.query("ROLLBACK");
-      throw cause;
-    } finally {
-      client.release();
-    }
-    await recordEvent(db, {
-      principalId: principal.id,
-      eventType: "connector.key.rotated",
-      details: { connectorId, scopes }
-    });
+    const rotation = await rotateConnectorKey(db, connectorId);
+    if (rotation.status === "not_found") return error(c, 404, "CONNECTOR_NOT_FOUND", "Active connector not found.");
+    if (rotation.status === "no_active_key") return error(c, 409, "NO_ACTIVE_CONNECTOR_KEY", "No active key exists to rotate.");
+    await recordEvent(db, { principalId: principal.id, eventType: "connector.key.rotated", details: { connectorId, scopes: rotation.scopes } });
     return c.json({
       connectorId,
-      apiKey: key.secret,
-      scopes,
+      apiKey: rotation.apiKey,
+      scopes: rotation.scopes,
       warning: "The previous key has been revoked. This new key is shown once; store it securely."
     }, 201);
   });

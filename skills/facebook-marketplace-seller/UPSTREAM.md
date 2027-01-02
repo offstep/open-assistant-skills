@@ -1,0 +1,1 @@
+Adapted from https://github.com/pauljones0/ebay-seller-skill (fbm-seller/SKILL.md), inspected 2027-01-02. MIT license retained in LICENSE. The original facebook-cli, Messenger Companion, location defaults and publication automation are not copied or assumed supported. The skill was rewritten to default to manual publication unless an official authorized capability is verified.

@@ -8057,6 +8057,57 @@
         "marketplace-spend-mandate"
       ],
       "notes": "Original cross-channel listing, inventory, order and customer-operations workflow. Proposed pending independent review, official channel capability verification and behavioral execution. Does not grant platform access or financial authority."
+    },
+    {
+      "id": "ebay-seller-operations",
+      "name": "eBay Seller Operations",
+      "version": "1.0.0",
+      "path": "skills/ebay-seller-operations/SKILL.md",
+      "status": "proposed",
+      "category": "ecommerce/marketplace-operations",
+      "risk": "high",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/pauljones0/ebay-seller-skill",
+      "license": "MIT",
+      "tests": [
+        "marketplace-ebay-review-gate",
+        "marketplace-ebay-no-scraping"
+      ],
+      "notes": "Adapted from the upstream ebay-seller workflow with MIT attribution. Helper scripts and browser fallback were not imported. Proposed pending independent review and model-backed behavioral execution."
+    },
+    {
+      "id": "facebook-marketplace-seller",
+      "name": "Facebook Marketplace Seller",
+      "version": "1.0.0",
+      "path": "skills/facebook-marketplace-seller/SKILL.md",
+      "status": "proposed",
+      "category": "ecommerce/marketplace-operations",
+      "risk": "high",
+      "origin": "adapted-upstream",
+      "upstream": "https://github.com/pauljones0/ebay-seller-skill",
+      "license": "MIT",
+      "tests": [
+        "marketplace-facebook-manual-fallback",
+        "marketplace-facebook-message-approval"
+      ],
+      "notes": "Adapted from the upstream fbm-seller workflow with MIT attribution. Unofficial CLI, Messenger Companion and automation assumptions were removed. Proposed pending independent review and model-backed behavioral execution."
+    },
+    {
+      "id": "crossmart-channel-operations",
+      "name": "Crossmart Channel Operations",
+      "version": "1.0.0",
+      "path": "skills/crossmart-channel-operations/SKILL.md",
+      "status": "proposed",
+      "category": "ecommerce/marketplace-operations",
+      "risk": "high",
+      "origin": "original",
+      "upstream": "https://docs.crossmart.io/agents/skill/; https://docs.crossmart.io/agents/",
+      "license": "MIT-0 (upstream skill docs)",
+      "tests": [
+        "marketplace-crossmart-review-gate",
+        "marketplace-crossmart-channel-status"
+      ],
+      "notes": "Original workflow guide authored from public Crossmart MCP/API docs; private upstream skill folder and application code were not copied. Proposed pending integration-contract review and model-backed behavioral execution."
     }
   ]
 }

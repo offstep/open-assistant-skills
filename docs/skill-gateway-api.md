@@ -10,6 +10,7 @@ Base path: `/v1`. JSON responses use UTF-8. All endpoints except `/healthz` requ
 - `skills:preview`: additionally view proposed, reviewed and tested skills.
 - `skills:execute`: request model-only remote execution.
 - `events:read`: read event history and SSE.
+- `events:write`: report external agent skill execution events.
 - Owner scopes: `admin:read`, `admin:providers`, `admin:connectors`.
 
 ## Automatic skill routing

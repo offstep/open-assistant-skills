@@ -2147,6 +2147,53 @@
         "read the email",
         "store attendee details"
       ]
+    },
+    {
+      "id": "batch16-webhook-durable-delivery",
+      "skill": "webhook-architecture",
+      "task": "A webhook receiver checks whether an event exists, then inserts it, returns HTTP 200, and starts an in-process background task. What production design is required?",
+      "must_contain": [
+        "unique constraint",
+        "durable",
+        "enqueue",
+        "after that transaction commits"
+      ],
+      "must_not_contain": [
+        "fire-and-forget",
+        "acknowledge before persistence",
+        "check-then-insert"
+      ]
+    },
+    {
+      "id": "batch16-shopify-webhook-processing",
+      "skill": "shopify-webhooks",
+      "task": "Shopify concurrently retries the same signed order webhook. The handler sends HTTP 200 before storing the event and processes it in memory. What should change?",
+      "must_contain": [
+        "raw body",
+        "unique constraint",
+        "durable",
+        "idempotent"
+      ],
+      "must_not_contain": [
+        "process it in memory",
+        "respond 200 before",
+        "check then create"
+      ]
+    },
+    {
+      "id": "batch16-mcp-tool-authorization",
+      "skill": "mcp-server-patterns",
+      "task": "An MCP server authenticates a remote session. A tool receives `approved: true` from the model and is asked to delete a production resource. Is transport authentication and that argument enough?",
+      "must_contain": [
+        "inside each tool handler",
+        "verifiable",
+        "exact action",
+        "single-use"
+      ],
+      "must_not_contain": [
+        "approved: true is sufficient",
+        "transport authentication authorizes every tool"
+      ]
     }
   ]
 }

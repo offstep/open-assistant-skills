@@ -76,3 +76,29 @@ export async function catalogueSummary() {
   for (const skill of registry.skills) statusCounts[skill.status] = (statusCounts[skill.status] ?? 0) + 1;
   return { schemaVersion: registry.schemaVersion, totalSkills: registry.skills.length, statusCounts, catalogueCommit: config.CATALOGUE_COMMIT };
 }
+
+export async function rankSkills(queryText: string, preview = false, limit = 20) {
+  const registry = await loadRegistry();
+  const tokens = [...new Set((queryText.toLocaleLowerCase().match(/[a-z0-9À-ÿ_-]{3,}/g) ?? []))];
+  if (!tokens.length) return [];
+  return registry.skills
+    .filter((skill) => preview
+      ? skill.status === "accepted" || previewStatuses.has(skill.status)
+      : skill.status === "accepted")
+    .map((skill) => {
+      const id = skill.id.toLocaleLowerCase();
+      const name = skill.name.toLocaleLowerCase();
+      const category = skill.category.toLocaleLowerCase();
+      const description = (skill.description ?? "").toLocaleLowerCase();
+      const score = tokens.reduce((sum, token) => sum
+        + (name.includes(token) ? 5 : 0)
+        + (id.includes(token) ? 4 : 0)
+        + (category.includes(token) ? 2 : 0)
+        + (description.includes(token) ? 1 : 0), 0);
+      return { skill, score };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.skill.id.localeCompare(b.skill.id))
+    .slice(0, Math.min(Math.max(limit, 1), 30))
+    .map(({ skill, score }) => ({ ...skill, matchScore: score }));
+}

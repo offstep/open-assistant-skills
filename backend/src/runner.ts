@@ -53,9 +53,8 @@ export async function runSkillRemotely(db: Pool, input: {
     if (row.status === "succeeded") return { runId: row.id, status: row.status, output: row.outputText, replayed: true };
     throw new GatewayError("RUN_ALREADY_IN_PROGRESS", "A request with this Idempotency-Key is already running or has failed.", 409);
   }
-  await recordEvent(db, { principalId: input.principalId, eventType: "skill.run.started", skillId: skill.id, runId, details: { mode: "remote", model: provider.model } });
-
   try {
+    await recordEvent(db, { principalId: input.principalId, eventType: "skill.run.started", skillId: skill.id, runId, details: { mode: "remote", model: provider.model } });
     const response = await fetch(`${String(provider.baseUrl).replace(/\/$/, "")}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${decryptSecret(String(provider.encryptedApiKey))}`, "Content-Type": "application/json" },

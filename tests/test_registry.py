@@ -739,3 +739,26 @@ if __name__ == "__main__":
         self.assertIn("denial-of-service risk", account)
         self.assertIn("installed Wordfence version", account)
         self.assertNotIn("lock out after 4 failures, lock for 20 minutes", account)
+
+
+    def test_batch_16_webhook_and_mcp_security_boundaries(self):
+        """Guard durable webhook delivery and per-tool MCP authorization."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        webhook = read("webhook-architecture")
+        self.assertIn("Return 2xx only after that transaction commits", webhook)
+        self.assertIn("unique constraint", webhook)
+        self.assertIn("durably enqueued", webhook)
+        self.assertIn("check-then-insert", webhook)
+
+        shopify = read("shopify-webhooks")
+        self.assertIn("Return 2xx only after the receipt and queue record are committed", shopify)
+        self.assertIn("concurrent deliveries", shopify)
+        self.assertIn("Do not send customer data to marketing", shopify)
+
+        mcp = read("mcp-server-patterns")
+        self.assertIn("inside each tool handler", mcp)
+        self.assertIn("verifiable, unexpired, single-use approval", mcp)
+        self.assertIn("cross-tenant access", mcp)
+        self.assertIn("Transport authentication alone does not authorize", mcp)

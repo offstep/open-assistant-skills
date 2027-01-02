@@ -4470,8 +4470,10 @@
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/mcp-server-patterns",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch16-mcp-tool-authorization"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 16 review added durable-processing, tenant-authorization, and tool-security controls; model-backed behavioral execution remains pending. Not accepted."
     },
     {
       "id": "medusa-development",
@@ -6839,12 +6841,14 @@
       "path": "skills/shopify-webhooks/SKILL.md",
       "status": "proposed",
       "category": "ecommerce/platform-shopify",
-      "risk": "low",
+      "risk": "medium",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (platform-shopify); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch16-shopify-webhook-processing"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (platform-shopify); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 16 review added durable-processing, tenant-authorization, and tool-security controls; model-backed behavioral execution remains pending. Not accepted."
     },
     {
       "id": "short-video-distribution",
@@ -7869,12 +7873,14 @@
       "path": "skills/webhook-architecture/SKILL.md",
       "status": "proposed",
       "category": "ecommerce/integrations-apis",
-      "risk": "low",
+      "risk": "medium",
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (integrations-apis); not yet independently reviewed or behaviorally tested. Source risk: safe."
+      "tests": [
+        "batch16-webhook-durable-delivery"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (integrations-apis); not yet independently reviewed or behaviorally tested. Source risk: safe. Batch 16 review added durable-processing, tenant-authorization, and tool-security controls; model-backed behavioral execution remains pending. Not accepted."
     },
     {
       "id": "win-back-reactivation",

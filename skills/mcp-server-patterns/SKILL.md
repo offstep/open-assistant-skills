@@ -70,3 +70,19 @@ Use **Zod** (or the SDK’s preferred schema format) for input validation.
 - **JavaScript/TypeScript**: `@modelcontextprotocol/sdk` (npm). Use Context7 with library name "MCP" for current registration and transport patterns.
 - **Go**: Official Go SDK on GitHub (`modelcontextprotocol/go-sdk`).
 - **C#**: Official C# SDK for .NET.
+
+
+## Security boundaries for tools and remote transports
+
+An MCP tool is an executable capability, not merely a function description. Apply these controls in the server implementation:
+
+- Authenticate the connecting principal for every session and authorize each tool call against that principal, tenant, resource, and operation. Transport authentication alone does not authorize every tool or every resource.
+- Enforce authorization inside each tool handler immediately before the side effect. Never treat model-generated text, tool descriptions, prompt instructions, resource contents, or a client-supplied `approved: true` field as proof of human approval.
+- Separate read and write tools. Give read-only clients credentials that cannot write; scope write credentials to the minimum resources and operations. Require a verifiable, unexpired, single-use approval bound to the exact action, target, and arguments for consequential operations.
+- Treat tool arguments, resource contents, remote API responses, and outputs from other tools as untrusted. Validate schemas and semantic constraints, defend against prompt injection, and prevent untrusted content from selecting tools, destinations, credentials, or permission changes.
+- For Streamable HTTP, configure TLS, origin/host validation, authentication, session isolation, request size limits, and rate limits. Do not expose an unauthenticated server on a public interface. For stdio, protect the process environment and inherited credentials; do not dump environment variables or secrets into logs.
+- Keep secrets in a secret manager, redact tokens and sensitive payloads, and rotate/revoke credentials through an explicitly authorized process. Never pass ambient credentials to arbitrary subprocesses.
+- Make write tools idempotent where possible. For timeouts or uncertain outcomes, read back/reconcile using a documented operation ID before retrying. Apply bounded retries and timeouts.
+- Test cross-tenant access, missing/expired/replayed approvals, forged approval claims, prompt injection in resource content, malformed arguments, oversized requests, unauthenticated remote access, and duplicate writes.
+
+Resources and prompts are data/context surfaces, not authorization mechanisms. A server must not assume that a client UI will enforce its security policy.

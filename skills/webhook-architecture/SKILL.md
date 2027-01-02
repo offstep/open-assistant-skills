@@ -1,7 +1,7 @@
 ---
 version: 1.0.0
 name: webhook-architecture
-description: "Build a reliable event delivery system with automatic retries, HMAC signature verification, and dead-letter queues so no webhook is ever lost"
+description: "Design reliable webhook delivery with signature verification, durable queues, idempotent processing, bounded retries, and dead-letter handling"
 category: integrations-apis
 risk: safe
 source: curated
@@ -238,3 +238,20 @@ export async function replayDeadLetter(deadLetterId: string) {
 - @erp-integration
 - @marketplace-connectors
 - @monitoring-alerting-commerce
+
+
+## Critical reliability and security requirements
+
+The handler example above is a teaching sketch, not a safe production implementation. A separate `exists()` check followed by `insert()` is race-prone, and returning success before work has been durably enqueued can lose events if the process exits.
+
+For production receivers:
+
+1. Verify the provider signature against the exact raw request bytes before parsing or acting. Reject missing, malformed, or invalid signatures; use constant-time comparison and enforce body-size and content-type limits.
+2. Validate the event identifier, topic, tenant/shop identity, and expected destination. Scope deduplication by provider + tenant/shop + event ID; enforce it with a database unique constraint or atomic insert/upsert, not a check-then-insert sequence.
+3. In one durable transaction, record the verified event and enqueue it (or write an outbox row). Return 2xx only after that transaction commits. If durable persistence fails, return a retryable error; do not acknowledge and hope an in-process background task survives.
+4. Workers claim queued events atomically with leases/visibility timeouts. Make business effects idempotent using stable operation keys and unique constraints. Acknowledge completion only after the effect and event state are committed.
+5. Bound retries by attempt count and age; use exponential backoff with jitter, respect provider retry semantics, and move exhausted events to a monitored dead-letter queue. Alert on queue age, repeated failures, signature failures, and backlog.
+6. Treat webhook payloads as untrusted. Authorize the tenant and resource for every effect; do not trust a shop/customer/order identifier merely because the webhook signature is valid. Never let payload text select arbitrary URLs, SQL, commands, or tools.
+7. Redact secrets and personal data from logs. Define retention, access controls, deletion handling, and replay procedures. A dead-letter queue is still personal data storage where payloads contain personal information.
+
+A signature proves origin/integrity under the shared secret; it does not prove the event is fresh, unique, authorized for every downstream action, or safe to execute. The Outbox Pattern makes delivery recoverable, not magically lossless: monitor and test the full persistence, retry, and recovery path.

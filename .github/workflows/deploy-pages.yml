@@ -8,6 +8,12 @@ on:
       - "registry.json"
       - "skills/**"
       - ".github/workflows/deploy-pages.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - "registry.json"
+      - "skills/**"
+      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -31,8 +37,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: site/package-lock.json
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Check Astro and TypeScript
@@ -45,6 +49,7 @@ jobs:
           path: site/dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

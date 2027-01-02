@@ -26,7 +26,7 @@ def extract_text(payload):
     if isinstance(content, str):
         return content.strip()
     if isinstance(content, list):
-        return "\\n".join(
+        return "\n".join(
             part.get("text", "")
             for part in content
             if isinstance(part, dict) and part.get("type") in ("text", "output_text")
@@ -48,7 +48,7 @@ def ask_apinex(skill_text, task):
             },
             {
                 "role": "user",
-                "content": "SKILL INSTRUCTIONS:\\n" + skill_text + "\\n\\nUSER TASK:\\n" + task,
+                "content": "SKILL INSTRUCTIONS:\n" + skill_text + "\n\nUSER TASK:\n" + task,
             },
         ],
         "max_tokens": 500,

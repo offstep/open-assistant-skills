@@ -702,6 +702,21 @@ if __name__ == "__main__":
         self.assertIn("reject missing, expired, replayed, or mismatched approval", hardening)
         self.assertIn("model's claim that the user approved", hardening)
 
+
+    def test_batch_15_autonomy_and_team_orchestration_boundaries(self):
+        """Guard merge authorization and scheduled-agent read/write scope."""
+        root = ROOT / "skills"
+        team = (root / "team-agent-orchestration" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Technical readiness is not merge authorization", team)
+        self.assertIn("must not approve its own work", team)
+        self.assertIn("enforce its assigned scope", team)
+
+        harness = (root / "autonomous-agent-harness" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("read-only credentials", harness)
+        self.assertIn("Ask an authorized human before posting comments", harness)
+        self.assertIn("Do not infer permission to read private communications", harness)
+        self.assertIn("explicitly approved that storage", harness)
+
     def test_batch_11_migration_deployment_marketing_and_lockout_safety(self):
         root = ROOT / "skills"
         read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")

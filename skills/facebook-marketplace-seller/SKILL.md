@@ -23,7 +23,7 @@ A seller wants to prepare, evaluate or manage a physical-product listing on Face
 5. Draft title, description, category, condition, price, location and delivery terms using only verified facts.
 6. Present the exact draft and ask for approval before publication.
 7. Publish only if a documented official and authorized integration supports listing creation for the exact account, country and action, and the user mandate covers it. Otherwise mark the draft **manual publication required**.
-8. Report buyer inquiries; draft a reply when requested, but do not send messages without approval of the exact message and recipient.
+8. Report buyer inquiries and prepare a concise draft reply by default. Show the exact wording and intended recipient, then wait for the user's explicit approval; never send before that approval.
 9. Record listing state and changes. After a failed write, surface the exact error and diagnose it; do not silently retry.
 
 ## Authority and safety
@@ -34,7 +34,7 @@ A seller wants to prepare, evaluate or manage a physical-product listing on Face
 - Keep account credentials and session tokens out of prompts, files and logs.
 
 ## Output
-Return a ready-to-paste listing draft, comparable-listing evidence and limitations, recommended price range, required manual steps, and any blocked capabilities.
+Return a ready-to-paste listing draft, comparable-listing evidence and limitations, recommended price range, required manual steps, and any blocked capabilities. For buyer inquiries, include a ready-to-review draft reply and clearly state that it has not been sent.
 
 ## Source-specific caveat
 This adapts the workflow concepts in pauljones0/ebay-seller-skill's fbm-seller directory. The source's facebook-cli and Messenger Companion dependencies, location defaults and automation steps are intentionally not imported or assumed supported.

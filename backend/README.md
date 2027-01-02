@@ -48,6 +48,7 @@ The service listens on port 8788 by default. Set `OA_CATALOGUE_ROOT` if the serv
 - `POST /v1/skills/request` — central model selects the best eligible skill from a natural-language request, then returns instructions or executes remotely.
 - `GET/POST /v1/improvements/proposals`, `GET /v1/improvements/proposals/:id`, `POST /v1/improvements/proposals/:id/approve`, `POST /v1/improvements/proposals/:id/reject` — recursive improvement proposal lifecycle.
 - `POST /v1/skills/:skillId/deliver` — `instructions` or `remote` mode. Remote requests require `skills:execute` and an `Idempotency-Key`.
+- `POST /v1/activity` — accept scoped execution events from external agents.
 - `GET /v1/events` and `GET /v1/events/stream` — persisted activity and SSE.
 - `GET/POST /v1/providers`, `POST /v1/providers/:providerId/activate` — owner model-provider management.
 - `GET /v1/providers/:providerId/models`, `POST /v1/providers/:providerId/test`, `PUT /v1/providers/:providerId/model` — model discovery, connection test and model selection.

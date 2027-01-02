@@ -17,6 +17,9 @@ This repository is a **skills source library**. Adding a skill here does not mod
 
 - `skills/` — skill definitions, each in its own directory with a `SKILL.md`.
   - `marketplace-channel-operations/` — proposed cross-marketplace listings, inventory, orders, and customer operations with channel-capability and spending-mandate gates.
+  - `ebay-seller-operations/` — proposed eBay seller workflow using verified official Sell API capabilities and explicit write authorization.
+  - `facebook-marketplace-seller/` — proposed Facebook Marketplace listing research and drafting; manual publication fallback unless an official authorized write capability is verified.
+  - `crossmart-channel-operations/` — proposed Crossmart MCP/API workflow with workspace permission checks and proposal-review safeguards.
   - `frontend-slides/` — portable HTML presentation workflow adapted from Zara Zhang's MIT-licensed project.
   - `react-frontend-engineering/` — version-aware React architecture, performance, accessibility, and implementation guidance.
   - `test-driven-development/` — practical red-green-refactor workflow.
@@ -66,3 +69,10 @@ A skill can also be `rejected` or `deprecated`. Never mark a skill tested or acc
 ## License
 
 No repository-wide license has been selected yet. Until one is added, do not assume the contents are licensed for unrestricted reuse. Each imported skill must retain its upstream license and attribution requirements.
+
+
+## Marketplace Sales Skills
+
+The marketplace sales collection includes channel-specific workflows for eBay, Facebook Marketplace and Crossmart, alongside the existing cross-marketplace operations skill. All three additions are `proposed` pending independent review and model-backed behavioral execution. The source review and licensing decisions are recorded in `docs/source-reviews/marketplace-sales-skills.md`.
+
+The collection deliberately excludes copying the proprietary `nexscope-ecommerce-skills` repository and does not guess a source for the unverified “Sell Hub” candidate. Facebook Marketplace publication remains manual unless an official, authorized capability is verified for the exact account and country. Skills do not create seller accounts, connect credentials or grant permission to publish, message, purchase, refund or advertise.

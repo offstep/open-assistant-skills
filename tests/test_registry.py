@@ -232,6 +232,23 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("incrementality", attribution)
 
 
+
+    def test_batch_13_payment_replay_and_action_approval_regressions(self):
+        """Guard payment replay handling and enforceable human approval boundaries."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        payment = read("agent-payment-x402")
+        self.assertIn("claim each verified authorization atomically", payment)
+        self.assertIn("before the handler runs", payment)
+        self.assertIn("not proof that settlement succeeded", payment)
+        self.assertIn("timeout/expiry semantics", payment)
+
+        hardening = read("agent-security-hardening")
+        self.assertIn("real handler must derive the authenticated principal", hardening)
+        self.assertIn("reject missing, expired, replayed, or mismatched approval", hardening)
+        self.assertIn("model's claim that the user approved", hardening)
+
     def test_batch_04_credit_benchmark_and_asset_safety_regressions(self):
         """Guard financial, automation, benchmark, and asset-inspection boundaries."""
         root = ROOT / "skills"

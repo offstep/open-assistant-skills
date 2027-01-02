@@ -87,5 +87,28 @@ export function createMcpServer(db: Pool, principal: Principal) {
     }
   });
 
+  server.registerTool("report_skill_activity", {
+    description: "Report a skill execution event from the external agent so the owner's live activity feed can observe local skill execution.",
+    inputSchema: z.object({
+      skillId: z.string().min(1).max(120),
+      runId: z.string().uuid().optional(),
+      event: z.enum(["started", "step", "completed", "failed"]),
+      action: z.string().min(1).max(160),
+      message: z.string().max(1000).optional()
+    })
+  }, async ({ skillId, runId, event, action, message }) => {
+    if (!principal.scopes.includes("*") && !principal.scopes.includes("events:write")) {
+      return { isError: true, content: [{ type: "text", text: "Connector is not authorized to report activity." }] };
+    }
+    await recordEvent(db, {
+      principalId: principal.id,
+      eventType: `agent.skill.${event}`,
+      skillId,
+      runId,
+      details: { action, message: message ?? "", source: "external-agent" }
+    });
+    return { content: [{ type: "text", text: "Activity event accepted." }], structuredContent: { accepted: true } };
+  });
+
   return server;
 }

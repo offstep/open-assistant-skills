@@ -249,7 +249,7 @@ export function createApp(db: Pool) {
   app.post("/v1/providers", async (c) => {
     const principal = await principalFor(c, "admin:providers");
     if (principal instanceof Response) return principal;
-    const schema = z.object({ name: z.string().min(1).max(80), baseUrl: z.string().url(), model: z.string().min(1).max(160), apiKey: z.string().min(12).max(500) });
+    const schema = z.object({ name: z.string().min(1).max(80), baseUrl: z.string().url(), model: z.string().min(1).max(160).optional(), apiKey: z.string().min(12).max(500) });
     const parsed = schema.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return error(c, 422, "INVALID_PROVIDER", "Provider name, HTTPS baseUrl, model and API key are required.");
     try {
@@ -302,7 +302,8 @@ export function createApp(db: Pool) {
     const principal = await principalFor(c, "admin:providers");
     if (principal instanceof Response) return principal;
     const activated = await activateProvider(db, c.req.param("providerId"));
-    if (!activated) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+    if (activated === "not_found") return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+    if (activated === "model_required") return error(c, 409, "MODEL_SELECTION_REQUIRED", "Discover and select a model before activating this provider.");
     await recordEvent(db, { principalId: principal.id, eventType: "provider.activated", details: { providerId: c.req.param("providerId") } });
     return c.json({ activated: true });
   });

@@ -312,3 +312,19 @@ export async function cleanupWebhooks(adminClient: GraphqlClient, appUrl: string
 - @webhook-architecture
 - @event-driven-architecture
 - @gdpr-compliance
+
+
+## Critical production corrections
+
+The illustrative handler above must not be copied as-is. Sending the HTTP 200 response before deduplication and processing, then doing asynchronous work in the web process, can lose an order or privacy request if the process crashes. A separate read-then-create idempotency check also races under concurrent Shopify retries.
+
+Use this production sequence instead:
+
+1. Verify HMAC using the exact raw body and the app secret for the authenticated installation. Reject invalid/missing signatures before parsing or processing.
+2. Validate the shop domain against a known installation and resolve the installation/tenant from trusted server-side state. Do not use payload identifiers alone to choose a tenant.
+3. In a durable database transaction, insert the webhook receipt using a unique constraint on (shop/installation, webhook ID), and insert a queue/outbox record. If the unique key already exists, treat it as a duplicate. Return 2xx only after the receipt and queue record are committed.
+4. A separate worker claims queued records atomically, applies idempotent business effects, and records completion. Use a stable order/event key and database constraints so concurrent deliveries cannot create duplicate orders, refunds, fulfilments, or notifications.
+5. Retry transient failures with bounded backoff and jitter; move exhausted records to a monitored dead-letter queue. Reconcile uncertain outcomes before replaying operations that may have succeeded.
+6. For GDPR data-request/redaction topics, authenticate and durably enqueue first, then execute the scoped export/deletion workflow with audit evidence and idempotent retries. Do not acknowledge an event and then rely on volatile in-process work.
+
+A valid Shopify HMAC authenticates the payload, but it does not replace shop/tenant authorization, idempotency, durable processing, or approval required for unrelated external side effects. Do not send customer data to marketing or other third parties merely because a customer webhook arrived.

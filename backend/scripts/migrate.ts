@@ -10,7 +10,7 @@ try {
     applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`);
   const directory = resolve(process.cwd(), "migrations");
-  const files = (await readdir(directory)).filter((file) => /^\\d+_.*\\.sql$/.test(file)).sort();
+  const files = (await readdir(directory)).filter((file) => /^\d+_.*\.sql$/.test(file)).sort();
   for (const filename of files) {
     const existing = await pool.query("SELECT filename FROM schema_migrations WHERE filename=$1", [filename]);
     if (existing.rowCount) continue;

@@ -46,6 +46,13 @@ Headers: `Idempotency-Key: <stable-key-for-this-operation>`
 
 Returns a run ID, status and model output. The v1 execution engine is model-only and cannot call external tools or perform side effects. A repeated idempotency key with the same request replays a completed result; a different request with the same key returns `409 IDEMPOTENCY_CONFLICT`.
 
+## Recursive improvement
+
+- `POST /v1/improvements/proposals` asks the selected model to propose a revision for a skill. It stores the base version/digest, proposed full instructions, summary, test plan and model identity.
+- `GET /v1/improvements/proposals` lists proposals; `GET /v1/improvements/proposals/{id}` retrieves the complete diff candidate.
+- `POST /v1/improvements/proposals/{id}/approve` marks a proposal approved for export only if the source skill digest is unchanged. `POST /v1/improvements/proposals/{id}/reject` rejects it.
+- Approval does not publish or modify a skill. Automated tests, GitHub PR creation and publication remain a separate controlled stage.
+
 ## Other resources
 
 - `GET /v1/skills?q=&category=&limit=&preview=true`

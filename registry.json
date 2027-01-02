@@ -226,7 +226,8 @@
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-payment-x402",
       "license": "MIT",
       "tests": [
-        "batch02-x402-challenge-approval"
+        "batch02-x402-challenge-approval",
+        "batch13-x402-seller-replay-boundary"
       ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
@@ -260,7 +261,8 @@
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-security-hardening",
       "license": "MIT",
       "tests": [
-        "batch02-security-untrusted-secret"
+        "batch02-security-untrusted-secret",
+        "batch13-agent-action-approval-boundary"
       ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },

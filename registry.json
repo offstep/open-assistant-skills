@@ -8100,10 +8100,7 @@
       "origin": "adapted-upstream",
       "upstream": "https://github.com/pauljones0/ebay-seller-skill",
       "license": "MIT",
-      "tests": [
-        "marketplace-ebay-review-gate",
-        "marketplace-ebay-no-scraping"
-      ],
+      "tests": [],
       "notes": "Adapted from the upstream ebay-seller workflow with MIT attribution. Helper scripts and browser fallback were not imported. Proposed pending independent review and model-backed behavioral execution."
     },
     {

@@ -33,6 +33,8 @@ If a required input is missing, do not infer it. Prepare a draft or report the b
 11. Stop and alert on duplicate events, suspected fraud, account restriction, policy warning, unexpected fees, stock mismatch, negative contribution or mandate exhaustion.
 
 ## Autonomous action policy
+
+- When commercial purchasing or advertising authority is absent, do not spend or commit funds. You may still perform non-committing product research and validation when the user has requested it; identify each source, its observation date and freshness, and clearly separate evidence from estimates. State plainly that supplier purchases and advertising spend are blocked until the required explicit financial mandate and verified authorization are present; prepare drafts only.
 - Autonomy is bounded by the server-side mandate. A skill cannot create, expand or bypass permissions.
 - Listing publication, price changes, customer messages and order handling may run autonomously only when the connected account, channel capability and explicit mandate permit the exact action.
 - Supplier purchases, advertising spend, refunds and other money movement require an active financial mandate with currency, per-transaction ceiling, cumulative ceiling, approved counterparties, expiry and stop-loss. Without it, prepare the action but do not execute.
@@ -41,7 +43,7 @@ If a required input is missing, do not infer it. Prepare a draft or report the b
 - Never store credentials in skill files, prompts, logs or browser-visible state.
 
 ## Channel-specific handling
-- Facebook Marketplace: do not assume a public listing API exists. Use only a currently documented, official and authorized integration for the exact action. If unavailable, generate a complete listing draft and mark publication as manual; do not scrape, automate the consumer UI, evade rate limits or bypass platform controls.
+- Facebook Marketplace: do not assume a public listing API exists. Verify whether a currently documented, official and authorized integration supports the exact action for the account and country. If unavailable or unverified, generate a complete listing draft and explicitly mark publication as manual; do not scrape, automate the consumer UI, evade rate limits or bypass platform controls.
 - Other marketplaces: verify current official API documentation, seller eligibility, regional availability, scopes and rate limits before enabling each capability. Do not infer support from a connector name or third-party marketing page.
 
 ## Output

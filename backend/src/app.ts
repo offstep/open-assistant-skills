@@ -11,7 +11,7 @@ import { config } from "./config.js";
 import { readEvents, recordEvent } from "./events.js";
 import { createImprovementProposal, getImprovementProposal, ImprovementError, listImprovementProposals, reviewImprovementProposal } from "./improvements.js";
 import { createMcpServer } from "./mcp.js";
-import { activateProvider, createProvider, listProviderModels, listProviders, testProvider, updateProviderModel } from "./providers.js";
+import { activateProvider, createProvider, listModelRoles, listProviderModels, listProviders, setModelRole, testProvider, updateProviderModel } from "./providers.js";
 import { GatewayError, runSkillRemotely } from "./runner.js";
 import { authenticateRequest, createConnectorKey, hasScope, type Principal } from "./security.js";
 import { routeSkillRequest } from "./router.js";
@@ -334,6 +334,40 @@ export function createApp(db: Pool) {
     if (activated === "model_required") return error(c, 409, "MODEL_SELECTION_REQUIRED", "Discover and select a model before activating this provider.");
     await recordEvent(db, { principalId: principal.id, eventType: "provider.activated", details: { providerId: c.req.param("providerId") } });
     return c.json({ activated: true });
+  });
+
+  app.get("/v1/model-roles", async (c) => {
+    const principal = await principalFor(c, "admin:providers");
+    if (principal instanceof Response) return principal;
+    return c.json({ items: await listModelRoles(db) });
+  });
+
+  app.put("/v1/model-roles/:role", async (c) => {
+    const principal = await principalFor(c, "admin:providers");
+    if (principal instanceof Response) return principal;
+    const parsed = z.object({
+      providerId: z.string().uuid(),
+      model: z.string().min(1).max(160)
+    }).safeParse(await c.req.json().catch(() => null));
+    const role = c.req.param("role");
+    if (!["router", "execution", "improvement"].includes(role) || !parsed.success) {
+      return error(c, 422, "INVALID_MODEL_ROLE", "Provide a supported role, providerId and model.");
+    }
+    try {
+      const models = await listProviderModels(db, parsed.data.providerId);
+      if (models === null) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+      if (!models.includes(parsed.data.model)) return error(c, 422, "MODEL_NOT_AVAILABLE", "Choose a model returned by this provider.");
+    } catch {
+      return error(c, 502, "PROVIDER_MODELS_UNAVAILABLE", "Could not validate the selected model against the provider.");
+    }
+    const assignment = await setModelRole(db, {
+      role: role as "router" | "execution" | "improvement",
+      providerId: parsed.data.providerId,
+      model: parsed.data.model
+    });
+    if (!assignment) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+    await recordEvent(db, { principalId: principal.id, eventType: "provider.role.assigned", details: assignment });
+    return c.json(assignment);
   });
 
   app.get("/v1/connectors", async (c) => {

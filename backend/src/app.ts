@@ -9,6 +9,7 @@ import { z } from "zod";
 import { catalogueSummary, getSkill, listSkills } from "./catalog.js";
 import { config } from "./config.js";
 import { readEvents, recordEvent } from "./events.js";
+import { createImprovementProposal, getImprovementProposal, ImprovementError, listImprovementProposals, reviewImprovementProposal } from "./improvements.js";
 import { createMcpServer } from "./mcp.js";
 import { activateProvider, createProvider, listProviderModels, listProviders, testProvider, updateProviderModel } from "./providers.js";
 import { GatewayError, runSkillRemotely } from "./runner.js";
@@ -176,6 +177,67 @@ export function createApp(db: Pool) {
     });
     c.req.raw.signal.addEventListener("abort", () => { if (timer) clearInterval(timer); }, { once: true });
     return new Response(stream, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", Connection: "keep-alive" } });
+  });
+
+  app.get("/v1/improvements/proposals", async (c) => {
+    const principal = await principalFor(c, "admin:improvements");
+    if (principal instanceof Response) return principal;
+    const status = c.req.query("status");
+    if (status && !["proposed", "approved_for_export", "rejected", "stale"].includes(status)) {
+      return error(c, 422, "INVALID_PROPOSAL_STATUS", "Unsupported proposal status.");
+    }
+    const items = await listImprovementProposals(db, {
+      skillId: c.req.query("skillId"),
+      status,
+      limit: Number(c.req.query("limit") ?? 50)
+    });
+    return c.json({ items });
+  });
+
+  app.post("/v1/improvements/proposals", async (c) => {
+    const principal = await principalFor(c, "admin:improvements");
+    if (principal instanceof Response) return principal;
+    const parsed = z.object({
+      skillId: z.string().min(1).max(120),
+      observations: z.string().max(8000).optional()
+    }).safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return error(c, 422, "INVALID_IMPROVEMENT_REQUEST", "A skillId and optional observations are required.");
+    try {
+      const proposal = await createImprovementProposal(db, { principalId: principal.id, ...parsed.data });
+      return c.json(proposal, 201);
+    } catch (cause) {
+      if (cause instanceof ImprovementError) return error(c, cause.status, cause.code, cause.message);
+      throw cause;
+    }
+  });
+
+  app.get("/v1/improvements/proposals/:proposalId", async (c) => {
+    const principal = await principalFor(c, "admin:improvements");
+    if (principal instanceof Response) return principal;
+    const proposal = await getImprovementProposal(db, c.req.param("proposalId"));
+    if (!proposal) return error(c, 404, "PROPOSAL_NOT_FOUND", "Improvement proposal not found.");
+    return c.json(proposal);
+  });
+
+  app.post("/v1/improvements/proposals/:proposalId/:decision", async (c) => {
+    const principal = await principalFor(c, "admin:improvements");
+    if (principal instanceof Response) return principal;
+    const decision = c.req.param("decision");
+    if (decision !== "approve" && decision !== "reject") return error(c, 404, "ROUTE_NOT_FOUND", "Unknown proposal review action.");
+    const parsed = z.object({ note: z.string().max(1000).optional() }).safeParse(await c.req.json().catch(() => ({})));
+    if (!parsed.success) return error(c, 422, "INVALID_REVIEW_NOTE", "Review note must be at most 1000 characters.");
+    try {
+      const result = await reviewImprovementProposal(db, {
+        proposalId: c.req.param("proposalId"),
+        reviewerId: principal.id,
+        decision,
+        note: parsed.data.note
+      });
+      return c.json(result);
+    } catch (cause) {
+      if (cause instanceof ImprovementError) return error(c, cause.status, cause.code, cause.message);
+      throw cause;
+    }
   });
 
   app.get("/v1/providers", async (c) => {

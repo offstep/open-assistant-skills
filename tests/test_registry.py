@@ -105,7 +105,7 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("maxAge: 30 * 60", account_security)
 
         ap = read("accounts-payable-management")
-        self.assertIn("do not configure an AI agent to auto-approve", ap)
+        self.assertIn("Do not configure an AI agent to auto-approve", ap)
         self.assertIn("maker-checker", ap)
 
         ar = read("accounts-receivable-automation")

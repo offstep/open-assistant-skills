@@ -8041,6 +8041,22 @@
       "origin": "original",
       "tests": [],
       "notes": "Skill v2.0 transféré dans la bibliothèque Open Agent Skills. Revue indépendante et tests comportementaux à effectuer avant acceptation."
+    },
+    {
+      "id": "marketplace-channel-operations",
+      "name": "Marketplace Channel Operations",
+      "version": "1.0.0",
+      "path": "skills/marketplace-channel-operations/SKILL.md",
+      "status": "proposed",
+      "category": "ecommerce/marketplace-operations",
+      "risk": "high",
+      "origin": "original",
+      "tests": [
+        "marketplace-no-unsupported-publish",
+        "marketplace-order-idempotency",
+        "marketplace-spend-mandate"
+      ],
+      "notes": "Original cross-channel listing, inventory, order and customer-operations workflow. Proposed pending independent review, official channel capability verification and behavioral execution. Does not grant platform access or financial authority."
     }
   ]
 }

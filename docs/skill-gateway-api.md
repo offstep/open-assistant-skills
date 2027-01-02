@@ -41,7 +41,7 @@ Returns a run ID, status and model output. The v1 execution engine is model-only
 - `GET /v1/skills?q=&category=&limit=&preview=true`
 - `GET /v1/events?after=0&limit=50`
 - `GET /v1/events/stream?after=0` (SSE)
-- `GET/POST /v1/providers`, `POST /v1/providers/{id}/activate`
+- `GET/POST /v1/providers`, `GET /v1/providers/{id}/models`, `POST /v1/providers/{id}/test`, `PUT /v1/providers/{id}/model`, `POST /v1/providers/{id}/activate`
 - `GET/POST /v1/connectors`, `DELETE /v1/connectors/{id}`
 - `GET /v1/overview`
 - `POST /mcp` (MCP Streamable HTTP; see the backend README for tool names)

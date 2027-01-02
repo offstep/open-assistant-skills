@@ -47,6 +47,7 @@ The service listens on port 8788 by default. Set `OA_CATALOGUE_ROOT` if the serv
 - `POST /v1/skills/:skillId/deliver` — `instructions` or `remote` mode. Remote requests require `skills:execute` and an `Idempotency-Key`.
 - `GET /v1/events` and `GET /v1/events/stream` — persisted activity and SSE.
 - `GET/POST /v1/providers`, `POST /v1/providers/:providerId/activate` — owner model-provider management.
+- `GET /v1/providers/:providerId/models`, `POST /v1/providers/:providerId/test`, `PUT /v1/providers/:providerId/model` — model discovery, connection test and model selection.
 - `GET/POST /v1/connectors`, `DELETE /v1/connectors/:connectorId` — owner connector-key management.
 - `POST /mcp` — remote MCP Streamable HTTP endpoint.
 

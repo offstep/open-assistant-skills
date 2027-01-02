@@ -146,6 +146,8 @@ export function createApp(db: Pool) {
       message: z.string().max(1000).optional()
     }).safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return error(c, 422, "INVALID_ACTIVITY_EVENT", "Provide a skillId, event type and short action description.");
+    const reportedSkill = await getSkill(parsed.data.skillId, false);
+    if (!reportedSkill) return error(c, 404, "SKILL_NOT_FOUND", "Activity can only be reported for an accepted skill.");
     await recordEvent(db, {
       principalId: principal.id,
       eventType: `agent.skill.${parsed.data.event}`,

@@ -13,10 +13,10 @@ BEHAVIORAL_CASES = ROOT / "tests" / "behavioral" / "cases.json"
 VALID_STATUSES = {"proposed", "reviewed", "tested", "accepted", "rejected", "deprecated"}
 IMPORTED_ORIGINS = {"curated-import", "upstream-import", "adapted-upstream"}
 VALID_ORIGINS = IMPORTED_ORIGINS | {"original"}
-SEMVER = re.compile(r"^\\d+\\.\\d+\\.\\d+$")
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 KEBAB = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHA1 = re.compile(r"^[0-9a-f]{40}$")
-RFC3339 = re.compile(r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$")
+RFC3339 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$")
 
 
 class RegistryIntegrityTests(unittest.TestCase):

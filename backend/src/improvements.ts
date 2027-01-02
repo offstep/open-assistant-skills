@@ -13,7 +13,7 @@ export async function createImprovementProposal(db: Pool, input: {
 }) {
   const skill = await getSkill(input.skillId, true);
   if (!skill) throw new ImprovementError("SKILL_NOT_AVAILABLE", "This skill is not eligible for improvement.", 404);
-  const provider = await activeProvider(db);
+  const provider = await activeProvider(db, "improvement");
   if (!provider) throw new ImprovementError("MODEL_PROVIDER_NOT_CONFIGURED", "Configure and activate a model provider first.", 503);
 
   const observations = (input.observations ?? "").trim();

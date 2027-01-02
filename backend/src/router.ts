@@ -9,7 +9,7 @@ export async function routeSkillRequest(db: Pool, input: { request: string; prev
   }
   const candidates = await rankSkills(input.request, input.preview ?? false, 25);
   if (!candidates.length) throw new GatewayError("NO_MATCHING_SKILLS", "No eligible skill matches this request.", 404);
-  const provider = await activeProvider(db);
+  const provider = await activeProvider(db, "router");
   if (!provider) throw new GatewayError("ROUTER_MODEL_NOT_CONFIGURED", "Configure and activate a model provider before automatic skill routing.", 503);
 
   const response = await fetch(`${String(provider.baseUrl).replace(/\/$/, "")}/chat/completions`, {

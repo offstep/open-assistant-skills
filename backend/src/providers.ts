@@ -72,12 +72,51 @@ export async function activateProvider(db: Pool, id: string) {
   } finally { client.release(); }
 }
 
-export async function activeProvider(db: Pool) {
+export type ModelRole = "router" | "execution" | "improvement";
+
+export async function listModelRoles(db: Pool) {
   const result = await db.query(
+    `SELECT roles.role, roles.provider_id AS "providerId", providers.name AS "providerName",
+            roles.model, roles.updated_at AS "updatedAt"
+       FROM provider_model_roles roles
+       JOIN providers ON providers.id = roles.provider_id
+      ORDER BY roles.role`
+  );
+  const configured = new Map(result.rows.map((row) => [String(row.role), row]));
+  return (["router", "execution", "improvement"] as const).map((role) => ({
+    role,
+    assignment: configured.get(role) ?? null
+  }));
+}
+
+export async function setModelRole(db: Pool, input: { role: ModelRole; providerId: string; model: string }) {
+  const provider = await db.query("SELECT id FROM providers WHERE id=$1", [input.providerId]);
+  if (!provider.rowCount) return null;
+  const result = await db.query(
+    `INSERT INTO provider_model_roles (role, provider_id, model)
+     VALUES ($1, $2, $3)
+     ON CONFLICT (role) DO UPDATE SET provider_id=EXCLUDED.provider_id, model=EXCLUDED.model, updated_at=NOW()
+     RETURNING role, provider_id AS "providerId", model, updated_at AS "updatedAt"`,
+    [input.role, input.providerId, input.model]
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function activeProvider(db: Pool, role: ModelRole = "execution") {
+  const assigned = await db.query(
+    `SELECT providers.id, providers.name, providers.base_url AS "baseUrl",
+            roles.model, providers.encrypted_api_key AS "encryptedApiKey"
+       FROM provider_model_roles roles
+       JOIN providers ON providers.id = roles.provider_id
+      WHERE roles.role = $1 LIMIT 1`,
+    [role]
+  );
+  if (assigned.rows[0]) return assigned.rows[0];
+  const fallback = await db.query(
     `SELECT id, name, base_url AS "baseUrl", model, encrypted_api_key AS "encryptedApiKey"
        FROM providers WHERE is_active = TRUE LIMIT 1`
   );
-  return result.rows[0] ?? null;
+  return fallback.rows[0] ?? null;
 }
 
 export async function listProviderModels(db: Pool, id: string) {

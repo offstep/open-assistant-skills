@@ -100,6 +100,8 @@ export function createMcpServer(db: Pool, principal: Principal) {
     if (!principal.scopes.includes("*") && !principal.scopes.includes("events:write")) {
       return { isError: true, content: [{ type: "text", text: "Connector is not authorized to report activity." }] };
     }
+    const reportedSkill = await getSkill(skillId, false);
+    if (!reportedSkill) return { isError: true, content: [{ type: "text", text: "Activity can only be reported for an accepted skill." }] };
     await recordEvent(db, {
       principalId: principal.id,
       eventType: `agent.skill.${event}`,

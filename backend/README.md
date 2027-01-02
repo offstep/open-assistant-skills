@@ -5,7 +5,8 @@ A separate Node.js service for the Open Assistant Skills catalogue. The Astro si
 ## Architecture
 
 - **Instruction delivery:** returns full skill instructions, version, immutable catalogue commit and SHA-256 content digest to an external agent.
-- **Remote execution:** sends an accepted skill plus a task to the owner's active OpenAI-compatible model provider. V1 is model-only: it has no browser, shell, arbitrary HTTP tools or authority to perform external side effects.
+- **Model roles:** independently assign OpenAI-compatible provider/model pairs to routing, remote execution and recursive improvement. Unassigned roles fall back to the legacy active provider.
+- **Remote execution:** sends an accepted skill plus a task to the configured execution model provider. V1 is model-only: it has no browser, shell, arbitrary HTTP tools or authority to perform external side effects.
 - **MCP:** Streamable HTTP endpoint at `/mcp`, exposing `request_skill` (natural-language skill selection), `search_skills`, `get_skill_instructions` and `run_skill_remotely`.
 - **Recursive improvement:** the selected model analyses a skill and its anonymized 30-day run counts, creates a version-pinned proposal and test plan, then waits for explicit human approval. Approved proposals are marked for export; they do not silently overwrite the catalogue.
 - **REST:** management API for the future glass dashboard, connector keys, provider profiles, metrics and activity events.
@@ -51,8 +52,11 @@ The service listens on port 8788 by default. Set `OA_CATALOGUE_ROOT` if the serv
 - `POST /v1/activity` — accept scoped execution events from external agents.
 - `GET /v1/events` and `GET /v1/events/stream` — persisted activity and SSE.
 - `GET/POST /v1/providers`, `POST /v1/providers/:providerId/activate` — owner model-provider management.
+- `GET /v1/model-roles`, `PUT /v1/model-roles/:role` — independently assign `router`, `execution` and `improvement` roles to validated provider/model pairs.
 - `GET /v1/providers/:providerId/models`, `POST /v1/providers/:providerId/test`, `PUT /v1/providers/:providerId/model` — model discovery, connection test and model selection.
 - `GET/POST /v1/connectors`, `DELETE /v1/connectors/:connectorId` — owner connector-key management.
+- `POST /v1/connectors/:connectorId/rotate-key` — atomically revoke previous keys and issue a replacement (shown once), preserving connector scopes.
+- `POST /v1/connectors/:connectorId/rotate-key` — atomically revoke previous keys and issue a replacement (shown once), preserving connector scopes.
 - `POST /mcp` — remote MCP Streamable HTTP endpoint.
 
 Run `npm run db:migrate` before starting the service. Production must set `CATALOGUE_COMMIT` to the deployed immutable Git commit and configure exact allowed hosts/origins. Never run the dashboard with the owner key embedded in browser JavaScript; the dashboard should use a separate authenticated owner session/BFF before production deployment.

@@ -4,6 +4,7 @@ import type { Pool } from "pg";
 import { getSkill, listSkills } from "./catalog.js";
 import { recordEvent } from "./events.js";
 import { runSkillRemotely } from "./runner.js";
+import { routeSkillRequest } from "./router.js";
 import type { Principal } from "./security.js";
 
 export function createMcpServer(db: Pool, principal: Principal) {
@@ -50,6 +51,38 @@ export function createMcpServer(db: Pool, principal: Principal) {
       return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : "Remote execution failed.";
+      return { isError: true, content: [{ type: "text", text: message }] };
+    }
+  });
+
+
+  server.registerTool("request_skill", {
+    description: "Describe a capability in natural language. The gateway's central model selects the best eligible skill and either returns its instructions for local agent execution or executes it remotely.",
+    inputSchema: z.object({
+      request: z.string().min(5).max(12000),
+      mode: z.enum(["instructions", "remote"]).default("instructions"),
+      idempotencyKey: z.string().min(8).max(128).optional()
+    })
+  }, async ({ request, mode, idempotencyKey }) => {
+    if (mode === "remote" && !principal.scopes.includes("*") && !principal.scopes.includes("skills:execute")) {
+      return { isError: true, content: [{ type: "text", text: "Connector is not authorized to request remote execution." }] };
+    }
+    try {
+      const routed = await routeSkillRequest(db, {
+        request,
+        preview: principal.scopes.includes("*") || principal.scopes.includes("skills:preview")
+      });
+      await recordEvent(db, { principalId: principal.id, eventType: "skill.routed", skillId: routed.skill.id, details: { mode, routingModel: routed.routingModel, reason: routed.reason, source: "mcp" } });
+      if (mode === "instructions") {
+        const result = { mode, skill: routed.skill, reason: routed.reason, routingModel: routed.routingModel };
+        return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
+      }
+      if (!idempotencyKey) return { isError: true, content: [{ type: "text", text: "Remote mode requires an idempotencyKey." }] };
+      const execution = await runSkillRemotely(db, { principalId: principal.id, skillId: routed.skill.id, task: request, idempotencyKey });
+      const result = { mode, selectedSkillId: routed.skill.id, reason: routed.reason, routingModel: routed.routingModel, execution };
+      return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : "Skill routing failed.";
       return { isError: true, content: [{ type: "text", text: message }] };
     }
   });

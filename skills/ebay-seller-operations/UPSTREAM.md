@@ -1,0 +1,1 @@
+Adapted from https://github.com/pauljones0/ebay-seller-skill (ebay-seller/SKILL.md), inspected 2027-01-02. MIT license retained in LICENSE. The original helper scripts, scaffold, browser fallback and any unverified behavior are not copied. The skill was rewritten to enforce this library's official-integration, explicit-authorization, and no-scraping policies.

@@ -675,6 +675,7 @@ if __name__ == "__main__":
         marketing = read("email-marketing-automation")
         self.assertIn("suppression", marketing)
         self.assertIn("explicit human approval", marketing)
+        self.assertRegex(marketing.split("---", 2)[1], r"(?m)^risk: high$")
         self.assertNotIn("achieving 3–5x higher open rates", marketing)
 
         account = read("account-security")

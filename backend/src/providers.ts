@@ -77,3 +77,34 @@ export async function activeProvider(db: Pool) {
   );
   return result.rows[0] ?? null;
 }
+
+export async function listProviderModels(db: Pool, id: string) {
+  const result = await db.query(
+    `SELECT base_url AS "baseUrl", encrypted_api_key AS "encryptedApiKey"
+       FROM providers WHERE id = $1 LIMIT 1`,
+    [id]
+  );
+  const provider = result.rows[0];
+  if (!provider) return null;
+  const response = await fetch(`${String(provider.baseUrl).replace(/\/$/, "")}/models`, {
+    headers: { Authorization: `Bearer ${decryptSecret(String(provider.encryptedApiKey))}` },
+    signal: AbortSignal.timeout(15_000)
+  });
+  if (!response.ok) throw new Error(`Provider models endpoint returned HTTP ${response.status}`);
+  const payload = await response.json() as { data?: Array<{ id?: string }> };
+  return (payload.data ?? []).map((item) => item.id).filter((id): id is string => typeof id === "string").sort();
+}
+
+export async function updateProviderModel(db: Pool, id: string, model: string) {
+  const result = await db.query(
+    "UPDATE providers SET model=$2, updated_at=NOW() WHERE id=$1 RETURNING id, name, model, is_active AS \"isActive\"",
+    [id, model]
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function testProvider(db: Pool, id: string) {
+  const models = await listProviderModels(db, id);
+  if (models === null) return null;
+  return { ok: true, modelCount: models.length, models };
+}

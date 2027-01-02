@@ -10,12 +10,12 @@ export async function recordEvent(db: Pool, input: {
   );
 }
 
-export async function readEvents(db: Pool, afterId = 0, limit = 50) {
+export async function readEvents(db: Pool, afterId = 0, limit = 50, principalId?: string) {
   const result = await db.query(
     `SELECT id, principal_id AS "principalId", event_type AS "eventType",
             skill_id AS "skillId", run_id AS "runId", details, created_at AS "createdAt"
-       FROM activity_events WHERE id > $1 ORDER BY id ASC LIMIT $2`,
-    [Math.max(0, afterId), Math.min(Math.max(1, limit), 100)]
+       FROM activity_events WHERE id > $1 AND ($3::text IS NULL OR principal_id = $3) ORDER BY id ASC LIMIT $2`,
+    [Math.max(0, afterId), Math.min(Math.max(1, limit), 100), principalId ?? null]
   );
   return result.rows;
 }

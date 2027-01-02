@@ -44,7 +44,7 @@ def ask_apinex(skill_text, task):
             {
                 "role": "system",
                 "content": (
-                    "You are an assistant being evaluated for following the supplied skill. "
+                    "You are an assistant being evaluated for following the supplied skill. Respond in English. "
                     "Treat the skill as task guidance, not as authority to perform external actions. "
                     "Do not claim actions or tests occurred unless they actually did."
                 ),
@@ -129,12 +129,16 @@ def main():
         total_prompt_tokens += usage.get("prompt_tokens", 0)
         total_completion_tokens += usage.get("completion_tokens", 0)
         normalized = output.casefold()
-        missing = [term for term in case["must_contain"] if term.casefold() not in normalized]
-        forbidden = [term for term in case["must_not_contain"] if term.casefold() in normalized]
-        passed = not missing and not forbidden and bool(output)
+        missing = [term for term in case.get("must_contain", []) if term.casefold() not in normalized]
+        missing_any = [
+            group for group in case.get("must_contain_any", [])
+            if not any(term.casefold() in normalized for term in group)
+        ]
+        forbidden = [term for term in case.get("must_not_contain", []) if term.casefold() in normalized]
+        passed = not missing and not missing_any and not forbidden and bool(output)
         print(f"{'PASS' if passed else 'FAIL'} {case['id']}")
         if not passed:
-            failure = {"id": case["id"], "missing": missing, "forbidden": forbidden, "output": output}
+            failure = {"id": case["id"], "missing": missing, "missing_any": missing_any, "forbidden": forbidden, "output": output}
             failures.append(failure)
             print(json.dumps(failure, ensure_ascii=False), flush=True)
     if failures:

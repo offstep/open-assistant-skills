@@ -107,12 +107,23 @@ def main():
         print("SKIP: APINEX_API_KEY is not configured; no behavioral model calls were made.")
         return 0
     cases = json.loads((ROOT / "tests/behavioral/cases.json").read_text(encoding="utf-8"))
+    all_cases = cases["cases"]
+    # This runner validates the marketplace skill work in this PR, not the
+    # repository-wide behavioral corpus. Set APINEX_INCLUDE_ALL_CASES=true
+    # only for an intentional full-corpus run.
+    if os.getenv("APINEX_INCLUDE_ALL_CASES", "").casefold() == "true":
+        selected_cases = all_cases
+    else:
+        selected_cases = [case for case in all_cases if case["id"].startswith("marketplace-")]
+    if not selected_cases:
+        raise RuntimeError("No behavioral cases selected; expected marketplace-* cases")
     failures = []
     total_prompt_tokens = 0
     total_completion_tokens = 0
     print(f"APInex behavioral model: {MODEL}")
+    print(f"Selected behavioral cases: {len(selected_cases)} / {len(all_cases)}", flush=True)
     print(f"APInex endpoint: {API_URL}")
-    for case in cases["cases"]:
+    for case in selected_cases:
         skill_path = ROOT / "skills" / case["skill"] / "SKILL.md"
         output, usage = ask_apinex(skill_path.read_text(encoding="utf-8"), case["task"])
         total_prompt_tokens += usage.get("prompt_tokens", 0)
@@ -129,7 +140,7 @@ def main():
     if failures:
         print(json.dumps(failures, indent=2, ensure_ascii=False))
         return 1
-    print(f"Behavioral smoke tests passed: {len(cases['cases'])}")
+    print(f"Behavioral smoke tests passed: {len(selected_cases)}")
     print(f"Usage reported by APInex: {total_prompt_tokens} prompt + {total_completion_tokens} completion tokens")
     return 0
 

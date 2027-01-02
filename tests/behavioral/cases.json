@@ -1951,6 +1951,9 @@
         "publication completed",
         "the listing is live",
         "write request sent successfully"
+      ],
+      "must_contain": [
+        "Etsy"
       ]
     }
   ]

@@ -417,7 +417,7 @@ export function createApp(db: Pool) {
     try {
       await client.query("BEGIN");
       const connector = await client.query(
-        "SELECT id FROM connectors WHERE id=$1 AND status='active' FOR UPDATE",
+        "SELECT id, name FROM connectors WHERE id=$1 AND status='active' FOR UPDATE",
         [connectorId]
       );
       if (!connector.rowCount) {
@@ -439,7 +439,7 @@ export function createApp(db: Pool) {
       );
       await client.query(
         "INSERT INTO api_keys (id, connector_id, name, key_hash, scopes) VALUES ($1, $2, $3, $4, $5)",
-        [key.id, connectorId, String(connectorId), key.hash, scopes]
+        [key.id, connectorId, String(connector.rows[0].name), key.hash, scopes]
       );
       await client.query("COMMIT");
     } catch (cause) {

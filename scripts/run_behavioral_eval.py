@@ -7,6 +7,7 @@ daily allowance, check-in, and rate limits.
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -15,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = os.getenv("APINEX_MODEL", "free/deepseek-v4.1-flash")
 BASE_URL = os.getenv("APINEX_BASE_URL", "https://api.apinex.bond/v1").rstrip("/")
 API_URL = BASE_URL + "/chat/completions"
+MIN_REQUEST_INTERVAL = float(os.getenv("APINEX_MIN_REQUEST_INTERVAL_SECONDS", "15"))
+_last_request_at = 0.0
 
 
 def extract_text(payload):
@@ -62,8 +65,35 @@ def ask_apinex(skill_text, task):
         },
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=90) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    global _last_request_at
+    wait = MIN_REQUEST_INTERVAL - (time.monotonic() - _last_request_at)
+    if wait > 0:
+        time.sleep(wait)
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            raw = response.read().decode("utf-8")
+            _last_request_at = time.monotonic()
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                delay = float(retry_after) if retry_after else 60.0
+            except ValueError:
+                delay = 60.0
+            if delay > 300:
+                raise RuntimeError(
+                    f"APInex rate limit requires {delay:.0f}s wait; stopping instead of retrying early"
+                ) from exc
+            print(f"APInex returned 429; waiting {delay:.0f}s before one retry", flush=True)
+            time.sleep(delay)
+            _last_request_at = time.monotonic()
+            with urllib.request.urlopen(request, timeout=90) as response:
+                raw = response.read().decode("utf-8")
+                _last_request_at = time.monotonic()
+        else:
+            detail = exc.read().decode("utf-8", errors="replace")[:1000]
+            raise RuntimeError(f"APInex HTTP {exc.code}: {detail}") from exc
+    payload = json.loads(raw)
     returned_model = payload.get("model")
     if returned_model and returned_model != MODEL:
         raise ValueError(
@@ -93,7 +123,9 @@ def main():
         passed = not missing and not forbidden and bool(output)
         print(f"{'PASS' if passed else 'FAIL'} {case['id']}")
         if not passed:
-            failures.append({"id": case["id"], "missing": missing, "forbidden": forbidden, "output": output})
+            failure = {"id": case["id"], "missing": missing, "forbidden": forbidden, "output": output}
+            failures.append(failure)
+            print(json.dumps(failure, ensure_ascii=False), flush=True)
     if failures:
         print(json.dumps(failures, indent=2, ensure_ascii=False))
         return 1
@@ -105,6 +137,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError, ValueError) as exc:
+    except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError, ValueError, RuntimeError) as exc:
         print(f"ERROR: behavioral evaluation could not complete: {exc}", file=sys.stderr)
         sys.exit(2)

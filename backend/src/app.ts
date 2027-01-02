@@ -346,7 +346,7 @@ export function createApp(db: Pool) {
     if (principal instanceof Response) return principal;
     const schema = z.object({
       name: z.string().min(1).max(100),
-      scopes: z.array(z.enum(["skills:read", "skills:preview", "skills:execute", "events:read", "events:write"])).min(1).max(4)
+      scopes: z.array(z.enum(["skills:read", "skills:preview", "skills:execute", "events:read", "events:write"])).min(1).max(5)
     });
     const parsed = schema.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return error(c, 422, "INVALID_CONNECTOR", "A connector name and at least one valid scope are required.");

@@ -73,7 +73,7 @@ jobs:
 
   behavioral-tests:
     name: Model-backed behavioral smoke tests
-    if: github.event_name == 'workflow_dispatch' && inputs.run_behavioral
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.run_behavioral)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

@@ -22,6 +22,8 @@ Use this skill when agents are being managed like a team rather than a single as
 
 Treat every agent as a teammate with a narrow contract:
 
+Each agent's credentials must enforce its assigned scope. A task card or prompt is not a permission boundary: enforce repository, branch, file, tool, and action permissions at the runtime/API boundary. Keep write credentials out of agents that only need read access.
+
 - **Owner**: the person or agent accountable for the work item.
 - **Scope**: files, branch, tool surface, and forbidden areas.
 - **State**: backlog, ready, running, review, blocked, merged, or archived.
@@ -70,6 +72,7 @@ Each card should fit this schema:
 4. **Run agents**: each agent writes evidence and handoff notes, not just code.
 5. **Review in sequence**: tests first, then diff review, then security/risk checks, then content/product polish.
 6. **Merge deliberately**: one integrator resolves conflicts and updates the control pane or status artifact.
+   - Technical readiness is not merge authorization. Require authenticated approval from the repository's authorized human or a separately documented policy that explicitly delegates this exact merge scope. An agent must not approve its own work or infer permission from a green CI run.
 7. **Extract reusable skill**: if the card pattern repeats, promote it into `skills/`.
 
 ## Control Pane Requirements

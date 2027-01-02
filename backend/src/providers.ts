@@ -108,5 +108,5 @@ export async function updateProviderModel(db: Pool, id: string, model: string) {
 export async function testProvider(db: Pool, id: string) {
   const models = await listProviderModels(db, id);
   if (models === null) return null;
-  return { ok: true, modelCount: models.length, models };
+  return { ok: models.length > 0, modelCount: models.length, models };
 }

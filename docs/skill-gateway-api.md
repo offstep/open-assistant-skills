@@ -64,7 +64,7 @@ Returns a run ID, status and model output. The v1 execution engine is model-only
 - `GET/POST /v1/providers`, `GET /v1/providers/{id}/models`, `POST /v1/providers/{id}/test`, `PUT /v1/providers/{id}/model`, `POST /v1/providers/{id}/activate`
 - `GET/POST /v1/connectors`, `DELETE /v1/connectors/{id}`
 - `GET /v1/overview`
-- `POST /mcp` (MCP Streamable HTTP; see the backend README for tool names)
+- `POST /mcp` (MCP Streamable HTTP; tools include `request_skill`, `search_skills`, `get_skill_instructions`, `run_skill_remotely`, and `report_skill_activity`)
 
 ## Error envelope
 

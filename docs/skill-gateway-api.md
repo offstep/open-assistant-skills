@@ -1,0 +1,55 @@
+# Skill Gateway API contract (v1)
+
+Base path: `/v1`. JSON responses use UTF-8. All endpoints except `/healthz` require `Authorization: Bearer <key>`.
+
+## Authentication and scopes
+
+- Owner bootstrap key: `OA_ADMIN_API_KEY`; owner-only scopes are implicit.
+- External connector keys are generated once and stored only as SHA-256 hashes.
+- `skills:read`: search and retrieve accepted skills.
+- `skills:preview`: additionally view proposed, reviewed and tested skills.
+- `skills:execute`: request model-only remote execution.
+- `events:read`: read event history and SSE.
+- Owner scopes: `admin:read`, `admin:providers`, `admin:connectors`.
+
+## Delivery modes
+
+### Direct instruction delivery
+
+`POST /v1/skills/{skillId}/deliver`
+
+```json
+{ "mode": "instructions" }
+```
+
+Returns the full instruction text, semantic version, catalogue commit and SHA-256 digest. The external agent executes it in its own runtime.
+
+### Remote execution
+
+`POST /v1/skills/{skillId}/deliver`
+
+Headers: `Idempotency-Key: <stable-key-for-this-operation>`
+
+```json
+{ "mode": "remote", "task": "Summarize these supplied records..." }
+```
+
+Returns a run ID, status and model output. The v1 execution engine is model-only and cannot call external tools or perform side effects. A repeated idempotency key with the same request replays a completed result; a different request with the same key returns `409 IDEMPOTENCY_CONFLICT`.
+
+## Other resources
+
+- `GET /v1/skills?q=&category=&limit=&preview=true`
+- `GET /v1/events?after=0&limit=50`
+- `GET /v1/events/stream?after=0` (SSE)
+- `GET/POST /v1/providers`, `POST /v1/providers/{id}/activate`
+- `GET/POST /v1/connectors`, `DELETE /v1/connectors/{id}`
+- `GET /v1/overview`
+- `POST /mcp` (MCP Streamable HTTP; see the backend README for tool names)
+
+## Error envelope
+
+```json
+{ "error": { "code": "SKILL_NOT_FOUND", "message": "Skill not found or not available for this connector." } }
+```
+
+Stable status families: 400 malformed or missing idempotency data; 401 unauthenticated; 403 scope denied; 404 unavailable resource; 409 idempotency conflict or active run; 422 invalid input/provider configuration; 502 upstream model failure; 503 provider not configured.

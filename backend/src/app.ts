@@ -10,7 +10,7 @@ import { catalogueSummary, getSkill, listSkills } from "./catalog.js";
 import { config } from "./config.js";
 import { readEvents, recordEvent } from "./events.js";
 import { createMcpServer } from "./mcp.js";
-import { activateProvider, createProvider, listProviders } from "./providers.js";
+import { activateProvider, createProvider, listProviderModels, listProviders, testProvider, updateProviderModel } from "./providers.js";
 import { GatewayError, runSkillRemotely } from "./runner.js";
 import { authenticateRequest, createConnectorKey, hasScope, type Principal } from "./security.js";
 
@@ -156,6 +156,43 @@ export function createApp(db: Pool) {
     } catch (cause) {
       return error(c, 422, "PROVIDER_CONFIGURATION_INVALID", cause instanceof Error ? cause.message : "Provider configuration is invalid.");
     }
+  });
+
+  app.get("/v1/providers/:providerId/models", async (c) => {
+    const principal = await principalFor(c, "admin:providers");
+    if (principal instanceof Response) return principal;
+    try {
+      const models = await listProviderModels(db, c.req.param("providerId"));
+      if (models === null) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+      return c.json({ items: models });
+    } catch {
+      return error(c, 502, "PROVIDER_MODELS_UNAVAILABLE", "The provider did not return a compatible model list.");
+    }
+  });
+
+  app.post("/v1/providers/:providerId/test", async (c) => {
+    const principal = await principalFor(c, "admin:providers");
+    if (principal instanceof Response) return principal;
+    try {
+      const result = await testProvider(db, c.req.param("providerId"));
+      if (result === null) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+      await recordEvent(db, { principalId: principal.id, eventType: "provider.tested", details: { providerId: c.req.param("providerId"), ok: result.ok, modelCount: result.modelCount } });
+      return c.json(result);
+    } catch {
+      await recordEvent(db, { principalId: principal.id, eventType: "provider.test.failed", details: { providerId: c.req.param("providerId") } });
+      return error(c, 502, "PROVIDER_CONNECTION_FAILED", "The provider connection test failed. Check the URL, key and provider compatibility.");
+    }
+  });
+
+  app.put("/v1/providers/:providerId/model", async (c) => {
+    const principal = await principalFor(c, "admin:providers");
+    if (principal instanceof Response) return principal;
+    const parsed = z.object({ model: z.string().min(1).max(160) }).safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return error(c, 422, "INVALID_MODEL", "A valid model identifier is required.");
+    const provider = await updateProviderModel(db, c.req.param("providerId"), parsed.data.model);
+    if (!provider) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+    await recordEvent(db, { principalId: principal.id, eventType: "provider.model.updated", details: { providerId: provider.id, model: provider.model } });
+    return c.json(provider);
   });
 
   app.post("/v1/providers/:providerId/activate", async (c) => {

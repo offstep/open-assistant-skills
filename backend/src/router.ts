@@ -33,8 +33,7 @@ export async function routeSkillRequest(db: Pool, input: { request: string; prev
 
   let decision: { skillId?: unknown; reason?: unknown };
   try {
-    const normalized = raw.trim().replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\s*\`\`\`$/, "");
-    decision = JSON.parse(normalized) as { skillId?: unknown; reason?: unknown };
+    decision = JSON.parse(raw.trim()) as { skillId?: unknown; reason?: unknown };
   } catch {
     throw new GatewayError("ROUTER_INVALID_RESPONSE", "The routing model did not return valid JSON.", 502);
   }

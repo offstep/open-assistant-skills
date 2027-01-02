@@ -679,7 +679,7 @@ if __name__ == "__main__":
         self.assertNotIn("await platformApi.updatePrice(product.id, priceCents)", pricing)
 
         fraud = read("fraud-detection")
-        self.assertIn("automatic cancellation requires explicit merchant authorization", fraud)
+        self.assertIn("automatic cancellation only when the merchant has explicitly approved", fraud)
 
         privacy = read("gdpr-ecommerce")
         self.assertIn("no universal 7-year rule", privacy)

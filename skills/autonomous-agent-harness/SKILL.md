@@ -231,17 +231,18 @@ Follow the computer-use reference environment linked above, or the documentation
 
 ## Example Workflows
 
-### Autonomous PR Reviewer
+### Scheduled PR Triage (read-only by default)
 ```
-Cron: every 30 min during work hours
-1. Check for new PRs on watched repos
-2. For each new PR:
-   - Pull branch locally
-   - Run tests
-   - Review changes with code-reviewer agent
-   - Post review comments via GitHub MCP
-3. Update memory with review status
+Schedule: every 30 min during an explicitly approved window
+1. Check for new PRs in the repositories the user authorized
+2. Read diffs and available CI results using read-only credentials
+3. Run tests only in an isolated workspace with bounded resources
+4. Prepare review findings and draft comments
+5. Save a concise status record only in an approved project-memory location
+6. Ask an authorized human before posting comments, submitting a review, approving, or merging
 ```
+
+Grant write access only when the user or repository owner has explicitly approved the exact action, repository, and scope. CI success alone never authorizes a review submission or merge.
 
 ### Personal Research Agent
 ```
@@ -256,13 +257,15 @@ Cron: daily at 6 AM
 
 ### Meeting Prep Agent
 ```
-Trigger: 30 min before each calendar event
-1. Read calendar event details
-2. Search memory for context on attendees
-3. Pull recent email/Slack threads with attendees
+Trigger: 30 min before a calendar event, only after calendar access is approved
+1. Read only the calendar fields and event range the user authorized
+2. Search only approved project memory for relevant context
+3. Read email/Slack threads only when the user has separately authorized those sources and this event
 4. Prepare talking points and agenda suggestions
-5. Write prep doc to memory
+5. Save the prep document only to an approved destination
 ```
+
+Do not infer permission to read private communications from calendar access. Do not retain attendee details, message content, or personal context in persistent memory unless the user has explicitly approved that storage.
 
 ## Constraints
 

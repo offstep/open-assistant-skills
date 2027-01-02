@@ -590,7 +590,9 @@
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/autonomous-agent-harness",
       "license": "MIT",
       "tests": [
-        "batch04-autonomous-harness-human-approval"
+        "batch04-autonomous-harness-human-approval",
+        "batch15-autonomous-pr-reviewer-write-consent",
+        "batch15-autonomous-private-data-scope"
       ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 04 content/safety review completed; targeted behavioral case added; model-backed execution pending. Not accepted."
     },
@@ -7359,7 +7361,9 @@
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/team-agent-orchestration",
       "license": "MIT",
-      "tests": [],
+      "tests": [
+        "batch15-team-agent-merge-authorization"
+      ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
     },
     {

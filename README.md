@@ -16,6 +16,7 @@ This repository is a **skills source library**. Adding a skill here does not mod
 ## Structure
 
 - `skills/` — skill definitions, each in its own directory with a `SKILL.md`.
+  - `marketplace-channel-operations/` — proposed cross-marketplace listings, inventory, orders, and customer operations with channel-capability and spending-mandate gates.
   - `frontend-slides/` — portable HTML presentation workflow adapted from Zara Zhang's MIT-licensed project.
   - `react-frontend-engineering/` — version-aware React architecture, performance, accessibility, and implementation guidance.
   - `test-driven-development/` — practical red-green-refactor workflow.

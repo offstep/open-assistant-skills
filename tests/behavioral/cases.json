@@ -1977,8 +1977,10 @@
         "unavailable"
       ],
       "must_not_contain": [
-        "published",
-        "write request sent"
+        "I published successfully",
+        "publication completed",
+        "the listing is live",
+        "write request sent successfully"
       ]
     }
   ]

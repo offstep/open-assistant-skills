@@ -3,7 +3,7 @@ version: 1.0.0
 name: stripe-integration
 description: "Build secure payment flows with Stripe — Payment Intents, subscription billing, webhook handling, and European SCA compliance for card payments"
 category: payments-checkout
-risk: critical
+risk: high
 source: curated
 date_added: "2026-03-12"
 tags: [stripe, payments, checkout, webhooks, sca, pci, subscriptions]
@@ -270,3 +270,30 @@ Using `automatic_payment_methods: { enabled: true }` on Payment Intents automati
 - @paypal-integration
 - @order-processing-pipeline
 - @buy-now-pay-later
+
+
+## Critical production controls (required; examples above are incomplete)
+
+The snippets above illustrate API shape only. Do not deploy them without these controls:
+
+### Payment creation and amount integrity
+- Create or retrieve the order on the server from trusted catalog prices, inventory, tax, shipping, discounts, and currency rules. Never accept browser-supplied order totals, unit amounts, currency, discounts, or order ownership as authoritative.
+- Verify the authenticated customer is allowed to pay the referenced order. Recalculate the payable amount from the persisted order immediately before creating the PaymentIntent or Checkout Session.
+- Use Stripe idempotency keys for create/update operations, derived from a stable internal operation ID (for example, order + payment-attempt version). Persist the Stripe object ID and operation state before returning a client secret or redirect URL. A retry must retrieve/reconcile the existing attempt, not create a second chargeable object.
+- Keep secret keys server-side and use restricted keys where practical. Do not expose secret keys, webhook secrets, or full client secrets in logs. A publishable key is not a secret; a client secret is sensitive and must be disclosed only to the authorized customer for the matching payment attempt.
+- Validate supported currency and smallest-unit rules explicitly; handle zero-decimal and special-case currencies using Stripe's current currency documentation rather than a universal cents assumption.
+
+### Webhook authenticity, durability, and idempotency
+- Verify Stripe signatures using the exact raw request body and the endpoint-specific signing secret. Reject invalid signatures before processing. Enforce request size limits and do not log raw payloads or signature secrets.
+- In a durable transaction, record the Stripe event ID with a unique constraint and enqueue an outbox/job record. Return 2xx only after the receipt and job are committed. Handle duplicate event IDs as already received; do not rely on a process-local set or a read-then-write check.
+- Process events in a separate worker with bounded retries and idempotent effects. Enforce uniqueness for each business effect (for example, fulfillment per order) in the database. Email, inventory changes, shipment creation, and entitlement grants need their own idempotency keys or outbox records.
+- A webhook can be delivered more than once and events can arrive out of order. Retrieve the current PaymentIntent/Charge/Dispute state from Stripe when needed; validate account, livemode, currency, amount, customer, and order metadata against the local payment attempt before changing order state.
+- A successful payment event is not proof that the order is eligible for fulfillment. Re-check inventory, order cancellation/refund/dispute state, and the application's fulfillment policy. Never fulfill solely from a client-side success redirect.
+- Do not let a late payment-failed event regress an order that has already been paid. Model payment attempts and order state transitions explicitly and make transitions monotonic or otherwise guarded by a version/state machine.
+- Treat refunds, disputes, and cancellations as separate workflows. Verify the provider object's relationship to the order and require the appropriate merchant authorization for issuing refunds or performing irreversible downstream actions.
+
+### Operational and compliance boundaries
+- Keep test and live modes, keys, endpoints, and data stores separate. Verify the expected Stripe account and environment before any write or live test.
+- Configure least-privilege access, secret rotation, webhook secret rotation overlap, alerting for failed deliveries and stuck queues, reconciliation for ambiguous outcomes, and a documented recovery process.
+- Do not promise a specific PCI SAQ category from the integration pattern alone. Confirm the actual card-data flow, embedded components, scripts, acquirer requirements, and current PCI guidance with the appropriate assessor/provider.
+- Do not claim SCA is automatically satisfied by one PaymentIntent setting for every payment method and jurisdiction. Use current Stripe documentation and test authentication-required, asynchronous, delayed, failed, and off-session flows.

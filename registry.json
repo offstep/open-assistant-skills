@@ -1967,12 +1967,14 @@
       "path": "skills/data-scraper-agent/SKILL.md",
       "status": "proposed",
       "category": "ai-engineering",
-      "risk": "medium",
+      "risk": "high",
       "origin": "upstream-import",
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/data-scraper-agent",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed."
+      "tests": [
+        "batch17-scraper-ssrf-and-automation-safety"
+      ],
+      "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 17 adds SSRF/network-egress, source authorization, quota, privacy, and unattended-write controls; runtime behavioral execution pending. Not accepted."
     },
     {
       "id": "data-throughput-accelerator",
@@ -7145,8 +7147,10 @@
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
-      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: critical."
+      "tests": [
+        "batch17-stripe-payment-and-webhook-integrity"
+      ],
+      "notes": "Imported from finsilabs/awesome-ecommerce-skills (payments-checkout); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 17 adds trusted amount calculation, idempotent payment creation, durable event processing, reconciliation, and guarded state transitions; runtime behavioral execution pending. Not accepted."
     },
     {
       "id": "subscription-billing",

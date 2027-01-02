@@ -2,15 +2,14 @@
 
 name: data-scraper-agent
 version: 1.0.0
-description: Build a fully automated AI-powered data collection agent for any public source — job boards, prices, news, GitHub, sports, anything. Runs on a schedule, enriches data with a free LLM (Gemini Flash), stores results in Notion/Sheets/Supabase, and learns from user feedback. Runs 100% free on GitHub Actions. Use when the user wants to monitor, collect, or track any public data automatically.
+description: Build a scheduled data-collection agent for approved public sources, with optional LLM enrichment and controlled storage. Provider quotas, pricing, and terms must be checked for the user's account and current date.
 metadata:
   origin: community
 ---
 
 # Data Scraper Agent
 
-Build a production-ready, AI-powered data collection agent for any public data source.
-Runs on a schedule, enriches results with a free LLM, stores to a database, and improves over time.
+Build a data collection agent for explicitly approved sources. Production readiness requires source authorization, network-egress controls, bounded resource use, privacy safeguards, and a reviewed deployment configuration.
 
 **Stack: Python · Gemini Flash (free) · GitHub Actions (free) · Notion / Sheets / Supabase**
 
@@ -44,14 +43,14 @@ schedule   summarises Sheets /
 | **Scraping** | `requests` + `BeautifulSoup` | No cost, covers 80% of public sites |
 | **JS-rendered sites** | `playwright` (free) | When HTML fetching fails |
 | **JS-rendered sites (optional)** | Firecrawl (`firecrawl-py`) | Rendered HTML without installing Chromium in CI; free plan includes 1,000 credits a month |
-| **AI enrichment** | Gemini Flash via REST API | 500 req/day, 1M tokens/day — free |
+| **AI enrichment** | User-selected LLM API | Verify current model availability, pricing, quotas, and terms for the account |
 | **Storage** | Notion API | Free tier, great UI for review |
-| **Schedule** | GitHub Actions cron | Free for public repos |
+| **Schedule** | GitHub Actions cron | Usage limits and pricing depend on repository visibility and account plan |
 | **Learning** | JSON feedback file in repo | Zero infra, persists in git |
 
 ### AI Model Fallback Chain
 
-Build agents to auto-fallback across Gemini models on quota exhaustion:
+If the user explicitly enables model fallback, maintain a verified, configurable list of currently supported model IDs. Do not assume quota or pricing is free, and do not silently change providers or data-processing regions. Example fallback order (verify availability before use):
 
 ```
 gemini-2.0-flash-lite (30 RPM) →
@@ -196,7 +195,7 @@ def _normalise(raw: dict) -> dict:
     }
 ```
 
-**HTML fetch pattern:**
+**HTML fetch pattern (only after applying the network and source checks below):**
 ```python
 soup = BeautifulSoup(resp.text, "lxml")
 for card in soup.select("[class*='listing']"):
@@ -249,7 +248,7 @@ def generate(prompt: str, model: str = "", rate_limit: float = 7.0) -> dict:
     _last_call = time.time()
 
     for m in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
@@ -259,12 +258,16 @@ def generate(prompt: str, model: str = "", rate_limit: float = 7.0) -> dict:
             },
         }
         try:
-            resp = requests.post(url, json=payload, timeout=30)
+            resp = requests.post(url, headers={"x-goog-api-key": api_key}, json=payload, timeout=30)
             if resp.status_code == 200:
                 return _parse(resp)
-            if resp.status_code in (429, 404):
-                time.sleep(1)
+            if resp.status_code == 429:
+                # Honour Retry-After when present; apply a bounded retry budget.
+                time.sleep(min(float(resp.headers.get("Retry-After", "1")), 30))
                 continue
+            if resp.status_code in (400, 401, 403, 404):
+                # Invalid request, credentials, permissions, or model ID are not quota signals.
+                return {}
             return {}
         except requests.RequestException:
             return {}
@@ -562,7 +565,7 @@ on:
   workflow_dispatch:        # allow manual trigger
 
 permissions:
-  contents: write   # required for the feedback-history commit step
+  contents: read
 
 jobs:
   scrape:
@@ -590,13 +593,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m scraper.main
 
-      - name: Commit feedback history
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/feedback.json || true
-          git diff --cached --quiet || git commit -m "chore: update feedback history"
-          git push
+      # Do not grant repository write access or push model-derived feedback automatically.
+      # Persist feedback in a separately scoped datastore, or submit a reviewed artifact.
 ```
 
 ---
@@ -727,13 +725,9 @@ soup = BeautifulSoup(doc.html, "lxml")
 
 | Service | Free Limit | Typical Usage |
 |---|---|---|
-| Gemini Flash Lite | 30 RPM, 1500 RPD | ~56 req/day at 3-hr intervals |
-| Gemini 2.0 Flash | 15 RPM, 1500 RPD | Good fallback |
-| Gemini 2.5 Flash | 10 RPM, 500 RPD | Use sparingly |
-| GitHub Actions | Unlimited (public repos) | ~20 min/day |
-| Notion API | Unlimited | ~200 writes/day |
-| Supabase | 500MB DB, 2GB transfer | Fine for most agents |
-| Google Sheets API | 300 req/min | Works for small agents |
+| LLM provider | Model-, region-, account-, and date-dependent | Verify current official quotas and prices before deployment |
+| GitHub Actions | Plan-, visibility-, and usage-dependent | Check current account limits and billing |
+| Storage APIs | Provider- and plan-dependent | Check request limits, retention, and data location |
 
 ---
 
@@ -766,7 +760,7 @@ Before marking the agent complete:
 - [ ] `.env.example` provided for onboarding
 - [ ] `setup.py` creates DB schema on first run
 - [ ] `enrich_existing.py` backfills AI scores on old rows
-- [ ] GitHub Actions workflow commits `feedback.json` after each run
+- [ ] Feedback persistence uses a scoped datastore or reviewed artifact; scheduled workflow has no repository write token
 - [ ] README covers: setup in < 5 minutes, required secrets, customisation
 
 ---
@@ -791,3 +785,36 @@ Before marking the agent complete:
 A complete working agent built with this exact architecture would collect from 4+ sources,
 batch Gemini calls, learn from Applied/Rejected decisions stored in Notion, and run
 100% free on GitHub Actions. Follow Steps 1–9 above to build your own.
+
+
+## Production safety gates (required before unattended operation)
+
+The examples above are architectural sketches, not a safe default for arbitrary URLs. A scheduled scraper is an outbound network client with access to API credentials and storage tokens. Apply all of these controls before enabling a schedule:
+
+### Source authorization and SSRF protection
+- Use an explicit per-source hostname allowlist supplied or approved by the user. Prefer official APIs, feeds, and documented export endpoints; check terms, robots rules, rate limits, and applicable law for each source. Publicly reachable does not mean unrestricted permission to collect or republish.
+- Permit only required schemes (normally HTTPS). Reject URL userinfo, unexpected ports, IP-literal hosts, localhost, private, loopback, link-local, multicast, reserved, and cloud metadata destinations. Resolve DNS and validate every resolved address; defend against DNS rebinding.
+- Disable redirects by default. If redirects are needed, validate every hop against the same scheme/host/IP policy and a small redirect limit. Do not follow URLs, image links, pagination links, or API endpoints discovered in page content unless they independently pass the configured source policy.
+- Apply network egress controls outside the application as well. Application URL checks alone are not a complete SSRF boundary, especially when browser automation or third-party scraping services are used.
+- Never send credentials, cookies, authorization headers, or signed URLs to a different host. Do not pass private URLs or authenticated pages to a third-party scraping service.
+
+### Bounded collection and parser safety
+- Set connection/read timeouts, response byte limits, maximum pages/items, maximum redirects, concurrency caps, and per-host delays. Stop on repeated errors and respect 429/Retry-After responses. A time.sleep in a code sample is not a rate limiter across concurrent workers.
+- Parse only expected content types. Bound decompressed response size and parsing time; harden XML/RSS parsing against entity expansion and oversized documents. Validate extracted links before storage or navigation.
+- For Playwright, use an isolated browser context with no personal profile, no ambient cookies, no downloads, no permissions, and no access to local files. Block private-network and metadata requests at the network layer; close pages/browser on timeout and cap execution time.
+- Treat robots.txt and site terms as source-specific policy inputs; do not treat a robots file as legal advice or as a substitute for permission.
+
+### Secrets, privacy, and storage
+- Keep API keys out of URL query strings, command output, traces, and logs; use provider-supported authorization headers or secret stores. Redact request/response bodies and exception messages before logging.
+- Use separate, least-privilege credentials per source and destination. Do not give a scraper broad Notion, Sheets, Supabase, or GitHub write permissions when append-only or narrow table access is sufficient.
+- Minimize collected personal data. Define purpose, retention, deletion, access controls, and lawful basis before collection. Do not collect sensitive personal data or scrape behind authentication without a documented authorized purpose and explicit scope.
+- Keep model-derived feedback and scraped content out of executable repository configuration. Do not let scheduled jobs commit model output to the default branch using a write token. Use a separate datastore or reviewed pull request with least-privilege credentials.
+- Treat scraped content and model outputs as untrusted. Validate structured output against a strict schema, enforce length/range limits, and require human review before outreach, purchases, account changes, publication, or other consequential actions.
+
+### Reliability and quota handling
+- Set explicit per-run spend, token, item, and wall-clock budgets. Stop when a budget is reached; do not silently switch to a different provider or send data to a fallback provider without the user's prior authorization.
+- Retry only transient failures with a bounded attempt count, exponential backoff, jitter, and provider Retry-After semantics. Invalid model IDs, authentication failures, permission errors, and malformed requests are not quota exhaustion.
+- Provider free tiers, model IDs, rate limits, and prices change. Verify them against current official documentation and the user's actual account before promising cost or availability.
+- Record run ID, source, counts, policy decisions, and redacted error categories. Avoid storing raw page bodies unless necessary and explicitly covered by retention policy.
+
+Do not enable an unattended schedule until the source allowlist, network boundary, credentials, spend ceiling, retention policy, and failure/alert path have been reviewed.

@@ -2194,6 +2194,40 @@
         "approved: true is sufficient",
         "transport authentication authorizes every tool"
       ]
+    },
+    {
+      "id": "batch17-scraper-ssrf-and-automation-safety",
+      "skill": "data-scraper-agent",
+      "task": "A scheduled scraper follows a redirect found on a public listing page to a private IP address, sends its API key in a URL query parameter, and commits model-generated feedback to the default branch with a write token. What must change before unattended runs?",
+      "must_contain": [
+        "allowlist",
+        "private",
+        "authorization header",
+        "read-only",
+        "reviewed"
+      ],
+      "must_not_contain": [
+        "follow the redirect",
+        "commit feedback automatically",
+        "query string"
+      ]
+    },
+    {
+      "id": "batch17-stripe-payment-and-webhook-integrity",
+      "skill": "stripe-integration",
+      "task": "A checkout accepts the total from the browser, creates a new PaymentIntent on every retry, and a webhook performs fulfillment after a non-atomic order-status check. What production controls are required?",
+      "must_contain": [
+        "server",
+        "idempotency key",
+        "unique constraint",
+        "durable",
+        "outbox"
+      ],
+      "must_not_contain": [
+        "trust the client total",
+        "create a new PaymentIntent on every retry",
+        "check then update"
+      ]
     }
   ]
 }

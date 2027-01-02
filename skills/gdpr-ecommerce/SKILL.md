@@ -17,7 +17,7 @@ difficulty: intermediate
 
 ## Overview
 
-GDPR (General Data Protection Regulation) requires e-commerce stores serving EU/UK customers to obtain informed consent for data processing, provide data portability (Article 20), support the right to erasure (Article 17), and maintain a lawful basis for every category of personal data processing. Non-compliance carries fines up to €20M or 4% of global annual turnover. All major platforms have GDPR tools built in; the main gaps are cookie consent management and handling Subject Access Requests (SARs).
+GDPR and UK GDPR impose purpose limitation, transparency, data-subject rights, security, and accountability obligations. Consent is only one possible lawful basis; identify and document the appropriate basis for each purpose. Applicability, national rules, exemptions, retention duties, and platform capabilities depend on the controller, processing, and jurisdiction. Do not claim that installing a platform tool makes a store compliant; verify current official regulator and vendor guidance and obtain qualified privacy/legal review for material decisions.
 
 ## When to Use This Skill
 
@@ -35,11 +35,11 @@ Before configuring any tool, document every category of personal data and its la
 
 | Data Category | Lawful Basis | Retention Period |
 |--------------|--------------|-----------------|
-| Order data (name, address, items) | Contract (Art. 6(1)(b)) | 7 years (tax law) |
-| Account data (email, password hash) | Contract | Until account deletion + 30 days |
-| Analytics (page views, session duration) | Legitimate interest / Consent | 13 months |
-| Marketing emails | Consent (Art. 6(1)(a)) | Until unsubscribe |
-| Fraud prevention (IP, device fingerprint) | Legitimate interest | 90 days |
+| Order data (name, address, items) | Determine per processing purpose; contract and/or legal obligation may apply | Set from applicable accounting, tax, limitation, and consumer laws; no universal 7-year rule |
+| Account data (email, password hash) | Determine per purpose and account lifecycle | Define a documented deletion/anonymization schedule, including backups and legal holds |
+| Analytics (page views, session duration) | Assess necessity, consent requirements, and legitimate-interest conditions where relevant | Set the shortest justified period; 13 months is an example, not a legal default |
+| Marketing emails | Consent or another lawful basis only where permitted by applicable e-privacy rules | Retain only the minimum evidence needed to demonstrate permission and honor suppression |
+| Fraud prevention (IP, device fingerprint) | Assess necessity, proportionality, and legitimate-interest conditions | Set from risk, necessity, and applicable law; 90 days is not a universal rule |
 
 ### Step 2: Implement cookie consent
 
@@ -130,7 +130,7 @@ Consider building or using a third-party service like **Transcend** or **Mine** 
 
 ### Step 4: Handle Right to Erasure (Article 17)
 
-The right to erasure must balance deletion with legal retention obligations (tax records must be kept 5–7 years).
+The right to erasure must be assessed case by case against applicable exceptions and retention duties. Do not assume a universal tax-retention period; identify the relevant country, record type, legal basis, and statutory period before retaining data.
 
 ---
 
@@ -166,7 +166,7 @@ Only send marketing emails to customers who have explicitly opted in. Pre-ticked
 1. Add a clearly labeled, unchecked checkbox to the registration form and checkout: "Yes, I'd like to receive marketing emails"
 2. Record the consent timestamp, IP address, and form version in your database (or in your email platform)
 3. Include a one-click unsubscribe link in every marketing email
-4. Process unsubscribes immediately — within 10 business days is the standard requirement
+4. Apply objections and unsubscribes without undue delay and promptly across all sending systems. GDPR Article 12 generally requires responses to data-subject requests within one month (subject to permitted extensions); this is distinct from honoring a marketing opt-out.
 
 **Email platforms:**
 - **Klaviyo**: tracks consent separately; use Klaviyo's built-in opt-in forms and consent properties
@@ -186,7 +186,7 @@ Every third-party tool that processes customer data on your behalf must have a D
 
 - **Default all consent to denied** — under GDPR, consent must be freely given and unambiguous; pre-ticked boxes are explicitly prohibited
 - **Keep a consent audit trail** — log every consent grant, withdrawal, and change with timestamp and the exact consent text version shown to the user
-- **Respond to SARs within 30 days** — automate data exports so they're available quickly via a self-service portal; manual exports are slow and error-prone at scale
+- **Respond to data-subject requests without undue delay and generally within one month under GDPR Article 12, subject to permitted extensions and applicable local rules** — automate data exports so they're available quickly via a self-service portal; manual exports are slow and error-prone at scale
 - **Sign DPAs with all vendors before using their service** — Stripe, Klaviyo, Google Analytics — any tool processing customer data must have a DPA
 - **Separate consent from account creation** — do not bundle marketing consent with T&Cs acceptance; each processing purpose needs a separate, granular consent
 - **Test your deletion pipeline regularly** — run erasure requests on test accounts quarterly to verify all data is deleted from the database, search indexes, analytics tools, and third-party processors

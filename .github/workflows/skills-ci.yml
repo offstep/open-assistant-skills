@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       run_behavioral:
-        description: "Run paid, model-backed behavioral smoke tests (requires OPENAI_API_KEY secret)"
+        description: "Run APInex Free-category model-backed behavioral smoke tests (requires APINEX_API_KEY secret)"
         required: false
         type: boolean
         default: false
@@ -84,6 +84,6 @@ jobs:
           python-version: "3.12"
       - name: Run behavioral evaluations
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-4.1-mini
+          APINEX_API_KEY: ${{ secrets.APINEX_API_KEY }}
+          APINEX_MODEL: free/deepseek-v4.1-flash
         run: python scripts/run_behavioral_eval.py

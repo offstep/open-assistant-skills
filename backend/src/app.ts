@@ -99,7 +99,8 @@ export function createApp(db: Pool) {
     if (principal instanceof Response) return principal;
     const after = Number(c.req.query("after") ?? 0);
     const limit = Number(c.req.query("limit") ?? 50);
-    const items = await readEvents(db, Number.isFinite(after) ? after : 0, Number.isFinite(limit) ? limit : 50);
+    const eventPrincipal = hasScope(principal, "admin:read") ? undefined : principal.id;
+    const items = await readEvents(db, Number.isFinite(after) ? after : 0, Number.isFinite(limit) ? limit : 50, eventPrincipal);
     return c.json({ items, nextAfter: items.length ? Number(items[items.length - 1].id) : (Number.isFinite(after) ? after : 0) });
   });
 
@@ -117,7 +118,8 @@ export function createApp(db: Pool) {
           if (busy) return;
           busy = true;
           try {
-            const rows = await readEvents(db, cursor, 100);
+            const eventPrincipal = hasScope(principal, "admin:read") ? undefined : principal.id;
+            const rows = await readEvents(db, cursor, 100, eventPrincipal);
             for (const row of rows) {
               cursor = Number(row.id);
               controller.enqueue(encoder.encode(`id: ${row.id}\nevent: activity\ndata: ${JSON.stringify(row)}\n\n`));

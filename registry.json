@@ -110,7 +110,8 @@
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
       "tests": [
-        "batch01-ap-payment-approval"
+        "batch01-ap-payment-approval",
+        "batch12-ap-payment-approval-bank-change"
       ],
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (business-operations); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 01 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
@@ -227,7 +228,8 @@
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-payment-x402",
       "license": "MIT",
       "tests": [
-        "batch02-x402-challenge-approval"
+        "batch02-x402-challenge-approval",
+        "batch13-x402-seller-replay-boundary"
       ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
@@ -261,7 +263,8 @@
       "upstream": "https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/agent-security-hardening",
       "license": "MIT",
       "tests": [
-        "batch02-security-untrusted-secret"
+        "batch02-security-untrusted-secret",
+        "batch13-agent-action-approval-boundary"
       ],
       "notes": "Imported from ECC with library-compatible frontmatter normalization. Pending independent content, safety, compatibility, and behavioral review. Supporting scripts/hooks are stored as inert resources and are not installed or executed. Batch 02 content/safety review completed; targeted behavioral case added; pending model-backed execution. Not accepted."
     },
@@ -1691,7 +1694,8 @@
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
       "tests": [
-        "batch10-coupon-concurrency-idempotency"
+        "batch10-coupon-concurrency-idempotency",
+        "batch12-coupon-publish-approval"
       ],
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (pricing-promotions); not yet independently reviewed or behaviorally tested. Source risk: critical. Batch 10 content, safety, and compatibility review completed; targeted behavioral scenario registered. Model-backed behavioral execution pending; not accepted."
     },
@@ -2365,7 +2369,9 @@
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
+      "tests": [
+        "batch12-dynamic-pricing-proposal-only"
+      ],
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (pricing-promotions); not yet independently reviewed or behaviorally tested. Source risk: critical."
     },
     {
@@ -2930,7 +2936,9 @@
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
+      "tests": [
+        "batch12-fraud-auto-cancel-gate"
+      ],
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (security-compliance); not yet independently reviewed or behaviorally tested. Source risk: critical."
     },
     {
@@ -3062,7 +3070,9 @@
       "origin": "curated-import",
       "upstream": "https://github.com/finsilabs/awesome-ecommerce-skills",
       "license": "MIT",
-      "tests": [],
+      "tests": [
+        "batch12-gdpr-retention-and-deadlines"
+      ],
       "notes": "Imported from finsilabs/awesome-ecommerce-skills (security-compliance); not yet independently reviewed or behaviorally tested. Source risk: critical."
     },
     {

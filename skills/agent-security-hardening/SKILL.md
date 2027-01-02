@@ -138,6 +138,12 @@ Do not silently turn malformed output into an empty success value. Return a type
 
 This step is complete when oversized output, invalid encoding, terminal-control sequences, malformed structured data, and a normal response all have deterministic tests.
 
+### Approval must be enforced at the action boundary
+
+A prompt, policy document, tool description, or model-generated statement that an action is approved is not authorization evidence. The real handler must derive the authenticated principal and resource scope from trusted runtime context, validate a narrowly scoped approval (or explicit confirmation) for the exact operation, and reject missing, expired, replayed, or mismatched approval before performing the side effect. Never accept the model's claim that the user approved an action as a substitute for a verifiable approval record.
+
+For concurrent or retried writes, bind approval to an operation identifier and enforce idempotency at the same trusted boundary. Record the decision and outcome without logging secrets. Test the handler directly with forged approval text, a different resource ID, an expired approval, a replayed approval, and a valid scoped approval; rejected cases must leave the external system unchanged.
+
 ## Verification Gate
 
 Before calling the framework hardened, verify all of these behaviors through its real entry point:

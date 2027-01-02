@@ -42,16 +42,16 @@ Dynamic pricing automatically adjusts product prices based on demand signals, in
 
 ### Step 2: Define your pricing rules before configuring any tool
 
-Before touching any tool, document your guardrails — these prevent the repricing algorithm from making decisions that destroy margin or customer trust:
+Before touching any tool, document and obtain approval for the merchant's guardrails. The numeric examples below are illustrative only and must never be treated as pre-authorized limits. Default to recommendation-only until the merchant explicitly authorizes a defined scope, duration, product set, and maximum change.
 
 | Rule | Example |
 |------|---------|
-| **Floor price** | Never go below cost × 1.15 (15% gross margin minimum) |
+| **Floor price** | Set from verified landed cost, tax treatment, fees, and the merchant's approved minimum contribution margin; 15% is not a universal margin requirement |
 | **Ceiling price** | Never exceed MSRP or a set maximum |
-| **Maximum change per cycle** | Never change more than 20% in a single repricing run |
-| **Change threshold** | Only update if the new price differs by more than 2% (prevents micro-oscillation) |
+| **Maximum change per cycle** | Set a merchant-approved limit based on product, market, and consumer-protection rules; 20% is illustrative, not a default |
+| **Change threshold** | Set from measurement noise and commercial policy; 2% is illustrative, not a default |
 | **Lock-out periods** | Do not reprice during active flash sales or promotions |
-| **Human review threshold** | Any change greater than 10% must be queued for human approval before applying |
+| **Human review threshold** | Default to recommendation-only. Any live price change requires a documented merchant mandate; define stricter human-review thresholds per category and jurisdiction. A 10% threshold is not blanket permission for smaller changes |
 
 ### Step 3: Platform-specific setup
 
@@ -65,14 +65,14 @@ Before touching any tool, document your guardrails — these prevent the reprici
 2. Add competitor product URLs to track in the Prisync dashboard
 3. Set repricing rules: "Match lowest competitor price", "Beat by X%", or "Match and beat"
 4. Set your floor and ceiling prices per product
-5. Prisync pushes price updates to Shopify automatically on your configured schedule (hourly, daily)
+5. Prisync may push price updates to Shopify on a configured schedule. Keep automatic writes disabled until the merchant has explicitly approved the exact repricing policy, product scope, schedule, price bounds, and rollback procedure; otherwise use recommendations only.
 
 **Option B: Shopify Flow (inventory/demand-based, Shopify Plus)**
 
 1. In your Shopify admin, go to **Apps → Flow**
 2. Create a new workflow triggered by **Inventory level changed** or a custom webhook
 3. Add a condition: e.g., "Inventory quantity is less than 10"
-4. Add an action: **Update product variant** and set the price to a higher value
+4. Do not add a live **Update product variant** action until an authorized merchant has approved the exact rule, affected products, price bounds, schedule, and rollback path. Start with a notification/review action and test with a development product.
 5. Add a separate workflow for when inventory recovers to restore the original price
 
 Keep the original prices stored as a product metafield (`product.metafields.pricing.original_price`) so you can always restore them.
@@ -184,14 +184,15 @@ function computeNewPrice(ctx: PricingContext): { priceCents: number; reason: str
   return { priceCents: price, reason: reasons.join(',') || 'no_change' };
 }
 
-// Run every 30 minutes during business hours
+// Example: run every 30 minutes to create proposals only. A separate, policy-enforcing
+// approval service must validate a current merchant mandate before any live price write.
 new CronJob('*/30 6-22 * * *', async () => {
   const products = await db.products.findAll({ dynamicPricingEnabled: true });
   for (const product of products) {
     const ctx = await buildPricingContext(product);
     const { priceCents, reason } = computeNewPrice(ctx);
     if (priceCents !== ctx.currentPriceCents) {
-      await platformApi.updatePrice(product.id, priceCents);
+      await db.priceChangeQueue.insert({ productId: product.id, proposedPrice: priceCents, reason, status: 'pending_review', createdAt: new Date() });
       await db.priceHistory.insert({ productId: product.id, oldPrice: ctx.currentPriceCents, newPrice: priceCents, reason, changedAt: new Date() });
     }
   }

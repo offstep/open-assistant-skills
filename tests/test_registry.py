@@ -105,7 +105,7 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("maxAge: 30 * 60", account_security)
 
         ap = read("accounts-payable-management")
-        self.assertIn("do not release payment automatically", ap)
+        self.assertIn("Do not configure an AI agent to auto-approve", ap)
         self.assertIn("maker-checker", ap)
 
         ar = read("accounts-receivable-automation")
@@ -659,6 +659,48 @@ if __name__ == "__main__":
         self.assertNotIn("Hedge at least 50%", fx)
 
 
+
+    def test_batch_12_commerce_finance_fraud_and_privacy_safety(self):
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        ap = read("accounts-payable-management")
+        self.assertIn("out of band", ap.lower())
+        self.assertIn("maker-checker", ap)
+        self.assertNotIn("$500–$5,000: AP Manager approval", ap)
+
+        coupons = read("coupon-management")
+        self.assertIn("explicit human approval", coupons)
+        self.assertIn("maximum liability", coupons)
+
+        pricing = read("dynamic-pricing")
+        self.assertIn("recommendation-only", pricing)
+        self.assertIn("pending_review", pricing)
+        self.assertNotIn("await platformApi.updatePrice(product.id, priceCents)", pricing)
+
+        fraud = read("fraud-detection")
+        self.assertIn("automatic cancellation only when the merchant has explicitly approved", fraud)
+
+        privacy = read("gdpr-ecommerce")
+        self.assertIn("no universal 7-year rule", privacy)
+        self.assertIn("without undue delay", privacy)
+        self.assertIn("generally within one month", privacy)
+
+    def test_batch_13_payment_replay_and_action_approval_regressions(self):
+        """Guard payment replay handling and enforceable human approval boundaries."""
+        root = ROOT / "skills"
+        read = lambda skill: (root / skill / "SKILL.md").read_text(encoding="utf-8")
+
+        payment = read("agent-payment-x402")
+        self.assertIn("claim each verified authorization atomically", payment)
+        self.assertIn("before the handler runs", payment)
+        self.assertIn("not proof that settlement succeeded", payment)
+        self.assertIn("timeout/expiry semantics", payment)
+
+        hardening = read("agent-security-hardening")
+        self.assertIn("real handler must derive the authenticated principal", hardening)
+        self.assertIn("reject missing, expired, replayed, or mismatched approval", hardening)
+        self.assertIn("model's claim that the user approved", hardening)
 
     def test_batch_11_migration_deployment_marketing_and_lockout_safety(self):
         root = ROOT / "skills"

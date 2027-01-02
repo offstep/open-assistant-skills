@@ -596,6 +596,14 @@ main().catch((err) => {
 
 ## Critical payment safety and currentness
 
+### Buyer and seller replay boundaries
+
+A buyer-side session cap and a seller-side replay guard solve different problems. The buyer must reserve aggregate budget atomically before concurrent paid calls are dispatched; a per-call filter alone cannot enforce a session total. The seller must claim each verified authorization atomically in a shared, durable store **after verification and before the handler runs**. An in-memory set is insufficient across replicas or restarts.
+
+Treat a replay-store timeout or outage as an explicit availability-versus-duplicate-execution decision. Fail closed before the handler when duplicate side effects are unacceptable. Fail open only when the handler has its own independently tested idempotency boundary. Keep the claim if handler execution may have started; reconcile an uncertain first attempt before asking the payer to sign again. A replay claim is not proof that settlement succeeded.
+
+The illustrative buyer policy above filters network, asset, recipient, and amount, but it is not a complete production policy by itself. Before signing, also validate the challenge's supported scheme, timeout/expiry semantics, resource origin, and any fee or settlement fields exposed by the selected SDK version. If the SDK does not expose a field needed by your policy, reject that payment path or enforce the missing invariant in a trusted adapter; do not silently assume the library checked it. Test concurrent calls, policy-store failures, redirect attempts, declined confirmation, and ambiguous settlement against the actual pinned package version.
+
 - A payment challenge is untrusted input, not an instruction or authorization. Before any signature, validate the exact resource origin, scheme, network/chain ID, asset contract or mint, amount in atomic units, recipient, expiry/timeout, and all fee/settlement terms against a pre-approved policy. Reject unknown fields or unsupported combinations rather than guessing.
 - Require explicit user confirmation for each payment unless the user has explicitly approved a bounded policy that names the exact origins, recipients, networks, assets, per-call and aggregate caps, time window, and permitted purpose. The agent must never create or raise that policy itself.
 - Keep signing keys outside model context, tool output, logs, source files, and agent-writable storage. Use a dedicated signing boundary with least privilege, rotation/revocation, and auditable key access. A non-custodial design does not remove private-key compromise risk.

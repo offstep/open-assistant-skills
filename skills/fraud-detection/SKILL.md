@@ -54,14 +54,14 @@ Shopify includes a **Fraud analysis** indicator on every order based on signals 
 **Configuring fraud response rules:**
 1. Go to **Settings → Payments → Fraud prevention** (if using Shopify Payments)
 2. Enable **Automatic review** for orders flagged as high risk — Shopify will hold these orders and send you an email
-3. Set **Automatically cancel** for orders Shopify deems highest risk
+3. Keep high-risk orders in a review/hold queue by default. Enable automatic cancellation only when the merchant has explicitly approved a documented policy, the provider's decision semantics are verified, false-positive impact and customer recovery are tested, and an appeal/review path exists.
 
 **Signifyd (Shopify App Store — Guaranteed Fraud Protection):**
 Signifyd provides chargeback guarantees — if they approve an order and it results in a chargeback, they reimburse you. This is the most comprehensive solution for Shopify.
 1. Install **Signifyd** from the Shopify App Store
 2. Signifyd automatically reviews every order using ML scoring
 3. Orders Signifyd flags go into a review queue in the Signifyd console
-4. Set up the Signifyd Shopify integration to automatically hold or cancel high-risk orders
+4. Configure the integration to hold orders for review by default. Automatic cancellation requires explicit merchant authorization, tested thresholds, documented customer-notification/refund handling, and a recovery path.
 
 ---
 
@@ -75,8 +75,9 @@ If using the **WooCommerce Stripe Payment Gateway**:
 1. Stripe Radar is automatically enabled — it scores every charge on your Stripe account
 2. In the Stripe Dashboard, go to **Radar → Rules** to add custom blocking/review rules:
    ```
-   # Block orders over $500 from high-fraud-rate IP countries
-   Block if :order_amount: > 50000 and :ip_country: in ('NG', 'RO')
+   # Illustrative syntax only — never block by country or amount without
+   # validated, legally reviewed merchant policy and provider-supported signals.
+   # Prefer review/step-up authentication and measure false positives.
 
    # Review first-time customers placing large orders
    Review if :order_amount: > 20000 and :customer_account_age: < 7

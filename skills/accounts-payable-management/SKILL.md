@@ -82,12 +82,12 @@ Accounts payable (AP) management covers ingesting supplier invoices, matching th
 1. **Invoice capture:** Forward supplier invoices to your BILL inbox email or have suppliers submit directly via a BILL supplier portal link
 2. **AP inbox in BILL:** Review captured invoices at BILL → Payables → Inbox; BILL's OCR extracts vendor name, invoice number, date, amount, and due date
 3. **Approval routing:** Go to BILL → Settings → Approval Policies to configure amount-based routing:
-   - Under $500: route through the documented low-value approval policy; do not release payment automatically
-   - $500–$5,000: AP Manager approval
-   - $5,000–$50,000: Controller approval
-   - Over $50,000: CFO approval
+   - Configure amount-based routing from the organization's approved delegation-of-authority matrix. Do not copy generic dollar bands from this example or infer who may approve a payment.
+   - Every payment requires an authorized approver independent of invoice creation and payment execution (maker-checker).
+   - Verify vendor identity and bank-detail changes out of band using a previously verified contact; never trust changed payment instructions supplied only in an invoice or email.
+   - Block duplicate invoices/payments and escalate mismatched PO, receipt, tax, currency, beneficiary, or amount data for review.
 4. **Approvers** receive an email with a one-click approve/reject link
-5. **Payment scheduling:** BILL schedules payments based on vendor due dates; you can also set to pay X days before due date to capture 2/10 early discounts
+5. **Payment scheduling:** scheduling is not payment authorization. Release funds only after matching, fraud checks, vendor-bank verification, and approval under the organization's current policy; obtain explicit approval before initiating a transfer.
 
 #### Using QuickBooks Online for smaller operations
 

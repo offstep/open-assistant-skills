@@ -3,7 +3,7 @@ version: 1.0.0
 name: email-marketing-automation
 description: "Build automated email flows for welcome series, post-purchase follow-ups, win-back campaigns, and browse abandonment to drive repeat revenue"
 category: marketing-growth
-risk: safe
+risk: high
 source: curated
 date_added: "2026-03-12"
 tags: [email, automation, klaviyo, sendgrid, welcome-series, post-purchase, win-back, browse-abandonment, lifecycle]

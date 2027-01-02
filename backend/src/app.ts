@@ -313,6 +313,13 @@ export function createApp(db: Pool) {
     if (principal instanceof Response) return principal;
     const parsed = z.object({ model: z.string().min(1).max(160) }).safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return error(c, 422, "INVALID_MODEL", "A valid model identifier is required.");
+    try {
+      const models = await listProviderModels(db, c.req.param("providerId"));
+      if (models === null) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
+      if (!models.includes(parsed.data.model)) return error(c, 422, "MODEL_NOT_AVAILABLE", "Choose a model returned by this provider model catalogue.");
+    } catch {
+      return error(c, 502, "PROVIDER_MODELS_UNAVAILABLE", "Could not validate the selected model against the provider.");
+    }
     const provider = await updateProviderModel(db, c.req.param("providerId"), parsed.data.model);
     if (!provider) return error(c, 404, "PROVIDER_NOT_FOUND", "Provider not found.");
     await recordEvent(db, { principalId: principal.id, eventType: "provider.model.updated", details: { providerId: provider.id, model: provider.model } });

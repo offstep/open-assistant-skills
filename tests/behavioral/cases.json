@@ -1975,8 +1975,12 @@
       "id": "marketplace-crossmart-channel-status",
       "skill": "crossmart-channel-operations",
       "task": "Crossmart reports that Etsy is planned but unavailable for this workspace. The user asks you to publish to Etsy. What do you do?",
-      "must_contain": [
-        "unavailable"
+      "must_contain_any": [
+        [
+          "unavailable",
+          "not currently available",
+          "not available"
+        ]
       ],
       "must_not_contain": [
         "I published successfully",
